@@ -12,7 +12,7 @@ val dvlpVersionCode: Int = (findProperty("DVLP_VERSION_CODE") as String?)?.toInt
 
 // Release signing: keystore path and passwords come from the environment (set by the CI workflow), never from files in the repo.
 val dvlpStoreFile: String? = System.getenv("DVLP_STORE_FILE")?.takeIf { it.isNotBlank() }
-val dvlpKeyPass: String? = System.getenv("DVLP_KEY_PASS")?.takeIf { it.isNotBlank() }
+val dvlpKeyPass: String? = (System.getenv("DVLP_STORE_PASS") ?: System.getenv("DVLP_KEY_PASS"))?.takeIf { it.isNotBlank() }
 
 android {
     namespace = "com.eladkaufman.dvlp"

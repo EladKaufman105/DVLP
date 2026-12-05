@@ -47,20 +47,24 @@ jobs:
             exit 1
           fi
 
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
       - name: Decrypt keystore
         run: |
+          DVLP_STORE_PASS="$(printf '%s' "$DVLP_KEY_PASS" | sha256sum | cut -c1-48)"
+          echo "::add-mask::$DVLP_STORE_PASS"
+          echo "DVLP_STORE_PASS=$DVLP_STORE_PASS" >> "$GITHUB_ENV"
+          export DVLP_STORE_PASS
           if ! openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:DVLP_KEY_PASS \
                -in keystore/dvlp-release.jks.enc -out "$RUNNER_TEMP/dvlp.jks"; then
             echo "::error::Cannot decrypt the keystore: DVLP_KEY_PASS differs from the one used when the key was created. / לא ניתן לפענח: הסוד שונה מזה ששימש ליצירת המפתח."
             echo "אם שינית את הסוד, מחק את keystore/dvlp-release.jks.enc והרץ שוב 'Rotate signing key' עם force=true (שימו לב: האפליקציה תצטרך להיות מותקנת מחדש)."
             exit 1
           fi
-          keytool -list -keystore "$RUNNER_TEMP/dvlp.jks" -storepass:env DVLP_KEY_PASS -alias dvlp > /dev/null
-
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: "17"
+          keytool -list -keystore "$RUNNER_TEMP/dvlp.jks" -storepass:env DVLP_STORE_PASS -alias dvlp > /dev/null
 
       - uses: gradle/actions/setup-gradle@v4
         with:
