@@ -1,10 +1,16 @@
 name: Build DVLP APK
 
-# Release: push a tag vX.Y.Z (must equal the VERSION file). Manual run: builds an APK as a workflow artifact only.
+# Release: push a tag vX.Y.Z (must equal the VERSION file), or run manually with release=true
+# (the workflow then creates the tag v<VERSION> itself). Manual run without release: APK artifact only.
 on:
   push:
     tags: ["v*"]
   workflow_dispatch:
+    inputs:
+      release:
+        description: "Publish a GitHub Release v<VERSION> (creates the tag)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -88,11 +94,17 @@ jobs:
           name: DVLP-apk
           path: DVLP.apk
 
+      - name: Release tag name
+        id: rel
+        run: echo "tag=v$(tr -d '[:space:]' < VERSION)" >> "$GITHUB_OUTPUT"
+
       - name: Publish GitHub Release
-        if: startsWith(github.ref, 'refs/tags/v')
+        if: startsWith(github.ref, 'refs/tags/v') || inputs.release
         uses: softprops/action-gh-release@v2
         with:
-          name: DVLP ${{ github.ref_name }}
+          tag_name: ${{ steps.rel.outputs.tag }}
+          target_commitish: ${{ github.sha }}
+          name: DVLP ${{ steps.rel.outputs.tag }}
           make_latest: true
           files: |
             DVLP.apk
