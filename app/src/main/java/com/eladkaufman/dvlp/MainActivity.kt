@@ -412,7 +412,8 @@ class MainActivity : ComponentActivity() {
         }
 
         @JavascriptInterface
-        fun openSaved(uriStr: String): Boolean = try {
+        fun openSaved(uriStr: String): Boolean {
+        return try {
             if (!uriStr.startsWith("content:")) return false   // old Android saved to a plain file: no shareable URI
             val u = Uri.parse(uriStr)
             val i = Intent(Intent.ACTION_VIEW).setDataAndType(u, "image/jpeg")
@@ -420,9 +421,11 @@ class MainActivity : ComponentActivity() {
             runOnUiThread { try { startActivity(i) } catch (e: Exception) { Log.e(TAG, "openSaved", e) } }
             true
         } catch (e: Exception) { Log.e(TAG, "openSaved", e); false }
+        }
 
         @JavascriptInterface
-        fun shareSaved(uriStr: String, mime: String): Boolean = try {
+        fun shareSaved(uriStr: String, mime: String): Boolean {
+        return try {
             if (!uriStr.startsWith("content:")) return false
             val u = Uri.parse(uriStr)
             val i = Intent(Intent.ACTION_SEND).setType(if (mime.isEmpty()) "image/jpeg" else mime)
@@ -430,6 +433,7 @@ class MainActivity : ComponentActivity() {
             runOnUiThread { try { startActivity(Intent.createChooser(i, null).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } catch (e: Exception) { Log.e(TAG, "shareSaved", e) } }
             true
         } catch (e: Exception) { Log.e(TAG, "shareSaved", e); false }
+        }
 
         private fun discard(s: SaveSession) {
             try { s.out.close() } catch (e: Exception) {}
