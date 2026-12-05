@@ -449,6 +449,7 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.4);background:var(-
       <button type="button" class="big" id="hOpen">פתיחת תמונה</button>
       <button type="button" class="big alt" id="hStrip">יצירת סטריפ</button>
       <button type="button" class="lnk" id="hDemo">נסו עם תמונת דוגמה</button>
+      <button type="button" class="lnk" id="hInstall" hidden>התקנה כאפליקציה</button>
       <div class="hstat" id="hStat" hidden role="status"><div class="spin" id="hSpin"></div><p id="hTxt"></p><p class="sub" id="hSub"></p><div class="brow"><button type="button" class="pill" id="hCancel">ביטול</button><button type="button" class="pill" id="hErrBtn" hidden>בחירת קובץ אחר</button></div></div>
       <p class="hnote"><span id="hCount">29</span> פילמים · פיתוח RAW · סטריפים<span class="hdrop"><br>אפשר גם לגרור קבצים לכאן</span></p>
       <p class="hnote2">נתמכים <bdi>JPEG, PNG, WebP</bdi> וגם <bdi>RAW (DNG, CR2, CR3, NEF, ARW, RAF)</bdi></p>
@@ -1733,11 +1734,12 @@ async function doExport(){
   await Promise.all([sleep(RM()?250:(fast?500:1000)),enc]);
   if(!failed_){ el.pr.classList.add('ok'); await sleep(RM()?120:(fast?160:380)); }
   let status='none'; // none | saved | declined
+  let savedTo='';
   if(blob){
     try{
       if(window.claude&&window.claude.use){
         const d=await window.claude.use('downloads');
-        if(d&&typeof d.save==='function'){ await d.save({filename,data:blob}); status='saved'; }
+        if(d&&typeof d.save==='function'){ const r=await d.save({filename,data:blob}); status='saved'; if(r&&r.where==='downloads') savedTo='downloads'; }
       }
     }catch(e){ status='declined'; console.info('save declined/failed',e); }
   }
@@ -1746,6 +1748,10 @@ async function doExport(){
   invalidate();
   const dims=lastDims?'⁦'+lastDims[0]+'×'+lastDims[1]+'⁩':'';
   if(failed_||!blob) toast('הייצוא נכשל. נסו שוב, או הקטינו את התמונה.',{icon:false,ms:6000});
+  else if(status==='saved'&&savedTo==='downloads'){
+    const f=new File([blob],filename,{type:blob.type}), canShare=!!(navigator.canShare&&navigator.canShare({files:[f]}));
+    toast('נשמר להורדות · '+dims,canShare?{ms:7000,btn:'שיתוף',fn:()=>{ navigator.share({files:[f]}).catch(()=>{}); }}:{ms:4500});
+  }
   else if(status==='saved') toast('נשמר · '+dims,{ms:4500});
   else if(status==='declined') toast('השמירה לא הושלמה',{icon:false,btn:'הצגת התמונה',sticky:true,fn:()=>showOverlay(blob)});
   else showOverlay(blob);
@@ -2129,6 +2135,22 @@ window.DVLP_openFiles=function(files){
   return true;
 };
 window.DVLP_ready=true;
+/* ---------- install as an app (only in the browser-hosted PWA build, which sets window.DVLP_PWA) ---------- */
+(function(){
+  if(!window.DVLP_PWA) return;
+  const b=$('hInstall'); if(!b) return;
+  const standalone=()=>{ try{ return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true; }catch(e){ return false; } };
+  const sync=()=>{ b.hidden=!(window.__dvlpInstallEvt&&!standalone()); };
+  window.addEventListener('dvlp-install-ready',sync);
+  window.addEventListener('appinstalled',()=>{ window.__dvlpInstallEvt=null; sync(); });
+  try{ matchMedia('(display-mode: standalone)').addEventListener('change',sync); }catch(e){}
+  b.addEventListener('click',async()=>{
+    const ev=window.__dvlpInstallEvt; if(!ev) return;
+    window.__dvlpInstallEvt=null; sync();
+    try{ ev.prompt(); await ev.userChoice; }catch(e){}
+  });
+  sync();
+})();
 $('errClose').addEventListener('click',clearErr);
 el.hErrBtn.addEventListener('click',()=>{ clearErr(); el.file.click(); });
 $('busyCancel').addEventListener('click',cancelBusy);

@@ -22,3 +22,6 @@
 - פיתוח RAW: LibRaw (LGPL-2.1 / CDDL-1.0) דרך libraw-wasm (ISC), בלי שינוי (`app/src/main/assets/web/raw/NOTICE.txt`).
 - גופנים: Barlow Condensed, Cousine, IBM Plex Sans Hebrew, כולם SIL OFL 1.1.
 - פירוט מלא: `LICENSES.txt`.
+
+## התקנה מהדפדפן (PWA)
+האתר מתפרסם ב-GitHub Pages: https://eladkaufman105.github.io/DVLP/ . ב-Chrome באנדרואיד: תפריט > "התקנת אפליקציה" (או הכפתור "התקנה כאפליקציה" במסך הבית). האפליקציה עובדת בלי אינטרנט ומופיעה בתפריט השיתוף. הבנייה: `tools/build-pwa.sh` (workflow: `.github/workflows/pages.yml`).
