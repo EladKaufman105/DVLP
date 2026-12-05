@@ -75,13 +75,15 @@ FL.buildExif=function(dt,software,f){
   seg[0]=0xFF;seg[1]=0xE1;sv.setUint16(2,2+6+len);seg.set([0x45,0x78,0x69,0x66,0,0],4);seg.set(b,10);
   return seg;
 };
-/* blob = JPEG; returns a new JPEG blob with EXIF, or the original on any problem. The APP1 goes right after the JFIF APP0 (if any). */
-FL.addExif=async function(blob,dt,software,fields){
+/* blob = JPEG; returns a new JPEG blob with EXIF (and `extra`, e.g. the XMP segment from FL.xmp.segment, right after it), or the original on any problem. The APP1 goes right after the JFIF APP0 (if any). */
+FL.addExif=async function(blob,dt,software,fields,extra){
   try{
     const buf=new Uint8Array(await blob.arrayBuffer());
     if(buf[0]!==0xFF||buf[1]!==0xD8) return blob;
     let at=2;
     if(buf[2]===0xFF&&buf[3]===0xE0&&buf[6]===0x4A&&buf[7]===0x46&&buf[8]===0x49&&buf[9]===0x46) at=4+((buf[4]<<8)|buf[5]);   // JFIF
-    return new Blob([buf.subarray(0,at),FL.buildExif(dt,software,fields),buf.subarray(at)],{type:'image/jpeg'});
+    const parts=[buf.subarray(0,at),FL.buildExif(dt,software,fields)]; if(extra) parts.push(extra);   // extra = more APP1 segments (the XMP recipe)
+    parts.push(buf.subarray(at));
+    return new Blob(parts,{type:'image/jpeg'});
   }catch(e){ return blob; }
 };

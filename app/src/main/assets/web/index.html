@@ -1,4 +1,4 @@
-<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0d0b0a"><script>window.DVLP_VERSION="1.2.0";</script><style>@font-face{font-family:'Barlow Condensed';font-weight:500;font-style:normal;font-display:swap;src:url(fonts/BarlowCondensed-Medium.ttf) format('truetype')}@font-face{font-family:'Barlow Condensed';font-weight:600;font-style:normal;font-display:swap;src:url(fonts/BarlowCondensed-SemiBold.ttf) format('truetype')}@font-face{font-family:'Cousine';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/Cousine-Regular.ttf) format('truetype')}@font-face{font-family:'Cousine';font-weight:700;font-style:normal;font-display:swap;src:url(fonts/Cousine-Bold.ttf) format('truetype')}@font-face{font-family:'IBM Plex Sans Hebrew';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/IBMPlexSansHebrew-Regular.ttf) format('truetype')}@font-face{font-family:'IBM Plex Sans Hebrew';font-weight:500;font-style:normal;font-display:swap;src:url(fonts/IBMPlexSansHebrew-Medium.ttf) format('truetype')}html,body{margin:0;padding:0;background:#0d0b0a}img{max-width:100%}[hidden]{display:none!important}</style><title>DVLP</title>
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0d0b0a"><script>window.DVLP_VERSION="1.3.0";</script><style>@font-face{font-family:'Barlow Condensed';font-weight:500;font-style:normal;font-display:swap;src:url(fonts/BarlowCondensed-Medium.ttf) format('truetype')}@font-face{font-family:'Barlow Condensed';font-weight:600;font-style:normal;font-display:swap;src:url(fonts/BarlowCondensed-SemiBold.ttf) format('truetype')}@font-face{font-family:'Cousine';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/Cousine-Regular.ttf) format('truetype')}@font-face{font-family:'Cousine';font-weight:700;font-style:normal;font-display:swap;src:url(fonts/Cousine-Bold.ttf) format('truetype')}@font-face{font-family:'IBM Plex Sans Hebrew';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/IBMPlexSansHebrew-Regular.ttf) format('truetype')}@font-face{font-family:'IBM Plex Sans Hebrew';font-weight:500;font-style:normal;font-display:swap;src:url(fonts/IBMPlexSansHebrew-Medium.ttf) format('truetype')}html,body{margin:0;padding:0;background:#0d0b0a}img{max-width:100%}[hidden]{display:none!important}</style><title>DVLP</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 /*
@@ -324,6 +324,76 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.4);background:var(-
 .bkw .bks{min-height:22px;font:500 14px/1.5 var(--he);color:var(--accent)}
 .bkw .pill{margin-top:0}
 
+/* הגליל: the roll of prints. Home strip, full contact-sheet view, entry sheet, storage settings, the "made in DVLP" banner */
+.roll{width:100%;margin-top:22px;display:flex;flex-direction:column;gap:8px}
+.rtop{display:flex;align-items:center;gap:4px}
+.rtop h2{margin:0;flex:1;font:600 17px/1.2 var(--he);text-align:start}
+.rtop .rcnt{font:500 13px/1 var(--mono);color:var(--mute);margin-inline-end:4px;direction:ltr}
+.rb{min-height:44px;min-width:44px;padding:0 10px;border:0;border-radius:22px;background:none;color:var(--mute);font:500 14px var(--he);display:grid;place-items:center}
+.rb:hover{color:var(--ink)}
+.rb svg{width:20px;height:20px}
+.rb.go{color:var(--accent);font-weight:700}
+.rstrip{position:relative;margin:0 calc(-1*var(--gx));overflow-x:auto;overflow-y:hidden;scrollbar-width:none;background:linear-gradient(#1b140e,#120d09);border-top:1px solid #2a2118;border-bottom:1px solid #0a0705;-webkit-overflow-scrolling:touch}
+.rstrip::-webkit-scrollbar{display:none}
+.rrow{position:relative;display:flex;width:max-content;min-width:100%;padding:15px 10px 16px;gap:6px}
+.rrow::before,.rrow::after,.rcs::before,.rcs::after{content:"";position:absolute;left:0;right:0;height:9px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='9'%3E%3Crect x='4' width='8' height='9' rx='2' fill='%23080604'/%3E%3C/svg%3E") 0 0/16px 9px repeat-x}
+.rrow::before,.rcs::before{top:3px}.rrow::after,.rcs::after{bottom:3px}
+.rf{position:relative;flex:none;width:104px;padding:0;border:0;background:none;display:flex;flex-direction:column;align-items:center;color:var(--ink)}
+.rf .ep{width:100%}
+.rth{position:relative;display:block;width:96px;height:64px;margin:3px 0;background:#1d150f;overflow:hidden}
+.rth img{display:block;width:100%;height:100%;object-fit:cover}
+.rth.wide img{object-fit:contain}
+.rf:hover .rth{outline:1px solid var(--edge)}
+.rf:active .rth{outline:2px solid var(--accent)}
+.rk{position:absolute;inset-inline-start:2px;bottom:2px;padding:0 5px;border-radius:7px;background:rgba(13,11,10,.82);font:500 12px/1.5 var(--he);color:var(--ink)}
+.rf.gh{pointer-events:none}
+.rf.gh .rth{background:transparent;border:1px dashed #3a2f26;opacity:.7}
+.rf.gh .ep{opacity:.5}
+.rempty{margin:2px 0 0;font:400 14px/1.5 var(--he);color:var(--mute);text-align:center}
+.roll[data-empty="0"] .rempty{display:none}
+.rnote{margin:20px 0 0;font:400 13px/1.5 var(--he);color:var(--mute);text-align:center;max-width:34ch}
+#rollOv{justify-content:flex-start;align-items:stretch;gap:0;padding:0 0 max(24px,max(env(safe-area-inset-bottom,0px),var(--dv-sa-bottom,0px)));background:#0b0908}
+.rw2{width:100%;max-width:960px;margin:0 auto;padding:0 var(--gx)}
+.rhd{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:2px;min-height:60px;padding:max(8px,max(env(safe-area-inset-top,0px),var(--dv-sa-top,0px))) var(--gx) 8px;background:rgba(11,9,8,.96);border-bottom:1px solid #1d1814}
+.rhd h2{margin:0;flex:1;font:600 22px/1.2 var(--he)}
+.rgrp{margin:18px 0 0}
+.rgrp h3{margin:0 0 8px;font:500 14px/1.3 var(--he);color:var(--mute)}
+.rcs{position:relative;display:grid;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));gap:6px;padding:15px 10px 16px;margin-bottom:6px;background:linear-gradient(#1b140e,#120d09);border-top:1px solid #2a2118}
+.rcs .rf{width:auto;min-width:0}
+.rcs .rth{width:100%;height:auto;aspect-ratio:3/2}
+.rf[aria-pressed=true] .rth{outline:2px solid var(--accent)}
+.rf .chk{position:absolute;top:18px;inset-inline-end:3px;z-index:2;width:22px;height:22px;border-radius:50%;background:rgba(13,11,10,.8);border:1.5px solid var(--ink);display:none;place-items:center;color:transparent;font-size:14px;font-style:normal}
+.rolling-sel .rf .chk{display:grid}
+.rf[aria-pressed=true] .chk{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.rselbar{position:fixed;left:0;right:0;bottom:0;z-index:5;display:none;align-items:center;gap:10px;padding:10px var(--gx) max(12px,max(env(safe-area-inset-bottom,0px),var(--dv-sa-bottom,0px)));background:#14100d;border-top:1px solid #2a2118;box-shadow:0 -14px 30px rgba(0,0,0,.5)}
+.rolling-sel .rselbar{display:flex}
+.rselbar b{flex:1;font:500 15px var(--he)}
+.rselbar .pill.del{border-color:#b3412a;color:#ff8d6e}
+#rollOv.rolling-sel .rw2{padding-bottom:84px}
+#rollAct{justify-content:flex-end;align-items:center;background:rgba(6,5,4,.92);z-index:42}
+.rsh{display:flex;flex-direction:column;gap:12px;width:min(94vw,440px);padding:14px 0 4px}
+.rsh .rpv{display:block;width:100%;max-height:34svh;object-fit:contain;border-radius:6px;background:#120d09;margin:0}
+.rsh h2{margin:0;font:600 19px/1.3 var(--he);text-align:start}
+.rsh .rmeta{margin:0;font:400 13px/1.55 var(--he);color:var(--mute);text-align:start}
+.rsh .rmeta bdi{color:#cfc6b9;display:inline-block}
+.rsh .pill{width:100%}
+.rsh .pill.del{border-color:#6a2c20;color:#ff8d6e}
+.rsh .pill:disabled{opacity:.4;cursor:default}
+.rsh .rwhy{margin:-6px 0 0;font:400 13px/1.5 var(--he);color:var(--mute);text-align:start}
+.app[data-mode=home]{height:auto;min-height:100dvh}
+#rsList button{padding-top:8px;padding-bottom:8px}
+.rmeter{height:6px;border-radius:3px;background:#241d18;overflow:hidden}
+.rmeter i{display:block;height:100%;background:var(--accent);transform-origin:left;transform:scaleX(0)}
+.rkv{display:flex;justify-content:space-between;gap:12px;font:400 14px/1.5 var(--he)}
+.rkv b{font:500 14px var(--mono);direction:ltr}
+.dvb{position:absolute;z-index:4;top:10px;left:10px;right:10px;margin:0 auto;max-width:440px;display:flex;flex-direction:column;gap:8px;padding:10px 12px;border-radius:16px;background:rgba(20,16,13,.94);border:1px solid #3a322b;box-shadow:0 8px 24px rgba(0,0,0,.5);pointer-events:auto;touch-action:manipulation}
+.dvb p{margin:0;padding-inline-end:36px;font:500 14px/1.45 var(--he)}
+.dvb .dvr{display:flex;flex-wrap:wrap;gap:6px}
+.dvb .pill{min-height:40px;padding:0 14px;font-size:14px}
+.dvb .dvx{position:absolute;top:2px;inset-inline-end:2px;width:44px;height:44px;border:0;background:none;color:var(--mute);font-size:20px}
+.toast.over{z-index:60;bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--dv-sa-bottom,0px)))}
+@media (min-width:700px){.rf{width:120px}.rth{width:112px;height:75px}}
+
 /* print sequence */
 .pr{position:fixed;inset:0;z-index:45;display:none;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:rgba(12,5,3,.985);opacity:0;transition:opacity .2s;--pw:300px}
 .pr.show{display:flex}
@@ -575,6 +645,14 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.4);background:var(-
       <button type="button" class="resume" id="resume" hidden><canvas id="resCv" width="112" height="112" aria-hidden="true"></canvas><span class="rt"><b>המשך עריכה</b><span class="rs" id="resSub"></span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
       <button type="button" class="big" id="hOpen">פתיחת תמונה</button>
       <div class="htiles"><button type="button" class="tile" id="hStrip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="1.5"/><path d="M9 6v12M15 6v12M3 9h2M3 15h2M19 9h2M19 15h2"/></svg><span>סטריפ</span></button><button type="button" class="tile" id="hCollage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="8" height="10" rx="1"/><rect x="13.5" y="6.5" width="7" height="7" rx="1"/><rect x="5.5" y="15.5" width="7" height="5" rx="1"/><rect x="14.5" y="15.5" width="6" height="5" rx="1"/></svg><span>קולאז'</span></button><button type="button" class="tile" id="hBatch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3.5" width="13" height="13" rx="1.5"/><path d="M4 7v12.5h12.5M11 14l2.5-3 2 2 2-2.5 2 2.5"/></svg><span>עריכה מרובה</span></button></div>
+      <section class="roll" id="roll" aria-label="הגליל" data-empty="1" hidden>
+        <div class="rtop"><h2>הגליל</h2><span class="rcnt" id="rollCnt"></span>
+          <button type="button" class="rb" id="rollSetBtn" aria-label="אחסון והגדרות הגליל"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button>
+          <button type="button" class="rb go" id="rollAll" hidden>הכול</button></div>
+        <div class="rstrip" id="rollStrip" role="list" aria-label="ההדפסות האחרונות"></div>
+        <p class="rempty" id="rollEmpty">הגליל ריק עדיין — כל הדפסה תופיע כאן</p>
+      </section>
+      <p class="rnote" id="rollNote" hidden>הגליל לא זמין כאן: אין אחסון מקומי בסביבה הזאת.</p>
       <button type="button" class="lnk" id="hDemo">נסו עם תמונת דוגמה</button>
       <button type="button" class="lnk" id="hInstall" hidden>התקנה כאפליקציה</button>
       <button type="button" class="lnk" id="hBackup">גיבוי ושחזור</button>
@@ -601,6 +679,7 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.4);background:var(-
     <div class="safez" id="safeZ" aria-hidden="true"><i class="t"><span>אזור כיסוי עליון</span></i><i class="b"><span>אזור כיסוי תחתון</span></i></div>
     <div class="hist" id="hist" aria-hidden="true"><canvas id="histCv" width="240" height="104"></canvas><div class="hc2"><i class="lo" id="histLo"></i><i class="hi" id="histHi"></i></div></div>
     <button type="button" class="histbtn" id="histBtn" aria-pressed="false" aria-label="היסטוגרמה"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V13M9 20V6M14 20V10M19 20V15"/></svg></span></button>
+    <div class="dvb" id="dvb" role="status" hidden><button type="button" class="dvx" id="dvX" aria-label="סגירה">×</button><p id="dvTxt">התמונה נערכה ב-DVLP · לשחזר את העריכה?</p><div class="dvr"><button type="button" class="pill go" id="dvOrig" hidden>פתיחת המקור</button><button type="button" class="pill" id="dvRest">שחזור</button><button type="button" class="pill" id="dvOther">על תמונה אחרת</button></div></div>
     <div class="rim" aria-hidden="true"></div>
     <div class="badge" id="demoBadge" hidden>תמונת דוגמה</div>
     <div class="orig" id="origChip" aria-hidden="true">מקור</div>
@@ -687,10 +766,48 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.4);background:var(-
     <div class="crow"><button type="button" class="pill" id="cReset">מרכוז</button><button type="button" class="pill go" id="cDone">סיום</button></div>
   </div>
 
+  <div class="ov" id="rollOv" role="dialog" aria-modal="true" aria-labelledby="rollTitle">
+    <div class="rhd"><button type="button" class="rb" id="rollClose" aria-label="סגירה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2 id="rollTitle">הגליל</h2><button type="button" class="rb" id="rollSel">בחירה</button><button type="button" class="rb" id="rollSet2" aria-label="אחסון והגדרות הגליל"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button></div>
+    <div class="rw2" id="rollBody"></div>
+    <div class="rselbar"><b id="rselTxt"></b><button type="button" class="pill del" id="rselDel">מחיקה</button><button type="button" class="pill" id="rselCancel">ביטול</button></div>
+  </div>
+
+  <div class="ov" id="rollAct" role="dialog" aria-modal="true" aria-labelledby="raTitle">
+    <div class="rsh">
+      <img class="rpv" id="raImg" alt="">
+      <h2 id="raTitle"></h2>
+      <p class="rmeta" id="raMeta"></p>
+      <button type="button" class="pill go" id="raEdit">עריכה מחדש</button>
+      <p class="rwhy" id="raWhy" hidden></p>
+      <button type="button" class="pill" id="raApply">החלת העריכה על תמונה חדשה</button>
+      <button type="button" class="pill" id="raCode">העתקת קוד לוק</button>
+      <button type="button" class="pill del" id="raDel">מחיקה</button>
+      <button type="button" class="pill" id="raClose">סגירה</button>
+    </div>
+  </div>
+
+  <div class="ov" id="rollSetOv" role="dialog" aria-modal="true" aria-labelledby="rsTitle" style="justify-content:center">
+    <div class="bkw">
+      <h2 id="rsTitle">אחסון והגדרות הגליל</h2>
+      <div class="rmeter" aria-hidden="true"><i id="rsBar"></i></div>
+      <div class="rkv"><span>בשימוש</span><b id="rsUsed">–</b></div>
+      <div class="rkv"><span>ההדפסות בגליל</span><b id="rsCount">–</b></div>
+      <div class="rkv"><span>מקורות שמורים</span><b id="rsSrc">–</b></div>
+      <div class="ckl" id="rsList" role="group" aria-label="הגדרות"></div>
+      <div class="bks" id="rsStat" role="status"></div>
+      <button type="button" class="pill" id="rsClearSrc">מחיקת המקורות בלבד</button>
+      <button type="button" class="pill" id="rsClearAll">ריקון הגליל</button>
+      <button type="button" class="pill go" id="rsClose">סגירה</button>
+    </div>
+  </div>
+
+  <input type="file" id="fileRoll" multiple hidden accept="image/*,.dng,.DNG,.cr2,.cr3,.crw,.nef,.nrw,.arw,.srf,.sr2,.raf,.orf,.rw2,.pef,.srw,.raw,.rwl,.3fr,.erf,.kdc,.mrw,.iiq">
+
   <div class="ov" id="bkOv" role="dialog" aria-modal="true" aria-labelledby="bkTitle">
     <div class="bkw">
       <h2 id="bkTitle">גיבוי ושחזור</h2>
       <p class="note">האהובים, הלוקים השמורים וההגדרות נשמרים בקובץ קטן אחד, <bdi>dvlp-backup.json</bdi>. כדאי לשמור אותו לפני התקנה מחדש של האפליקציה או במעבר למכשיר אחר.</p>
+      <div class="ckl" id="bkRollWrap" hidden><button type="button" role="checkbox" id="bkRoll" aria-checked="true"><i aria-hidden="true">✓</i><span><span class="cn">כולל את הגליל</span><small>תמונות ממוזערות והגדרות ההדפסה, בלי קבצי המקור</small></span></button></div>
       <div class="bks" id="bkStat" role="status"></div>
       <button type="button" class="pill go" id="bkSave">שמירת גיבוי</button>
       <button type="button" class="pill" id="bkRestore">שחזור מקובץ</button>
@@ -750,6 +867,8 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.4);background:var(-
 <script src="js/frames.js"></script>
 <script src="js/strip.js"></script>
 <script src="js/exif.js"></script>
+<script src="js/xmp.js"></script>
+<script src="js/roll.js"></script>
 <script src="js/looks.js"></script>
 <script src="js/grain.js"></script>
 <script src="js/cpu.js"></script>
@@ -1851,6 +1970,7 @@ function toast(txt,o){
   el.toastTxt.textContent=txt; el.toastIc.toggleAttribute("hidden",o.icon===false);
   el.toastBtn.hidden=!o.btn; if(o.btn){ el.toastBtn.textContent=o.btn; el.toastBtn.onclick=()=>{ hideToast(); o.fn&&o.fn(); }; }
   el.toastX.hidden=!o.sticky;
+  el.toast.classList.toggle('over',!!$('rollOv')&&$('rollOv').classList.contains('show'));
   el.toast.classList.add('show');
   if(!o.sticky) toast.t=setTimeout(hideToast,o.ms||(o.btn?6000:4000));
 }
@@ -1886,7 +2006,7 @@ function leaveRaw(){
   if(engine.clearRaw) engine.clearRaw();
 }
 function setPhoto(drawable,w,h,name,demo,meta){
-  leaveRaw(); hideDone(); newPhotoState();
+  leaveRaw(); hideDone(); hideBanner(); S.src=null; newPhotoState();
   meta=meta||{};
   S.fx.dateStr=meta.date||FL.localDate();
   const maxDim=Math.min(engine.maxTex,8192); const k=Math.min(1,maxDim/Math.max(w,h));
@@ -1946,7 +2066,7 @@ async function metaOf(file){
 }
 const nameOf=f=>(f.name||'photo').replace(/\.[^.]*$/,'')||'photo';
 function startEdit(){ if(S.mode==='home'){ discardSession(); enterMode('edit'); } }
-async function openFile(file,keep){
+async function openFile(file,keep,opt){
   if(!file) return;
   if(isRawFile(file)){ await openRawFile(file,keep); el.file.value=''; return; }
   busyOn('טוענים תמונה…','',()=>{ openJob++; });
@@ -1959,7 +2079,9 @@ async function openFile(file,keep){
     if(job!==openJob) return;
     startEdit();
     setPhoto(bmp,w,h,nameOf(file),false,meta);
+    S.src={file,raw:false};
     if(bmp.close) bmp.close();
+    if(!(opt&&opt.noBanner)&&!S.batch) maybeBanner(file);
   }catch(e){
     if(job!==openJob) return;
     console.warn('open failed',e);
@@ -2082,7 +2204,7 @@ async function openRawFile(file,keep){
     let w=r.w,h=r.h;
     if(S.raw.js){ const c=rawJS(); w=c.width;h=c.height; engine.setSource(c); }
     else engine.devRaw(rawGain(),rawWB(),S.rawP.hi/100);
-    S.img={canvas:null,w,h,name:nameOf(file),demo:false,raw:true,dt:meta.dt,exif:meta.exif||null};
+    S.img={canvas:null,w,h,name:nameOf(file),demo:false,raw:true,dt:meta.dt,exif:meta.exif||null}; hideBanner(); S.src={file,raw:true};
     S.fx.dateStr=meta.date||FL.localDate();
     el.demo.hidden=true; clearErr(); busyOff();
     clearThumbs(); S.dk=null; hideDone();
@@ -2159,6 +2281,7 @@ async function doExport(){
   const films=strip?stripUsed().map(photoFilm):[S.film];
   if(films.some(i=>!engine.hasLut(i))){ toast('הפילם עדיין נטען, נסו שוב בעוד רגע',{icon:false}); return; }
   S.exporting=true; hideToast(); hideDone(); updateEnable();
+  const rec=recipeNow(), srcInfo=strip?null:S.src, demoImg=!strip&&!!(S.img&&S.img.demo), rkind=strip?rollKind():'single', rstrip=strip?rollStripInfo():null;
   el.save.setAttribute('aria-busy','true'); el.saveTxt.textContent='מדפיסים…'; el.save.insertAdjacentHTML('afterbegin','<span class="spin" id="saveSpin"></span>');
   if(dockOpen()) closeLayerUI('dock');
   const fast=S.printN>=1; S.printN++; el.pr.classList.toggle('fast',fast);
@@ -2173,7 +2296,8 @@ async function doExport(){
     const first=strip?ST.photos[0]:S.img;
     const dt=(first&&first.dt)||FL.dtFrom(new Date());
     const sw='DVLP · '+(strip?(ST.test?'Test strip':ST.style==='collage'?'collage':FILMS[S.film].name):FILMS[S.film].name);
-    for(const f of files) f.blob=await FL.addExif(f.blob,dt,sw,strip?null:(S.img&&S.img.exif));
+    const xm=strip?null:await xmpSegFor(rec,srcInfo);
+    for(const f of files) f.blob=await FL.addExif(f.blob,dt,sw,strip?null:(S.img&&S.img.exif),xm);
     blob=files[0].blob; filename=files[0].name;
     S.lastBlob=blob;
   })().catch(e=>{ failed_=true; console.warn('export failed',e); });
@@ -2190,6 +2314,7 @@ async function doExport(){
     }catch(e){ status='declined'; console.info('save declined/failed',e); }
   }
   S.lastPrintMs=Math.round(performance.now()-t0);
+  if(blob&&!failed_&&status!=='declined') rollRecord({kind:rkind,n:files.length,name:filename,thumbSrc:files[0].blob,recipe:rec,src:srcInfo,demo:demoImg,strip:rstrip}).catch(e=>console.info('roll',e));
   await printOff();
   invalidate();
   const dims=lastDims?'⁦'+lastDims[0]+'×'+lastDims[1]+'⁩':'';
@@ -2621,7 +2746,7 @@ function applyMode(m){
   if(m==='home'&&(from==='edit'||from==='strip')){ if((from==='edit'&&S.img)||(from==='strip'&&ST.photos.length)) captureResume(from); else S.resume=null; }
   if(S.loading) cancelBusy();
   cancelRaw();
-  S.mode=m; el.app.dataset.mode=m; hideDone();
+  S.mode=m; el.app.dataset.mode=m; hideDone(); hideBanner();
   setDock(false,true); setFilmSheet(false,true); hold(false); closeOverlay(); closeCropSilent(); hideToast();
   el.err.classList.remove('show'); S.errShown=false; el.busy.classList.remove('show'); el.stEmpty.classList.remove('show'); el.hStat.hidden=true;
   window.scrollTo(0,0);
@@ -2704,7 +2829,9 @@ function restoreBackup(text){
 }
 async function saveBackup(){
   const st=$('bkStat'); st.textContent='';
-  const blob=new Blob([JSON.stringify(backupObj(),null,1)],{type:'application/json'});
+  const o=backupObj();
+  try{ if(ROLL.on&&ROLL.entries.length&&$('bkRoll').getAttribute('aria-checked')==='true') o.roll=await rollExport(); }catch(e){ console.warn('backup roll',e); }
+  const blob=new Blob([JSON.stringify(o,null,1)],{type:'application/json'});
   try{
     const d=window.claude&&window.claude.use?await window.claude.use('downloads'):null;
     if(!d||typeof d.save!=='function') throw new Error('nosave');
@@ -2714,16 +2841,21 @@ async function saveBackup(){
 }
 function openBackup(){
   if(dockOpen()){ dockThen(openBackup); return; }
-  $('bkStat').textContent=''; $('bkOv').classList.add('show'); openLayer('backup',()=>$('bkOv').classList.remove('show')); $('bkSave').focus({preventScroll:true});
+  $('bkStat').textContent=''; $('bkRollWrap').hidden=!(ROLL.on&&ROLL.entries.length); $('bkOv').classList.add('show'); openLayer('backup',()=>$('bkOv').classList.remove('show')); $('bkSave').focus({preventScroll:true});
 }
 $('bkSave').addEventListener('click',saveBackup);
+$('bkRoll').addEventListener('click',()=>{ const b=$('bkRoll'); b.setAttribute('aria-checked',b.getAttribute('aria-checked')==='true'?'false':'true'); });
 $('bkRestore').addEventListener('click',()=>$('bkFile').click());
 $('bkClose').addEventListener('click',()=>closeLayerUI('backup'));
 $('hBackup').addEventListener('click',openBackup);
 $('bkFile').addEventListener('change',async()=>{
   const f=$('bkFile').files&&$('bkFile').files[0]; $('bkFile').value=''; if(!f) return;
   const st=$('bkStat');
-  try{ const r=restoreBackup(await f.text()); st.textContent='שוחזרו '+r.looks+' לוקים ו-'+r.favs+' אהובים.'; }
+  try{
+    const text=await f.text(), r=restoreBackup(text); let n=0;
+    try{ n=await restoreRoll(JSON.parse(text)); }catch(e){ console.warn('restore roll',e); }
+    st.textContent='שוחזרו '+r.looks+' לוקים ו-'+r.favs+' אהובים'+(n?' ו-'+n+' הדפסות בגליל':'')+'.';
+  }
   catch(e){ st.textContent='זה לא קובץ גיבוי של DVLP.'; }
 });
 $('hba').addEventListener('click',nextHomeLook);
@@ -2916,7 +3048,7 @@ function batchOpen(){
 }
 function batchProgress(i,n,name){ $('batCnt').textContent=i+'/'+n; $('batBar').style.transform='scaleX('+(n?i/n:0)+')'; $('batNm').textContent=name||''; }
 /* one photo, start to finish */
-async function batchOne(file,name,B){
+async function batchOne(file,name,B,rec){
   const cap=Math.min(engine.maxTex,8192); let canvas=null,hd=null,blob=null;
   try{
     const meta=await metaOf(file),raw=isRawFile(file);
@@ -2934,9 +3066,10 @@ async function batchOne(file,name,B){
     }
     hd=engine.makeSource(canvas); if(!hd) throw new Error('source');
     blob=await renderFull('image/jpeg',.93,{W:canvas.width,H:canvas.height,hd,date:meta.date||FL.localDate(),raw});
-    blob=await FL.addExif(blob,meta.dt||FL.dtFrom(new Date()),'DVLP · '+FILMS[S.film].name,meta.exif);
+    const bsrc={file,hash:null}, xm=await xmpSegFor(rec,bsrc);
+    blob=await FL.addExif(blob,meta.dt||FL.dtFrom(new Date()),'DVLP · '+FILMS[S.film].name,meta.exif,xm);
     const sv=await saveBlob(name,blob);
-    if(sv.status==='saved') return true;
+    if(sv.status==='saved'){ await rollRecord({kind:'batch',n:1,name,thumbSrc:blob,recipe:rec,src:null,hash:bsrc.hash}).catch(()=>{}); return true; }
     throw new Error('save '+sv.status);
   }finally{
     if(hd&&engine.freeSource) try{ engine.freeSource(hd); }catch(e){}
@@ -2946,7 +3079,7 @@ async function batchOne(file,name,B){
 async function batchRun(){
   const B=S.batch; if(!B||BRUN) return;
   if(!engine.hasLut(S.film)){ toast('הפילם עדיין נטען, נסו שוב בעוד רגע',{icon:false}); return; }
-  const run=BRUN={cancel:false}; const files=B.files.slice(),n=files.length,slug=FILMS[S.film].slug,used=new Set(); let ok=0,bad=0;
+  const rec=recipeNow(), run=BRUN={cancel:false}; const files=B.files.slice(),n=files.length,slug=FILMS[S.film].slug,used=new Set(); let ok=0,bad=0;
   S.exporting=true; updateEnable(); hideDone(); setHot(true);
   $('batGo').hidden=true; $('batCancel').textContent='עצירה'; $('batTitle').textContent='מדפיסים…';
   await fontsReady();
@@ -2954,7 +3087,7 @@ async function batchRun(){
     let nm=nameOf(files[i])+'-'+slug; let u=nm,k=2; while(used.has(u)) u=nm+'-'+(k++); used.add(u);
     batchProgress(i,n,files[i].name||'');
     await sleep(20);
-    try{ await batchOne(files[i],u+'.jpg',B); ok++; }catch(e){ bad++; console.warn('batch item failed',files[i]&&files[i].name,e); }
+    try{ await batchOne(files[i],u+'.jpg',B,rec); ok++; }catch(e){ bad++; console.warn('batch item failed',files[i]&&files[i].name,e); }
     batchProgress(i+1,n,files[i].name||'');
     await sleep(10);
   }
@@ -3026,6 +3159,268 @@ function checkHashLook(){
     const r=importLook(h);
     if(r.ok) toastImported(r.L); else toast(r.why==='dup'?'הלוק כבר שמור אצלכם':r.why==='full'?'אי אפשר לשמור עוד לוקים':'קוד הלוק בקישור אינו תקין',{icon:false,ms:4200});
   }catch(e){ console.warn('hash look',e); }
+}
+
+/* ---------- הגליל: every print leaves an entry (thumbnail + recipe, optionally the source) in IndexedDB ---------- */
+const ROLL={on:false,entries:[],homeUrls:[],allUrls:[],sel:null,cur:null,pendRec:null,orig:null,bannerRec:null};
+const KIND_LBL={single:'',batch:'מרובה',strip:'סטריפ',booth:'תא צילום',story:'סטורי',test:'סטריפ ניסוי',collage:'קולאז׳',carousel:'קרוסלה'};
+const KIND_FULL={single:'תמונה',batch:'תמונה מעריכה מרובה',strip:'סטריפ',booth:'תא צילום',story:'סטורי',test:'סטריפ ניסוי',collage:'קולאז׳',carousel:'קרוסלה'};
+const ROLL_HOME_N=12;
+function rollKind(){ return ST.test?'test':ST.style==='neg'?(ST.car?'carousel':'strip'):ST.style; }
+function rollStripInfo(){
+  const o={style:ST.style,car:ST.car||0,ctpl:ST.ctpl,bg:ST.bg,size:ST.size,invert:!!ST.invert,date:!!ST.date,n:stripUsed().length};
+  if(ST.test) o.films=stripUsed().map(p=>FILMS[photoFilm(p)].slug);
+  return o;
+}
+/* the XMP segment that carries the recipe inside a JPEG (null when the setting is off). si = {file,hash?}: the hash of the source is looked up once and kept. */
+async function srcHash(si){ if(!si||!si.file) return ''; if(!si.hash) si.hash=await FL.xmp.hash(si.file); return si.hash||''; }
+async function xmpSegFor(rec,si){
+  try{
+    if(!FL.roll.cfg().xmp) return null;
+    const hash=await srcHash(si);
+    return FL.xmp.segment({version:String(window.DVLP_VERSION||'').split(' ')[0],recipe:FL.rcode.encode(rec,true),src:hash});
+  }catch(e){ console.info('xmp',e); return null; }
+}
+async function rollRecord(o){
+  if(!ROLL.on) return null;
+  const rec=o.recipe, cfg=FL.roll.cfg(), fi=filmIdx(rec.film);
+  const th=await FL.roll.thumb(o.thumbSrc);
+  let hash=o.hash||'', src=null;
+  if(o.src&&o.src.file){
+    const f=o.src.file; hash=await srcHash(o.src);
+    const raw=!!o.src.raw;
+    if(hash&&(raw?cfg.raw:(cfg.src&&f.size<=FL.roll.SRC_MAX))) src={hash,blob:f,name:f.name||'photo',type:f.type||'',lastModified:f.lastModified||0,size:f.size,raw};
+  }
+  const cur=S.look&&allLooks().find(l=>l.id===S.look.id);
+  const e={id:FL.roll.newId(),t:Date.now(),seq:FL.roll.nextSeq(),kind:o.kind,n:o.n||1,name:o.name||'',film:rec.film,filmName:fi>=0?edgeName(FILMS[fi]):rec.film,look:(o.kind==='single'||o.kind==='batch')&&cur?cur.he:'',
+    recipe:rec,code:FL.rcode.encode(rec,false),thumb:th.blob,tw:th.w,th:th.h,tsz:th.blob.size,hash,hasSrc:!!src,srcRaw:!!(src&&src.raw),demo:!!o.demo,strip:o.strip||null};
+  await FL.roll.add(e,src);
+  FL.roll.persist();
+  await rollRefresh();
+  return e.id;
+}
+async function rollRefresh(){
+  if(!ROLL.on) return;
+  try{ ROLL.entries=await FL.roll.list(); }catch(e){ console.info('roll list',e); }
+  renderRollHome(); if($('rollOv').classList.contains('show')) renderRollAll();
+}
+const revokeAll=a=>{ for(const u of a.splice(0)) try{ URL.revokeObjectURL(u); }catch(e){} };
+const fmtDay=t=>{
+  const d=new Date(t),n=new Date(),m=x=>new Date(x.getFullYear(),x.getMonth(),x.getDate()).getTime(),df=Math.round((m(n)-m(d))/864e5);
+  if(df===0) return 'היום'; if(df===1) return 'אתמול';
+  try{ return d.toLocaleDateString('he-IL',{weekday:'long',day:'numeric',month:'long',year:d.getFullYear()===n.getFullYear()?undefined:'numeric'}); }catch(e){ return d.toDateString(); }
+};
+const fmtWhen=t=>{ try{ return new Date(t).toLocaleString('he-IL',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'}); }catch(e){ return new Date(t).toString(); } };
+/* one frame of the roll: film name on the edge, the print, its frame number */
+function mkRollFrame(e,urls,onTap){
+  const b=document.createElement('button'); b.type='button'; b.className='rf'; b.setAttribute('role','listitem'); b.dataset.id=e.id;
+  const k=KIND_LBL[e.kind]||'';
+  b.setAttribute('aria-label',(KIND_FULL[e.kind]||'הדפסה')+' '+e.seq+', '+e.filmName+', '+fmtDay(e.t));
+  const top=document.createElement('span'); top.className='ep'; top.textContent=e.filmName;
+  const th=document.createElement('span'); th.className='rth'+(e.tw/e.th>1.8||e.th/e.tw>1.8?' wide':'');
+  const im=document.createElement('img'); im.alt=''; im.decoding='async'; const u=URL.createObjectURL(e.thumb); urls.push(u); im.src=u; th.appendChild(im);
+  if(k){ const c=document.createElement('span'); c.className='rk'; c.textContent=k; th.appendChild(c); }
+  const chk=document.createElement('i'); chk.className='chk'; chk.textContent='✓'; chk.setAttribute('aria-hidden','true');
+  const bot=document.createElement('span'); bot.className='ep n'; bot.textContent=String(e.seq);
+  b.append(top,th,bot,chk); b.addEventListener('click',()=>onTap(e,b));
+  return b;
+}
+function renderRollHome(){
+  const sec=$('roll'),note=$('rollNote');
+  if(!ROLL.on){ sec.hidden=true; return; }
+  note.hidden=true; sec.hidden=false; revokeAll(ROLL.homeUrls);
+  const es=ROLL.entries.slice(0,ROLL_HOME_N),st=$('rollStrip'); st.textContent='';
+  const row=document.createElement('div'); row.className='rrow'; st.appendChild(row);
+  sec.dataset.empty=es.length?'0':'1';
+  $('rollAll').hidden=!es.length; $('rollCnt').textContent=ROLL.entries.length?String(ROLL.entries.length):'';
+  if(!es.length){
+    for(let i=1;i<=3;i++){ const b=document.createElement('span'); b.className='rf gh'; b.setAttribute('aria-hidden','true'); b.innerHTML='<span class="ep">DVLP</span><span class="rth"></span><span class="ep n"></span>'; b.lastChild.textContent=String(i); row.appendChild(b); }
+  }else for(const e of es) row.appendChild(mkRollFrame(e,ROLL.homeUrls,rollTap));
+}
+function rollTap(e){ openRollEntry(e); }
+/* the full roll: contact-sheet rows grouped by day */
+const rollCols=()=>innerWidth>=1100?6:innerWidth>=700?5:3;
+function renderRollAll(){
+  const body=$('rollBody'); revokeAll(ROLL.allUrls); body.textContent='';
+  const ov=$('rollOv'); ov.classList.toggle('rolling-sel',!!ROLL.sel);
+  $('rollSel').textContent=ROLL.sel?'ביטול':'בחירה'; $('rollSel').hidden=!ROLL.entries.length;
+  $('rollTitle').textContent='הגליל'+(ROLL.entries.length?' · '+ROLL.entries.length:'');
+  if(ROLL.sel){ $('rselTxt').textContent=ROLL.sel.size?'נבחרו '+ROLL.sel.size:'בחרו תמונות'; $('rselDel').disabled=!ROLL.sel.size; }
+  if(!ROLL.entries.length){ const p=document.createElement('p'); p.className='rempty'; p.style.margin='60px 0'; p.textContent='הגליל ריק עדיין — כל הדפסה תופיע כאן'; body.appendChild(p); return; }
+  const cols=rollCols(); let day='',grp=null;
+  const tap=(e,b)=>{
+    if(ROLL.sel){ if(ROLL.sel.has(e.id)) ROLL.sel.delete(e.id); else ROLL.sel.add(e.id); b.setAttribute('aria-pressed',ROLL.sel.has(e.id)?'true':'false'); $('rselTxt').textContent=ROLL.sel.size?'נבחרו '+ROLL.sel.size:'בחרו תמונות'; $('rselDel').disabled=!ROLL.sel.size; }
+    else openRollEntry(e);
+  };
+  let cur=[];
+  const flush=()=>{ if(!cur.length) return; const r=document.createElement('div'); r.className='rcs'; r.setAttribute('role','list'); r.style.setProperty('--cols',cols); cur.forEach(f=>r.appendChild(f)); grp.appendChild(r); cur=[]; };
+  for(const e of ROLL.entries){
+    const k=new Date(e.t).toDateString();
+    if(k!==day){ flush(); day=k; grp=document.createElement('section'); grp.className='rgrp'; const h=document.createElement('h3'); h.textContent=fmtDay(e.t); grp.appendChild(h); body.appendChild(grp); }
+    const f=mkRollFrame(e,ROLL.allUrls,tap); if(ROLL.sel) f.setAttribute('aria-pressed',ROLL.sel.has(e.id)?'true':'false'); cur.push(f);
+    if(cur.length===cols) flush();
+  }
+  flush();
+}
+function openRollAll(){
+  if(!ROLL.on||!ROLL.entries.length) return;
+  ROLL.sel=null; renderRollAll(); $('rollOv').classList.add('show'); $('rollOv').scrollTop=0;
+  openLayer('roll',()=>{ $('rollOv').classList.remove('show'); ROLL.sel=null; revokeAll(ROLL.allUrls); });
+}
+/* close the roll layers (top first) and wait until the history entries are really gone */
+async function rollCloseLayers(){
+  for(const n of ['rollSet','rollAct','roll']){
+    if(NAV.ents.some(e=>e.kind==='layer'&&e.name===n)){ closeLayerUI(n); for(let i=0;i<40&&NAV.ents.some(e=>e.name===n);i++) await sleep(20); }
+  }
+}
+function openRollEntry(e){
+  ROLL.cur=e;
+  const img=$('raImg'); if(img.dataset.url) URL.revokeObjectURL(img.dataset.url); const u=URL.createObjectURL(e.thumb); img.dataset.url=u; img.src=u;
+  $('raTitle').textContent=(KIND_FULL[e.kind]||'הדפסה')+' '+e.seq+(e.n>1&&e.kind==='carousel'?' · '+e.n+' שקופיות':'');
+  const m=$('raMeta'); m.textContent='';
+  const add=(t,bdi)=>{ if(m.firstChild) m.append(' · '); if(bdi){ const b=document.createElement('bdi'); b.textContent=t; m.appendChild(b); } else m.append(t); };
+  add(e.filmName,true); if(e.look) add('לוק '+e.look); add(fmtWhen(e.t)); if(e.name) add(e.name,true);
+  const can=!!(e.hasSrc||e.demo), single=e.kind==='single', why=$('raWhy');
+  $('raEdit').hidden=!single; $('raEdit').disabled=!can;
+  why.hidden=can&&single||(!single&&e.kind==='batch');
+  why.textContent=single?'המקור לא נשמר (הוסר, או שההגדרות לא אפשרו לשמור אותו). אפשר להחיל את אותה עריכה על תמונה חדשה.':e.kind==='batch'?'':'הפריט הזה נוצר מכמה תמונות, לכן אין מקור לעריכה מחדש. אפשר להחיל את הפילם וההגדרות על תמונה חדשה.';
+  if(!why.textContent) why.hidden=true;
+  $('raApply').textContent=e.kind==='single'||e.kind==='batch'?'החלת העריכה על תמונה חדשה':'החלת הפילם וההגדרות על תמונה חדשה';
+  $('rollAct').classList.add('show'); openLayer('rollAct',()=>{ $('rollAct').classList.remove('show'); ROLL.cur=null; });
+  (can&&single?$('raEdit'):$('raApply')).focus({preventScroll:true});
+}
+async function rollDelete(ids){
+  if(!ids.length) return;
+  let snap=null; try{ snap=await FL.roll.remove(ids); }catch(e){ console.warn('roll delete',e); toast('המחיקה נכשלה',{icon:false}); return; }
+  ROLL.sel=null; await rollRefresh();
+  toast(ids.length===1?'ההדפסה הוסרה מהגליל':ids.length+' הדפסות הוסרו מהגליל',{icon:false,btn:'ביטול',ms:7000,fn:async()=>{ try{ await FL.roll.restore(snap); await rollRefresh(); }catch(e){ console.warn('undo',e); } }});
+}
+/* open an entry in the editor with its source and the full recipe */
+async function rollReedit(e){
+  if(!e||S.exporting||S.loading) return false;
+  let file=null;
+  if(!e.demo){
+    const s=await FL.roll.getSrc(e.hash);
+    if(!s){ e.hasSrc=false; toast('המקור כבר לא שמור. אפשר להחיל את העריכה על תמונה חדשה',{icon:false,ms:4500}); return false; }
+    file=new File([s.blob],s.name,{type:s.type,lastModified:s.lastModified||Date.now()});
+  }
+  await rollCloseLayers();
+  S.batch=null;
+  if(e.demo) await openDemo(); else await openFile(file,false,{noBanner:true});
+  if(S.mode!=='edit'||!S.img) return false;
+  applyRecipe(e.recipe,CATS_ALL); S.look=null;
+  toast('נפתח לעריכה מחדש. הדפסה נוספת תיכנס כחדשה',{icon:false,ms:4200});
+  return true;
+}
+/* choose new photos, then give them a stored recipe */
+function pickForRecipe(rec){ ROLL.pendRec=rec; $('fileRoll').click(); }
+$('fileRoll').addEventListener('change',async()=>{
+  const fs=Array.from($('fileRoll').files||[]); $('fileRoll').value=''; const rec=ROLL.pendRec; ROLL.pendRec=null;
+  if(!fs.length||!rec) return;
+  hideBanner(); await rollCloseLayers();
+  if(S.mode==='strip') goHome();
+  if(fs.length>1) await beginBatch(fs); else { S.batch=null; await openFile(fs[0],false,{noBanner:true}); }
+  if(S.mode==='edit'&&S.img){ applyRecipe(rec,CATS_ALL); S.look=null; toast('ההגדרות הוחלו על התמונה',{icon:false,ms:3200}); }
+});
+function setSelectMode(on){ ROLL.sel=on?new Set():null; renderRollAll(); }
+$('rollAll').addEventListener('click',openRollAll);
+$('rollClose').addEventListener('click',()=>closeLayerUI('roll'));
+$('rollSel').addEventListener('click',()=>setSelectMode(!ROLL.sel));
+$('rselCancel').addEventListener('click',()=>setSelectMode(false));
+$('rselDel').addEventListener('click',()=>{ if(ROLL.sel&&ROLL.sel.size) rollDelete(Array.from(ROLL.sel)); });
+$('raClose').addEventListener('click',()=>closeLayerUI('rollAct'));
+$('raEdit').addEventListener('click',()=>{ if(ROLL.cur) rollReedit(ROLL.cur); });
+$('raApply').addEventListener('click',()=>{ if(ROLL.cur) pickForRecipe(ROLL.cur.recipe); });
+$('raCode').addEventListener('click',async()=>{ const e=ROLL.cur; if(!e) return; const ok=await copyText(FL.look.link(e.code)); toast(ok?'קוד הלוק הועתק':'ההעתקה לא הצליחה',{icon:ok,ms:2600}); });
+$('raDel').addEventListener('click',async()=>{ const e=ROLL.cur; if(!e) return; closeLayerUI('rollAct'); await sleep(60); rollDelete([e.id]); });
+/* storage + settings */
+const fmtMB=b=>b>=1048576?(b/1048576).toFixed(b>=1.07e8?0:1)+' MB':Math.max(1,Math.round(b/1024))+' KB';
+async function renderRollSet(){
+  const cfg=FL.roll.cfg(),L=$('rsList'); L.textContent='';
+  const rows=[['src','שמירת המקור לעריכה חוזרת','תמונות (לא RAW) עד 12 מגה-בייט. המקורות נמחקים ראשונים כשנגמר המקום'],['raw','שמירה גם של קובצי RAW','תופס הרבה מקום. כבוי כברירת מחדל'],['xmp','שמירת ההגדרות בתוך הקובץ','כך אפשר לשחזר עריכה מקובץ תמונה. בלי מיקום ובלי פרטי מכשיר']];
+  for(const [k,t,d] of rows){
+    const b=document.createElement('button'); b.type='button'; b.setAttribute('role','checkbox'); b.dataset.k=k; b.setAttribute('aria-checked',cfg[k]?'true':'false');
+    b.innerHTML='<i aria-hidden="true">✓</i><span><span class="cn"></span><small></small></span>'; b.querySelector('.cn').textContent=t; b.querySelector('small').textContent=d;
+    b.addEventListener('click',()=>{ const on=b.getAttribute('aria-checked')!=='true'; FL.roll.setCfg(k,on); b.setAttribute('aria-checked',on?'true':'false'); });
+    L.appendChild(b);
+  }
+  try{
+    const st=await FL.roll.stats(),cap=await FL.roll.capBytes();
+    $('rsUsed').textContent=fmtMB(st.total)+' / '+fmtMB(cap); $('rsCount').textContent=String(st.count); $('rsSrc').textContent=st.srcCount+' · '+fmtMB(st.srcBytes);
+    $('rsBar').style.transform='scaleX('+Math.min(1,st.total/cap)+')';
+  }catch(e){ $('rsUsed').textContent='–'; }
+}
+function openRollSet(){
+  if(!ROLL.on) return;
+  if(dockOpen()){ dockThen(openRollSet); return; }
+  $('rsStat').textContent=''; renderRollSet(); $('rollSetOv').classList.add('show'); openLayer('rollSet',()=>$('rollSetOv').classList.remove('show')); $('rsClose').focus({preventScroll:true});
+}
+$('rollSetBtn').addEventListener('click',openRollSet);
+$('rollSet2').addEventListener('click',openRollSet);
+$('rsClose').addEventListener('click',()=>closeLayerUI('rollSet'));
+$('rsClearSrc').addEventListener('click',async()=>{ try{ await FL.roll.clear(true); await rollRefresh(); await renderRollSet(); $('rsStat').textContent='המקורות נמחקו. ההדפסות וההגדרות נשארו'; }catch(e){ $('rsStat').textContent='המחיקה לא הצליחה'; } });
+$('rsClearAll').addEventListener('click',async()=>{
+  const b=$('rsClearAll');
+  if(b.dataset.arm!=='1'){ b.dataset.arm='1'; b.textContent='לחצו שוב לאישור: מחיקת כל הגליל'; setTimeout(()=>{ b.dataset.arm=''; b.textContent='ריקון הגליל'; },4000); return; }
+  b.dataset.arm=''; b.textContent='ריקון הגליל';
+  try{ await FL.roll.clear(false); await rollRefresh(); await renderRollSet(); $('rsStat').textContent='הגליל התרוקן'; }catch(e){ $('rsStat').textContent='המחיקה לא הצליחה'; }
+});
+/* ---------- a JPEG made in DVLP: the recipe is inside it ---------- */
+function hideBanner(){ const b=$('dvb'); if(b&&!b.hidden){ b.hidden=true; } ROLL.bannerRec=null; ROLL.orig=null; }
+async function maybeBanner(file){
+  try{
+    if(!file||isRawFile(file)) return;
+    const x=FL.xmp.read(new Uint8Array(await file.slice(0,262144).arrayBuffer())); if(!x) return;
+    const rec=FL.rcode.decode(x.recipe,FILMS.map(f=>f.slug)); if(!rec) return;
+    let orig=null; if(ROLL.on&&x.src){ try{ orig=await FL.roll.findOriginal(x.src); }catch(e){} }
+    if(S.mode!=='edit'||!S.img||!S.src||S.src.file!==file) return;
+    ROLL.bannerRec=rec; ROLL.orig=orig;
+    $('dvOrig').hidden=!orig;
+    $('dvTxt').textContent='התמונה נערכה ב-DVLP · לשחזר את העריכה?'+(orig?' המקור שמור בגליל.':'');
+    $('dvb').hidden=false;
+  }catch(e){ console.info('xmp banner',e); }
+}
+$('dvX').addEventListener('click',hideBanner);
+$('dvRest').addEventListener('click',()=>{
+  const r=ROLL.bannerRec; if(!r) return; hideBanner();
+  applyRecipe(r,CATS_ALL); S.look=null;
+  toast('ההגדרות הוחלו על התמונה כפי שהיא, ולכן הפילם יתווסף עליה פעם נוספת',{icon:false,ms:6000});
+});
+$('dvOther').addEventListener('click',()=>{ const r=ROLL.bannerRec; if(r) pickForRecipe(r); });
+$('dvOrig').addEventListener('click',async()=>{
+  const o=ROLL.orig, r=ROLL.bannerRec; if(!o||!r) return; hideBanner();
+  const s=o.src, file=new File([s.blob],s.name,{type:s.type,lastModified:s.lastModified||Date.now()});
+  S.batch=null; await openFile(file,false,{noBanner:true});
+  if(S.mode==='edit'&&S.img){ applyRecipe(r,CATS_ALL); S.look=null; toast('המקור נפתח והעריכה שוחזרה',{icon:false,ms:4000}); }
+});
+/* roll in the backup file (thumbnails + recipes, never the sources) */
+const blobToDataUrl=b=>new Promise((res,rej)=>{ const r=new FileReader(); r.onload=()=>res(r.result); r.onerror=()=>rej(r.error); r.readAsDataURL(b); });
+const dataUrlToBlob=u=>{ const m=/^data:([^;,]+);base64,(.*)$/.exec(u||''); if(!m) return null; const bin=atob(m[2]),a=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) a[i]=bin.charCodeAt(i); return new Blob([a],{type:m[1]}); };
+async function rollExport(){
+  const es=await FL.roll.list(), out=[];
+  for(const e of es){ const c=Object.assign({},e); delete c.thumb; c.hasSrc=false; c.srcRaw=false; c.thumbData=await blobToDataUrl(e.thumb); out.push(c); }
+  return {v:1,entries:out};
+}
+async function restoreRoll(o){
+  if(!ROLL.on||!o||!o.roll||!Array.isArray(o.roll.entries)) return 0;
+  const have=new Set((await FL.roll.list()).map(e=>e.id)), add=[];
+  for(const c of o.roll.entries.slice(0,5000)){
+    try{
+      if(!c||typeof c.id!=='string'||have.has(c.id)||!(c.t>0)||!(c.kind in KIND_LBL)||!c.recipe||typeof c.recipe!=='object'||typeof c.film!=='string') continue;
+      const b=dataUrlToBlob(c.thumbData); if(!b||!/^image\/(webp|jpeg|png)$/.test(b.type)) continue;
+      const e=Object.assign({},c); delete e.thumbData; e.thumb=b; e.tsz=b.size; e.hasSrc=false; e.srcRaw=false;
+      e.tw=Number(c.tw)||360; e.th=Number(c.th)||240; e.seq=Number(c.seq)||0; e.n=Number(c.n)||1; e.hash=typeof c.hash==='string'?c.hash:'';
+      e.filmName=String(c.filmName||c.film).slice(0,60); e.name=String(c.name||'').slice(0,120); e.look=String(c.look||'').slice(0,24); e.code=String(c.code||'').slice(0,400);
+      add.push(e);
+    }catch(e){}
+  }
+  await FL.roll.putEntries(add); await rollRefresh(); return add.length;
+}
+async function rollInit(){
+  let ok=false; try{ ok=await FL.roll.available(); }catch(e){}
+  ROLL.on=ok;
+  if(!ok){ $('roll').hidden=true; $('rollNote').hidden=false; return; }
+  await rollRefresh(); renderRollHome();
 }
 
 /* ---------- wiring ---------- */
@@ -3161,7 +3556,8 @@ try{
   try{ if(lsGet('dvlp.hist')==='1'){ S.hist=true; $('histBtn').setAttribute('aria-pressed','true'); $('hist').classList.add('on'); } }catch(e){}
   checkHashLook();
   loadAllLuts();
-  window.__filmLab={S,ST,DEV,NAV,FILMS,FL,CTL,grainer,backupObj,restoreBackup,renderHome,nextHomeLook,suggestFrame,hasLut:i=>engine.hasLut(i),glTest:a=>engine.ctxTest?engine.ctxTest(a):false,dockSel,openDock,syncDock,toneArr,grainFor,frameCrop,photoDims,effGrain,effHal,showDone,hideDone,renderFull,selectFilm,applyLook,goHome,enterMode,startTestStrip,saveLook,toggleFav,fr,rawGain,rawWB,engineKind:()=>engine.kind,drawStrip,renderStripBlob,renderStripBlobs,carPlan,carCanvas,storyCanvas,collageCanvas,applyRecipe,recipeNow,CATS_ALL,beginBatch,batchRun,importLook,lookCodeNow,curLook,beginStrip,addPhotos,stripUsed,syncStripUI,paintStrip,
+  rollInit();
+  window.__filmLab={S,ST,DEV,NAV,FILMS,FL,CTL,grainer,backupObj,restoreBackup,renderHome,nextHomeLook,suggestFrame,hasLut:i=>engine.hasLut(i),glTest:a=>engine.ctxTest?engine.ctxTest(a):false,dockSel,openDock,syncDock,toneArr,grainFor,frameCrop,photoDims,effGrain,effHal,showDone,hideDone,renderFull,selectFilm,applyLook,goHome,enterMode,startTestStrip,saveLook,toggleFav,fr,rawGain,rawWB,engineKind:()=>engine.kind,drawStrip,renderStripBlob,renderStripBlobs,carPlan,carCanvas,storyCanvas,collageCanvas,applyRecipe,recipeNow,CATS_ALL,ROLL,rollRefresh,rollReedit,rollDelete,rollRecord,openRollAll,openRollEntry,restoreRoll,rollExport,maybeBanner,pickForRecipe,doExport,xmpSegFor,openRollSet,beginBatch,batchRun,importLook,lookCodeNow,curLook,beginStrip,addPhotos,stripUsed,syncStripUI,paintStrip,
     rawPNG(i,p){ engine.render(i,S.img.w,S.img.h,Object.assign({strength:1,grain:0,hal:0,dev:1},p||{})); const c=document.createElement('canvas');c.width=S.img.w;c.height=S.img.h;c.getContext('2d').drawImage(engine.out,0,0);return c.toDataURL('image/png'); }};
 }catch(e){ console.error(e); showErr('אירעה שגיאה בטעינת היישום. נסו לרענן.'); }
 }
