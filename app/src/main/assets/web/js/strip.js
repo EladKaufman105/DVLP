@@ -1,7 +1,7 @@
 /* DVLP - strip maker renderer: a 35 mm film strip (positive or orange-mask negative) or a photobooth strip.
    Layout is in millimetres (35 mm) or 1200-unit paper space (booth); `s` scales it to pixels. The controller renders each frame (GL) at geom.cells[i] size. */
 window.FL=window.FL||{};
-FL.STRIP_MAX={neg:6,booth:4};
+FL.STRIP_MAX={neg:6,booth:4,story:6,collage:9};
 FL.stripGeom=function(style,n,o){
   o=o||{};
   if(style==='booth'){

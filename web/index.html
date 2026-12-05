@@ -78,8 +78,8 @@ button:active:not(:disabled){transform:scale(.96)}
 .pill.go,#errBtn{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
 .zoom{position:absolute;z-index:2;top:8px;inset-inline-end:8px;display:none}
 .app[data-mode=strip] .zoom{display:grid}
-.app.test #stSeg,.app.test .only-nt{display:none}
-.app.empty #fChip,.app.empty .tray,.app.empty .tact,.app.empty #invBtn,.app.empty #stSeg{display:none}
+.app.test #stSeg,.app.test .only-nt,.app.test #stOpts,.app.test #clOpts,.app.test #clOpts2{display:none}
+.app.empty #fChip,.app.empty .tray,.app.empty .tact,.app.empty #invBtn,.app.empty #stSeg,.app.empty .opts{display:none}
 .xtra{display:none}
 
 /* side column */
@@ -164,11 +164,11 @@ button:active:not(:disabled){transform:scale(.96)}
 .dchip.mod::after{content:"";position:absolute;top:6px;inset-inline-end:6px;width:6px;height:6px;border-radius:50%;background:var(--accent)}
 .dsep{flex:none;width:1px;height:24px;background:#3b342e;margin:0 2px}
 .ddone{flex:none;min-height:44px;padding:0 8px;border:0;background:none;color:var(--accent);font-weight:700;font-size:15px}
-.dpanel{padding:2px 0 0}
+.dpanel{padding:2px 0 0;max-height:calc(36svh - 88px);min-height:132px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
 .dgrp{display:none}
 .dgrp.act{display:block}
 .gh,.dhead{display:none}
-.dial{display:grid;grid-template-columns:62px minmax(0,1fr) 40px 44px;align-items:center;column-gap:8px;min-height:44px}
+.dial{display:grid;grid-template-columns:76px minmax(0,1fr) 40px 44px;align-items:center;column-gap:8px;min-height:44px}
 .dial[hidden]{display:none}
 .dial label,.dial .dl{min-width:0;font:500 13px/1.2 var(--mono);color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dial.mod label,.dial.mod .dl{color:var(--ink)}
@@ -199,9 +199,10 @@ button:active:not(:disabled){transform:scale(.96)}
 .cyc.on b{color:var(--accent)}
 .dial[data-k=frame] .seg button{font-family:var(--he);font-size:13px;font-weight:500;padding:0 1px}
 .dchip.more{padding:0 12px}
-.mact{display:flex;gap:6px;flex-wrap:nowrap;padding:6px 0 2px}
-.mact button{flex:1 1 auto;min-height:44px;padding:0 8px;border-radius:22px;border:1px solid var(--ctl);background:transparent;font:500 13px var(--he);white-space:nowrap}
+.mact{display:flex;gap:6px;flex-wrap:wrap;padding:6px 0 2px}
+.mact button{flex:1 1 30%;min-height:44px;padding:0 8px;border-radius:22px;border:1px solid var(--ctl);background:transparent;font:500 13px var(--he);white-space:nowrap}
 .mact button:hover{border-color:var(--ink)}
+.mact button:disabled{opacity:.35;cursor:default}
 .dial[data-k=save]{grid-template-columns:minmax(0,1fr) auto}
 .svnm{min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--ctl);background:#16120f;color:var(--ink);font:400 16px var(--mono);width:100%}
 .svnm::placeholder{color:var(--mute)}
@@ -229,6 +230,60 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.4);background:var(-
 .seg button{flex:1;min-height:44px;padding:0 4px;border:0;border-radius:22px;background:transparent;color:var(--mute);font-size:14px;white-space:nowrap}
 .seg button[aria-checked=true]{background:#2a1d16;color:var(--accent);box-shadow:inset 0 0 0 1px rgba(255,90,46,.35)}
 
+/* crop, light details, histogram */
+.dsh{display:flex;align-items:center;min-height:36px;padding-top:6px;font:700 13px/1.3 var(--he);color:var(--edge);border-top:1px solid #241e1a;margin-top:4px}
+.dial[data-k=aspect] .seg button{font-family:var(--mono);font-size:13px;font-weight:700;padding:0 1px}
+.cbtns{display:flex;gap:6px;flex-wrap:wrap}
+.cbtns button{flex:1 1 20%;min-height:44px;padding:0 6px;border-radius:22px;border:1px solid var(--ctl);background:transparent;font:700 13px var(--he);white-space:nowrap}
+.cbtns button[hidden]{display:none}
+.cbtns button.on{border-color:var(--accent);color:var(--accent);background:#2a1d16}
+.cbtns button:disabled{opacity:.35;cursor:default}
+.safez{position:absolute;z-index:1;pointer-events:none;display:none}
+.safez.on{display:block}
+.safez i{position:absolute;left:0;right:0;background:rgba(8,6,5,.55);border-color:rgba(255,255,255,.55);border-style:dashed;border-width:0}
+.safez i.t{top:0;height:14%;border-bottom-width:1px}.safez i.b{bottom:0;height:14%;border-top-width:1px}
+.safez span{position:absolute;left:50%;transform:translateX(-50%);font:500 11px/1 var(--he);color:#e8e0d4;opacity:.85}
+.safez i.t span{bottom:5px}.safez i.b span{top:5px}
+.hist{position:absolute;z-index:2;top:10px;inset-inline-end:10px;width:132px;padding:5px 6px 4px;border-radius:10px;background:var(--pill);pointer-events:none;display:none;direction:ltr}
+.app[data-mode=edit] .hist.on{display:block}
+.hist canvas{display:block;width:120px;height:52px}
+.hist .hc2{display:flex;justify-content:space-between;height:10px;margin-top:2px}
+.hist .hc2 i{width:0;height:0;border:4px solid transparent;opacity:.12}
+.hist .hc2 i.lo{border-bottom-color:#6fb0ff;border-top:0}.hist .hc2 i.hi{border-bottom-color:#ff6a4d;border-top:0}
+.hist .hc2 i.warn{opacity:1}
+.histbtn{position:absolute;z-index:3;bottom:6px;inset-inline-end:6px;width:44px;height:44px;padding:0;border-radius:50%;border:0;background:transparent;display:none;place-items:center;color:#e8e0d4}
+.histbtn span{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--pill)}
+.histbtn svg{width:18px;height:18px}
+.app[data-mode=edit] .histbtn{display:grid}
+.histbtn[aria-pressed=true] span{color:var(--accent)}
+.stage.cropedit{cursor:grab}
+/* batch bar */
+.bbar{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 0 0 0;font:500 13px/1.3 var(--he);color:var(--ink);border-bottom:1px solid #1d1814}
+.bbar b{font-weight:700;color:var(--accent);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bbar button{min-width:44px;min-height:44px;padding:0 8px;border:0;background:none;color:var(--mute);font:500 13px var(--he)}
+.bbar button.ic{font-size:18px}
+.bbar[hidden]{display:none}
+/* sheets: copy/paste, share a look, batch progress */
+.ckl{display:flex;flex-direction:column;gap:6px;margin:0}
+.ckl button{display:flex;align-items:center;gap:12px;min-height:52px;padding:0 14px;border-radius:14px;border:1px solid var(--ctl);background:transparent;text-align:start;font:500 15px/1.3 var(--he)}
+.ckl button small{display:block;font-size:12px;color:var(--mute);font-weight:400}
+.ckl button i{flex:none;width:22px;height:22px;border-radius:7px;border:1.5px solid var(--ctl);display:grid;place-items:center;color:transparent;font-style:normal;font-size:15px}
+.ckl button[aria-checked=true]{border-color:var(--accent);background:#2a1d16}
+.ckl button[aria-checked=true] i{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.ckl button:disabled{opacity:.4}
+.shw{display:flex;flex-direction:column;align-items:stretch;gap:12px;width:min(92vw,420px);margin:auto 0}
+.shw h2{margin:0;font:600 22px/1.2 var(--he)}
+.qrbox{align-self:center;padding:12px;border-radius:12px;background:#fff;line-height:0}
+.qrbox canvas{width:min(62vw,236px);height:auto;image-rendering:pixelated}
+.codebox{width:100%;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--ctl);background:#16120f;color:var(--ink);font:400 14px/1.4 var(--mono);direction:ltr;word-break:break-all;user-select:all;-webkit-user-select:all}
+.shw .brow{display:flex;gap:8px;flex-wrap:wrap}
+.shw .brow .pill{flex:1 1 40%;margin-top:0}
+.shw input[type=text]{min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--ctl);background:#16120f;color:var(--ink);font:400 16px var(--mono);width:100%;direction:ltr}
+.shw .sep{height:1px;background:#28231f;margin:2px 0}
+.bpg{position:relative;height:6px;border-radius:3px;background:#2a2420;overflow:hidden}
+.bpg i{position:absolute;inset:0;background:var(--accent);transform-origin:left center;transform:scaleX(0);transition:transform .25s var(--ease)}
+.bcnt{font:600 40px/1 var(--cond);direction:ltr;text-align:center}
+.bnm{font:400 13px/1.4 var(--mono);color:var(--mute);text-align:center;direction:ltr;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* sticky bar */
 .bar{position:sticky;bottom:0;margin:auto calc(-1*var(--gxr)) 0 calc(-1*var(--gx));padding:10px var(--gxr) max(12px,env(safe-area-inset-bottom,0px)) var(--gx);display:flex;gap:10px;align-items:center;background:var(--ground);z-index:5}
 .adj{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 8px;border:0;background:none;color:var(--mute);font-weight:500;font-size:15px}
@@ -309,7 +364,7 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.4);background:var(-
 #cropOv{justify-content:center}
 #cropOv .cwrap{display:flex;flex-direction:column;align-items:center;gap:14px;margin:auto 0}
 #cropOv .crow{margin-top:auto;padding-top:12px}
-.cbox{position:relative;width:min(88vw,440px);aspect-ratio:var(--ar,1.5);border-radius:6px;overflow:hidden;touch-action:none;background:#000;cursor:grab;box-shadow:0 0 0 1px #2a231e,0 20px 50px rgba(0,0,0,.6)}
+.cbox{position:relative;width:min(88vw,440px,calc(52svh*var(--ar,1.5)));aspect-ratio:var(--ar,1.5);border-radius:6px;overflow:hidden;touch-action:none;background:#000;cursor:grab;box-shadow:0 0 0 1px #2a231e,0 20px 50px rgba(0,0,0,.6)}
 .cbox canvas{position:absolute;inset:0;width:100%;height:100%}
 .cbox::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 33.2%,rgba(255,255,255,.2) 33.3%,transparent 33.5%,transparent 66.5%,rgba(255,255,255,.2) 66.6%,transparent 66.8%),linear-gradient(transparent 33.2%,rgba(255,255,255,.2) 33.3%,transparent 33.5%,transparent 66.5%,rgba(255,255,255,.2) 66.6%,transparent 66.8%)}
 .crow{display:flex;gap:10px}
@@ -364,8 +419,11 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.4);background:var(-
 .resume .rs{font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:ltr;text-align:start}
 .resume svg{width:20px;height:20px;flex:none;color:var(--mute)}
 .big{width:100%;min-height:60px;border:0;border-radius:30px;background:var(--accent);color:var(--accent-ink);font-size:19px;font-weight:700}
-.big.alt{margin-top:12px;min-height:54px;background:transparent;color:var(--ink);border:1px solid var(--ctl);font-size:17px;font-weight:400}
-.big.alt:hover{border-color:var(--ink)}
+.htiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%;margin-top:10px}
+.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:78px;padding:8px 4px;border-radius:18px;border:1px solid var(--ctl);background:rgba(255,255,255,.035);color:var(--ink);font:500 14px/1.2 var(--he)}
+.tile svg{width:24px;height:24px;color:var(--edge)}
+.tile:hover{border-color:var(--ink)}
+.tile span{white-space:nowrap}
 .big:disabled{opacity:.5;cursor:default}
 .lnk{margin-top:10px;min-height:44px;padding:0 16px;border:0;background:none;color:var(--mute);font-size:14px;text-decoration:underline;text-underline-offset:4px}
 .lnk:hover{color:var(--ink)}
@@ -385,6 +443,13 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.4);background:var(-
 /* strip maker */
 .stp{flex-direction:column;gap:8px;padding:10px 0 4px}
 .srow{display:flex;gap:8px;align-items:center}
+.srow.opts{flex-wrap:wrap}
+.srow[hidden]{display:none}
+.seg.sm{flex:none}
+.seg.sm button{min-width:52px;padding:0 10px}
+.tact button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+.cdv{position:absolute;top:0;bottom:0;width:0;border-left:2px dashed rgba(255,255,255,.55);pointer-events:none}
+.cdv b{position:absolute;top:2px;left:4px;font:700 11px/1 var(--mono);color:#fff;text-shadow:0 1px 3px #000;direction:ltr}
 .chip{min-height:48px;padding:0 16px;border-radius:24px;border:1px solid var(--ctl);background:transparent;font-size:14px}
 .chip[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
 .chip:disabled{opacity:.4;cursor:default}
@@ -433,8 +498,9 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.4);background:var(-
   .fz{order:1}
   .app.dock-open .fz{display:flex}
   .sheet,.app.dock-open .sheet{display:block;order:2;position:static;margin:0;padding:8px 0 4px;background:none;border:0;box-shadow:none;animation:none}
-  .dchips,.dsub,.dreset,#dockSub,.mact{display:none!important}
+  .dchips,.dsub,.dreset,#dockSub,.mact:not(.m2){display:none!important}
   .dgrp,.dgrp.act{display:block}
+  .dpanel{max-height:none;min-height:0;overflow:visible}
   .dgrp[hidden]{display:none}
   .dhead{display:flex;justify-content:space-between;align-items:center;min-height:44px}
   .dhead b{font-size:15px}
@@ -510,7 +576,7 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.4);background:var(-
       <p class="hbc" id="hbaCap" aria-live="polite"></p>
       <button type="button" class="resume" id="resume" hidden><canvas id="resCv" width="112" height="112" aria-hidden="true"></canvas><span class="rt"><b>המשך עריכה</b><span class="rs" id="resSub"></span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
       <button type="button" class="big" id="hOpen">פתיחת תמונה</button>
-      <button type="button" class="big alt" id="hStrip">יצירת סטריפ</button>
+      <div class="htiles"><button type="button" class="tile" id="hStrip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="1.5"/><path d="M9 6v12M15 6v12M3 9h2M3 15h2M19 9h2M19 15h2"/></svg><span>סטריפ</span></button><button type="button" class="tile" id="hCollage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="8" height="10" rx="1"/><rect x="13.5" y="6.5" width="7" height="7" rx="1"/><rect x="5.5" y="15.5" width="7" height="5" rx="1"/><rect x="14.5" y="15.5" width="6" height="5" rx="1"/></svg><span>קולאז'</span></button><button type="button" class="tile" id="hBatch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3.5" width="13" height="13" rx="1.5"/><path d="M4 7v12.5h12.5M11 14l2.5-3 2 2 2-2.5 2 2.5"/></svg><span>עריכה מרובה</span></button></div>
       <button type="button" class="lnk" id="hDemo">נסו עם תמונת דוגמה</button>
       <button type="button" class="lnk" id="hInstall" hidden>התקנה כאפליקציה</button>
       <button type="button" class="lnk" id="hBackup">גיבוי ושחזור</button>
@@ -525,14 +591,18 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.4);background:var(-
     <button type="button" class="ibtn only-edit" id="openBtn" aria-label="פתיחת תמונה">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5a2 2 0 0 1 2-2h2l1.4-2h6.2l1.4 2h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.3"/></svg>
     </button>
-    <input type="file" id="fileMulti" multiple hidden accept="image/*,.dng,.DNG,.cr2,.cr3,.crw,.nef,.nrw,.arw,.srf,.sr2,.raf,.orf,.rw2,.pef,.srw,.raw,.rwl,.3fr,.erf,.kdc,.mrw,.iiq">
+    <input type="file" id="fileBatch" multiple hidden accept="image/*,.dng,.DNG,.cr2,.cr3,.crw,.nef,.nrw,.arw,.srf,.sr2,.raf,.orf,.rw2,.pef,.srw,.raw,.rwl,.3fr,.erf,.kdc,.mrw,.iiq">
+    <input type="file" id="fileMulti" multiple hidden accept=""image/*,.dng,.DNG,.cr2,.cr3,.crw,.nef,.nrw,.arw,.srf,.sr2,.raf,.orf,.rw2,.pef,.srw,.raw,.rwl,.3fr,.erf,.kdc,.mrw,.iiq">
     <input type="file" id="file" accept="image/*,.dng,.DNG,.cr2,.cr3,.crw,.nef,.nrw,.arw,.srf,.sr2,.raf,.orf,.rw2,.pef,.srw,.raw,.rwl,.3fr,.erf,.kdc,.mrw,.iiq,image/x-adobe-dng,image/dng,image/x-canon-cr2,image/x-canon-cr3,image/x-nikon-nef,image/x-sony-arw,image/x-fuji-raf,image/x-olympus-orf,image/x-panasonic-rw2,image/x-pentax-pef,image/x-samsung-srw" hidden>
   </header>
 
   <div class="stage" id="stage" tabindex="0" role="img" aria-label="התמונה. לחיצה והחזקה מציגה את המקור">
     <canvas id="view" width="2" height="2"></canvas>
-    <div class="sw" id="sw"><div class="swi" id="swi"><canvas id="stCv" width="2" height="2" role="img" aria-label="הסטריפ. הקישו על תמונה כדי לחתוך"></canvas><i class="selbox" id="selBox" hidden></i></div></div>
+    <div class="sw" id="sw"><div class="swi" id="swi"><canvas id="stCv" width="2" height="2" role="img" aria-label="הסטריפ. הקישו על תמונה כדי לחתוך"></canvas><i class="selbox" id="selBox" hidden></i><div id="cdvs" hidden style="position:absolute;inset:0;pointer-events:none"></div></div></div>
     <button type="button" class="ibtn zoom" id="zoomBtn" aria-label="הגדלה" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    <div class="safez" id="safeZ" aria-hidden="true"><i class="t"><span>אזור כיסוי עליון</span></i><i class="b"><span>אזור כיסוי תחתון</span></i></div>
+    <div class="hist" id="hist" aria-hidden="true"><canvas id="histCv" width="240" height="104"></canvas><div class="hc2"><i class="lo" id="histLo"></i><i class="hi" id="histHi"></i></div></div>
+    <button type="button" class="histbtn" id="histBtn" aria-pressed="false" aria-label="היסטוגרמה"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V13M9 20V6M14 20V10M19 20V15"/></svg></span></button>
     <div class="rim" aria-hidden="true"></div>
     <div class="badge" id="demoBadge" hidden>תמונת דוגמה</div>
     <div class="orig" id="origChip" aria-hidden="true">מקור</div>
@@ -543,16 +613,29 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.4);background:var(-
   </div>
 
   <div class="side" id="side">
+    <div class="bbar only-edit" id="bbar" hidden><button type="button" class="ic" id="bPrev" aria-label="תמונה קודמת לדוגמה">›</button><b id="bTxt"></b><button type="button" class="ic" id="bNext" aria-label="תמונה הבאה לדוגמה">‹</button><button type="button" id="bExit" aria-label="יציאה מעריכה מרובה">יציאה</button></div>
     <section class="stp" id="stp" aria-label="יצירת סטריפ">
       <div class="srow">
-        <div class="seg" role="radiogroup" aria-label="סגנון הסטריפ" id="stSeg"><button type="button" role="radio" aria-checked="true" data-st="neg">פס 35 מ״מ</button><button type="button" role="radio" aria-checked="false" data-st="booth">תא צילום</button></div>
+        <div class="seg" role="radiogroup" aria-label="סגנון" id="stSeg"><button type="button" role="radio" aria-checked="true" data-st="neg">פס 35</button><button type="button" role="radio" aria-checked="false" data-st="booth">תא צילום</button><button type="button" role="radio" aria-checked="false" data-st="story">סטורי</button><button type="button" role="radio" aria-checked="false" data-st="collage">קולאז'</button></div>
+      </div>
+      <div class="srow opts" id="stOpts">
         <button type="button" class="chip" id="invBtn" aria-pressed="false" aria-label="הצגה כנגטיב">תצוגת נגטיב</button>
+        <button type="button" class="chip" id="carBtn" aria-pressed="false" aria-label="פיצול הסטריפ לשקופיות לקרוסלה">פיצול לקרוסלה</button>
+        <div class="seg sm" role="radiogroup" aria-label="יחס השקופיות" id="carSeg"><button type="button" role="radio" aria-checked="true" data-c="45" dir="ltr">4:5</button><button type="button" role="radio" aria-checked="false" data-c="11" dir="ltr">1:1</button></div>
+      </div>
+      <div class="srow opts" id="clOpts">
+        <div class="seg" role="radiogroup" aria-label="תבנית הקולאז'" id="clSeg"><button type="button" role="radio" aria-checked="true" data-t="contact" aria-label="דף מגע">דף מגע</button><button type="button" role="radio" aria-checked="false" data-t="polaroid" aria-label="פולארוידים על השולחן">פולארוידים</button><button type="button" role="radio" aria-checked="false" data-t="prints" aria-label="הדפסים עם שוליים">הדפסים</button><button type="button" role="radio" aria-checked="false" data-t="postcard" aria-label="גלויה">גלויה</button></div>
+      </div>
+      <div class="srow opts" id="clOpts2">
+        <div class="seg" role="radiogroup" aria-label="רקע" id="bgSeg"><button type="button" role="radio" aria-checked="true" data-b="dark" aria-label="רקע שולחן כהה">שולחן</button><button type="button" role="radio" aria-checked="false" data-b="paper" aria-label="רקע נייר">נייר</button><button type="button" role="radio" aria-checked="false" data-b="light" aria-label="רקע שולחן אור">אור</button></div>
+        <div class="seg sm" role="radiogroup" aria-label="גודל הקולאז'" id="szSeg"><button type="button" role="radio" aria-checked="true" data-z="45" dir="ltr">4:5</button><button type="button" role="radio" aria-checked="false" data-z="11" dir="ltr">1:1</button><button type="button" role="radio" aria-checked="false" data-z="916" dir="ltr">9:16</button></div>
       </div>
       <button type="button" class="fchip" id="fChip" aria-haspopup="dialog" aria-label="בחירת פילם"><span class="fn" id="fChipTxt"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
       <div class="tray" id="tray" role="group" aria-label="התמונות בסטריפ"></div>
       <div class="tact" id="tact">
         <div class="ord" role="group" aria-label="סדר התמונות"><button type="button" class="ic" id="tLeft" aria-label="הזזה שמאלה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="ic" id="tRight" aria-label="הזזה ימינה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
         <button type="button" id="tCrop" class="only-nt">חיתוך</button>
+        <button type="button" id="tMark" class="only-nt" aria-pressed="false" aria-label="סימון בעיפרון שומני על הפריים" hidden>סימון</button>
         <span class="sp"></span>
         <button type="button" class="ic" id="tDel" aria-label="הסרת התמונה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14M10 7V4.5h4V7M7 7l1 12.5h8L17 7M10.5 11v5M13.5 11v5"/></svg></button>
       </div>
@@ -618,6 +701,44 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.4);background:var(-
     </div>
   </div>
 
+  <div class="ov" id="clipOv" role="dialog" aria-modal="true" aria-labelledby="clipTitle" style="justify-content:center">
+    <div class="bkw">
+      <h2 id="clipTitle"></h2>
+      <p class="note" id="clipNote"></p>
+      <div class="ckl" id="clipList" role="group" aria-label="מה לכלול"></div>
+      <button type="button" class="pill go" id="clipGo"></button>
+      <button type="button" class="pill" id="clipClose">ביטול</button>
+    </div>
+  </div>
+
+  <div class="ov" id="shareOv" role="dialog" aria-modal="true" aria-labelledby="shTitle" style="justify-content:center">
+    <div class="shw">
+      <h2 id="shTitle">שיתוף לוק</h2>
+      <p class="note" id="shNote" style="margin:0"></p>
+      <div class="qrbox"><canvas id="shQr" width="10" height="10" role="img" aria-label="קוד QR של הלוק"></canvas></div>
+      <div class="codebox" id="shCode" dir="ltr" tabindex="0" aria-label="קוד הלוק"></div>
+      <div class="brow"><button type="button" class="pill go" id="shCopyUrl">העתקת קישור</button><button type="button" class="pill" id="shCopyCode">העתקת קוד</button><button type="button" class="pill" id="shSend">שליחה</button><button type="button" class="pill" id="shSaveQr">שמירת QR</button></div>
+      <div class="sep"></div>
+      <p class="note" style="margin:0">קיבלתם קוד או קישור? הדביקו כאן:</p>
+      <input type="text" id="shIn" placeholder="קוד או קישור" aria-label="קוד או קישור של לוק" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <div class="bks" id="shStat" role="status" style="min-height:22px;font:500 14px/1.5 var(--he);color:var(--accent)"></div>
+      <button type="button" class="pill go" id="shImport">ייבוא לוק</button>
+      <button type="button" class="pill" id="shClose">סגירה</button>
+    </div>
+  </div>
+
+  <div class="ov" id="batOv" role="dialog" aria-modal="true" aria-labelledby="batTitle" style="justify-content:center">
+    <div class="shw">
+      <h2 id="batTitle">עריכה מרובה</h2>
+      <div class="bcnt" id="batCnt" aria-live="polite">0/0</div>
+      <div class="bpg" aria-hidden="true"><i id="batBar"></i></div>
+      <div class="bnm" id="batNm"></div>
+      <p class="note" id="batNote" style="margin:0"></p>
+      <button type="button" class="pill go" id="batGo">התחלה</button>
+      <button type="button" class="pill" id="batCancel">ביטול</button>
+    </div>
+  </div>
+
   <div class="ov" id="ov" role="dialog" aria-modal="true" aria-label="התמונה המוכנה">
     <img id="ovImg" alt="התמונה אחרי עיבוד">
     <p>לחיצה ארוכה על התמונה ← שמירת תמונה</p>
@@ -626,6 +747,8 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.4);background:var(-
 </div>
 
 <script src="js/fx.js"></script>
+<script src="js/crop.js"></script>
+<script src="js/light.js"></script>
 <script src="js/frames.js"></script>
 <script src="js/strip.js"></script>
 <script src="js/exif.js"></script>
@@ -633,6 +756,10 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.4);background:var(-
 <script src="js/grain.js"></script>
 <script src="js/cpu.js"></script>
 <script src="js/demo.js"></script>
+<script src="js/qrcode.js"></script>
+<script src="js/lookcode.js"></script>
+<script src="js/social.js"></script>
+<script src="js/collage.js"></script>
 <script>
 {
 /* LUT strip layout (luts/<slug>.png): 1024x32 RGB. 32 tiles of 32x32 side by side.
@@ -690,9 +817,14 @@ const hap=p=>{ try{ if(!RM()&&navigator.vibrate) navigator.vibrate(p); }catch(e)
 const S={mode:'home',film:Math.max(0,FILMS.findIndex(f=>f.slug==='kodak-portra-400')),strength:DEF.strength,grain:DEF.grain,grainT:false,hal:DEF.hal,halT:false,scan:'none',push:0,fx:Object.assign({},FXDEF,{dateStr:FL.localDate()}),held:false,exporting:false,pend:false,
   img:null /* {canvas,w,h,name,demo,dt} */, engine:null, lastBlob:null, lastName:'',
   raw:null /* RAW photo being developed: {w,h,data,autoEv,baseline,file,js,...} */, rawP:{ev:0,temp:0,tint:0,hi:0},
+  lt:Object.assign({},FL.LT_DEF), det:Object.assign({},FL.DET_DEF), crop:FL.cropDef(), hist:false, clip:null, batch:null,
   tab:lsGet(TABKEY)==='films'?'films':'looks', look:null /* {id,snap} */, favs:[], saved:[], resume:null, seenHold:false, seenReel:false, lastSelAt:0, printN:0, dk:null, dkSet:false,
   loading:false, cancelFn:null, errShown:false};
 const RAWDEF={ev:0,temp:0,tint:0,hi:0};
+/* the RAW develop pass owns exposure, temperature, tint and highlight recovery; everything else of the light group runs in the shader on top */
+function syncRawP(){ S.rawP={ev:S.lt.ev,temp:S.lt.temp,tint:S.lt.tint,hi:Math.max(0,-S.lt.hi)}; }
+/* a new photo starts neutral (light, details, crop); a batch keeps the recipe it is built on */
+function newPhotoState(){ if(S.batch) return; S.lt=Object.assign({},FL.LT_DEF); S.det=Object.assign({},FL.DET_DEF); S.crop=FL.cropDef(); syncRawP(); }
 const RAW_EXT=/\.(dng|cr2|cr3|crw|nef|nrw|arw|srf|sr2|raf|orf|rw2|pef|srw|raw|rwl|3fr|erf|kdc|mrw|iiq)$/i;
 const RAW_MIME=/(^|[\/-])(dng|raw)|x-(adobe|canon|nikon|sony|fuji|olympus|panasonic|pentax|samsung|leica|hasselblad)/i;
 const isRawFile=f=>RAW_EXT.test(f.name||'')||(!!f.type&&RAW_MIME.test(f.type)&&!/^image\/(jpeg|png|webp|gif|avif|heic|heif|bmp)$/i.test(f.type));
@@ -745,7 +877,6 @@ precision highp float; precision highp int;
 uniform sampler2D u_src,u_lut,u_hal,u_prev;
 uniform float u_strength,u_hala,uDevelop,u_mode,u_tone,u_tk,u_tsat,u_tl;
 uniform vec3 u_tw;
-uniform vec2 u_scale,u_offset;
 in vec2 v_uv; out vec4 o;
 vec3 lut(vec3 c){
   c=clamp(c,0.,1.);
@@ -768,8 +899,9 @@ float hsh(vec2 p){ ivec2 i=ivec2(floor(p)); return float(pcg(uint(i.x)*1973u+pcg
 float vnoise(vec2 p){ vec2 f=fract(p); vec2 u=f*f*(3.-2.*f); vec2 i=floor(p);
   return mix(mix(hsh(i),hsh(i+vec2(1,0)),u.x),mix(hsh(i+vec2(0,1)),hsh(i+vec2(1,1)),u.x),u.y); }
 ${FL.GLSL_FX}
+${FL.GLSL_LIGHT}
 void main(){
-  vec2 uv=v_uv*u_scale+u_offset;
+  vec2 uv=u_xm*(v_uv-.5)+u_xc;
   float lt=1.;
   if(uDevelop<1.){
     // developing bath: a diagonal wave of development with a faint tray ripple; local progress lt 0..1
@@ -778,6 +910,8 @@ void main(){
     uv+=vec2(sin(v_uv.y*38.+uDevelop*9.),cos(v_uv.x*31.-uDevelop*7.))*.0022*(1.-uDevelop)*(1.-uDevelop);
   }
   vec3 c=texture(u_src,uv).rgb;
+  if(u_ddn>0.||u_dsh>0.) c=detailAdj(c,uv);
+  if(u_lon>0.) c=lightAdj(c);
   vec3 g=mix(c,lut(c),u_strength);
   if(u_tone>0.) g=tone(g);
   if(u_hala>0.){ float h=texture(u_hal,uv).r; g=1.-(1.-g)*(1.-vec3(1.,.29,.11)*clamp(h*u_hala*1.1,0.,1.)); }
@@ -840,7 +974,7 @@ void main(){ o=vec4(texture(u_tex,v_uv).rgb,1.); }`;
     let pMain,pThr,pBlur,pCopy,pRaw,fbo,black;
     let ed=null /* the editor's source: {tex,hal} */,prev=null,rawTex=null,rawW=0,rawH=0;
     let luts=new Array(FILMS.length).fill(null);
-    const E={kind:'webgl',fx:true,out:cv,cap:Math.min(maxTex,2400),maxTex,lost:false};
+    const E={kind:'webgl',fx:true,det:true,out:cv,cap:Math.min(maxTex,2400),maxTex,lost:false};
     function build(){
       pMain=prog(MAIN);pThr=prog(THR);pBlur=prog(BLUR);pCopy=prog(COPY);pRaw=null;
       fbo=gl.createFramebuffer();
@@ -977,7 +1111,12 @@ void main(){ o=vec4(texture(u_tex,v_uv).rgb,1.); }`;
           gl.uniform1f(U.u_fxs,((p.seed||1)%997)+.5);
           gl.uniform4fv(U['u_lb[0]'],lk.lb);gl.uniform4fv(U.u_lw,lk.lw);gl.uniform4fv(U.u_ls,lk.ls);
         }
-        gl.uniform2f(U.u_scale,crop?crop[0]:1,crop?crop[1]:1);gl.uniform2f(U.u_offset,crop?crop[2]:0,crop?crop[3]:0);
+        // crop = null | [sx,sy,ox,oy] (a plain window) | [m00,m01,m10,m11,cx,cy] (uv = M*(v-.5)+C: rotation, mirror, straighten)
+        if(crop&&crop.length===6){ gl.uniformMatrix2fv(U.u_xm,false,[crop[0],crop[2],crop[1],crop[3]]); gl.uniform2f(U.u_xc,crop[4],crop[5]); }
+        else if(crop){ gl.uniformMatrix2fv(U.u_xm,false,[crop[0],0,0,crop[1]]); gl.uniform2f(U.u_xc,crop[2]+crop[0]/2,crop[3]+crop[1]/2); }
+        else { gl.uniformMatrix2fv(U.u_xm,false,[1,0,0,1]); gl.uniform2f(U.u_xc,.5,.5); }
+        const LP=p.light; gl.uniform1f(U.u_lon,LP?1:0); if(LP){ gl.uniform4f(U.u_l1,LP.v1[0],LP.v1[1],LP.v1[2],LP.v1[3]); gl.uniform3f(U.u_l2,LP.v2[0],LP.v2[1],LP.v2[2]); }
+        const DP=p.det; gl.uniform1f(U.u_dsh,DP?DP.sh:0); gl.uniform1f(U.u_ddn,DP?DP.dn:0);
         pass(pMain,null,w,h);
         return true;
       },
@@ -1051,16 +1190,24 @@ function grainFor(fi){
   return FL.grainParams(Math.min(1,effGrainFor(fi)/100*b.ga),f.grain.size*b.gs,f.grain.chroma);
 }
 function baseParams(fi){ return {strength:S.strength/100,hal:effHalFor(fi)/100,leak:engine.fx?S.fx.leak/100:0,dust:engine.fx?S.fx.dust/100:0,seed:S.fx.seed,tone:toneArr()}; }
+/* light + details of the photo in the editor: before the film LUT, so the film is the last colour step */
+const extrasFor=raw=>({light:FL.lightParams(S.lt,!!raw),det:engine.det?FL.detailParams(S.det):null});
+const extras=()=>extrasFor(!!S.raw);
+const editCtx=()=>S.mode==='edit'||(S.mode==='strip'&&ST.test);
 function params(){
   if(S.held) return {strength:0,hal:0,leak:0,dust:0,dev:1,mode:0};
-  return Object.assign(baseParams(S.film),{dev:DEV.t,mode:DEV.mode});
+  return Object.assign(baseParams(S.film),extras(),{dev:DEV.t,mode:DEV.mode});
 }
 const fullParams=fi=>Object.assign(baseParams(fi==null?S.film:fi),{dev:1});
-const frameOpts=()=>({name:edgeName(FILMS[S.film]),num:7,base:FILMS[S.film].negBase,date:S.fx.date?S.fx.dateStr:null,dfmt:S.fx.dfmt});
+const frameOpts=date=>({name:edgeName(FILMS[S.film]),num:7,base:FILMS[S.film].negBase,date:S.fx.date?(date||S.fx.dateStr):null,dfmt:S.fx.dfmt});
 function setHot(on){ el.app.classList.toggle('hot',!!on); }
-/* Instax prints crop the picture to the 46:62 window (62:46 for landscape photos): the picture area is cropped, not the card stretched */
-function frameCrop(){ if(S.fx.frame!=='instax'||!S.img) return null; return cropFor(S.img.w>S.img.h?62/46:46/62); }
-function photoDims(){ const c=frameCrop(); return c?{w:Math.max(2,Math.round(S.img.w*c[0])),h:Math.max(2,Math.round(S.img.h*c[1]))}:{w:S.img.w,h:S.img.h}; }
+/* the picture window: the user's crop + straighten (non-destructive, in S.crop), then, for Instax, the 46:62 window on top (the picture area is cropped, not the card stretched).
+   Everything after it (frame, date stamp, grain) works on this window, so borders and stamps follow the crop. */
+const userCrop=()=>editCtx()?S.crop:null;
+const viewGeom=(W,H,ar2)=>FL.cropXf(W,H,userCrop(),ar2);
+function frameAr(W,H){ if(S.fx.frame!=='instax') return null; const g=FL.cropGeom(W,H,userCrop()); return g.w>g.h?62/46:46/62; }
+function frameCrop(W,H){ if(!S.img) return null; W=W||S.img.w; H=H||S.img.h; return viewGeom(W,H,frameAr(W,H)).xf; }
+function photoDims(W,H){ W=W||S.img.w; H=H||S.img.h; const v=viewGeom(W,H,frameAr(W,H)); return {w:v.w,h:v.h}; }
 
 /* the photo is rendered at pw x ph; the frame (if any) is drawn around it, so the canvas is g.W x g.H */
 function previewSize(){
@@ -1098,7 +1245,7 @@ function drawComposed(z,gp){
 const cpuDev={key:-1,cv:null,prev:null};
 function cpuDevPaint(z,p){
   if(cpuDev.key!==DEV.key){
-    if(!engine.render(S.film,z.pw,z.ph,{strength:p.strength,hal:0,dev:1,tone:p.tone},frameCrop())) return false;
+    if(!engine.render(S.film,z.pw,z.ph,Object.assign({strength:p.strength,hal:0,dev:1,tone:p.tone},extras()),frameCrop())) return false;
     const c=document.createElement('canvas');c.width=z.pw;c.height=z.ph;c.getContext('2d').drawImage(engine.out,0,0);
     cpuDev.cv=c;cpuDev.key=DEV.key;
   }
@@ -1115,7 +1262,7 @@ function paint(){
     const z=previewSize(), p=params();
     if(engine.kind==='cpu'&&p.dev<1) return cpuDevPaint(z,p);
     if(!engine.render(S.film,z.pw,z.ph,p,frameCrop())) return false;
-    drawComposed(z,S.held?null:grainFor(S.film)); el.stage.classList.toggle('framed',S.fx.frame!=='none'); syncHint();
+    drawComposed(z,S.held?null:grainFor(S.film)); el.stage.classList.toggle('framed',S.fx.frame!=='none'); syncHint(); placeOverlays(); histSoon();
     return true;
   }catch(e){ console.warn('paint failed',e); return false; }
 }
@@ -1192,7 +1339,7 @@ function buildFilmReel(){
 const allLooks=()=>S.saved.concat(FL.LOOKS);
 function buildLookReel(){
   el.lreel.textContent=''; fr.looks={};
-  const sets=[]; if(S.saved.length) sets.push({n:'שלי',a:S.saved,saved:1}); sets.push({n:'לוקים',a:FL.LOOKS});
+  const sets=[]; if(S.saved.length) sets.push({n:'שמורים',a:S.saved,saved:1}); sets.push({n:'לוקים',a:FL.LOOKS});
   for(const st of sets){
     let first=null;
     el.lreel.appendChild(mkLead(st.n,()=>{ if(first) glideTo(el.lstrip,centerOf(el.lstrip,first)); }));
@@ -1214,11 +1361,14 @@ function syncReel(){
   for(const id in fr.looks){ const on=!!(S.look&&S.look.id===id&&S.mode==='edit'); fr.looks[id].fb.setAttribute('aria-pressed',on?'true':'false'); if(on&&!lk){ lk=true; fr.looks[id].fb.tabIndex=0; } else fr.looks[id].fb.tabIndex=-1; }
   if(!lk){ const f=Object.values(fr.looks)[0]; if(f) f.fb.tabIndex=0; }
 }
-let thumbQ=[],thumbRun=false;
-function cropFor(ar){ const a=S.img.w/S.img.h; return a>=ar?[ar/a,1,(1-ar/a)/2,0]:[1,a/ar,0,(1-a/ar)/2]; }
+let thumbQ=[],thumbRun=false,thumbTT=0;
+const thumbX=()=>editCtx()&&S.img?extras():{};
+/* light / crop moved: the film thumbnails follow, a moment after the finger stops */
+function thumbsSoon(){ clearTimeout(thumbTT); thumbTT=setTimeout(buildThumbQueue,260); }
+function cropFor(ar){ return viewGeom(S.img.w,S.img.h,ar).xf; }
 function lookParams(L){
   const fi=filmIdx(L.film);
-  return {fi,strength:L.strength!=null?L.strength:DEF.strength,grain:L.grain!=null?L.grain:FILMS[fi].grain.amount,grainT:L.grain!=null,hal:L.hal!=null?L.hal:FILMS[fi].hal,leak:L.leak||0,dust:L.dust||0,seed:L.seed||1,frame:FRAMES.includes(L.frame)?L.frame:'none',date:!!L.date,scan:SCANS.includes(L.scan)?L.scan:'none',push:PUSHES.includes(L.push)?L.push:0};
+  return {fi,strength:L.strength!=null?L.strength:DEF.strength,grain:L.grain!=null?L.grain:FILMS[fi].grain.amount,grainT:L.grain!=null,hal:L.hal!=null?L.hal:FILMS[fi].hal,leak:L.leak||0,dust:L.dust||0,seed:L.seed||1,frame:FRAMES.includes(L.frame)?L.frame:'none',date:!!L.date,dfmt:FL.DATE_FMTS.includes(L.dfmt)?L.dfmt:null,scan:SCANS.includes(L.scan)?L.scan:'none',push:PUSHES.includes(L.push)?L.push:0,lt:L.lt?FL.ltClean(L.lt):null,det:L.det?FL.detClean(L.det):null};
 }
 function clearThumbs(){ tCache.fill(null); for(const k in lCache) delete lCache[k]; document.querySelectorAll('.th.on').forEach(t=>t.classList.remove('on')); }
 function buildThumbQueue(){
@@ -1239,13 +1389,13 @@ function pumpThumbs(){
       try{
         if(!S.img) continue;
         if(it.f!=null){
-          if(engine.render(it.f,TW,TH,{strength:1,hal:0,dev:1},cropFor(1.5))){
+          if(engine.render(it.f,TW,TH,Object.assign({strength:1,hal:0,dev:1},thumbX()),cropFor(1.5))){
             const c=tCache[it.f]||(tCache[it.f]=document.createElement('canvas')); c.width=TW;c.height=TH; c.getContext('2d').drawImage(engine.out,0,0,TW,TH);
             fr.films[it.f].forEach(o=>blit(o,c));
           }
         }else{
           const p=lookParams(it.l);
-          if(p.fi>=0&&engine.render(p.fi,TW,TH,{strength:p.strength/100,hal:p.hal/100,leak:engine.fx?p.leak/100:0,dust:engine.fx?p.dust/100:0,seed:p.seed,dev:1},cropFor(1.5))){
+          if(p.fi>=0&&engine.render(p.fi,TW,TH,Object.assign({strength:p.strength/100,hal:p.hal/100,leak:engine.fx?p.leak/100:0,dust:engine.fx?p.dust/100:0,seed:p.seed,dev:1},thumbX()),cropFor(1.5))){
             const c=lCache[it.l.id]||(lCache[it.l.id]=document.createElement('canvas')); c.width=TW;c.height=TH; c.getContext('2d').drawImage(engine.out,0,0,TW,TH);
             if(fr.looks[it.l.id]) blit(fr.looks[it.l.id],c);
           }
@@ -1364,7 +1514,8 @@ function applyLook(L,scroll,node){
   if(S.img&&S.mode==='edit'){ const now=performance.now(),quick=now-S.lastSelAt<600; S.lastSelAt=now; if(engine.hasLut(p.fi)) beginDevelop(0,quick); else S.pend=true; hap(6); }
   S.film=p.fi; S.strength=p.strength; S.grain=p.grain; S.grainT=p.grainT; S.scan=p.scan; S.push=p.push;
   if(L.hal!=null){ S.hal=L.hal; S.halT=true; } else { S.hal=0; S.halT=false; }
-  S.fx.leak=p.leak; S.fx.dust=p.dust; S.fx.seed=p.seed; S.fx.frame=p.frame; S.fx.date=p.date; S.fx.autoFrame=null;
+  S.fx.leak=p.leak; S.fx.dust=p.dust; S.fx.seed=p.seed; S.fx.frame=p.frame; S.fx.date=p.date; S.fx.autoFrame=null; if(p.dfmt) S.fx.dfmt=p.dfmt;
+  if(p.lt||p.det){ if(p.lt) S.lt=p.lt; if(p.det) S.det=p.det; syncRawP(); if(S.raw) rawChanged(); thumbsSoon(); }
   S.look={id:L.id,snap:snapKey()}; savePrefs();
   syncAll(true);
   if(scroll&&node) glideTo(el.lstrip,centerOf(el.lstrip,node),()=>thunk(node));
@@ -1380,10 +1531,7 @@ function saveLook(name){
   name=(name||'').trim().slice(0,24);
   if(!name){ toast('כתבו שם ללוק',{icon:false,ms:2600}); return false; }
   if(S.saved.length>=FL.LOOKS_MAX){ toast('אפשר לשמור עד '+FL.LOOKS_MAX+' לוקים',{icon:false,ms:3200}); return false; }
-  const L={id:'u'+Date.now().toString(36),he:name,film:FILMS[S.film].slug,strength:S.strength,grain:effGrain(),leak:S.fx.leak,dust:S.fx.dust,seed:S.fx.seed,frame:S.fx.frame,date:S.fx.date};
-  if(S.halT) L.hal=S.hal;
-  if(S.scan!=='none') L.scan=S.scan;
-  if(S.push!==0) L.push=S.push;
+  const L=curLook(name); L.id='u'+Date.now().toString(36);
   S.saved.unshift(L); const ok=FL.saveLooks(S.saved);
   S.look={id:L.id,snap:snapKey()}; buildLookReel(); queueLookThumb(L); syncAll();
   toast(ok?'הלוק נשמר':'הלוק נשמר לשימוש זה בלבד',{ms:2600});
@@ -1415,12 +1563,25 @@ const dfmtLbl={il:'05.12.26',classic:"'26 12 05",us:"12 05 '26"};
 const dfmtAria={il:'יום נקודה חודש נקודה שנה',classic:'שנה חודש יום, בסגנון מצלמה חד-פעמית',us:'חודש יום שנה'};
 const scanLbl={none:'ניטרלי',frontier:'Frontier',noritsu:'Noritsu'};
 const pushLbl=n=>n>0?'+'+n:n<0?'−'+Math.abs(n):'0';
-const UIG=[{id:'light',l:'אור',h:'אור · פיתוח RAW'},{id:'film',l:'פילם',h:'פילם'},{id:'fx',l:'אפקטים',h:'אפקטים'},{id:'print',l:'מסגרת ותאריך',h:'מסגרת ותאריך'}];
+const UIG=[{id:'crop',l:'חיתוך',h:'חיתוך ויישור'},{id:'light',l:'אור',h:'אור ופרטים'},{id:'film',l:'פילם',h:'פילם'},{id:'fx',l:'אפקטים',h:'אפקטים'},{id:'print',l:'מסגרת ותאריך',h:'מסגרת ותאריך'}];
+const cropLbl={orig:'מקורי'};
+const sgt=v=>(v>0?'+':v<0?'−':'')+(Math.abs(v)/10).toFixed(1)+'°';
+/* a light control: S.lt[k]. In a RAW photo exposure / temperature / tint / highlight recovery go through the RAW develop pass (see syncRawP), the rest is applied in the shader */
+const ltCtl=(k,l,o)=>Object.assign({k,l,edit:1,grp:'light',min:-100,max:100,step:1,def:()=>0,get:()=>S.lt[k],set:v=>{S.lt[k]=v;},fmt:sg,vt:v=>l+' '+sg(v),after:()=>ltAfter(k)},o||{});
 const CTL=[
- {k:'ev',l:'חשיפה',raw:1,grp:'light',min:-200,max:200,step:5,def:()=>0,get:()=>S.rawP.ev,set:v=>{S.rawP.ev=v;rawChanged();},fmt:v=>(v>0?'+':v<0?'−':'')+(Math.abs(v)/100).toFixed(1),vt:v=>'חשיפה '+(v/100).toFixed(1)+' EV'},
- {k:'temp',l:'טמפרטורה',raw:1,grp:'light',min:-100,max:100,step:1,def:()=>0,get:()=>S.rawP.temp,set:v=>{S.rawP.temp=v;rawChanged();},fmt:sg},
- {k:'tint',l:'גוון',raw:1,grp:'light',min:-100,max:100,step:1,def:()=>0,get:()=>S.rawP.tint,set:v=>{S.rawP.tint=v;rawChanged();},fmt:sg},
- {k:'hi',l:'אורות',raw:1,grp:'light',min:0,max:100,step:1,def:()=>0,get:()=>S.rawP.hi,set:v=>{S.rawP.hi=v;rawChanged();},fmt:v=>''+v},
+ {k:'aspect',l:'יחס',edit:1,grp:'crop',type:'aspect'},
+ {k:'cropbtn',l:'סיבוב והיפוך',edit:1,grp:'crop',type:'cropbtn'},
+ {k:'ang',l:'יישור',edit:1,grp:'crop',min:-Math.round(FL.CROP_ANG*10),max:Math.round(FL.CROP_ANG*10),step:1,def:()=>0,get:()=>Math.round(S.crop.ang*10),set:v=>{S.crop.ang=v/10;},fmt:sgt,vt:v=>'יישור '+(v/10).toFixed(1)+' מעלות',after:()=>cropChanged()},
+ ltCtl('ev','חשיפה',{min:-200,max:200,step:5,fmt:v=>(v>0?'+':v<0?'−':'')+(Math.abs(v)/100).toFixed(1),vt:v=>'חשיפה '+(v/100).toFixed(1)+' EV'}),
+ ltCtl('ct','ניגודיות'),
+ ltCtl('hi','אורות'),
+ ltCtl('sh','צללים'),
+ ltCtl('temp','טמפרטורה'),
+ ltCtl('tint','גוון'),
+ ltCtl('sat','רוויה'),
+ {k:'detsub',l:'פרטים',edit:1,grp:'light',type:'sub'},
+ {k:'sharp',l:'חדות',edit:1,det:1,grp:'light',min:0,max:100,step:1,def:()=>0,get:()=>S.det.sharp,set:v=>{S.det.sharp=v;},fmt:v=>''+v,after:()=>ltAfter('sharp')},
+ {k:'dn',l:'הפחתת רעש',edit:1,det:1,grp:'light',min:0,max:100,step:1,def:()=>0,get:()=>S.det.dn,set:v=>{S.det.dn=v;},fmt:v=>''+v,after:()=>ltAfter('dn')},
  {k:'strength',l:'עוצמה',grp:'film',min:0,max:100,step:1,def:()=>DEF.strength,get:()=>S.strength,set:v=>{S.strength=v;},fmt:v=>v+'%',vt:v=>'עוצמה '+v+' אחוז'},
  {k:'grain',l:'גרעין',grp:'film',min:0,max:100,step:1,def:()=>FILMS[S.film].grain.amount,get:effGrain,set:v=>{S.grain=v;S.grainT=true;},reset:()=>{S.grainT=false;S.grain=DEF.grain;},fmt:v=>''+v},
  {k:'hal',l:'הילה',gl:1,grp:'film',min:0,max:100,step:1,def:()=>FILMS[S.film].hal,get:effHal,set:v=>{S.hal=v;S.halT=true;},reset:()=>{S.hal=0;S.halT=false;},fmt:v=>''+v},
@@ -1430,19 +1591,33 @@ const CTL=[
  {k:'frame',l:'מסגרת',edit:1,grp:'print',type:'frame'},
  {k:'date',l:'חותמת תאריך',chip:'תאריך',grp:'print',type:'date'}
 ];
+/* light / details changed: RAW exposure-type controls re-develop the RAW; everything else is just a repaint */
+function ltAfter(k){
+  hideDone();
+  if(S.raw&&(k==='ev'||k==='temp'||k==='tint'||k==='hi')){ syncRawP(); rawChanged(); return; }
+  syncDock(); invalidate(); thumbsSoon(); histSoon();
+}
+/* crop / straighten changed */
+function cropChanged(){
+  const c=S.crop; c.ang=Math.max(-FL.CROP_ANG,Math.min(FL.CROP_ANG,c.ang||0));
+  hideDone(); syncDock(); syncFxLine(); invalidate(); thumbsSoon(); histSoon();
+}
 const dateOn=()=>S.mode==='strip'?ST.date:S.fx.date;
-const dateDef=()=>S.mode==='strip'&&ST.style==='booth';
+const dateDef=()=>S.mode==='strip'&&stDateDef();
 const fmtDate=s=>{ const m=/^(\d{4})-(\d\d)-(\d\d)/.exec(s||''); return m?m[3]+'.'+m[2]+'.'+m[1]:''; };
 const isDesktop=()=>window.matchMedia('(min-width:900px)').matches;
 const ctlOf=k=>CTL.find(c=>c.k===k);
 function isMod(c){
+  if(c.type==='sub') return false;
+  if(c.type==='aspect') return S.crop.a!=='orig'||S.crop.z>1.0001;
+  if(c.type==='cropbtn') return !!(S.crop.q||S.crop.fl);
   if(c.type==='frame') return S.fx.frame!=='none';
   if(c.type==='date') return dateOn()!==dateDef();
   if(c.type==='two') return S.scan!=='none'||S.push!==0;
   return c.get()!==c.def();
 }
 function dockAvail(c){
-  if(c.raw) return !!S.raw&&S.mode==='edit';
+  if(c.det) return S.mode==='edit'&&!!engine.det;
   if(c.gl) return engine.fx;
   if(c.edit) return S.mode==='edit';
   return true;
@@ -1457,7 +1632,20 @@ function buildDock(){
   CTL.forEach(c=>{
     const d=document.createElement('div'); d.className='dial'; d.dataset.k=c.k; D.dials[c.k]=d; D.grps[c.grp].appendChild(d);
     const rst='<button type="button" class="dreset" aria-label="איפוס '+c.l+'">איפוס</button>';
-    if(c.type==='frame'){
+    if(c.type==='sub'){
+      d.className='dsh'; d.innerHTML='<b>'+c.l+'</b>'; return;
+    }else if(c.type==='aspect'){
+      d.classList.add('wide');
+      d.innerHTML='<span class="dl" id="asLbl">'+c.l+'</span><div class="seg" role="radiogroup" aria-labelledby="asLbl">'+FL.CROP_LIST.map(a=>'<button type="button" role="radio" aria-checked="false" data-a="'+a+'" aria-label="'+(a==='orig'?'יחס מקורי':'יחס '+a)+'" dir="ltr">'+(cropLbl[a]||a)+'</button>').join('')+'</div>'+rst;
+      d.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{ const k=S.crop; k.a=b.dataset.a; k.sw=false; k.px=k.py=.5; k.z=1; if(k.a!=='9:16') k.safe=false; cropChanged(); }));
+    }else if(c.type==='cropbtn'){
+      d.classList.add('wide');
+      d.innerHTML='<span class="dl">'+c.l+'</span><div class="cbtns"><button type="button" id="cSwap" aria-label="החלפת כיוון: לאורך או לרוחב">החלפה</button><button type="button" id="cRot" aria-label="סיבוב ב-90 מעלות">סיבוב 90°</button><button type="button" id="cFlip" aria-pressed="false" aria-label="היפוך אופקי">היפוך</button><button type="button" id="cSafe" aria-pressed="false" aria-label="אזור בטוח לסטורי">אזור בטוח</button></div>'+rst;
+      d.querySelector('#cSwap').addEventListener('click',()=>{ const k=S.crop; if(k.a==='orig'||FL.CROP_AR[k.a]===1) return; k.sw=!k.sw; k.px=k.py=.5; cropChanged(); });
+      d.querySelector('#cRot').addEventListener('click',()=>{ const k=S.crop; k.q=(k.q+1)%4; k.px=k.py=.5; cropChanged(); });
+      d.querySelector('#cFlip').addEventListener('click',()=>{ const k=S.crop; k.fl=!k.fl; cropChanged(); });
+      d.querySelector('#cSafe').addEventListener('click',()=>{ S.crop.safe=!S.crop.safe; cropChanged(); });
+    }else if(c.type==='frame'){
       d.classList.add('wide');
       d.innerHTML='<span class="dl" id="frLbl">'+c.l+'</span><div class="seg" role="radiogroup" aria-labelledby="frLbl">'+FRAMES.map(f=>'<button type="button" role="radio" aria-checked="false" data-f="'+f+'" aria-label="'+frameAria[f]+'">'+frameLbl[f]+'</button>').join('')+'</div>'+rst;
       d.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{ S.fx.frame=b.dataset.f; S.fx.autoFrame=null; afterChange(); }));
@@ -1477,7 +1665,7 @@ function buildDock(){
       const id='r-'+c.k;
       d.innerHTML='<label for="'+id+'">'+c.l+'</label><div class="rw"><input type="range" id="'+id+'" min="'+c.min+'" max="'+c.max+'" step="'+c.step+'"><i class="tk" aria-hidden="true"></i></div><span class="val" aria-hidden="true"></span>'+(c.shuffle?'<button type="button" class="mini xtra">דליפה אחרת</button>':'')+rst;
       const r=d.querySelector('input'); c.el=r;
-      r.addEventListener('input',()=>{ c.set(Number(r.value)); if(!c.raw) afterChange(); else{ syncDock(); syncReadout(); } });
+      r.addEventListener('input',()=>{ c.set(Number(r.value)); if(c.after) c.after(); else afterChange(); });
       const sh=d.querySelector('.xtra'); if(sh) sh.addEventListener('click',shuffleLeak);
     }
     d.querySelector('.dreset').addEventListener('click',()=>resetCtl(c));
@@ -1488,6 +1676,11 @@ function buildDock(){
   const sd=document.createElement('div'); sd.className='dial'; sd.dataset.k='save'; D.dials.save=sd; mg.appendChild(sd);
   sd.innerHTML='<input type="text" class="svnm" id="lookName" maxlength="24" placeholder="שם ללוק" aria-label="שם הלוק" autocomplete="off"><button type="button" class="btn go" id="lookSave">שמירת לוק</button>';
   const ma=document.createElement('div'); ma.className='mact'; ma.innerHTML='<button type="button" id="mTest">סטריפ ניסוי</button><button type="button" id="mReset">איפוס הכול</button><button type="button" id="mBackup">גיבוי ושחזור</button>'; mg.appendChild(ma);
+  const mb=document.createElement('div'); mb.className='mact m2'; mb.innerHTML='<button type="button" id="mCopy">העתקת הגדרות</button><button type="button" id="mPaste">הדבקת הגדרות</button><button type="button" id="mShare">שיתוף לוק</button>'; mg.insertBefore(mb,ma);
+  D.mCopy=mb.querySelector('#mCopy'); D.mPaste=mb.querySelector('#mPaste'); D.mShare=mb.querySelector('#mShare'); D.mb=mb;
+  mb.querySelector('#mCopy').addEventListener('click',()=>openClip('copy'));
+  mb.querySelector('#mPaste').addEventListener('click',()=>openClip('paste'));
+  mb.querySelector('#mShare').addEventListener('click',openShare);
   D.mTest=ma.querySelector('#mTest');
   ma.querySelector('#mTest').addEventListener('click',startTestStrip);
   ma.querySelector('#mReset').addEventListener('click',resetAll);
@@ -1513,16 +1706,22 @@ function dockSub(){
 }
 function defaultGroup(){
   if(S.dk&&grpAvail(S.dk)) return S.dk;
-  return (S.raw&&S.mode==='edit')?'light':'film';
+  return 'film';
 }
 function syncDock(){
   const strip=S.mode==='strip';
   for(const c of CTL){
     const av=dockAvail(c), d=D.dials[c.k]; if(!d) continue;
     d.hidden=!av;
-    if(!av) continue;
+    if(!av||c.type==='sub') continue;
     const mod=isMod(c); d.classList.toggle('mod',mod);
-    if(c.type==='frame'){
+    if(c.type==='aspect'){
+      d.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-checked',b.dataset.a===S.crop.a?'true':'false'));
+    }else if(c.type==='cropbtn'){
+      const k=S.crop,sq=k.a==='orig'||FL.CROP_AR[k.a]===1;
+      $('cSwap').disabled=sq; $('cFlip').setAttribute('aria-pressed',k.fl?'true':'false'); $('cFlip').classList.toggle('on',k.fl);
+      const nine=cropIs916(); $('cSafe').hidden=!nine; $('cSafe').setAttribute('aria-pressed',k.safe?'true':'false'); $('cSafe').classList.toggle('on',k.safe);
+    }else if(c.type==='frame'){
       d.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-checked',b.dataset.f===S.fx.frame?'true':'false'));
     }else if(c.type==='date'){
       const on=dateOn(); $('dateSw').setAttribute('aria-checked',on?'true':'false'); $('dField').hidden=!on;
@@ -1551,9 +1750,10 @@ function syncDock(){
     w.hidden=!av; ch.hidden=!av;
     const m=av&&CTL.some(c=>c.grp===g.id&&dockAvail(c)&&isMod(c)); ch.classList.toggle('mod',m); if(m) anyMod=true;
   }
-  D.grps.light.lastChild.lastChild.textContent=(S.raw&&S.raw.autoEv>0)?('auto +'+S.raw.autoEv.toFixed(1)+' EV'):'';
-  D.grps.fx.lastChild.lastChild.textContent=engine.fx?'':'מצב תאימות: בלי דליפה ואבק';
-  D.dials.save.hidden=S.mode!=='edit'; D.mTest.hidden=S.mode!=='edit';
+  D.grps.light.firstChild.lastChild.textContent=(S.raw&&S.raw.autoEv>0)?('RAW · auto +'+S.raw.autoEv.toFixed(1)+' EV'):(engine.det?'':'מצב תאימות: בלי חדות והפחתת רעש');
+  D.grps.fx.firstChild.lastChild.textContent=engine.fx?'':'מצב תאימות: בלי דליפה ואבק';
+  D.grps.crop.firstChild.lastChild.textContent=S.mode==='edit'?'גררו על התמונה להזזה · גלגל או צביטה להגדלה':'';
+  D.dials.save.hidden=S.mode!=='edit'; D.mTest.hidden=S.mode!=='edit'; D.mb.hidden=S.mode!=='edit'; D.mPaste.disabled=!S.clip;
   el.adj.classList.toggle('mod',anyMod);
   if(!S.dk||!grpAvail(S.dk)) dockSel(defaultGroup());
   else if(!D.grps[S.dk].classList.contains('act')) dockSel(S.dk);
@@ -1564,20 +1764,22 @@ function resetCtl(c){
   if(c.type==='frame'){ S.fx.frame='none'; S.fx.autoFrame=null; }
   else if(c.type==='date'){ if(S.mode==='strip') ST.date=dateDef(); else S.fx.date=false; }
   else if(c.type==='two'){ S.scan='none'; S.push=0; }
+  else if(c.type==='aspect'){ const k=S.crop; k.a='orig'; k.sw=false; k.px=k.py=.5; k.z=1; k.safe=false; cropChanged(); return; }
+  else if(c.type==='cropbtn'){ const k=S.crop; k.q=0; k.fl=false; k.px=k.py=.5; cropChanged(); return; }
   else if(c.reset) c.reset(); else c.set(c.def());
-  if(c.raw){ syncDock(); rawChanged(); } else afterChange();
+  if(c.after) c.after(); else afterChange();
 }
 function shuffleLeak(){ S.fx.seed=1+Math.floor(Math.random()*99998); if(S.fx.leak<20) S.fx.leak=60; afterChange(); }
 let undoSnap=null;
 function resetAll(){
-  undoSnap={strength:S.strength,grain:S.grain,grainT:S.grainT,hal:S.hal,halT:S.halT,scan:S.scan,push:S.push,fx:Object.assign({},S.fx),rawP:Object.assign({},S.rawP),stDate:ST.date,stInv:ST.invert};
+  undoSnap={strength:S.strength,grain:S.grain,grainT:S.grainT,hal:S.hal,halT:S.halT,scan:S.scan,push:S.push,fx:Object.assign({},S.fx),lt:Object.assign({},S.lt),det:Object.assign({},S.det),stDate:ST.date,stInv:ST.invert};
   S.strength=DEF.strength;S.grain=DEF.grain;S.grainT=false;S.hal=DEF.hal;S.halT=false;S.scan='none';S.push=0;
   Object.assign(S.fx,{leak:0,dust:0,seed:1,frame:'none',date:false,autoFrame:null});
-  ST.date=ST.style==='booth'; ST.invert=false; syncStripUI();
-  if(S.raw){ S.rawP=Object.assign({},RAWDEF); rawChanged(); }
+  ST.date=stDateDef(); ST.invert=false; syncStripUI();
+  S.lt=Object.assign({},FL.LT_DEF); S.det=Object.assign({},FL.DET_DEF); syncRawP(); if(S.raw) rawChanged();
   if(dockOpen()) closeLayerUI('dock');
-  afterChange();
-  toast('הכיוונון אופס',{btn:'ביטול',ms:5000,fn:()=>{ const u=undoSnap; if(!u) return; S.strength=u.strength;S.grain=u.grain;S.grainT=u.grainT;S.hal=u.hal;S.halT=u.halT;S.scan=u.scan;S.push=u.push;Object.assign(S.fx,u.fx);S.rawP=u.rawP;ST.date=u.stDate;ST.invert=u.stInv; syncStripUI(); if(S.raw) rawChanged(); afterChange(); }});
+  afterChange(); thumbsSoon();
+  toast('הכיוונון אופס',{btn:'ביטול',ms:5000,fn:()=>{ const u=undoSnap; if(!u) return; S.strength=u.strength;S.grain=u.grain;S.grainT=u.grainT;S.hal=u.hal;S.halT=u.halT;S.scan=u.scan;S.push=u.push;Object.assign(S.fx,u.fx);S.lt=u.lt;S.det=u.det;syncRawP();ST.date=u.stDate;ST.invert=u.stInv; syncStripUI(); if(S.raw) rawChanged(); afterChange(); thumbsSoon(); }});
 }
 /* dock open/close: a history layer so Back closes it */
 function setDock(on,silent){
@@ -1682,11 +1884,11 @@ const FORMATS_ERR='לא הצלחנו לפתוח את הקובץ. ייתכן שה
 /* ---------- photo loading ---------- */
 function leaveRaw(){
   if(!S.raw) return;
-  S.raw=null; S.rawP=Object.assign({},RAWDEF);
+  S.raw=null;
   if(engine.clearRaw) engine.clearRaw();
 }
 function setPhoto(drawable,w,h,name,demo,meta){
-  leaveRaw(); hideDone();
+  leaveRaw(); hideDone(); newPhotoState();
   meta=meta||{};
   S.fx.dateStr=meta.date||FL.localDate();
   const maxDim=Math.min(engine.maxTex,8192); const k=Math.min(1,maxDim/Math.max(w,h));
@@ -1873,7 +2075,8 @@ async function openRawFile(file,keep){
     startEdit();
     leaveRaw();
     S.raw={w:r.w,h:r.h,data:r.data,baseline:r.baseline||0,autoEv:auto,file,js:engine.kind!=='webgl',half:r.half,meta:r.meta,jsCv:null};
-    S.rawP=Object.assign({},keep||RAWDEF);
+    if(!keep) newPhotoState();
+    syncRawP();
     if(!S.raw.js){
       try{ engine.setRaw(r.data,r.w,r.h); S.raw.data=null; }
       catch(e){ console.warn('GPU RAW path unavailable, using JS',e); engine.clearRaw&&engine.clearRaw(); S.raw.js=true; }
@@ -1907,8 +2110,6 @@ function hold(on){
   if(on&&!S.seenHold&&S.mode==='edit'&&S.img){ S.seenHold=true; lsSet(SEEN_HOLD,'1'); }
   syncHint(); if(!DEV.on) invalidate();
 }
-el.stage.addEventListener('pointerdown',e=>{ if(S.mode!=='edit'||e.target.closest('button')||S.loading||S.errShown) return; try{el.stage.setPointerCapture(e.pointerId);}catch(_){} hold(true); });
-for(const t of ['pointerup','pointercancel','lostpointercapture']) el.stage.addEventListener(t,()=>hold(false));
 el.stage.addEventListener('contextmenu',e=>e.preventDefault());
 el.stage.addEventListener('keydown',e=>{ if(S.mode==='edit'&&(e.key===' '||e.key==='Enter')){e.preventDefault();hold(true);} });
 el.stage.addEventListener('keyup',e=>{ if(e.key===' '||e.key==='Enter') hold(false); });
@@ -1924,13 +2125,15 @@ function showOverlay(blob){
 }
 function closeOverlay(){ el.ov.classList.remove('show'); }
 el.ovClose.addEventListener('click',()=>closeLayerUI('overlay'));
-function renderFull(type,q){
-  // full working resolution; toBlob is called in the same task as the draw so the buffer is still valid
-  const D=photoDims(),crop=frameCrop(); let w=D.w,h=D.h;
+function renderFull(type,q,src){
+  // full working resolution of the cropped window; toBlob is called in the same task as the draw so the buffer is still valid.
+  // src = another photo (batch): {W,H,hd,date,raw}; default = the photo in the editor
+  src=src||{W:S.img.w,H:S.img.h,hd:null,date:S.fx.dateStr,raw:!!S.raw};
+  const D=photoDims(src.W,src.H),crop=frameCrop(src.W,src.H); let w=D.w,h=D.h;
   for(let tries=0;tries<4;tries++){
     try{
-      if(!engine.render(S.film,w,h,fullParams(),crop)) throw new Error('lut');
-      let out=FL.compose(engine.out,S.fx.frame,frameOpts());   // frame, borders and date stamp first ...
+      if(!engine.render(S.film,w,h,Object.assign(fullParams(),extrasFor(src.raw)),crop,src.hd||undefined)) throw new Error('lut');
+      let out=FL.compose(engine.out,S.fx.frame,frameOpts(src.date));   // frame, borders and date stamp first ...
       const gp=grainFor(S.film); if(gp) out=grainer.apply(out,gp);   // ... then the grain goes over all of it, exactly like the preview
       lastDims=[out.width,out.height];
       return new Promise((res,rej)=>out.toBlob(b=>b?res(b):rej(new Error('blob')),type,q));
@@ -1954,6 +2157,7 @@ const fontsReady=()=>Promise.race([Promise.all(['500 20px "Barlow Condensed"','4
 async function doExport(){
   const strip=S.mode==='strip';
   if(S.exporting||S.loading||S.errShown||(strip?ST.photos.length<2:!S.img)) return;
+  if(!strip&&S.batch){ batchOpen(); return; }
   const films=strip?stripUsed().map(photoFilm):[S.film];
   if(films.some(i=>!engine.hasLut(i))){ toast('הפילם עדיין נטען, נסו שוב בעוד רגע',{icon:false}); return; }
   S.exporting=true; hideToast(); hideDone(); updateEnable();
@@ -1962,17 +2166,17 @@ async function doExport(){
   const fast=S.printN>=1; S.printN++; el.pr.classList.toggle('fast',fast);
   hap([10,40,18]);
   printOn(strip?el.stCv:el.view,strip&&ST.style==='neg');
-  let blob=null,filename='',failed_=false,t0=performance.now();
+  let blob=null,filename='',failed_=false,t0=performance.now(),files=[];
   // the real JPEG encode runs in parallel with the print animation
   const enc=(async()=>{
     await sleep(RM()?0:90); await nextFrame();
     await fontsReady();
-    blob=strip?await renderStripBlob():await renderFull('image/jpeg',0.93);
+    if(strip) files=await renderStripBlobs(); else files=[{blob:await renderFull('image/jpeg',0.93),name:(S.img.name||'photo')+'-'+FILMS[S.film].slug+'.jpg'}];
     const first=strip?ST.photos[0]:S.img;
     const dt=(first&&first.dt)||FL.dtFrom(new Date());
-    const sw='DVLP · '+(strip?(ST.test?'Test strip':FILMS[S.film].name):FILMS[S.film].name);
-    blob=await FL.addExif(blob,dt,sw,strip?null:(S.img&&S.img.exif));
-    filename=strip?(ST.test?('test-strip-'+(ST.photos[0].name||'photo')+'.jpg'):('dvlp-strip-'+FILMS[S.film].slug+'.jpg')):((S.img.name||'photo')+'-'+FILMS[S.film].slug+'.jpg');
+    const sw='DVLP · '+(strip?(ST.test?'Test strip':ST.style==='collage'?'collage':FILMS[S.film].name):FILMS[S.film].name);
+    for(const f of files) f.blob=await FL.addExif(f.blob,dt,sw,strip?null:(S.img&&S.img.exif));
+    blob=files[0].blob; filename=files[0].name;
     S.lastBlob=blob;
   })().catch(e=>{ failed_=true; console.warn('export failed',e); });
   await Promise.all([sleep(RM()?250:(fast?500:1000)),enc]);
@@ -1983,7 +2187,7 @@ async function doExport(){
     try{
       if(window.claude&&window.claude.use){
         const d=await window.claude.use('downloads');
-        if(d&&typeof d.save==='function'){ const r=await d.save({filename,data:blob}); saveRes=r||null; status='saved'; if(r&&r.where==='downloads') savedTo='downloads'; }
+        if(d&&typeof d.save==='function'){ for(const f of files){ const r=await d.save({filename:f.name,data:f.blob}); if(!saveRes) saveRes=r||null; } status='saved'; if(saveRes&&saveRes.where==='downloads') savedTo='downloads'; }
       }
     }catch(e){ status='declined'; console.info('save declined/failed',e); }
   }
@@ -1994,12 +2198,12 @@ async function doExport(){
   if(failed_||!blob) toast('הייצוא נכשל. נסו שוב, או הקטינו את התמונה.',{icon:false,ms:6000});
   else if(status==='saved'){
     const uri=(saveRes&&typeof saveRes.uri==='string')?saveRes.uri:'';
-    showDone({blob,filename,uri,text:(uri?'נשמרה בגלריה':savedTo==='downloads'?'נשמרה בהורדות':'נשמרה')+(dims?' · '+dims:'')});
+    showDone({blob,filename,uri,text:(files.length>1?files.length+' שקופיות נשמרו'+(uri?' בגלריה':savedTo==='downloads'?' בהורדות':''):(uri?'נשמרה בגלריה':savedTo==='downloads'?'נשמרה בהורדות':'נשמרה'))+(dims?' · '+dims:'')});
   }
   else if(status==='declined') toast('השמירה לא הושלמה',{icon:false,btn:'הצגת התמונה',sticky:true,fn:()=>showOverlay(blob)});
   else showOverlay(blob);
   const sp=document.getElementById('saveSpin'); if(sp) sp.remove();
-  el.save.removeAttribute('aria-busy'); el.saveTxt.textContent='הדפסה'; S.exporting=false; updateEnable();
+  el.save.removeAttribute('aria-busy'); el.saveTxt.textContent=saveLabel(); S.exporting=false; updateEnable();
 }
 
 /* ---------- after saving: a persistent action row (share / open in the gallery), never a toast over the save button ---------- */
@@ -2022,8 +2226,10 @@ function doneShare(){
 function doneOpen(){ const o=S.done,n=NAT(); if(o&&o.uri&&n&&typeof n.openSaved==='function'){ try{ n.openSaved(o.uri); }catch(e){ console.warn('open failed',e); } } }
 
 /* ---------- strip maker ---------- */
-const ST={style:'neg',invert:false,date:false,photos:[],sel:0,busy:false,uid:0,geom:null,ref:null,crop:null,tmp:{},zoom:false,test:false,shared:null,cancel:false,tapT:0,lastTap:0};
-const stripMax=()=>FL.STRIP_MAX[ST.style];
+const ST={style:'neg',car:0,ctpl:'contact',bg:'dark',size:'45',invert:false,date:false,photos:[],sel:0,busy:false,uid:0,geom:null,ref:null,crop:null,tmp:{},zoom:false,test:false,shared:null,cancel:false,tapT:0,lastTap:0};
+const stripMax=()=>ST.style==='collage'?FL.collage.maxFor(ST.ctpl):FL.STRIP_MAX[ST.style];
+const stripCap=()=>ST.style==='collage'?9:6;
+const stDateDef=()=>ST.style==='booth'||ST.style==='collage';
 const stripUsed=()=>ST.photos.slice(0,stripMax());
 const photoFilm=p=>(ST.test&&p.film!=null)?p.film:S.film;
 function cropOf(p,ar){
@@ -2043,7 +2249,7 @@ function stripClear(){ ST.photos.forEach(freePhoto); if(ST.shared&&engine.freeSo
 function discardSession(){ stripClear(); ST.test=false; S.resume=null; }
 function beginStrip(){
   discardSession(); S.img=null; leaveRaw(); clearThumbs(); thumbQ=[];
-  ST.style='neg'; ST.invert=false; ST.date=false; ST.zoom=false; ST.test=false; syncStripUI();
+  ST.style='neg'; ST.invert=false; ST.date=false; ST.zoom=false; ST.test=false; ST.car=0; syncStripUI();
 }
 async function loadStripPhoto(file,label){
   const name=nameOf(file), meta=await metaOf(file);
@@ -2070,8 +2276,8 @@ async function loadStripPhoto(file,label){
 }
 async function addPhotos(files){
   files=Array.from(files||[]); if(!files.length||ST.busy||S.mode!=='strip'||ST.test) return;
-  const room=6-ST.photos.length;
-  if(room<=0){ toast('אפשר עד 6 תמונות',{icon:false}); return; }
+  const cap=stripCap(),room=cap-ST.photos.length;
+  if(room<=0){ toast('אפשר עד '+cap+' תמונות',{icon:false}); return; }
   let extra=0; if(files.length>room){ extra=files.length-room; files=files.slice(0,room); }
   ST.busy=true; ST.cancel=false; clearErr(); el.stEmpty.classList.remove('show'); setHot(true);
   busyOn('מפתחים תמונה 1 מתוך '+files.length+'…','',()=>{ ST.cancel=true; cancelRaw(); });
@@ -2092,7 +2298,7 @@ async function addPhotos(files){
   ST.sel=Math.max(0,ST.photos.length-1);
   stripChanged();
   if(bad) toast(bad===1?'קובץ אחד לא נפתח':bad+' קבצים לא נפתחו',{icon:false,ms:5000});
-  else if(extra) toast('נוספו רק '+room+' תמונות, המקסימום הוא 6',{icon:false,ms:5000});
+  else if(extra) toast('נוספו רק '+room+' תמונות, המקסימום הוא '+cap,{icon:false,ms:5000});
 }
 function stripChanged(){
   const f=ST.photos[0];
@@ -2114,7 +2320,7 @@ function renderTray(){
     const num=document.createElement('i'); num.setAttribute('aria-hidden','true'); num.textContent=i+1;
     b.appendChild(c); b.appendChild(num); b.addEventListener('click',()=>selectPhoto(i)); el.tray.appendChild(b);
   });
-  if(n<6){ const a=document.createElement('button'); a.type='button'; a.className='tadd'; a.setAttribute('aria-label',ST.test?'הוספת פריים':'הוספת תמונות'); a.textContent='+'; a.addEventListener('click',()=>{ if(ST.test) addTestFrame(); else el.fileMulti.click(); }); el.tray.appendChild(a); }
+  if(n<(ST.test?6:stripCap())){ const a=document.createElement('button'); a.type='button'; a.className='tadd'; a.setAttribute('aria-label',ST.test?'הוספת פריים':'הוספת תמונות'); a.textContent='+'; a.addEventListener('click',()=>{ if(ST.test) addTestFrame(); else el.fileMulti.click(); }); el.tray.appendChild(a); }
   const sel=el.tray.children[ST.sel]; if(sel&&sel.classList.contains('tt')) try{ sel.scrollIntoView({inline:'nearest',block:'nearest'}); }catch(e){}
   $('tLeft').disabled=!n||ST.sel<=0; $('tRight').disabled=!n||ST.sel>=n-1; $('tCrop').disabled=!n||ST.sel>=max; $('tDel').disabled=!n||(ST.test&&n<=3);
   syncStripChrome(); updateEnable(); placeSel(true);
@@ -2125,15 +2331,24 @@ function syncStripChrome(){
   el.app.classList.toggle('empty',!n);
   const ok=negOK();
   el.invBtn.disabled=!ok; el.invBtn.setAttribute('aria-pressed',(ST.invert&&ok)?'true':'false');
-  el.stNote.textContent=ST.test?'סטריפ ניסוי — אותה תמונה, כמה פילמים':(n<2?'הוסיפו לפחות 2 תמונות.':(n>max?'בתא צילום נכנסות עד '+max+' תמונות.':(ST.style==='neg'&&!ok?'לשקופיות ולפילם מיידי אין נגטיב, לכן התצוגה כבויה.':'')));
-  el.zoom.hidden=!n||ST.style==='booth'; el.zoom.setAttribute('aria-pressed',ST.zoom?'true':'false'); el.zoom.setAttribute('aria-label',ST.zoom?'התאמה למסך':'הגדלה');
+  const sn=ST.style==='neg'||ST.style==='story';
+  el.stNote.textContent=ST.test?'סטריפ ניסוי — אותה תמונה, כמה פילמים':(n<2?'הוסיפו לפחות 2 תמונות.':(n>max?(ST.style==='booth'?'בתא צילום נכנסות עד '+max+' תמונות.':ST.style==='collage'?'בגלויה נכנסות עד '+max+' תמונות.':'נכנסות עד '+max+' תמונות.'):(sn&&!ok?'לשקופיות ולפילם מיידי אין נגטיב, לכן התצוגה כבויה.':(ST.style==='neg'&&ST.car?'הסטריפ נחתך ל-'+carPlan(1).N+' שקופיות שמתחברות בהחלקה. כל שקופית נשמרת בנפרד, לפי הסדר.':''))));
+  el.zoom.hidden=!n||ST.style!=='neg'; el.zoom.setAttribute('aria-pressed',ST.zoom?'true':'false'); el.zoom.setAttribute('aria-label',ST.zoom?'התאמה למסך':'הגדלה');
 }
 function selectPhoto(i){ ST.sel=i; renderTray(); if(ST.test){ syncAll(); buildThumbQueue(); } }
 function moveSel(d){ const i=ST.sel,j=i+d; if(j<0||j>=ST.photos.length) return; const a=ST.photos; [a[i],a[j]]=[a[j],a[i]]; ST.sel=j; stripChanged(); }
 function delSel(){ const i=ST.sel; if(!ST.photos[i]||(ST.test&&ST.photos.length<=3)) return; freePhoto(ST.photos[i]); ST.photos.splice(i,1); ST.sel=Math.max(0,Math.min(i,ST.photos.length-1)); stripChanged(); }
 function syncStripUI(){
   for(const b of el.stSeg.children) b.setAttribute('aria-checked',b.dataset.st===ST.style?'true':'false');
-  el.invBtn.hidden=ST.style!=='neg'; el.invBtn.setAttribute('aria-pressed',(ST.invert&&negOK())?'true':'false'); el.invBtn.disabled=!negOK();
+  const neg=ST.style==='neg',story=ST.style==='story',col=ST.style==='collage';
+  el.invBtn.hidden=!(neg||story); el.invBtn.setAttribute('aria-pressed',(ST.invert&&negOK())?'true':'false'); el.invBtn.disabled=!negOK();
+  $('carBtn').hidden=!neg; $('carBtn').setAttribute('aria-pressed',ST.car?'true':'false'); $('carSeg').hidden=!(neg&&ST.car);
+  for(const b of $('carSeg').children) b.setAttribute('aria-checked',b.dataset.c===ST.car?'true':'false');
+  $('stOpts').hidden=!(neg||story); $('clOpts').hidden=!col; $('clOpts2').hidden=!col;
+  for(const b of $('clSeg').children) b.setAttribute('aria-checked',b.dataset.t===ST.ctpl?'true':'false');
+  for(const b of $('bgSeg').children) b.setAttribute('aria-checked',b.dataset.b===ST.bg?'true':'false');
+  for(const b of $('szSeg').children) b.setAttribute('aria-checked',b.dataset.z===ST.size?'true':'false');
+  const mk=$('tMark'); mk.hidden=!(col&&ST.ctpl==='contact'); const sp=ST.photos[ST.sel]; mk.disabled=!sp||ST.sel>=stripMax(); mk.setAttribute('aria-pressed',sp&&sp.mark?'true':'false');
 }
 function setZoom(on){ ST.zoom=on; syncStripChrome(); el.stage.classList.toggle('zoomed',on); invalidate(); }
 /* test strip: one photo x 3-6 films */
@@ -2145,10 +2360,10 @@ function testFilms(n){
 }
 function startTestStrip(){
   if(S.mode!=='edit'||!S.img||S.loading||S.errShown) return;
-  const k=Math.min(1,SRC_MAX/Math.max(S.img.w,S.img.h)),w=Math.max(2,Math.round(S.img.w*k)),h=Math.max(2,Math.round(S.img.h*k));
+  const gm=FL.cropXf(S.img.w,S.img.h,S.crop,null),k=Math.min(1,SRC_MAX/Math.max(gm.w,gm.h)),w=Math.max(2,Math.round(gm.w*k)),h=Math.max(2,Math.round(gm.h*k));
   let cv;
   try{
-    if(!engine.render(S.film,w,h,{strength:0,grain:0,hal:0,dev:1,tone:null})) throw new Error('lut');
+    if(!engine.render(S.film,w,h,Object.assign({strength:0,grain:0,hal:0,dev:1,tone:null},extras()),gm.xf)) throw new Error('lut');
     cv=document.createElement('canvas'); cv.width=w; cv.height=h; cv.getContext('2d').drawImage(engine.out,0,0);
   }catch(e){ console.warn('test strip',e); toast('לא הצלחנו ליצור סטריפ ניסוי',{icon:false}); return; }
   stripClear();
@@ -2174,31 +2389,63 @@ function rollCode(){
 }
 const negOK=()=>FILMS[S.film].negBase!=='none';   // slides, instant film and camera sims have no negative to show
 function drawStrip(c,g){
-  const used=stripUsed(),inv=!!(ST.invert&&g.style==='neg'&&negOK());
-  const o={invert:inv,nb:FILMS[S.film].negBase,nbs:used.map(p=>FILMS[photoFilm(p)].negBase),name:edgeName(FILMS[S.film]),names:used.map(p=>edgeName(FILMS[photoFilm(p)])),roll:rollCode(),start:12,date:ST.date?S.fx.dateStr:null,dfmt:S.fx.dfmt,dateLate:inv,tmp:ST.tmp.t};
+  const used=stripUsed(),inv=!!(ST.invert&&g.style==='neg'&&negOK()),story=!!g.story;
+  const o={invert:inv,nb:FILMS[S.film].negBase,nbs:used.map(p=>FILMS[photoFilm(p)].negBase),name:edgeName(FILMS[S.film]),names:used.map(p=>edgeName(FILMS[photoFilm(p)])),roll:rollCode(),start:12,date:ST.date?S.fx.dateStr:null,dfmt:S.fx.dfmt,dateLate:inv&&!story,tmp:ST.tmp.t};
   FL.stripBase(c,g,o);
   const fr_=ST.tmp.fr||(ST.tmp.fr=document.createElement('canvas'));
   used.forEach((p,i)=>{
     const cl=g.cells[i],fi=photoFilm(p);
     const prm=Object.assign({},fullParams(fi),{seed:S.fx.seed+i*101});
-    if(!engine.render(fi,cl.w,cl.h,prm,cropOf(p,g.ar),handleOf(p))) throw new Error('lut');
-    fr_.width=cl.w; fr_.height=cl.h; const fx=fr_.getContext('2d'); fx.drawImage(engine.out,0,0);
-    if(o.date&&!inv&&g.style==='neg') FL.drawDate(fx,{x:0,y:0,w:cl.w,h:cl.h},o.date,o.dfmt);   // the stamp is part of the frame: grain goes over it
+    const rw=story?cl.h:cl.w, rh=story?cl.w:cl.h;                 // a story strip turns later: every frame is made upright (portrait) first
+    if(!engine.render(fi,rw,rh,prm,cropOf(p,story?2/3:g.ar),handleOf(p))) throw new Error('lut');
+    fr_.width=rw; fr_.height=rh; const fx=fr_.getContext('2d'); fx.drawImage(engine.out,0,0);
+    if(o.date&&!inv&&g.style==='neg') FL.drawDate(fx,{x:0,y:0,w:rw,h:rh},o.date,o.dfmt);   // the stamp is part of the frame: grain goes over it
     const gp=grainFor(fi);
-    FL.stripPlace(c,g,i,gp?grainer.apply(fr_,gp):fr_,o); ST.tmp.t=o.tmp;
+    let src=gp?grainer.apply(fr_,gp):fr_;
+    if(story) src=FL.social.turnCCW(src,ST.tmp.rot||(ST.tmp.rot=document.createElement('canvas')));
+    FL.stripPlace(c,g,i,src,o); ST.tmp.t=o.tmp;
   });
   FL.stripFinish(c,g,o);
 }
+const stripCanvas=g=>{ const cv=document.createElement('canvas'); cv.width=g.W; cv.height=g.H; drawStrip(cv.getContext('2d'),g); return cv; };
+/* carousel: one wide strip, edge to edge over N slides (4:5 or 1:1); scale 1 = 1080 px per slide */
+const carPlan=scale=>FL.social.carouselPlan(stripUsed().length,ST.car||'45',scale);
+function carCanvas(scale){
+  const n=stripUsed().length,plan=carPlan(scale),g=FL.stripGeom('neg',n,{long:plan.long});
+  return {plan,g,cv:FL.social.carouselCompose(stripCanvas(g),plan)};
+}
+function storyCanvas(W){
+  const H=Math.round(W*16/9),n=stripUsed().length,g=FL.stripGeom('neg',n,{s:FL.social.storyScale(n,W,H)}); g.story=true;
+  const r=FL.social.storyCompose(stripCanvas(g),g,W,H); return {cv:r.cv,cells:r.cells,W,H};
+}
+/* collage: every cell is a photo through the film at exactly the cell's size, panned by its crop */
+function cellPhoto(p,w,h){
+  const fi=photoFilm(p); w=Math.max(2,Math.round(w)); h=Math.max(2,Math.round(h));
+  if(!engine.render(fi,w,h,Object.assign({},fullParams(fi),{seed:S.fx.seed+p.id*101}),cropOf(p,w/h),handleOf(p))) throw new Error('lut');
+  const cv=ST.tmp.cell||(ST.tmp.cell=document.createElement('canvas')); cv.width=w; cv.height=h; cv.getContext('2d').drawImage(engine.out,0,0);
+  const gp=grainFor(fi); return gp?grainer.apply(cv,gp):cv;
+}
+function collageCanvas(W,H,cv){
+  const used=stripUsed(),film=FILMS[S.film],type=film.frame==='instax'?'instax':'polaroid';
+  cv=cv||document.createElement('canvas'); cv.width=W; cv.height=H;
+  const L=FL.collage.layout(ST.ctpl,used.length,W,H,{cardType:type});
+  FL.collage.draw(cv.getContext('2d'),W,H,ST.ctpl,L,{bg:ST.bg,filmName:edgeName(film),nb:film.negBase,roll:rollCode(),date:ST.date?FL.dateText(S.fx.dateStr,S.fx.dfmt):'',marks:used.map(p=>!!p.mark)},(i,w,h)=>cellPhoto(used[i],w,h));
+  return {cv,L};
+}
+const clSize=()=>FL.collage.SIZES[ST.size]||FL.collage.SIZES['45'];
 function paintStrip(){
   const used=stripUsed(),cv=el.stCv,n=used.length;
   el.stEmpty.classList.toggle('show',!n&&!ST.busy&&!S.errShown);
-  if(!n){ el.swi.style.display='none'; el.selBox.hidden=true; el.stage.style.removeProperty('--sh'); return true; }
+  if(!n){ el.swi.style.display='none'; el.selBox.hidden=true; $('cdvs').hidden=true; el.stage.style.removeProperty('--sh'); return true; }
   el.swi.style.display='';
   if(used.some(p=>!engine.hasLut(photoFilm(p)))) return false;
   try{
     const r=el.stage.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,3);
-    let g;
-    if(ST.style==='neg'){
+    let g,dst=null;
+    const fit=(ratio,maxH)=>{   // css box (w,h) for a canvas of aspect h/w = ratio that fits the stage width and a height budget
+      let w=Math.max(120,r.width-24),h=w*ratio; if(h>maxH){ h=maxH; w=h/ratio; } return {w,h};
+    };
+    if(ST.style==='neg'&&!ST.car){
       if(ST.zoom){ const hc=Math.max(100,Math.min(r.height-44,320)); g=FL.stripGeom('neg',n,{s:hc*d/35}); el.stage.style.removeProperty('--sh'); }
       else{
         const Lmm=13+n*38-2+11,s=Math.max(120,r.width-24)/Lmm;
@@ -2206,40 +2453,79 @@ function paintStrip(){
         el.stage.style.setProperty('--sh',clampN(Math.round(35*s+96),150,Math.round(innerHeight*.36))+'px');
       }
       if(g.W>7000) g=FL.stripGeom('neg',n,{long:7000});
+      cv.width=g.W; cv.height=g.H; cv.style.width=Math.round(g.W/d)+'px'; cv.style.height=Math.round(g.H/d)+'px';
+      drawStrip(cv.getContext('2d'),g); ST.geom=g; ST.carGeom=null;
+    }else if(ST.style==='neg'){
+      // carousel preview: the whole composite, slide boundaries drawn as DOM guides (the canvas stays clean for the print animation)
+      const p1=carPlan(1),ratio=p1.H/p1.W;
+      let bx=fit(ratio,r.height-24);
+      if(ST.zoom){ const hc=Math.max(100,Math.min(r.height-44,320)); bx={w:hc/ratio,h:hc}; el.stage.style.removeProperty('--sh'); }
+      else el.stage.style.setProperty('--sh',clampN(Math.round(bx.h+24),150,Math.round(innerHeight*.4))+'px');
+      const k=Math.min(1,bx.w*d/p1.W),car=carCanvas(k);
+      cv.width=car.cv.width; cv.height=car.cv.height; cv.style.width=Math.round(bx.w)+'px'; cv.style.height=Math.round(bx.h)+'px'; cv.getContext('2d').drawImage(car.cv,0,0);
+      const yo=Math.round((car.plan.H-car.g.H)/2);
+      g={style:'neg',W:cv.width,H:cv.height,ar:1.5,cells:car.g.cells.map(cl=>({x:cl.x,y:cl.y+yo,w:cl.w,h:cl.h,ar:1.5}))}; ST.geom=g; ST.carGeom=car.plan;
+    }else if(ST.style==='story'){
+      const big=innerWidth>=900,bx=fit(16/9,big?r.height-24:Math.round(innerHeight*.4)); el.stage.style.setProperty('--sh',clampN(Math.round(bx.h+24),200,Math.round(innerHeight*.44))+'px');
+      const W=Math.max(180,Math.min(1080,Math.round(bx.w*d))),st=storyCanvas(W);
+      cv.width=st.W; cv.height=st.H; cv.style.width=Math.round(bx.w)+'px'; cv.style.height=Math.round(bx.h)+'px'; cv.getContext('2d').drawImage(st.cv,0,0);
+      g={style:'story',W:st.W,H:st.H,ar:2/3,cells:st.cells}; ST.geom=g; ST.carGeom=null;
+    }else if(ST.style==='collage'){
+      const sz=clSize(),big=innerWidth>=900,bx=fit(sz[1]/sz[0],big?r.height-24:Math.round(innerHeight*.4)); el.stage.style.setProperty('--sh',clampN(Math.round(bx.h+24),200,Math.round(innerHeight*.44))+'px');
+      const W=Math.max(200,Math.min(sz[0],Math.round(bx.w*d))),H=Math.round(W*sz[1]/sz[0]),res=collageCanvas(W,H,cv);
+      cv.style.width=Math.round(bx.w)+'px'; cv.style.height=Math.round(bx.h)+'px';
+      g={style:'collage',W,H,ar:1,cells:res.L.cells}; ST.geom=g; ST.carGeom=null;
     }else{
       el.stage.style.setProperty('--sh',ST.zoom?'':'44svh');
       const Hu=60+n*810+(n-1)*40+180,k=ST.zoom?Math.min(1,Math.max(120,Math.min(r.width-28,300))/1200):Math.min((r.width-24)/1200,(r.height-24)/Hu);
       g=FL.stripGeom('booth',n,{w:Math.max(80,1200*k)*d});
+      cv.width=g.W; cv.height=g.H; cv.style.width=Math.round(g.W/d)+'px'; cv.style.height=Math.round(g.H/d)+'px';
+      drawStrip(cv.getContext('2d'),g); ST.geom=g; ST.carGeom=null;
     }
-    cv.width=g.W; cv.height=g.H; cv.style.width=Math.round(g.W/d)+'px'; cv.style.height=Math.round(g.H/d)+'px';
-    drawStrip(cv.getContext('2d'),g); ST.geom=g; placeSel();
+    placeSel(); placeCar();
     return true;
   }catch(e){ console.warn('strip paint failed',e); return false; }
+}
+/* slide guides of the carousel */
+function placeCar(){
+  const box=$('cdvs'),plan=ST.carGeom;
+  if(!plan||ST.style!=='neg'||!ST.car){ box.hidden=true; return; }
+  const f=el.stCv.clientWidth/ST.geom.W; box.hidden=false; box.textContent='';
+  for(let i=0;i<plan.N;i++){ const b=document.createElement('i'); b.className='cdv'; b.style.left=Math.round(i*plan.sw/plan.W*ST.geom.W*f)+'px'; if(i>0) b.style.display=''; else b.style.borderLeft='0'; const t=document.createElement('b'); t.textContent=String(i+1); b.appendChild(t); box.appendChild(b); }
 }
 function placeSel(scroll){
   const g=ST.geom,n=stripUsed().length,cl=g&&g.cells[ST.sel];
   if(!cl||n<2||ST.sel>=n||ST.crop){ el.selBox.hidden=true; return; }
   const f=el.stCv.clientWidth/g.W; if(!f){ el.selBox.hidden=true; return; }
-  const b=el.selBox.style; b.left=(cl.x*f-2)+'px'; b.top=(cl.y*f-2)+'px'; b.width=(cl.w*f+4)+'px'; b.height=(cl.h*f+4)+'px'; el.selBox.hidden=false;
+  const b=el.selBox.style; b.left=(cl.x*f-2)+'px'; b.top=(cl.y*f-2)+'px'; b.width=(cl.w*f+4)+'px'; b.height=(cl.h*f+4)+'px'; b.transform=cl.rot?'rotate('+cl.rot+'rad)':''; el.selBox.hidden=false;
   if(scroll&&ST.zoom){ el.sw.scrollLeft=el.swi.offsetLeft+(cl.x+cl.w/2)*f-el.sw.clientWidth/2; }
 }
-async function renderStripBlob(){
-  const n=stripUsed().length;
+/* the files of a strip export: [{blob,name}] (one, or one per carousel slide); falls back to smaller sizes if the device runs out of memory */
+async function renderStripBlobs(){
+  const n=stripUsed().length,slug=FILMS[S.film].slug,toBlob=cv=>new Promise((res,rej)=>cv.toBlob(b=>b?res(b):rej(new Error('blob')),'image/jpeg',.92));
   for(let k=0,sc=1;k<3;k++,sc*=.65){
     try{
+      if(ST.style==='neg'&&ST.car){
+        const car=carCanvas(sc),sl=FL.social.slices(car.cv,car.plan),out=[]; lastDims=[car.plan.sw,car.plan.sh];
+        for(let i=0;i<sl.length;i++){ out.push({blob:await toBlob(sl[i]),name:'dvlp-carousel-'+slug+'-'+String(i+1).padStart(2,'0')+'.jpg'}); sl[i].width=sl[i].height=1; }
+        return out;
+      }
+      if(ST.style==='story'){ const st=storyCanvas(Math.round(1080*sc)); lastDims=[st.W,st.H]; return [{blob:await toBlob(st.cv),name:'dvlp-story-'+slug+'.jpg'}]; }
+      if(ST.style==='collage'){ const sz=clSize(),W=Math.round(sz[0]*sc),H=Math.round(sz[1]*sc),res=collageCanvas(W,H); lastDims=[W,H]; return [{blob:await toBlob(res.cv),name:'dvlp-collage-'+ST.ctpl+'-'+slug+'.jpg'}]; }
       const g=ST.style==='neg'?FL.stripGeom('neg',n,{long:4000*sc}):FL.stripGeom('booth',n,{w:1200*sc});
       const cv=document.createElement('canvas'); cv.width=g.W; cv.height=g.H; lastDims=[g.W,g.H];
       drawStrip(cv.getContext('2d'),g);
-      return await new Promise((res,rej)=>cv.toBlob(b=>b?res(b):rej(new Error('blob')),'image/jpeg',.92));
+      return [{blob:await toBlob(cv),name:(ST.test?('test-strip-'+(ST.photos[0].name||'photo')):('dvlp-strip-'+slug))+'.jpg'}];
     }catch(e){ if(k===2||String(e.message)==='lut') throw e; }
   }
 }
+async function renderStripBlob(){ const a=await renderStripBlobs(); return a[0].blob; }
 
 /* crop panel: drag the photo under a fixed window */
 function openCrop(i){
   const p=ST.photos[i]; if(!p||i>=stripMax()||ST.test||ST.crop) return;
   ST.sel=i; renderTray();
-  const ar=ST.geom?ST.geom.ar:1.5; ST.crop={i,ar,drag:null,raf:0};
+  const gc=ST.geom&&ST.geom.cells[i],ar=(gc&&gc.ar)||(ST.geom?ST.geom.ar:1.5); ST.crop={i,ar,drag:null,raf:0};
   $('cBox').style.setProperty('--ar',ar);
   $('cTitle').textContent='תמונה '+(i+1)+' מתוך '+stripUsed().length+' · '+(p.w/p.h>ar?'גררו ימינה ושמאלה להזזת החיתוך':'גררו למעלה ולמטה להזזת החיתוך');
   openLayer('crop',closeCropSilent);
@@ -2277,7 +2563,7 @@ function closeCropSilent(){ $('cropOv').classList.remove('show'); ST.crop=null; 
 el.stCv.addEventListener('click',e=>{
   const g=ST.geom; if(!g||S.mode!=='strip') return;
   const r=el.stCv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*g.W,y=(e.clientY-r.top)/r.height*g.H;
-  const i=g.cells.findIndex(c=>x>=c.x&&x<=c.x+c.w&&y>=c.y&&y<=c.y+c.h);
+  const i=FL.collage.hit(g,x,y);
   const now=performance.now(); clearTimeout(ST.tapT);
   if(now-ST.lastTap<320&&ST.style==='neg'){ ST.lastTap=0; setZoom(!ST.zoom); return; }   // double-tap: fit <-> 100%
   ST.lastTap=now;
@@ -2291,6 +2577,8 @@ function navPush(kind,name,close){
   try{ history.pushState({fl:NAV.ents.length},''); }catch(e){ NAV.ok=false; }
 }
 const navTop=n=>{ const e=NAV.ents[NAV.ents.length-1]; return !!e&&e.kind==='layer'&&e.name===n; };
+/* close the dock and run fn once its history entry is really gone (back() is async: opening another layer at once would lose that one) */
+async function dockThen(fn){ closeLayerUI('dock'); for(let i=0;i<40&&NAV.ents.some(e=>e.name==='dock');i++) await sleep(20); fn(); }
 function openLayer(name,close){ if(!NAV.ents.some(e=>e.kind==='layer'&&e.name===name)) navPush('layer',name,close); }
 function navPop(){
   const e=NAV.ents.pop(); if(!e) return;
@@ -2427,7 +2715,7 @@ async function saveBackup(){
   }catch(e){ console.warn('backup save',e); st.textContent='השמירה לא הצליחה. נסו שוב.'; }
 }
 function openBackup(){
-  if(dockOpen()) closeLayerUI('dock');
+  if(dockOpen()){ dockThen(openBackup); return; }
   $('bkStat').textContent=''; $('bkOv').classList.add('show'); openLayer('backup',()=>$('bkOv').classList.remove('show')); $('bkSave').focus({preventScroll:true});
 }
 $('bkSave').addEventListener('click',saveBackup);
@@ -2441,6 +2729,306 @@ $('bkFile').addEventListener('change',async()=>{
   catch(e){ st.textContent='זה לא קובץ גיבוי של DVLP.'; }
 });
 $('hba').addEventListener('click',nextHomeLook);
+
+/* ---------- stage gestures: hold = original; in the crop panel (or after a drag, when the crop leaves room) the picture pans, two fingers zoom ---------- */
+const PT=new Map(); let GS=null;
+const cropEditing=()=>S.mode==='edit'&&dockOpen()&&S.dk==='crop';
+const cropIs916=()=>{ if(!S.img) return false; const D=photoDims(); return Math.abs(D.w/D.h-9/16)<.012; };
+function cropRoom(){ if(!S.img) return false; const g=FL.cropGeom(S.img.w,S.img.h,S.crop); return g.dxm>.5||g.dym>.5; }
+function panScale(){ const z=S.zv; if(!z||!S.img) return 1; const r=el.view.getBoundingClientRect(); return photoDims().w/Math.max(1,r.width*z.g.w/z.g.W); }
+function beginGest(){
+  const pts=[...PT.values()];
+  if(pts.length>=2) GS={t:'pinch',d0:Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y)||1,z0:S.crop.z};
+  else { const p=pts[0]; GS={t:'pan',x0:p.x,y0:p.y,c0:Object.assign({},S.crop),k:panScale()}; }
+}
+function cropLive(){ invalidate(); histSoon(); thumbsSoon(); clearTimeout(cropLive.t); cropLive.t=setTimeout(()=>{ hideDone(); syncDock(); },120); }
+function endGest(){ if(GS&&GS.t!=='maybe') cropChanged(); GS=null; }
+el.stage.addEventListener('pointerdown',e=>{
+  if(S.mode!=='edit'||e.target.closest('button')||S.loading||S.errShown) return;
+  try{el.stage.setPointerCapture(e.pointerId);}catch(_){}
+  PT.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(PT.size>=2){ hold(false); beginGest(); return; }
+  if(cropEditing()){ beginGest(); return; }
+  GS={t:'maybe',x0:e.clientX,y0:e.clientY}; hold(true);
+});
+el.stage.addEventListener('pointermove',e=>{
+  const p=PT.get(e.pointerId); if(!p) return; p.x=e.clientX; p.y=e.clientY;
+  if(!GS||!S.img) return;
+  if(GS.t==='maybe'){ if(Math.hypot(p.x-GS.x0,p.y-GS.y0)>8&&cropRoom()){ hold(false); beginGest(); } return; }
+  if(GS.t==='pinch'&&PT.size>=2){ const q=[...PT.values()],d=Math.hypot(q[0].x-q[1].x,q[0].y-q[1].y); S.crop.z=clampN(GS.z0*d/GS.d0,1,5); cropLive(); }
+  else if(GS.t==='pan'&&PT.size===1){ const g=FL.cropPan(S.img.w,S.img.h,GS.c0,(p.x-GS.x0)*GS.k,-(p.y-GS.y0)*GS.k); S.crop.px=g.px; S.crop.py=g.py; cropLive(); }
+});
+for(const t of ['pointerup','pointercancel','lostpointercapture']) el.stage.addEventListener(t,e=>{
+  PT.delete(e.pointerId);
+  if(PT.size===1&&GS&&GS.t==='pinch'){ endGest(); }
+  if(!PT.size){ endGest(); hold(false); }
+});
+el.stage.addEventListener('wheel',e=>{
+  if(S.mode!=='edit'||!S.img||S.loading) return;
+  if(!(e.ctrlKey||cropEditing()||!FL.cropIsId(S.crop))) return;
+  e.preventDefault(); S.crop.z=clampN(S.crop.z*Math.exp(-e.deltaY*.0015),1,5); cropLive(); clearTimeout(cropLive.w); cropLive.w=setTimeout(cropChanged,160);
+},{passive:false});
+/* the safe-zone and the histogram sit over the picture */
+function placeOverlays(){
+  const z=S.zv; if(!z||S.mode!=='edit') return;
+  const f=z.cw/z.g.W,sz=$('safeZ'),show=S.crop.safe&&cropIs916()&&!S.held;
+  sz.classList.toggle('on',show);
+  if(show){ const st=sz.style; st.left=(el.view.offsetLeft+z.g.x*f)+'px'; st.top=(el.view.offsetTop+z.g.y*f)+'px'; st.width=(z.g.w*f)+'px'; st.height=(z.g.h*f)+'px'; }
+  el.stage.classList.toggle('cropedit',cropEditing());
+}
+/* histogram: luma + RGB of the picture as it is on screen, with clipping warnings at both ends */
+let histT=0,histWork=null;
+S.histData=null;
+function histSoon(){ if(!S.hist||S.mode!=='edit') return; clearTimeout(histT); histT=setTimeout(drawHist,90); }
+function drawHist(){
+  if(!S.hist||S.mode!=='edit'||!S.img||!S.zv) return;
+  const g=S.zv.g,sc=Math.min(1,160/Math.max(g.w,g.h)),w=Math.max(8,Math.round(g.w*sc)),h=Math.max(8,Math.round(g.h*sc));
+  const c=histWork||(histWork=document.createElement('canvas')); c.width=w; c.height=h;
+  const x=c.getContext('2d',{willReadFrequently:true}); x.drawImage(el.view,g.x,g.y,g.w,g.h,0,0,w,h);
+  const d=x.getImageData(0,0,w,h).data,R=new Uint32Array(256),G=new Uint32Array(256),B=new Uint32Array(256),Y=new Uint32Array(256);
+  let lo=0,hi=0; const n=w*h;
+  for(let i=0;i<d.length;i+=4){
+    const r=d[i],gg=d[i+1],b=d[i+2]; R[r]++; G[gg]++; B[b]++; Y[Math.round(.2126*r+.7152*gg+.0722*b)]++;
+    if(r<=1||gg<=1||b<=1) lo++; if(r>=254||gg>=254||b>=254) hi++;
+  }
+  const loF=lo/n,hiF=hi/n; S.histData={Y,R,G,B,lo:loF,hi:hiF};
+  const cv=$('histCv'),cx=cv.getContext('2d'),W=cv.width,H=cv.height; cx.clearRect(0,0,W,H);
+  let mx=1; for(let i=1;i<255;i++) mx=Math.max(mx,Y[i],R[i],G[i],B[i]);
+  const path=(arr,close)=>{ cx.beginPath(); if(close) cx.moveTo(0,H); for(let i=0;i<256;i++){ const px=i/255*W,py=H-Math.min(1,arr[i]/mx)*(H-3); if(i===0&&!close) cx.moveTo(px,py); else cx.lineTo(px,py); } if(close){ cx.lineTo(W,H); cx.closePath(); } };
+  cx.globalAlpha=.5; cx.fillStyle='#e8e0d4'; path(Y,true); cx.fill();
+  cx.globalCompositeOperation='lighter'; cx.globalAlpha=.8; cx.lineWidth=1.5;
+  for(const [a,col] of [[R,'#ff5a4d'],[G,'#5fd06a'],[B,'#5a9cff']]){ cx.strokeStyle=col; path(a,false); cx.stroke(); }
+  cx.globalCompositeOperation='source-over'; cx.globalAlpha=1;
+  $('histLo').classList.toggle('warn',loF>.01); $('histHi').classList.toggle('warn',hiF>.01);
+  $('hist').setAttribute('aria-label','היסטוגרמה'+(hiF>.01?'. אורות חתוכים':'')+(loF>.01?'. צללים חתוכים':''));
+}
+$('histBtn').addEventListener('click',()=>{ S.hist=!S.hist; lsSet('dvlp.hist',S.hist?'1':'0'); $('histBtn').setAttribute('aria-pressed',S.hist?'true':'false'); $('hist').classList.toggle('on',S.hist); histSoon(); });
+
+/* ---------- a recipe = everything that makes a print, in five groups; copy/paste and batch use it ---------- */
+const CATS=[{id:'look',l:'לוק ופילם',d:'הפילם, העוצמה, הגרעין, ההילה, הסורק והפוש'},{id:'light',l:'אור',d:'חשיפה, ניגודיות, צבע, חדות והפחתת רעש'},{id:'fx',l:'אפקטים',d:'דליפת אור, אבק ושריטות'},{id:'print',l:'מסגרת ותאריך',d:'מסגרת, חותמת תאריך ופורמט'},{id:'crop',l:'חיתוך',d:'יחס, סיבוב, היפוך ויישור'}];
+const CATS_ALL=CATS.map(c=>c.id);
+function recipeNow(){
+  return {v:1,film:FILMS[S.film].slug,strength:S.strength,grain:effGrain(),grainT:S.grainT,hal:effHal(),halT:S.halT,scan:S.scan,push:S.push,leak:S.fx.leak,dust:S.fx.dust,seed:S.fx.seed,
+    frame:S.fx.frame,date:S.fx.date,dfmt:S.fx.dfmt,lt:Object.assign({},S.lt),det:Object.assign({},S.det),crop:Object.assign({},S.crop)};
+}
+const num=(v,a,b,d)=>{ v=Number(v); return isFinite(v)?Math.max(a,Math.min(b,Math.round(v))):d; };
+function applyRecipe(r,cats){
+  if(!r||!cats||!cats.length) return false;
+  const has=k=>cats.includes(k);
+  if(has('look')){
+    const i=filmIdx(r.film);
+    if(i>=0){
+      if(i!==S.film){ S.look=null; if(S.mode==='edit'&&S.img&&engine.hasLut(i)) beginDevelop(0,true); S.film=i; }
+      S.strength=num(r.strength,0,100,DEF.strength); S.grainT=!!r.grainT; S.grain=r.grainT?num(r.grain,0,100,DEF.grain):DEF.grain; S.halT=!!r.halT; S.hal=r.halT?num(r.hal,0,100,0):0;
+      S.scan=SCANS.includes(r.scan)?r.scan:'none'; S.push=PUSHES.includes(r.push)?r.push:0;
+    }
+  }
+  if(has('light')){ S.lt=FL.ltClean(r.lt); S.det=FL.detClean(r.det); syncRawP(); if(S.raw) rawChanged(); }
+  if(has('fx')){ S.fx.leak=num(r.leak,0,100,0); S.fx.dust=num(r.dust,0,100,0); const sd=Number(r.seed); if(isFinite(sd)&&sd>0) S.fx.seed=Math.round(sd); }
+  if(has('print')){ S.fx.frame=FRAMES.includes(r.frame)?r.frame:'none'; S.fx.autoFrame=null; S.fx.date=!!r.date; if(FL.DATE_FMTS.includes(r.dfmt)) S.fx.dfmt=r.dfmt; }
+  if(has('crop')) S.crop=FL.cropClean(r.crop);
+  afterChange(); thumbsSoon(); histSoon();
+  return true;
+}
+/* ---- copy / paste sheet ---- */
+const CK={mode:'copy',sel:new Set(CATS_ALL)};
+function openClip(mode){
+  if(S.mode!=='edit'||!S.img) return;
+  if(mode==='paste'&&!S.clip){ toast('אין מה להדביק. קודם העתיקו הגדרות מתמונה',{icon:false,ms:3200}); return; }
+  if(dockOpen()){ dockThen(()=>openClip(mode)); return; }
+  CK.mode=mode; CK.sel=new Set(mode==='paste'?S.clip.cats:CATS_ALL);
+  $('clipTitle').textContent=mode==='copy'?'העתקת הגדרות':'הדבקת הגדרות';
+  $('clipNote').textContent=mode==='copy'?'בחרו מה להעתיק מהתמונה הזאת. אפשר להדביק בתמונה אחרת.':'בחרו מה להדביק בתמונה הזאת. אפשר לבטל מיד אחרי.';
+  $('clipGo').textContent=mode==='copy'?'העתקה':'הדבקה';
+  const L=$('clipList'); L.textContent='';
+  for(const c of CATS){
+    const b=document.createElement('button'); b.type='button'; b.setAttribute('role','checkbox'); b.dataset.k=c.id;
+    const avail=mode==='copy'||S.clip.cats.includes(c.id);
+    b.disabled=!avail; b.setAttribute('aria-checked',avail&&CK.sel.has(c.id)?'true':'false');
+    b.innerHTML='<i aria-hidden="true">✓</i><span><span class="cn"></span><small></small></span>'; b.querySelector('.cn').textContent=c.l; b.querySelector('small').textContent=avail?c.d:'לא הועתק';
+    b.addEventListener('click',()=>{ if(CK.sel.has(c.id)) CK.sel.delete(c.id); else CK.sel.add(c.id); b.setAttribute('aria-checked',CK.sel.has(c.id)?'true':'false'); $('clipGo').disabled=!CK.sel.size; });
+    L.appendChild(b);
+  }
+  $('clipGo').disabled=!CK.sel.size;
+  $('clipOv').classList.add('show'); openLayer('clip',()=>$('clipOv').classList.remove('show')); $('clipGo').focus({preventScroll:true});
+}
+function clipGo(){
+  const cats=CATS_ALL.filter(k=>CK.sel.has(k)); if(!cats.length) return;
+  if(CK.mode==='copy'){
+    S.clip={r:recipeNow(),cats}; try{ lsSet('dvlp.clip',JSON.stringify(S.clip)); }catch(e){}
+    closeLayerUI('clip'); toast('ההגדרות הועתקו',{ms:2400}); syncDock();
+  }else{
+    const prev=recipeNow(); closeLayerUI('clip');
+    applyRecipe(S.clip.r,cats);
+    toast('ההגדרות הודבקו',{btn:'ביטול',ms:5000,fn:()=>applyRecipe(prev,CATS_ALL)});
+  }
+}
+$('clipGo').addEventListener('click',clipGo);
+$('clipClose').addEventListener('click',()=>closeLayerUI('clip'));
+try{ const c=JSON.parse(lsGet('dvlp.clip')||'null'); if(c&&c.r&&Array.isArray(c.cats)) S.clip={r:c.r,cats:c.cats.filter(k=>CATS_ALL.includes(k))}; }catch(e){}
+
+/* ---------- save helper: one place that hands a blob to the host (Pictures/DVLP in the app, a download in the browser) ---------- */
+async function saveBlob(filename,blob){
+  try{
+    if(window.claude&&window.claude.use){
+      const d=await window.claude.use('downloads');
+      if(d&&typeof d.save==='function'){ const r=await d.save({filename,data:blob}); return {status:'saved',res:r||null}; }
+    }
+  }catch(e){ console.info('save declined/failed',e); return {status:'declined',err:e}; }
+  return {status:'none'};
+}
+
+/* ---------- batch: one recipe, many photos. Sequential and memory-safe: decode -> render -> encode -> save -> free, one at a time ---------- */
+const BATCH_MAX=36, SEEN_BATCH='dvlp.seen.batch';
+let BRUN=null;
+function saveLabel(){ return S.batch?'הדפסת הכל · '+S.batch.files.length:'הדפסה'; }
+function syncBatchBar(){
+  const B=S.batch,on=!!B&&S.mode==='edit';
+  $('bbar').hidden=!on; if(!on){ el.saveTxt.textContent='הדפסה'; return; }
+  $('bTxt').textContent='עריכה מרובה · '+B.files.length+' תמונות · דוגמה '+(B.i+1);
+  $('bPrev').disabled=B.i<=0; $('bNext').disabled=B.i>=B.files.length-1;
+  if(!S.exporting) el.saveTxt.textContent=saveLabel();
+}
+async function beginBatch(files){
+  files=Array.from(files||[]).filter(Boolean); if(!files.length||S.exporting) return;
+  clearErr();
+  if(files.length<2){ S.batch=null; openFile(files[0]); return; }
+  const cut=files.length>BATCH_MAX; files=files.slice(0,BATCH_MAX);
+  S.batch=null; newPhotoState(); S.batch={files,i:0};
+  if(S.mode==='strip') goHome();
+  await openFile(files[0]);
+  if(!S.img){ S.batch=null; syncBatchBar(); return; }
+  syncBatchBar();
+  toast(cut?'נבחרו '+BATCH_MAX+' התמונות הראשונות. בחרו לוק, ואז "הדפסת הכל"':'בחרו לוק והגדרות על תמונה אחת, ואז "הדפסת הכל"',{icon:false,ms:5200});
+}
+async function stepBatch(d){ const B=S.batch; if(!B||S.loading) return; const i=B.i+d; if(i<0||i>=B.files.length) return; B.i=i; syncBatchBar(); await openFile(B.files[i]); syncBatchBar(); }
+function exitBatch(){ S.batch=null; syncBatchBar(); }
+$('bPrev').addEventListener('click',()=>stepBatch(-1));
+$('bNext').addEventListener('click',()=>stepBatch(1));
+$('bExit').addEventListener('click',exitBatch);
+const isNative=()=>!!NAT();
+function batchOpen(){
+  const B=S.batch; if(!B) return;
+  if(dockOpen()){ dockThen(batchOpen); return; }
+  $('batCnt').textContent='0/'+B.files.length; $('batBar').style.transform='scaleX(0)'; $('batNm').textContent='';
+  const cr=!FL.cropIsId(S.crop);
+  $('batNote').textContent='יודפסו '+B.files.length+' תמונות עם הפילם וההגדרות שנבחרו'+(cr?' (כולל החיתוך)':'')+'. '+(isNative()?'כל תמונה נשמרת בגלריה, בתיקייה Pictures/DVLP.':'כל תמונה יורדת כקובץ נפרד. ייתכן שהדפדפן ישאל אם לאפשר הורדות מרובות: אשרו.');
+  $('batGo').hidden=false; $('batGo').textContent='התחלה'; $('batCancel').textContent='ביטול'; $('batTitle').textContent='הדפסת הכל';
+  $('batOv').classList.add('show'); openLayer('batch',()=>{ if(BRUN) BRUN.cancel=true; $('batOv').classList.remove('show'); }); $('batGo').focus({preventScroll:true});
+}
+function batchProgress(i,n,name){ $('batCnt').textContent=i+'/'+n; $('batBar').style.transform='scaleX('+(n?i/n:0)+')'; $('batNm').textContent=name||''; }
+/* one photo, start to finish */
+async function batchOne(file,name,B){
+  const cap=Math.min(engine.maxTex,8192); let canvas=null,hd=null,blob=null;
+  try{
+    const meta=await metaOf(file),raw=isRawFile(file);
+    if(raw){
+      const buf=await file.arrayBuffer(),lowMem=navigator.deviceMemory&&navigator.deviceMemory<=4;
+      const r=await rawDecode(buf,{cap,maxMP:lowMem?16:28},()=>{});
+      const R={w:r.w,h:r.h,data:r.data,baseline:r.baseline||0,autoEv:rawAutoEv(r),jsCv:null},P={ev:S.lt.ev,temp:S.lt.temp,tint:S.lt.tint,hi:Math.max(0,-S.lt.hi)};
+      if(engine.kind==='webgl'){ try{ canvas=engine.rawToCanvas(r.data,r.w,r.h,rawGain(R,P),rawWB(P),P.hi/100,cap); }catch(e){ console.warn('batch raw gpu',e); } }
+      if(!canvas){ const c=rawJS(R,P); canvas=document.createElement('canvas'); canvas.width=c.width; canvas.height=c.height; canvas.getContext('2d').drawImage(c,0,0); }
+      R.data=null; r.data=null; R.jsCv=null;
+    }else{
+      const bmp=await decode(file),w=bmp.width||bmp.naturalWidth,h=bmp.height||bmp.naturalHeight; if(!w||!h) throw new Error('empty');
+      const k=Math.min(1,cap/Math.max(w,h)); canvas=document.createElement('canvas'); canvas.width=Math.max(1,Math.round(w*k)); canvas.height=Math.max(1,Math.round(h*k));
+      const x=canvas.getContext('2d'); x.imageSmoothingQuality='high'; x.drawImage(bmp,0,0,canvas.width,canvas.height); if(bmp.close) bmp.close();
+    }
+    hd=engine.makeSource(canvas); if(!hd) throw new Error('source');
+    blob=await renderFull('image/jpeg',.93,{W:canvas.width,H:canvas.height,hd,date:meta.date||FL.localDate(),raw});
+    blob=await FL.addExif(blob,meta.dt||FL.dtFrom(new Date()),'DVLP · '+FILMS[S.film].name,meta.exif);
+    const sv=await saveBlob(name,blob);
+    if(sv.status==='saved') return true;
+    throw new Error('save '+sv.status);
+  }finally{
+    if(hd&&engine.freeSource) try{ engine.freeSource(hd); }catch(e){}
+    canvas=null; blob=null;
+  }
+}
+async function batchRun(){
+  const B=S.batch; if(!B||BRUN) return;
+  if(!engine.hasLut(S.film)){ toast('הפילם עדיין נטען, נסו שוב בעוד רגע',{icon:false}); return; }
+  const run=BRUN={cancel:false}; const files=B.files.slice(),n=files.length,slug=FILMS[S.film].slug,used=new Set(); let ok=0,bad=0;
+  S.exporting=true; updateEnable(); hideDone(); setHot(true);
+  $('batGo').hidden=true; $('batCancel').textContent='עצירה'; $('batTitle').textContent='מדפיסים…';
+  await fontsReady();
+  for(let i=0;i<n&&!run.cancel;i++){
+    let nm=nameOf(files[i])+'-'+slug; let u=nm,k=2; while(used.has(u)) u=nm+'-'+(k++); used.add(u);
+    batchProgress(i,n,files[i].name||'');
+    await sleep(20);
+    try{ await batchOne(files[i],u+'.jpg',B); ok++; }catch(e){ bad++; console.warn('batch item failed',files[i]&&files[i].name,e); }
+    batchProgress(i+1,n,files[i].name||'');
+    await sleep(10);
+  }
+  BRUN=null; S.exporting=false; setHot(DEV.on); updateEnable(); invalidate();
+  $('batTitle').textContent=run.cancel?'נעצר':'מוכן';
+  $('batNote').textContent=(run.cancel?'נעצר אחרי ':'')+ok+' תמונות נשמרו'+(bad?'. '+bad+' לא הצליחו.':'.');
+  $('batCancel').textContent='סגירה'; run.done=true;
+  if(!lsGet(SEEN_BATCH)) lsSet(SEEN_BATCH,'1');
+}
+$('batGo').addEventListener('click',batchRun);
+$('batCancel').addEventListener('click',()=>{ if(BRUN){ BRUN.cancel=true; $('batCancel').textContent='עוצרים…'; } else closeLayerUI('batch'); });
+
+/* ---------- looks: build one from the editor, share it as a code / link / QR, import it ---------- */
+function curLook(name){
+  const L={he:name,film:FILMS[S.film].slug,strength:S.strength,grain:effGrain(),leak:S.fx.leak,dust:S.fx.dust,seed:S.fx.seed,frame:S.fx.frame,date:S.fx.date};
+  if(S.fx.date) L.dfmt=S.fx.dfmt;
+  if(S.halT) L.hal=S.hal;
+  if(S.scan!=='none') L.scan=S.scan;
+  if(S.push!==0) L.push=S.push;
+  if(!FL.ltIsDef(S.lt)) L.lt=Object.assign({},S.lt);
+  if(!FL.detIsDef(S.det)) L.det=Object.assign({},S.det);
+  return L;
+}
+const lookCodeNow=()=>{ const cur=S.look&&allLooks().find(l=>l.id===S.look.id); const L=curLook(cur?cur.he:'לוק משותף'); return FL.look.encode(L,FILMS.map(f=>f.slug)); };
+function importLook(text){
+  const L=FL.look.parse(text,FILMS.map(f=>f.slug)); if(!L) return {ok:false,why:'bad'};
+  const sig=o=>JSON.stringify(Object.assign({},o,{id:0,he:0}));
+  if(S.saved.some(x=>sig(x)===sig(L))) return {ok:false,why:'dup',L};
+  if(S.saved.length>=FL.LOOKS_MAX) return {ok:false,why:'full'};
+  L.id='u'+Date.now().toString(36)+Math.floor(Math.random()*36).toString(36);
+  S.saved.unshift(L); const stored=FL.saveLooks(S.saved);
+  buildLookReel(); if(S.img) queueLookThumb(L); syncAll();
+  return {ok:true,L,stored};
+}
+function toastImported(L){ toast('הלוק "'+L.he+'" נשמר ב"שמורים"',S.mode==='edit'&&S.img?{ms:6000,btn:'החלה',fn:()=>{ setTab('looks',true); applyLook(L,true,fr.looks[L.id]&&fr.looks[L.id].root); }}:{ms:4200}); }
+function openShare(onlyImport){
+  const canShare=S.mode==='edit'&&S.img&&onlyImport!==true;
+  if(dockOpen()){ dockThen(()=>openShare(onlyImport)); return; }
+  const code=canShare?lookCodeNow():'',url=canShare?FL.look.link(code):'';
+  document.querySelector('#shareOv .qrbox').hidden=!canShare; $('shCode').hidden=!canShare; $('shCopyUrl').parentNode.hidden=!canShare;
+  $('shSend').hidden=!(canShare&&navigator.share); $('shNote').textContent=canShare?'סרקו את הקוד או שלחו את הקישור. הלוק נפתח ונשמר בדפדפן ובאפליקציה של מי שמקבל אותו.':'קיבלתם קוד או קישור של לוק? הדביקו אותו כאן.';
+  $('shTitle').textContent=canShare?'שיתוף לוק':'ייבוא לוק'; $('shStat').textContent=''; $('shIn').value='';
+  if(canShare){
+    $('shCode').textContent=code; $('shareOv').dataset.url=url; $('shareOv').dataset.code=code;
+    try{ FL.look.qr(url,$('shQr')); }catch(e){ console.warn('qr',e); document.querySelector('#shareOv .qrbox').hidden=true; }
+  }
+  $('shareOv').classList.add('show'); openLayer('share',()=>$('shareOv').classList.remove('show')); (canShare?$('shCopyUrl'):$('shIn')).focus({preventScroll:true});
+}
+async function copyText(t){
+  try{ if(navigator.clipboard&&navigator.clipboard.writeText){ await navigator.clipboard.writeText(t); return true; } }catch(e){}
+  try{ const a=document.createElement('textarea'); a.value=t; a.style.cssText='position:fixed;opacity:0;left:0;top:0'; document.body.appendChild(a); a.select(); const ok=document.execCommand('copy'); a.remove(); return ok; }catch(e){ return false; }
+}
+$('shCopyUrl').addEventListener('click',async()=>{ $('shStat').textContent=(await copyText($('shareOv').dataset.url))?'הקישור הועתק':'ההעתקה לא הצליחה. סמנו את הקוד ידנית'; });
+$('shCopyCode').addEventListener('click',async()=>{ $('shStat').textContent=(await copyText($('shareOv').dataset.code))?'הקוד הועתק':'ההעתקה לא הצליחה. סמנו את הקוד ידנית'; });
+$('shSend').addEventListener('click',()=>{ try{ navigator.share({title:'DVLP · לוק',text:'לוק ל-DVLP',url:$('shareOv').dataset.url}).catch(()=>{}); }catch(e){} });
+$('shSaveQr').addEventListener('click',()=>{ $('shQr').toBlob(async b=>{ if(!b) return; const r=await saveBlob('dvlp-look-qr.png',b); $('shStat').textContent=r.status==='saved'?'הקוד נשמר':'השמירה לא הצליחה'; },'image/png'); });
+$('shImport').addEventListener('click',()=>{
+  const r=importLook($('shIn').value);
+  if(r.ok){ $('shStat').textContent='הלוק "'+r.L.he+'" נשמר ב"שמורים"'; $('shIn').value=''; toastImported(r.L); }
+  else $('shStat').textContent=r.why==='dup'?'הלוק כבר שמור אצלכם':r.why==='full'?'אפשר לשמור עד '+FL.LOOKS_MAX+' לוקים':'זה לא קוד לוק של DVLP';
+});
+$('shIn').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); $('shImport').click(); } });
+$('shClose').addEventListener('click',()=>closeLayerUI('share'));
+/* opening https://…/DVLP/#look=<code> imports the look */
+function checkHashLook(){
+  try{
+    const h=location.hash||''; if(!/[#&]look=/.test(h)) return;
+    history.replaceState(null,'',location.pathname+location.search);
+    const r=importLook(h);
+    if(r.ok) toastImported(r.L); else toast(r.why==='dup'?'הלוק כבר שמור אצלכם':r.why==='full'?'אי אפשר לשמור עוד לוקים':'קוד הלוק בקישור אינו תקין',{icon:false,ms:4200});
+  }catch(e){ console.warn('hash look',e); }
+}
 
 /* ---------- wiring ---------- */
 el.save.addEventListener('click',doExport);
@@ -2468,7 +3056,8 @@ window.DVLP_openFiles=function(files){
     if(S.mode==='strip') goHome();
     openFile(files[0]); return true;
   }
-  const extra=files.length-6; files=files.slice(0,6);
+  if(files.length>6){ beginBatch(files); return true; }
+  const extra=0;
   beginStrip(); enterMode('strip'); addPhotos(files);
   if(extra>0) toast('נפתחו רק 6 תמונות, המקסימום הוא 6',{icon:false,ms:5000});
   return true;
@@ -2496,6 +3085,15 @@ $('busyCancel').addEventListener('click',cancelBusy);
 el.hCancel.addEventListener('click',cancelBusy);
 $('hOpen').addEventListener('click',()=>{ clearErr(); el.file.click(); });
 $('hStrip').addEventListener('click',()=>{ beginStrip(); enterMode('strip'); el.fileMulti.click(); });
+$('hCollage').addEventListener('click',()=>{ beginStrip(); ST.style='collage'; ST.date=stDateDef(); syncStripUI(); enterMode('strip'); el.fileMulti.click(); });
+$('hBatch').addEventListener('click',()=>{ clearErr(); $('fileBatch').click(); });
+$('fileBatch').addEventListener('change',()=>{ const fs=Array.from($('fileBatch').files||[]); $('fileBatch').value=''; if(fs.length) beginBatch(fs); });
+$('carBtn').addEventListener('click',()=>{ ST.car=ST.car?0:'45'; ST.zoom=false; syncStripUI(); syncAll(); invalidate(); });
+for(const b of $('carSeg').children) b.addEventListener('click',()=>{ ST.car=b.dataset.c; syncStripUI(); invalidate(); });
+for(const b of $('clSeg').children) b.addEventListener('click',()=>{ ST.ctpl=b.dataset.t; if(ST.photos.length>stripMax()) toast('בתבנית הזאת נכנסות עד '+stripMax()+' תמונות',{icon:false,ms:3500}); ST.sel=Math.min(ST.sel,Math.max(0,stripUsed().length-1)); syncStripUI(); renderTray(); invalidate(); });
+for(const b of $('bgSeg').children) b.addEventListener('click',()=>{ ST.bg=b.dataset.b; syncStripUI(); invalidate(); });
+for(const b of $('szSeg').children) b.addEventListener('click',()=>{ ST.size=b.dataset.z; syncStripUI(); invalidate(); });
+$('tMark').addEventListener('click',()=>{ const p=ST.photos[ST.sel]; if(!p||ST.sel>=stripMax()) return; p.mark=!p.mark; syncStripUI(); invalidate(); });
 $('hDemo').addEventListener('click',()=>{ clearErr(); openDemo(); });
 el.resume.addEventListener('click',()=>{ if(S.resume) enterMode(S.resume); });
 el.homeBtn.addEventListener('click',goHome);
@@ -2508,7 +3106,7 @@ el.zoom.addEventListener('click',()=>setZoom(!ST.zoom));
 $('fChip').addEventListener('click',()=>{ openLayer('filmsheet',()=>setFilmSheet(false)); setFilmSheet(true); });
 $('fzDone').addEventListener('click',()=>closeLayerUI('filmsheet'));
 for(const b of el.stSeg.children) b.addEventListener('click',()=>{
-  ST.style=b.dataset.st; ST.date=ST.style==='booth'; ST.sel=Math.min(ST.sel,Math.max(0,stripUsed().length-1)); syncStripUI(); renderTray(); syncAll(); invalidate();
+  ST.style=b.dataset.st; ST.date=stDateDef(); if(ST.style!=='neg') ST.car=0; if(ST.style!=='neg') ST.zoom=false; ST.sel=Math.min(ST.sel,Math.max(0,stripUsed().length-1)); syncStripUI(); renderTray(); syncAll(); invalidate();
 });
 el.invBtn.addEventListener('click',()=>{ ST.invert=!ST.invert; syncStripUI(); invalidate(); });
 /* long-press the film name: test strip */
@@ -2544,6 +3142,7 @@ window.addEventListener('drop',e=>{
   e.preventDefault();dragN=0;el.app.classList.remove('drag');
   const fs=Array.from((e.dataTransfer&&e.dataTransfer.files)||[]); if(!fs.length) return;
   if(S.mode==='strip'){ addPhotos(fs); return; }
+  if(fs.length>6&&S.mode!=='strip'){ beginBatch(fs); return; }
   if(S.mode==='home'&&fs.length>1){ beginStrip(); enterMode('strip'); addPhotos(fs); return; }
   openFile(fs[0]);
 });
@@ -2561,8 +3160,10 @@ try{
   bindSnap(el.strip,node=>{ const i=+node.dataset.i; if(i!==curFilm()) selectFilm(i,false,true); });
   bindSnap(el.lstrip,node=>{ const L=allLooks().find(l=>l.id===node.dataset.id); if(L&&!(S.look&&S.look.id===L.id)) applyLook(L,false); });
   setTab(S.tab);
+  try{ if(lsGet('dvlp.hist')==='1'){ S.hist=true; $('histBtn').setAttribute('aria-pressed','true'); $('hist').classList.add('on'); } }catch(e){}
+  checkHashLook();
   loadAllLuts();
-  window.__filmLab={S,ST,DEV,NAV,FILMS,FL,CTL,grainer,backupObj,restoreBackup,renderHome,nextHomeLook,suggestFrame,hasLut:i=>engine.hasLut(i),glTest:a=>engine.ctxTest?engine.ctxTest(a):false,dockSel,openDock,syncDock,toneArr,grainFor,frameCrop,photoDims,effGrain,effHal,showDone,hideDone,renderFull,selectFilm,applyLook,goHome,enterMode,startTestStrip,saveLook,toggleFav,fr,rawGain,rawWB,engineKind:()=>engine.kind,drawStrip,renderStripBlob,
+  window.__filmLab={S,ST,DEV,NAV,FILMS,FL,CTL,grainer,backupObj,restoreBackup,renderHome,nextHomeLook,suggestFrame,hasLut:i=>engine.hasLut(i),glTest:a=>engine.ctxTest?engine.ctxTest(a):false,dockSel,openDock,syncDock,toneArr,grainFor,frameCrop,photoDims,effGrain,effHal,showDone,hideDone,renderFull,selectFilm,applyLook,goHome,enterMode,startTestStrip,saveLook,toggleFav,fr,rawGain,rawWB,engineKind:()=>engine.kind,drawStrip,renderStripBlob,renderStripBlobs,carPlan,carCanvas,storyCanvas,collageCanvas,applyRecipe,recipeNow,CATS_ALL,beginBatch,batchRun,importLook,lookCodeNow,curLook,beginStrip,addPhotos,stripUsed,syncStripUI,paintStrip,
     rawPNG(i,p){ engine.render(i,S.img.w,S.img.h,Object.assign({strength:1,grain:0,hal:0,dev:1},p||{})); const c=document.createElement('canvas');c.width=S.img.w;c.height=S.img.h;c.getContext('2d').drawImage(engine.out,0,0);return c.toDataURL('image/png'); }};
 }catch(e){ console.error(e); showErr('אירעה שגיאה בטעינת היישום. נסו לרענן.'); }
 }
