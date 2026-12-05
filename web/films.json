@@ -1,0 +1,976 @@
+[
+ {
+  "slug": "kodak-portra-160",
+  "name": "Kodak Portra 160",
+  "brand": "Kodak",
+  "group": "צבע",
+  "type": "neg",
+  "speed": {
+   "kind": "ISO",
+   "value": 160
+  },
+  "status": null,
+  "approx": false,
+  "vibe": "רך ועדין, צבעים מרוככים",
+  "grain": {
+   "size": 0.85,
+   "chroma": 0.5,
+   "amount": 18
+  },
+  "halation": 0,
+  "negBase": "orange",
+  "frame": "neg35",
+  "sources": [
+   "https://rawpedia.rawtherapee.com/Film_Emulation",
+   "https://github.com/cedeber/hald-clut"
+  ]
+ },
+ {
+  "slug": "kodak-portra-400",
+  "name": "Kodak Portra 400",
+  "brand": "Kodak",
+  "group": "צבע",
+  "type": "neg",
+  "speed": {
+   "kind": "ISO",
+   "value": 400
+  },
+  "status": null,
+  "approx": false,
+  "vibe": "רך וטבעי, גווני עור נעימים",
+  "grain": {
+   "size": 1.0,
+   "chroma": 0.5,
+   "amount": 25
+  },
+  "halation": 0,
+  "negBase": "orange",
+  "frame": "neg35",
+  "sources": [
+   "https://rawpedia.rawtherapee.com/Film_Emulation",
+   "https://github.com/cedeber/hald-clut"
+  ]
+ },
+ {
+  "slug": "kodak-portra-800",
+  "name": "Kodak Portra 800",
+  "brand": "Kodak",
+  "group": "צבע",
+  "type": "neg",
+  "speed": {
+   "kind": "ISO",
+   "value": 800
+  },
+  "status": null,
+  "approx": false,
+  "vibe": "חם ורך, צבעים מלאים יותר",
+  "grain": {
+   "size": 1.3,
+   "chroma": 0.6,
+   "amount": 33
+  },
+  "halation": 0,
+  "negBase": "orange",
+  "frame": "neg35",
+  "sources": [
+   "https://rawpedia.rawtherapee.com/Film_Emulation",
+   "https://github.com/cedeber/hald-clut"
+  ]
+ },
+ {
+  "slug": "kodak-ektar-100",
+  "name": "Kodak Ektar 100",
+  "brand": "Kodak",
+  "group": "צבע",
+  "type": "neg",
+  "speed": {
+   "kind": "ISO",
+   "value": 100
+  },
+  "status": "current",
+  "approx": false,
+  "adjusted": true,
+  "vibe": "צבעים חזקים ועמוקים, אדומים בוהקים",
+  "grain": {
+   "size": 0.7,
+   "chroma": 0.3,
+   "amount": 12
+  },
+  "halation": 0,
+  "negBase": "orange",
+  "frame": "neg35",
+  "sources": [
+   "https://www.kodak.com/en/still-film/products/professional/",
+   "https://rawpedia.rawtherapee.com/Film_Emulation",
+   "https://github.com/cedeber/hald-clut"
+  ]
+ },
+ {
+  "slug": "kodak-elite-color-400",
+  "name": "Kodak Elite Color 400",
+  "brand": "Kodak",
+  "group": "צבע",
+  "type": "neg",
+  "speed": {
+   "kind": "ISO",
+   "value": 400
+  },
+  "status": null,
+  "approx": false,
+  "vibe": "ניגודיות רכה, גוון אדמדם בעור",
+  "grain": {
+   "size": 1.0,
+   "chroma": 0.5,
+   "amount": 25
+  },
+  "halation": 0,
+  "negBase": "orange",
+  "frame": "neg35",
+  "sources": [
+   "https://rawpedia.rawtherapee.com/Film_Emulation",
+   "https://github.com/cedeber/hald-clut"
+  ]
+ },
+ {
+  "slug": "fuji-400h",
+  "name": "Fuji Pro 400H",
+  "brand": "Fujifilm",
+  "group": "צבע",
+  "type": "neg",
+  "speed": {
+   "kind": "ISO",
+   "value": 400
+  },
+  "status": "discontinued",
+  "statusYear": 2021,
+  "approx": false,
+  "vibe": "בהיר ורך, חמים בעדינות",
+  "grain": {
+   "size": 1.0,
+   "chroma": 0.5,
+   "amount": 24
+  },
+  "halation": 0,
+  "negBase": "orange",
+  "frame": "neg35",
+  "sources": [
+   "https://petapixel.com/2021/01/15/fujifilm-has-discontinued-its-pro-400h-color-negative-film",
+   "https://en.wikipedia.org/wiki/Fujicolor_Pro",
+   "https://rawpedia.rawtherapee.com/Film_Emulation",
+   "https://github.com/cedeber/hald-clut"
+  ]
+ },
+ {
+  "slug": "fuji-160c",
+  "name": "Fuji Pro 160C",
+  "brand": "Fujifilm",
+  "group": "צבע",
+  "type": "neg",
+  "speed": {
+   "kind": "ISO",
+   "value": 160
+  },
+  "status": "discontinued",
+  "statusYear": 2010,
+  "approx": false,
+  "vibe": "נקי ושקט, צבעים מרוסנים",
+  "grain": {
+   "size": 0.85,
+   "chroma": 0.5,
+   "amount": 18
+  },
+  "halation": 0,
+  "negBase": "orange",
+  "frame": "neg35",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Fujicolor_Pro",
+   "https://rawpedia.rawtherapee.com/Film_Emulation",
+   "https://github.com/cedeber/hald-clut"
+  ]
+ },
+ {
+  "slug": "fuji-superia-400",
+  "name": "Fuji Superia 400",
+  "brand": "Fujifilm",
+  "group": "צבע",
+  "type": "neg",
+  "speed": {
+   "kind": "ISO",
+   "value": 400
+  },
+  "status": null,
+  "approx": false,
+  "vibe": "רך עם נטייה ירקרקה בצללים",
+  "grain": {
+   "size": 1.0,
+   "chroma": 0.5,
+   "amount": 25
+  },
+  "halation": 0,
+  "negBase": "orange",
+  "frame": "neg35",
+  "sources": [
+   "https://rawpedia.rawtherapee.com/Film_Emulation",
+   "https://github.com/cedeber/hald-clut"
+  ]
+ },
+ {
+  "slug": "agfa-vista-200",
+  "name": "Agfa Vista 200",
+  "brand": "Agfa",
+  "group": "צבע",
+  "type": "neg",
+  "speed": {
+   "kind": "ISO",
+   "value": 200
+  },
+  "status": "discontinued",
+  "statusYear": 2018,
+  "approx": false,
+  "vibe": "ניגודיות גבוהה, אדומים חמים",
+  "grain": {
+   "size": 0.85,
+   "chroma": 0.5,
+   "amount": 20
+  },
+  "halation": 0,
+  "negBase": "orange",
+  "frame": "neg35",
+  "sources": [
+   "https://petapixel.com/2018/03/09/agfa-vista-film-dead-report",
+   "https://en.wikipedia.org/wiki/List_of_discontinued_photographic_films",
+   "https://rawpedia.rawtherapee.com/Film_Emulation",
+   "https://github.com/cedeber/hald-clut"
+  ]
+ },
+ {
+  "slug": "kodak-gold-200-style",
+  "name": "Gold 200 Style",
+  "brand": "Kodak",
+  "group": "צבע",
+  "type": "neg",
+  "speed": {
+   "kind": "ISO",
+   "value": 200
+  },
+  "status": "current",
+  "approx": true,
+  "adjusted": true,
+  "vibe": "חם וצהבהב, שחורים עמוקים",
+  "grain": {
+   "size": 0.85,
+   "chroma": 0.5,
+   "amount": 20
+  },
+  "halation": 0,
+  "negBase": "orange",
+  "frame": "neg35",
+  "sources": [
+   "https://www.kodak.com/en/still-film/products/consumer/"
+  ]
+ },
+ {
+  "slug": "kodak-ultramax-400-style",
+  "name": "Kodak UltraMax 400 Style",
+  "brand": "Kodak",
+  "group": "צבע",
+  "type": "neg",
+  "speed": {
+   "kind": "ISO",
+   "value": 400
+  },
+  "status": "current",
+  "approx": true,
+  "vibe": "חם ועשיר, אדומים בולטים",
+  "grain": {
+   "size": 1.0,
+   "chroma": 0.5,
+   "amount": 26
+  },
+  "halation": 0,
+  "negBase": "orange",
+  "frame": "neg35",
+  "sources": [
+   "https://www.kodak.com/en/still-film/products/consumer/"
+  ]
+ },
+ {
+  "slug": "kodak-colorplus-200-style",
+  "name": "Kodak ColorPlus 200 Style",
+  "brand": "Kodak",
+  "group": "צבע",
+  "type": "neg",
+  "speed": {
+   "kind": "ISO",
+   "value": 200
+  },
+  "status": null,
+  "approx": true,
+  "vibe": "חיוור ועדין, צבעים רכים",
+  "grain": {
+   "size": 0.85,
+   "chroma": 0.5,
+   "amount": 20
+  },
+  "halation": 0,
+  "negBase": "orange",
+  "frame": "neg35",
+  "sources": []
+ },
+ {
+  "slug": "ilford-hp5-plus-400",
+  "name": "Ilford HP5 Plus 400",
+  "brand": "Ilford",
+  "group": "שחור-לבן",
+  "type": "bw",
+  "speed": {
+   "kind": "ISO",
+   "value": 400
+  },
+  "status": "current",
+  "approx": false,
+  "vibe": "שחור-לבן מאוזן, שחורים עמוקים",
+  "grain": {
+   "size": 1.2,
+   "chroma": 0,
+   "amount": 40
+  },
+  "halation": 0,
+  "negBase": "neutral",
+  "frame": "neg35",
+  "sources": [
+   "https://cinestillfilm.com/collections/ilford-photo",
+   "https://rawpedia.rawtherapee.com/Film_Emulation",
+   "https://github.com/cedeber/hald-clut"
+  ]
+ },
+ {
+  "slug": "kodak-tri-x-400",
+  "name": "Kodak Tri-X 400",
+  "brand": "Kodak",
+  "group": "שחור-לבן",
+  "type": "bw",
+  "speed": {
+   "kind": "ISO",
+   "value": 400
+  },
+  "status": "current",
+  "approx": false,
+  "vibe": "שחור-לבן קונטרסטי, מראה רחוב",
+  "grain": {
+   "size": 1.2,
+   "chroma": 0,
+   "amount": 40
+  },
+  "halation": 0,
+  "negBase": "neutral",
+  "frame": "neg35",
+  "sources": [
+   "https://www.kodak.com/en/still-film/products/professional/",
+   "https://rawpedia.rawtherapee.com/Film_Emulation",
+   "https://github.com/cedeber/hald-clut"
+  ]
+ },
+ {
+  "slug": "ilford-delta-3200",
+  "name": "Ilford Delta 3200",
+  "brand": "Ilford",
+  "group": "שחור-לבן",
+  "type": "bw",
+  "speed": {
+   "kind": "EI",
+   "value": 3200
+  },
+  "status": "current",
+  "approx": false,
+  "vibe": "שחור-לבן עם שחורים מעומעמים",
+  "grain": {
+   "size": 2.0,
+   "chroma": 0,
+   "amount": 58
+  },
+  "halation": 0,
+  "negBase": "neutral",
+  "frame": "neg35",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Ilford_Delta",
+   "https://cinestillfilm.com/collections/ilford-photo",
+   "https://rawpedia.rawtherapee.com/Film_Emulation",
+   "https://github.com/cedeber/hald-clut"
+  ]
+ },
+ {
+  "slug": "fuji-neopan-1600",
+  "name": "Fuji Neopan 1600",
+  "brand": "Fujifilm",
+  "group": "שחור-לבן",
+  "type": "bw",
+  "speed": {
+   "kind": "ISO",
+   "value": 1600
+  },
+  "status": "discontinued",
+  "approx": false,
+  "vibe": "שחור-לבן עם אורות בהירים, שחורים רכים",
+  "grain": {
+   "size": 2.0,
+   "chroma": 0,
+   "amount": 58
+  },
+  "halation": 0,
+  "negBase": "neutral",
+  "frame": "neg35",
+  "sources": [
+   "https://www.photrio.com/forum/threads/fuji-discontinues-astia-100f-135-36-and-neopan-1600.70187/latest",
+   "https://rawpedia.rawtherapee.com/Film_Emulation",
+   "https://github.com/cedeber/hald-clut"
+  ]
+ },
+ {
+  "slug": "kodak-tmax-3200",
+  "name": "Kodak T-Max P3200",
+  "brand": "Kodak",
+  "group": "שחור-לבן",
+  "type": "bw",
+  "speed": {
+   "kind": "EI",
+   "value": 3200
+  },
+  "status": null,
+  "approx": false,
+  "vibe": "שחורים אפורים, מראה רך ומעומעם",
+  "grain": {
+   "size": 1.6,
+   "chroma": 0,
+   "amount": 55
+  },
+  "halation": 0,
+  "negBase": "neutral",
+  "frame": "neg35",
+  "sources": [
+   "https://thephoblographer.com/2018/04/30/kodak-no-kodak-tmax-p3200-isnt-an-iso-3200-film",
+   "https://rawpedia.rawtherapee.com/Film_Emulation",
+   "https://github.com/cedeber/hald-clut"
+  ]
+ },
+ {
+  "slug": "ilford-fp4-plus-125",
+  "name": "Ilford FP4 Plus 125",
+  "brand": "Ilford",
+  "group": "שחור-לבן",
+  "type": "bw",
+  "speed": {
+   "kind": "ISO",
+   "value": 125
+  },
+  "status": "current",
+  "approx": false,
+  "vibe": "שחור-לבן רך, אפורים עשירים",
+  "grain": {
+   "size": 0.8,
+   "chroma": 0,
+   "amount": 20
+  },
+  "halation": 0,
+  "negBase": "neutral",
+  "frame": "neg35",
+  "sources": [
+   "https://cinestillfilm.com/collections/ilford-photo",
+   "https://rawpedia.rawtherapee.com/Film_Emulation",
+   "https://github.com/cedeber/hald-clut"
+  ]
+ },
+ {
+  "slug": "ilford-delta-100",
+  "name": "Ilford Delta 100",
+  "brand": "Ilford",
+  "group": "שחור-לבן",
+  "type": "bw",
+  "speed": {
+   "kind": "ISO",
+   "value": 100
+  },
+  "status": "current",
+  "approx": false,
+  "vibe": "שחור-לבן נקי וחד, שחורים עמוקים",
+  "grain": {
+   "size": 0.75,
+   "chroma": 0,
+   "amount": 18
+  },
+  "halation": 0,
+  "negBase": "neutral",
+  "frame": "neg35",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Ilford_Delta",
+   "https://cinestillfilm.com/collections/ilford-photo",
+   "https://rawpedia.rawtherapee.com/Film_Emulation",
+   "https://github.com/cedeber/hald-clut"
+  ]
+ },
+ {
+  "slug": "ilford-xp2-super",
+  "name": "Ilford XP2 Super",
+  "brand": "Ilford",
+  "group": "שחור-לבן",
+  "type": "bw",
+  "speed": {
+   "kind": "ISO",
+   "value": 400
+  },
+  "status": "current",
+  "approx": false,
+  "vibe": "שחור-לבן כהה ורך, אורות מעודנים",
+  "grain": {
+   "size": 0.9,
+   "chroma": 0,
+   "amount": 25
+  },
+  "halation": 0,
+  "negBase": "neutral",
+  "frame": "neg35",
+  "sources": [
+   "https://cinestillfilm.com/collections/ilford-photo",
+   "https://rawpedia.rawtherapee.com/Film_Emulation",
+   "https://github.com/cedeber/hald-clut"
+  ]
+ },
+ {
+  "slug": "fuji-provia-100f",
+  "name": "Fuji Provia 100F",
+  "brand": "Fujifilm",
+  "group": "שקופיות",
+  "type": "slide",
+  "speed": {
+   "kind": "ISO",
+   "value": 100
+  },
+  "status": "current",
+  "approx": false,
+  "vibe": "ניטרלי ונקי, צבעים נאמנים",
+  "grain": {
+   "size": 0.7,
+   "chroma": 0.3,
+   "amount": 12
+  },
+  "halation": 0,
+  "negBase": "none",
+  "frame": "none",
+  "sources": [
+   "https://petapixel.com/2021/10/16/fujifilm-ends-the-fujicolor-pro-line-and-velvia-50-sheet-film",
+   "https://rawpedia.rawtherapee.com/Film_Emulation",
+   "https://github.com/cedeber/hald-clut"
+  ]
+ },
+ {
+  "slug": "fuji-astia-100f",
+  "name": "Fuji Astia 100F",
+  "brand": "Fujifilm",
+  "group": "שקופיות",
+  "type": "slide",
+  "speed": {
+   "kind": "ISO",
+   "value": 100
+  },
+  "status": "discontinued",
+  "approx": false,
+  "vibe": "רך ושקט, צבעים עדינים",
+  "grain": {
+   "size": 0.7,
+   "chroma": 0.3,
+   "amount": 12
+  },
+  "halation": 0,
+  "negBase": "none",
+  "frame": "none",
+  "sources": [
+   "https://www.photrio.com/forum/threads/fuji-discontinues-astia-100f-135-36-and-neopan-1600.70187/latest",
+   "https://rawpedia.rawtherapee.com/Film_Emulation",
+   "https://github.com/cedeber/hald-clut"
+  ]
+ },
+ {
+  "slug": "fuji-velvia-50",
+  "name": "Fuji Velvia 50",
+  "brand": "Fujifilm",
+  "group": "שקופיות",
+  "type": "slide",
+  "speed": {
+   "kind": "ISO",
+   "value": 50
+  },
+  "status": "current",
+  "approx": false,
+  "vibe": "צבעים חזקים וכהים, צללים עמוקים",
+  "grain": {
+   "size": 0.7,
+   "chroma": 0.3,
+   "amount": 12
+  },
+  "halation": 0,
+  "negBase": "none",
+  "frame": "none",
+  "sources": [
+   "https://petapixel.com/2021/10/16/fujifilm-ends-the-fujicolor-pro-line-and-velvia-50-sheet-film",
+   "https://rawpedia.rawtherapee.com/Film_Emulation",
+   "https://github.com/cedeber/hald-clut"
+  ]
+ },
+ {
+  "slug": "kodak-kodachrome-64",
+  "name": "Kodak Kodachrome 64",
+  "brand": "Kodak",
+  "group": "שקופיות",
+  "type": "slide",
+  "speed": {
+   "kind": "ISO",
+   "value": 64
+  },
+  "status": "discontinued",
+  "statusYear": 2009,
+  "approx": false,
+  "vibe": "חם-אדמדם וקונטרסטי, שחורים עמוקים",
+  "grain": {
+   "size": 0.7,
+   "chroma": 0.3,
+   "amount": 14
+  },
+  "halation": 0,
+  "negBase": "none",
+  "frame": "none",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Kodachrome",
+   "https://rawpedia.rawtherapee.com/Film_Emulation",
+   "https://github.com/cedeber/hald-clut"
+  ]
+ },
+ {
+  "slug": "kodak-ektachrome-100-vs",
+  "name": "Kodak Ektachrome 100 VS",
+  "brand": "Kodak",
+  "group": "שקופיות",
+  "type": "slide",
+  "speed": {
+   "kind": "ISO",
+   "value": 100
+  },
+  "status": "discontinued",
+  "statusYear": 2012,
+  "approx": false,
+  "vibe": "קונטרסטי, מעט קריר, צללים עמוקים",
+  "grain": {
+   "size": 0.7,
+   "chroma": 0.3,
+   "amount": 12
+  },
+  "halation": 0,
+  "negBase": "none",
+  "frame": "none",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Kodak_Ektachrome",
+   "https://petapixel.com/2012/03/01/kodak-kills-off-its-color-reversal-films",
+   "https://rawpedia.rawtherapee.com/Film_Emulation",
+   "https://github.com/cedeber/hald-clut"
+  ]
+ },
+ {
+  "slug": "kodak-ektachrome-e100-style",
+  "name": "Kodak Ektachrome E100 Style",
+  "brand": "Kodak",
+  "group": "שקופיות",
+  "type": "slide",
+  "speed": {
+   "kind": "ISO",
+   "value": 100
+  },
+  "status": "current",
+  "approx": true,
+  "vibe": "נקי ובוהק, כחולים צלולים",
+  "grain": {
+   "size": 0.7,
+   "chroma": 0.3,
+   "amount": 12
+  },
+  "halation": 0,
+  "negBase": "none",
+  "frame": "none",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Kodak_Ektachrome",
+   "https://www.kodak.com/en/still-film/products/professional/"
+  ]
+ },
+ {
+  "slug": "fujifilm-pro-neg-std",
+  "name": "Pro Neg Std Style",
+  "brand": "Fujifilm",
+  "group": "סימולציות פוג'י",
+  "type": "sim",
+  "speed": null,
+  "status": null,
+  "approx": true,
+  "vibe": "רך ועדין, גווני עור טבעיים",
+  "grain": {
+   "size": 0.85,
+   "chroma": 0.3,
+   "amount": 10
+  },
+  "halation": 0,
+  "negBase": "none",
+  "frame": "none",
+  "sources": [
+   "https://www.fujifilm-x.com/en-us/products/film-simulation/pro-neg-std/",
+   "https://www.fujifilm-x.com/en-us/products/film-simulation/"
+  ]
+ },
+ {
+  "slug": "fujifilm-pro-neg-hi",
+  "name": "Pro Neg Hi Style",
+  "brand": "Fujifilm",
+  "group": "סימולציות פוג'י",
+  "type": "sim",
+  "speed": null,
+  "status": null,
+  "approx": true,
+  "vibe": "חד יותר, ניגודיות מוגברת",
+  "grain": {
+   "size": 0.85,
+   "chroma": 0.3,
+   "amount": 10
+  },
+  "halation": 0,
+  "negBase": "none",
+  "frame": "none",
+  "sources": [
+   "https://www.fujifilm-x.com/global/products/film-simulation/pro-neg-hi/",
+   "https://www.fujifilm-x.com/en-us/products/film-simulation/"
+  ]
+ },
+ {
+  "slug": "fujifilm-classic-chrome",
+  "name": "Classic Chrome Style",
+  "brand": "Fujifilm",
+  "group": "סימולציות פוג'י",
+  "type": "sim",
+  "speed": null,
+  "status": null,
+  "approx": true,
+  "vibe": "מעומעם, צללים קרירים, צבעים שקטים",
+  "grain": {
+   "size": 0.85,
+   "chroma": 0.3,
+   "amount": 10
+  },
+  "halation": 0,
+  "negBase": "none",
+  "frame": "none",
+  "sources": [
+   "https://www.fujifilm-x.com/global/products/film-simulation/classic-chrome/",
+   "https://www.fujifilm-x.com/en-us/products/film-simulation/"
+  ]
+ },
+ {
+  "slug": "cinestill-800t-style",
+  "name": "CineStill 800T Style",
+  "brand": "CineStill",
+  "group": "קולנוע",
+  "type": "cine",
+  "speed": {
+   "kind": "EI",
+   "value": 800
+  },
+  "status": null,
+  "approx": true,
+  "vibe": "כחלחל-טורקיזי, צללים קרים",
+  "grain": {
+   "size": 1.3,
+   "chroma": 0.6,
+   "amount": 35
+  },
+  "halation": 35,
+  "negBase": "orange",
+  "frame": "neg35",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Cinestill"
+  ]
+ },
+ {
+  "slug": "kodak-vision3-500t-style",
+  "name": "Kodak Vision3 500T Style",
+  "brand": "Kodak",
+  "group": "קולנוע",
+  "type": "cine",
+  "speed": {
+   "kind": "EI",
+   "value": 500
+  },
+  "status": "current",
+  "approx": true,
+  "vibe": "כחלחל ורך, צבעים מעומעמים",
+  "grain": {
+   "size": 1.15,
+   "chroma": 0.55,
+   "amount": 28
+  },
+  "halation": 0,
+  "negBase": "orange",
+  "frame": "neg35",
+  "sources": [
+   "https://www.kodak.com/content/products-brochures/Film/VISION3-500T-Color-Negative-Film-7219-TECHNICAL-DATA.pdf",
+   "https://en.wikipedia.org/wiki/Cinestill"
+  ]
+ },
+ {
+  "slug": "polaroid-669",
+  "name": "Polaroid 669",
+  "brand": "Polaroid",
+  "group": "מיידי",
+  "type": "instant",
+  "speed": null,
+  "status": null,
+  "approx": false,
+  "vibe": "ירקרק-טורקיזי בצללים, מראה מיידי",
+  "grain": {
+   "size": 0.7,
+   "chroma": 0.2,
+   "amount": 10
+  },
+  "halation": 0,
+  "negBase": "none",
+  "frame": "polaroid",
+  "sources": [
+   "https://rawpedia.rawtherapee.com/Film_Emulation",
+   "https://github.com/cedeber/hald-clut"
+  ]
+ },
+ {
+  "slug": "polaroid-px-70",
+  "name": "Polaroid PX-70",
+  "brand": "Polaroid",
+  "group": "מיידי",
+  "type": "instant",
+  "speed": null,
+  "status": null,
+  "approx": false,
+  "adjusted": true,
+  "vibe": "חמים וצהבהב, צללים טורקיזיים",
+  "grain": {
+   "size": 0.7,
+   "chroma": 0.2,
+   "amount": 10
+  },
+  "halation": 0,
+  "negBase": "none",
+  "frame": "polaroid",
+  "sources": [
+   "https://rawpedia.rawtherapee.com/Film_Emulation",
+   "https://github.com/cedeber/hald-clut"
+  ]
+ },
+ {
+  "slug": "fuji-fp-100c",
+  "name": "Fuji FP-100C",
+  "brand": "Fujifilm",
+  "group": "מיידי",
+  "type": "instant",
+  "speed": {
+   "kind": "ISO",
+   "value": 100
+  },
+  "status": "discontinued",
+  "statusYear": 2016,
+  "approx": false,
+  "vibe": "נקי ורך, צללים קרירים קלים",
+  "grain": {
+   "size": 0.7,
+   "chroma": 0.2,
+   "amount": 10
+  },
+  "halation": 0,
+  "negBase": "none",
+  "frame": "polaroid",
+  "sources": [
+   "https://www.japancamerahunter.com/2016/03/film-news-fujifilm-discontinues-peel-apart-instant-film/",
+   "https://rawpedia.rawtherapee.com/Film_Emulation",
+   "https://github.com/cedeber/hald-clut"
+  ]
+ },
+ {
+  "slug": "fujifilm-instax-mini-style",
+  "name": "Fujifilm Instax Mini Style",
+  "brand": "Fujifilm",
+  "group": "מיידי",
+  "type": "instant",
+  "speed": {
+   "kind": "ISO",
+   "value": 800
+  },
+  "status": null,
+  "approx": true,
+  "vibe": "בהיר וחי, צללים מעומעמים בירקרק",
+  "grain": {
+   "size": 0.7,
+   "chroma": 0.2,
+   "amount": 10
+  },
+  "halation": 0,
+  "negBase": "none",
+  "frame": "instax",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Instax"
+  ]
+ },
+ {
+  "slug": "fuji-superia-200-xpro",
+  "name": "Fuji Superia 200 XPRO",
+  "brand": "Fujifilm",
+  "group": "קרוס",
+  "type": "xpro",
+  "speed": {
+   "kind": "ISO",
+   "value": 200
+  },
+  "status": null,
+  "approx": false,
+  "adjusted": true,
+  "vibe": "כחול-טורקיז חזק על כל התמונה",
+  "grain": {
+   "size": 0.85,
+   "chroma": 0.5,
+   "amount": 22
+  },
+  "halation": 0,
+  "negBase": "none",
+  "frame": "none",
+  "sources": [
+   "https://rawpedia.rawtherapee.com/Film_Emulation",
+   "https://github.com/cedeber/hald-clut"
+  ]
+ },
+ {
+  "slug": "kodak-elite-100-xpro",
+  "name": "Kodak Elite 100 XPRO",
+  "brand": "Kodak",
+  "group": "קרוס",
+  "type": "xpro",
+  "speed": {
+   "kind": "ISO",
+   "value": 100
+  },
+  "status": null,
+  "approx": false,
+  "adjusted": true,
+  "vibe": "ירקרק-צהבהב עם אדומים חזקים",
+  "grain": {
+   "size": 0.7,
+   "chroma": 0.4,
+   "amount": 15
+  },
+  "halation": 0,
+  "negBase": "none",
+  "frame": "none",
+  "sources": [
+   "https://rawpedia.rawtherapee.com/Film_Emulation",
+   "https://github.com/cedeber/hald-clut"
+  ]
+ }
+]

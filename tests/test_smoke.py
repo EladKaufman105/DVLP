@@ -13,8 +13,10 @@ def test_referenced_files_exist():
     assert not missing, missing
     assert "fonts.googleapis.com" not in html and "fonts.gstatic.com" not in html, "offline build still loads Google Fonts"
     # film LUTs + service worker precache list
-    for slug in re.findall(r"\['[^']+','([a-z0-9-]+)',\d", open(os.path.join(WEB, "index.html"), encoding="utf-8").read().split("const FILMS=[")[1].split("].map(")[0]):
-        assert os.path.isfile(os.path.join(PWA, "luts", slug + ".png")), slug
+    import json
+    for f in json.load(open(os.path.join(WEB, "films.json"), encoding="utf-8")):
+        assert os.path.isfile(os.path.join(PWA, "luts", f["slug"] + ".png")), f["slug"]
+    assert "/*FILMS_JSON*/" not in html and '"kodak-portra-400"' in html, "films.json was not inlined"
     sw = open(os.path.join(PWA, "sw.js"), encoding="utf-8").read()
     for f in re.findall(r'"([^"]+)"', sw.split("const FILES")[1].split("];")[0]) if "const FILES" in sw else []:
         if f != "./":

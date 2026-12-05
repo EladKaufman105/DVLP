@@ -41,6 +41,17 @@ def short_sha():
         return ""
 
 
+def index_source():
+    """web/index.html with web/films.json inlined (the film table is data, not code). `sources` are left out of the shipped copy."""
+    frag = read(os.path.join(WEB, "index.html"))
+    films = json.loads(read(os.path.join(WEB, "films.json")))
+    for f in films:
+        f.pop("sources", None)
+    marker = "/*FILMS_JSON*/[]"
+    assert frag.count(marker) == 1, "FILMS_JSON marker missing in web/index.html"
+    return frag.replace(marker, json.dumps(films, ensure_ascii=False, separators=(",", ":")), 1)
+
+
 def copy_web(dst):
     for d in SUBDIRS:
         shutil.copytree(os.path.join(WEB, d), os.path.join(dst, d))
@@ -58,7 +69,7 @@ FONT_FACES = [
 
 def wrapped_document(with_sha):
     """Fragment -> full HTML document: local fonts instead of Google Fonts, safe-area vars, version."""
-    frag = read(os.path.join(WEB, "index.html"))
+    frag = index_source()
     # WebView env() support is not reliable: also honour the --dv-sa-* variables set by the Android shim
     frag = re.sub(r"env\(safe-area-inset-(top|right|bottom|left),\s*0px\)",
                   lambda m: "max(env(safe-area-inset-%s,0px),var(--dv-sa-%s,0px))" % (m.group(1), m.group(1)), frag)
@@ -149,7 +160,7 @@ def build_artifact():
     shutil.rmtree(out, ignore_errors=True)
     os.makedirs(out)
     copy_web(out)
-    shutil.copy(os.path.join(WEB, "index.html"), os.path.join(out, "index.html"))
+    write(os.path.join(out, "index.html"), index_source())
     paths = []
     for d, _, fs in os.walk(out):
         for f in fs:

@@ -1,13 +1,12 @@
-FREE FILM PACK - Lightroom profiles and presets
-=================================================
+DVLP LIGHTROOM PACK - Lightroom/Camera Raw "Look" profiles and presets
+=======================================================================
 
-This pack contains Lightroom/Camera Raw "Look" profiles (colour lookup tables)
-and presets (the same look + light film grain), converted from free HaldCLUT
-film-simulation images. Film names describe the film each HaldCLUT was made to
-approximate. They are approximations, not official film profiles. All trademarks
-belong to their owners; names are used only to say which film a look imitates.
-Not affiliated with or endorsed by Kodak, Fujifilm, Agfa, Ilford, Polaroid, Adobe or any
-other company, or with Latitude / Gerard Needham.
+This pack contains Lightroom/Camera Raw "Look" profiles (colour lookup tables) and
+presets (the same look + film grain suited to the stock). Film names say which film
+a look is meant to resemble. They are approximations, not official film profiles.
+All trademarks belong to their owners; names are used only to say which film a look
+imitates. Not affiliated with or endorsed by Kodak, Fujifilm, Agfa, Ilford, Polaroid,
+CineStill, Adobe or any other company.
 
 SOURCES AND LICENSES
 --------------------
@@ -15,38 +14,39 @@ SOURCES AND LICENSES
    Authors: Pat David, Pavlov Dmitry, Michael Ezra
    License: Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)
             https://creativecommons.org/licenses/by-sa/4.0/
-   Obtained from the mirror https://github.com/cedeber/hald-clut
-   (folder "Film Simulation"; the mirror repository itself is GPL-3.0).
-   Used for: Kodak Portra 160, Portra 400, Portra 800, Ektar 100,
-   Elite Color 400, Fuji 400H, Fuji 160C, Fuji Superia 400, Agfa Vista 200,
-   Fuji Provia 100F, Fuji Astia 100F, Fuji Velvia 50, Ilford HP5 Plus 400,
-   Kodak Tri-X 400, Ilford Delta 3200, Polaroid 669, Polaroid PX-70,
-   Fuji FP-100C, Kodak Kodachrome 64 (Generic), Kodak Ektachrome 100 VS,
-   Fuji Superia 200 XPRO, Kodak Elite 100 XPRO, Fuji Neopan 1600,
-   Kodak TMax 3200.
-   Changes: each 3D table was resampled to a 32x32x32 grid, stored as a
-   Lightroom RGB table, and (presets only) combined with light film grain.
-   These converted profiles and presets are therefore adaptations and are
+   Info: https://rawpedia.rawtherapee.com/Film_Emulation
+   Obtained from the mirror https://github.com/cedeber/hald-clut (folder "Film Simulation").
+   Used UNCHANGED (apart from resampling) for: Kodak Portra 160, Portra 400, Portra 800,
+   Elite Color 400, Fuji Pro 400H (file "Fuji 400H"), Fuji Pro 160C (file "Fuji 160C"),
+   Fuji Superia 400, Agfa Vista 200, Fuji Provia 100F, Fuji Astia 100F, Fuji Velvia 50,
+   Ilford HP5 Plus 400, Kodak Tri-X 400, Ilford Delta 3200, Fuji Neopan 1600,
+   Kodak T-Max P3200 (file "TMAX 3200"), Polaroid 669, Fuji FP-100C, Kodak Kodachrome 64,
+   Kodak Ektachrome 100 VS, and the new Ilford FP4 Plus 125, Ilford Delta 100 and
+   Ilford XP2 Super (file "Ilford XP2").
+   ADJUSTED by DVLP (modified from the originals): Kodak Ektar 100 (more saturation, brighter
+   highlight roll-off), Polaroid PX-70 (less yellow cast in mid-tones/highlights), Fuji Superia 200
+   XPRO and Kodak Elite 100 XPRO (grey-axis tint reduced to 60%).
+   Changes (all files): each 3D table was resampled to a 32x32x32 grid and stored as a
+   Lightroom RGB table; presets are combined with film grain. These are adaptations and are
    shared under the same license, CC BY-SA 4.0.
 
-2) (removed) Fuji XTrans III film-simulation HaldCLUTs by Stuart Sowerby: they had no stated licence and were removed
-   from DVLP (Fujifilm Pro Neg Std, Pro Neg Hi, Classic Chrome). Replacement original looks are planned.
+2) Original approximations made for DVLP (procedural colour transforms: tone curve, hue/chroma
+   shifts in the OKLab colour space; no third-party image or LUT data used):
+   Gold 200 Style (recalibrated), CineStill 800T Style, Kodak Vision3 500T Style,
+   Kodak Ektachrome E100 Style, Kodak UltraMax 400 Style, Kodak ColorPlus 200 Style,
+   Fujifilm Instax Mini Style, and the Fujifilm camera-simulation approximations
+   Pro Neg Std Style, Pro Neg Hi Style and Classic Chrome Style (written from Fujifilm's
+   published descriptions of the simulations, not from any LUT file).
+   They are not derived from, measured from, or endorsed by the film makers and are not exact
+   profiles. Released under CC BY-SA 4.0 for simplicity.
 
-3) Original approximations: "Gold 200 Style" and "CineStill 800T Style"
-   These two looks are NOT from any HaldCLUT collection. They are original
-   approximations created for this pack by procedural colour transforms
-   (tone curve, hue/saturation shifts in the OKLab colour space), written from
-   general knowledge of how these film types look. They are not derived from,
-   measured from, or endorsed by Kodak or CineStill, and are not official or
-   exact profiles. "Gold" and "CineStill" are trademarks of their owners and are
-   used only to indicate the character that is approximated. They are released
-   under the same license as the rest of the pack, CC BY-SA 4.0, for simplicity.
-   (The CineStill look contains no halation; add halation separately if wanted.)
+3) REMOVED: the earlier "Fujifilm Pro Neg Std / Pro Neg Hi / Classic Chrome" profiles converted from
+   Stuart Sowerby's X-Trans III HaldCLUTs had no stated license and are no longer included. The
+   "Style" looks above replace them and share none of their data.
 
-FORMAT REFERENCES (code was written independently; no code copied)
--------------------------------------------------------------------
-Table layout and checksum conventions were checked against
-mvimercati/xmp2cube (GPL-3.0), alfanick/mini-film (MIT),
-pyrocat101/Fujifilm-LUTs and real profiles from other open repositories.
+FORMAT REFERENCES (code written independently; no code copied)
+---------------------------------------------------------------
+Table layout and checksum conventions were checked against mvimercati/xmp2cube (GPL-3.0),
+alfanick/mini-film (MIT), pyrocat101/Fujifilm-LUTs and real profiles from other open repositories.
 
 NO WARRANTY. Provided "as is".

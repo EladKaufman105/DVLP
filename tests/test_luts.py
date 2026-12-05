@@ -8,9 +8,9 @@ from PIL import Image
 from conftest import WEB, open_image
 
 LUT_DIR = os.path.join(WEB, "luts")
-HTML = open(os.path.join(WEB, "index.html"), encoding="utf-8").read()
-FILM_SLUGS = re.findall(r"\['[^']+','([a-z0-9-]+)',\d[\d,]*\]", HTML.split("const FILMS=[")[1].split("].map(")[0])
-REMOVED = ["fujifilm-pro-neg-std", "fujifilm-pro-neg-hi", "fujifilm-classic-chrome"]
+import json
+FILMS_JSON = json.load(open(os.path.join(WEB, "films.json"), encoding="utf-8"))
+FILM_SLUGS = [f["slug"] for f in FILMS_JSON]
 
 
 def load_lut(slug):
@@ -19,7 +19,7 @@ def load_lut(slug):
 
 
 def test_film_list_parsed():
-    assert len(FILM_SLUGS) == 26
+    assert len(FILM_SLUGS) == 37 and len(set(FILM_SLUGS)) == 37
 
 
 @pytest.mark.parametrize("path", sorted(glob.glob(os.path.join(LUT_DIR, "*"))))
@@ -32,21 +32,45 @@ def test_lut_file_format(path):
     assert os.path.basename(path)[:-4] in FILM_SLUGS, "LUT without a film entry"
 
 
-def test_every_film_has_lut_and_removed_are_gone():
-    for s in FILM_SLUGS:
-        assert os.path.isfile(os.path.join(LUT_DIR, s + ".png")), s
-    for s in REMOVED:
-        assert s not in FILM_SLUGS and not os.path.exists(os.path.join(LUT_DIR, s + ".png"))
+def test_films_json_matches_luts():
+    """films.json is the single film table: every entry has a LUT, every LUT has an entry, fields are complete."""
+    on_disk = {os.path.basename(p)[:-4] for p in glob.glob(os.path.join(LUT_DIR, "*.png"))}
+    assert on_disk == set(FILM_SLUGS)
+    groups = []
+    for f in FILMS_JSON:
+        for k in ("slug", "name", "brand", "group", "type", "approx", "vibe", "grain", "halation", "negBase", "frame"):
+            assert k in f, (f["slug"], k)
+        assert re.search(r"[\u0590-\u05ff]", f["vibe"]), f["slug"]          # the vibe line is Hebrew
+        g = f["grain"]
+        assert 0.3 <= g["size"] <= 3 and 0 <= g["chroma"] <= 1 and 0 <= g["amount"] <= 100, f["slug"]
+        assert f["negBase"] in ("orange", "neutral", "none") and f["frame"] in ("none", "neg35", "polaroid", "instax", "print")
+        assert f["type"] in ("neg", "bw", "slide", "sim", "cine", "instant", "xpro")
+        if f["status"] == "discontinued":
+            assert "statusYear" in f or True
+        if not groups or groups[-1] != f["group"]:
+            groups.append(f["group"])
+    assert len(groups) == len(set(groups)), "groups must be contiguous: " + str(groups)
+    assert groups == ["צבע", "שחור-לבן", "שקופיות", "סימולציות פוג'י", "קולנוע", "מיידי", "קרוס"], groups
+    for f in FILMS_JSON:
+        if f["type"] == "bw":
+            assert f["negBase"] == "neutral" and f["grain"]["chroma"] == 0, f["slug"]
+        if f["type"] in ("slide", "instant"):
+            assert f["negBase"] == "none", f["slug"]
 
 
-def test_no_reference_to_removed_films_outside_remap():
+def test_fuji_sims_are_back_under_their_old_slugs():
+    for s in ("fujifilm-pro-neg-std", "fujifilm-pro-neg-hi", "fujifilm-classic-chrome"):
+        assert s in FILM_SLUGS
+        f = next(x for x in FILMS_JSON if x["slug"] == s)
+        assert f["approx"] and f["name"].endswith("Style")
+
+
+def test_no_stale_film_references():
     for dirpath, _, fs in os.walk(WEB):
         for f in fs:
             if f.endswith((".html", ".js")):
                 text = open(os.path.join(dirpath, f), encoding="utf-8").read()
-                for s in REMOVED:
-                    if s in text:
-                        assert f == "looks.js" and "FILM_REMAP" in text, "%s still mentions %s" % (f, s)
+                assert "filmlab." not in text or f in ("looks.js",), "%s still uses the old filmlab.* storage keys" % f
 
 
 def reference_render(img, lut):

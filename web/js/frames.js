@@ -6,7 +6,8 @@ FL.localDate=function(){const d=new Date(),p=n=>(n<10?'0':'')+n;return d.getFull
 /* DateTimeOriginal from a JPEG (APP1) or a TIFF-based RAW (DNG, NEF, CR2, ARW...). buf = first few MB.
    exifDT returns {d:'YYYY-MM-DD',t:'HH:MM:SS'} or null; exifDate returns just the date string. */
 FL.exifDate=function(buf){ const r=FL.exifDT(buf); return r?r.d:null; };
-FL.exifDT=function(buf){
+/* locates the TIFF block of a JPEG (APP1 Exif) or a TIFF-based RAW and returns small readers, or null */
+FL.exifTiff=function(buf){
   try{
     const v=new DataView(buf); let tiff=-1;
     if(v.getUint16(0)===0xFFD8){
@@ -23,8 +24,15 @@ FL.exifDT=function(buf){
     const le=v.getUint16(tiff)===0x4949, u16=p=>v.getUint16(p,le), u32=p=>v.getUint32(p,le);
     if(u16(tiff+2)!==42) return null;
     const find=(ifd,tag)=>{ const n=u16(ifd); for(let i=0;i<n&&i<400;i++){ const e=ifd+2+i*12; if(u16(e)===tag) return e; } return -1; };
-    const str=e=>{ const cnt=u32(e+4),off=cnt>4?tiff+u32(e+8):e+8; let s=''; for(let i=0;i<cnt&&i<24;i++){ const c=v.getUint8(off+i); if(!c) break; s+=String.fromCharCode(c); } return s; };
-    const ifd0=tiff+u32(tiff+4);
+    const str=(e,max)=>{ const cnt=u32(e+4),off=cnt>4?tiff+u32(e+8):e+8; let s=''; for(let i=0;i<cnt&&i<(max||24);i++){ const c=v.getUint8(off+i); if(!c) break; s+=String.fromCharCode(c); } return s; };
+    const rat=e=>{ if(u16(e+2)!==5||u32(e+4)<1) return null; const o=tiff+u32(e+8),n=u32(o),d=u32(o+4); return d?[n,d]:null; };
+    return {v,tiff,le,u16,u32,find,str,rat,ifd0:tiff+u32(tiff+4)};
+  }catch(e){ return null; }
+};
+FL.exifDT=function(buf){
+  try{
+    const T=FL.exifTiff(buf); if(!T) return null;
+    const {tiff,u32,find,str,ifd0}=T;
     let s='';
     const ex=find(ifd0,0x8769);
     if(ex>=0){ const exIfd=tiff+u32(ex+8); let e=find(exIfd,0x9003); if(e<0) e=find(exIfd,0x9004); if(e>=0) s=str(e); }
@@ -42,6 +50,11 @@ FL.frameGeom=function(type,pw,ph){
   const s=Math.min(pw,ph);
   if(type==='print'){ const b=Math.round(s*.05); return {W:pw+2*b,H:ph+2*b,x:b,y:b,w:pw,h:ph}; }
   if(type==='polaroid'){ const m=Math.round(s*.06),bt=Math.round(s*.26); return {W:pw+2*m,H:ph+m+bt,x:m,y:m,w:pw,h:ph}; }
+  if(type==='instax'){
+    // Instax Mini: card 54x86 mm, picture 46x62 mm, 4 mm at the sides, 5 mm above (the thick strip is below). The photo is already cropped to 46:62 (or 62:46 turned on its side).
+    const land=pw>ph,u=(land?pw/62:pw/46);
+    return land?{W:Math.round(86*u),H:Math.round(54*u),x:Math.round(5*u),y:Math.round(4*u),w:pw,h:ph,u,land}:{W:Math.round(54*u),H:Math.round(86*u),x:Math.round(4*u),y:Math.round(5*u),w:pw,h:ph,u,land};
+  }
   if(type==='neg35'){
     const land=pw>=ph,lp=Math.max(pw,ph),sh=Math.min(pw,ph),u=sh/24,band=Math.round(5.5*u),sp=Math.round(1.7*u);
     return land?{W:lp+2*sp,H:sh+2*band,x:sp,y:band,w:pw,h:ph,u,band,sp,land}:{W:sh+2*band,H:lp+2*sp,x:band,y:sp,w:pw,h:ph,u,band,sp,land};
@@ -83,30 +96,48 @@ FL.drawFrame=function(c,type,g,o){
     c.strokeStyle='rgba(60,45,25,.28)'; c.lineWidth=lw; c.strokeRect(g.x-.5,g.y-.5,g.w+1,g.h+1);
     return;
   }
+  if(type==='instax'){
+    const gr=c.createLinearGradient(0,0,g.W,g.H); gr.addColorStop(0,'#fbf9f3'); gr.addColorStop(1,'#f3f0e6');
+    c.fillStyle=gr; c.fillRect(0,0,g.W,g.H);
+    const lw=Math.max(1,g.W/700);
+    c.strokeStyle='rgba(60,50,35,.22)'; c.lineWidth=lw; c.strokeRect(g.x-.5,g.y-.5,g.w+1,g.h+1);
+    c.strokeStyle='rgba(120,110,90,.18)'; c.lineWidth=lw; c.strokeRect(lw*.5,lw*.5,g.W-lw,g.H-lw);
+    return;
+  }
   if(type==='neg35'){
     c.save();
     if(!g.land){ c.translate(g.W,0); c.rotate(Math.PI/2); }
     const lw=g.land?g.W:g.H,lh=g.land?g.H:g.W,u=g.u;
+    // base follows the film: colour negative = orange edge print; B&W and everything else = neutral, no orange
+    const orange=!o.base||o.base==='orange';
     c.fillStyle='#0b0908'; c.fillRect(0,0,lw,lh);
-    FL.drawSprockets(c,lw,lh,u,{off:g.sp+.4*u});
-    const nm=(o.name||'').toUpperCase(),col='#f08a30',px=1.55*u,top=4.45*u,bot=lh-4.45*u;
-    FL.edgeText(c,'\u25B8 '+(o.num||7),g.sp+.8*u,top,px,col,'left',true);
-    FL.edgeText(c,nm,lw/2,top,px,col,'center',true);
-    FL.edgeText(c,(o.num||7)+'A',g.sp+.8*u,bot,px,col,'left',true);
-    FL.edgeText(c,nm,lw/2,bot,px,col,'center',true);
-    FL.edgeText(c,'\u25B8 '+(o.num||7)+'A',lw-g.sp-.8*u,bot,px,col,'right',true);
+    FL.drawSprockets(c,lw,lh,u,{off:g.sp+.4*u,hole:orange?'#e6dfd0':'#dcdcd8'});
+    const nm=(o.name||'').toUpperCase(),col=orange?'#f08a30':'#d6d6d2',px=1.55*u,top=4.45*u,bot=lh-4.45*u;
+    const gl=orange;
+    FL.edgeText(c,'\u25B8 '+(o.num||7),g.sp+.8*u,top,px,col,'left',gl);
+    FL.edgeText(c,nm,lw/2,top,px,col,'center',gl);
+    FL.edgeText(c,(o.num||7)+'A',g.sp+.8*u,bot,px,col,'left',gl);
+    FL.edgeText(c,nm,lw/2,bot,px,col,'center',gl);
+    FL.edgeText(c,'\u25B8 '+(o.num||7)+'A',lw-g.sp-.8*u,bot,px,col,'right',gl);
     c.restore();
     return;
   }
 };
 
-/* ---- disposable-camera date stamp: '26 12 05 in orange seven-segment digits with a little bleed ---- */
+/* ---- disposable-camera date stamp in orange seven-segment digits with a little bleed.
+   Formats: 'il' 05.12.26 (day.month.year, the Israeli order; default), 'classic' '26 12 05 (as printed by 90s point-and-shoots), 'us' 12 05 '26 ---- */
+FL.DATE_FMTS=['il','classic','us'];
+FL.dateText=function(iso,fmt){
+  const m=/^(\d{4})-(\d\d)-(\d\d)/.exec(iso||''); if(!m) return '';
+  const y=m[1].slice(2);
+  return fmt==='classic'?"'"+y+' '+m[2]+' '+m[3]:fmt==='us'?m[2]+' '+m[3]+" '"+y:m[3]+'.'+m[2]+'.'+y;
+};
 FL.SEG={0:'abcdef',1:'bc',2:'abdeg',3:'abcdg',4:'bcfg',5:'acdfg',6:'acdefg',7:'abc',8:'abcdefg',9:'abcdfg'};
-FL.drawDate=function(c,rect,iso){
-  const m=/^(\d{4})-(\d\d)-(\d\d)/.exec(iso||''); if(!m) return;
-  const txt="'"+m[1].slice(2)+' '+m[2]+' '+m[3];
-  const s=Math.min(rect.w,rect.h),dh=s*.052,dw=dh*.56,t=dh*.15,gap=dh*.3,sp=dh*.5,ap=dh*.42;
-  let total=0; for(const ch of txt) total+=ch==="'"?ap:ch===' '?sp:dw+gap; total-=gap;
+FL.drawDate=function(c,rect,iso,fmt){
+  const txt=FL.dateText(iso,fmt); if(!txt) return;
+  const s=Math.min(rect.w,rect.h),dh=s*.052,dw=dh*.56,t=dh*.15,gap=dh*.3,sp=dh*.5,ap=dh*.42,dotw=dh*.22;
+  const adv=ch=>ch==="'"?ap:ch===' '?sp:ch==='.'?dotw+gap:dw+gap;
+  let total=0; for(const ch of txt) total+=adv(ch); total-=gap;
   const x0=rect.x+rect.w-s*.05-total, y0=rect.y+rect.h-s*.05-dh;
   const bars=(ch,x,y)=>{
     const on=FL.SEG[ch]||''; const h2=dh/2;
@@ -122,9 +153,10 @@ FL.drawDate=function(c,rect,iso){
     c.shadowColor=shadow; c.shadowBlur=blur;
     c.beginPath(); let x=x0;
     for(const ch of txt){
-      if(ch==="'"){ c.moveTo(x+ap*.5,y0+t*.2); c.lineTo(x+ap*.2,y0+dh*.28); x+=ap; }
-      else if(ch===' ') x+=sp;
-      else { bars(ch,x,y0); x+=dw+gap; }
+      if(ch==="'"){ c.moveTo(x+ap*.5,y0+t*.2); c.lineTo(x+ap*.2,y0+dh*.28); }
+      else if(ch==='.'){ c.moveTo(x+dotw/2,y0+dh-t/2); c.lineTo(x+dotw/2+.01,y0+dh-t/2); }
+      else if(ch!==' ') bars(ch,x,y0);
+      x+=adv(ch);
     }
     c.stroke(); c.restore();
   };
@@ -133,15 +165,20 @@ FL.drawDate=function(c,rect,iso){
   pass(0,.88,t*.7,'rgba(0,0,0,0)');                      // core: slightly desaturated red-orange, not neon
 };
 
+/* frame + photo (GL output canvas at photo size) + date stamp, drawn onto ctx c. g = FL.frameGeom(...) for the photo size. */
+FL.composeOnto=function(c,photo,type,g,o){
+  o=o||{};
+  c.setTransform(1,0,0,1,0,0); c.clearRect(0,0,g.W,g.H);
+  FL.drawFrame(c,type,g,o);
+  c.drawImage(photo,g.x,g.y,g.w,g.h);
+  if(o.date) FL.drawDate(c,{x:g.x,y:g.y,w:g.w,h:g.h},o.date,o.dfmt);
+};
 /* final picture = frame + photo (GL output canvas at photo size) + date stamp. Returns a new canvas, or the photo itself when nothing is added. */
 FL.compose=function(photo,type,o){
   o=o||{};
   if(type==='none'&&!o.date) return photo;
   const g=FL.frameGeom(type,photo.width,photo.height);
   const cv=o.into||document.createElement('canvas'); if(cv.width!==g.W||cv.height!==g.H){ cv.width=g.W; cv.height=g.H; }
-  const c=cv.getContext('2d'); c.setTransform(1,0,0,1,0,0); c.clearRect(0,0,g.W,g.H);
-  FL.drawFrame(c,type,g,o);
-  c.drawImage(photo,g.x,g.y,g.w,g.h);
-  if(o.date) FL.drawDate(c,{x:g.x,y:g.y,w:g.w,h:g.h},o.date);
+  FL.composeOnto(cv.getContext('2d'),photo,type,g,o);
   return cv;
 };

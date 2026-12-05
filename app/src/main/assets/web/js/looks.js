@@ -11,11 +11,24 @@ FL.LOOKS=[
  {id:'b-portrait',he:'פורטרט',film:'kodak-portra-400',grain:20,strength:85},
  {id:'b-slide',he:'שקופית',film:'fuji-velvia-50',grain:15},
  {id:'b-cinema',he:'סינמה',film:'kodak-portra-800',grain:40,strength:90,hal:20},
- {id:'b-soft',he:'אפור עדין',film:'ilford-hp5-plus-400',grain:30,strength:85}
+ {id:'b-soft',he:'אפור עדין',film:'ilford-hp5-plus-400',grain:30,strength:85},
+ {id:'b-blue',he:'שעה כחולה',film:'kodak-vision3-500t-style',grain:38,strength:90},
+ {id:'b-instax',he:'אינסטקס',film:'fujifilm-instax-mini-style',grain:18,frame:'instax'},
+ {id:'b-daily',he:'יום יום',film:'kodak-ultramax-400-style',grain:30,strength:90},
+ {id:'b-xp2',he:'שחור-לבן רך',film:'ilford-xp2-super',grain:28,strength:90}
 ];
-FL.LOOKS_KEY='filmlab.looks.v1'; FL.LOOKS_MAX=20;
-/* films removed from the app (no licence): saved looks that used them are remapped to a similar film */
-FL.FILM_REMAP={'fujifilm-pro-neg-std':'fuji-400h','fujifilm-pro-neg-hi':'fuji-superia-400','fujifilm-classic-chrome':'fuji-astia-100f'};
+FL.LOOKS_KEY='dvlp.looks.v1'; FL.LOOKS_MAX=20;
+/* films that leave the app: saved looks that used them are remapped to a similar film. Empty now (the three Fuji camera sims are back as original "Style" looks under their old slugs). */
+FL.FILM_REMAP={};
+/* storage keys moved from filmlab.* to dvlp.*: copy once, keep the old keys for one version (so an older build still finds its data) */
+FL.KEY_MIGRATION=[['filmlab.v1','dvlp.v1'],['filmlab.fav.v1','dvlp.fav.v1'],['filmlab.looks.v1','dvlp.looks.v1'],['filmlab.seen.hold','dvlp.seen.hold'],['filmlab.seen.reel','dvlp.seen.reel']];
+FL.migrateKeys=function(){
+  try{
+    if(localStorage.getItem('dvlp.migrated')==='1') return false;
+    for(const [o,n] of FL.KEY_MIGRATION){ const v=localStorage.getItem(o); if(v!==null&&localStorage.getItem(n)===null) localStorage.setItem(n,v); }
+    localStorage.setItem('dvlp.migrated','1'); return true;
+  }catch(e){ return false; }
+};
 FL.loadLooks=function(){
   try{ const a=JSON.parse(localStorage.getItem(FL.LOOKS_KEY)||'[]'); return Array.isArray(a)?a.filter(o=>o&&typeof o.id==='string'&&typeof o.he==='string'&&typeof o.film==='string').slice(0,FL.LOOKS_MAX).map(o=>FL.FILM_REMAP[o.film]?Object.assign({},o,{film:FL.FILM_REMAP[o.film]}):o):[]; }catch(e){ return []; }
 };

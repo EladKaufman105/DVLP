@@ -90,13 +90,16 @@ jobs:
         with:
           name: DVLP ${{ github.ref_name }}
           make_latest: true
-          files: DVLP.apk
+          files: |
+            DVLP.apk
+            extras/DVLP-Lightroom-Pack.zip
           body: |
             ## DVLP – חדר חושך בכיס
 
             להתקנה: מורידים את **DVLP.apk** מהרשימה למטה, פותחים אותו בטלפון ומאשרים התקנה ממקור זה.
             גרסה חדשה מותקנת מעל הישנה, בלי למחוק כלום (אותה חתימה).
 
-            - 26 פילמים, פיתוח RAW, סטריפים
+            - 37 פילמים, פיתוח RAW, סטריפים
+            - **DVLP-Lightroom-Pack.zip**: אותם פילמים כפריסטים ל-Lightroom (אופציונלי)
             - עובד לגמרי בלי אינטרנט
             - שיתוף תמונה מכל אפליקציה אל DVLP, והשמירה נעשית לתיקייה Pictures/DVLP
