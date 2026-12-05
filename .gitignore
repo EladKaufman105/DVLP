@@ -3,4 +3,11 @@ build/
 local.properties
 *.iml
 .idea/
+/dist/
 /pwa/
+node_modules/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.jks
+*.keystore

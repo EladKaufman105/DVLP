@@ -1,5 +1,6 @@
 name: Deploy web app (GitHub Pages)
 
+# Never depends on the signing key.
 on:
   push:
     branches: [main]
@@ -15,18 +16,27 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  test:
+    uses: ./.github/workflows/test.yml
+
   build:
+    needs: test
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
         with:
           enablement: true
-      - name: Build PWA
-        run: tools/build-pwa.sh
+      - name: Build PWA and artifact
+        run: DVLP_SHA="$(git rev-parse --short HEAD)" tools/build.sh pwa artifact
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: pwa
+          path: dist/pwa
+      - name: Keep the claude.ai artifact build
+        uses: actions/upload-artifact@v4
+        with:
+          name: dvlp-artifact
+          path: dist/artifact
 
   deploy:
     needs: build

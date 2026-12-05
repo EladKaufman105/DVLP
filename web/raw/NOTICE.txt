@@ -1,0 +1,8 @@
+DVLP RAW support - third-party components (personal, non-commercial tool)
+
+libraw.js + wasm.js (embedded libraw.wasm, base64)
+  npm package "libraw-wasm" 1.6.0 (https://github.com/ybouane/LibRaw-Wasm), wrapper licensed ISC.
+  Contains LibRaw (https://www.libraw.org), dual-licensed LGPL-2.1 / CDDL-1.0, and Little CMS (MIT).
+  LibRaw is used unmodified; its source is available from the links above.
+
+decode.js, worker.js: DVLP glue code.

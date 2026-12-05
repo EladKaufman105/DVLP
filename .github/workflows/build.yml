@@ -1,18 +1,61 @@
-name: Build DVLP
+name: Build DVLP APK
 
+# Release: push a tag vX.Y.Z (must equal the VERSION file). Manual run: builds an APK as a workflow artifact only.
 on:
   push:
-    branches: [main]
+    tags: ["v*"]
   workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
-  build:
+  test:
+    uses: ./.github/workflows/test.yml
+
+  apk:
+    needs: test
     runs-on: ubuntu-latest
+    env:
+      DVLP_KEY_PASS: ${{ secrets.DVLP_KEY_PASS }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # versionCode = number of commits
+
+      - name: Check the signing key is set up
+        run: |
+          if [ -z "$DVLP_KEY_PASS" ] || [ "${#DVLP_KEY_PASS}" -lt 16 ]; then
+            echo "::error title=Signing secret missing::DVLP_KEY_PASS is missing or shorter than 16 characters. / הסוד DVLP_KEY_PASS חסר או קצר מ-16 תווים."
+            echo "אין סוד חתימה. מה לעשות: 1) ליצור סוד בשם DVLP_KEY_PASS (לפחות 16 תווים) ב-https://github.com/EladKaufman105/DVLP/settings/secrets/actions/new  2) להריץ את ה-workflow בשם 'Rotate signing key'  3) לדחוף שוב את התג."
+            echo "No signing secret. To fix: 1) create secret DVLP_KEY_PASS (16+ chars) at https://github.com/EladKaufman105/DVLP/settings/secrets/actions/new  2) run the 'Rotate signing key' workflow  3) push the tag again."
+            exit 1
+          fi
+          if [ ! -f keystore/dvlp-release.jks.enc ]; then
+            echo "::error title=Encrypted keystore missing::keystore/dvlp-release.jks.enc does not exist. / קובץ המפתח המוצפן לא קיים."
+            echo "אין מפתח חתימה בריפו. מה לעשות: להריץ את ה-workflow בשם 'Rotate signing key' (Actions > Rotate signing key > Run workflow), ואז לדחוף שוב את התג."
+            echo "No keystore in the repo. To fix: run the 'Rotate signing key' workflow (Actions > Rotate signing key > Run workflow), then push the tag again."
+            exit 1
+          fi
+
+      - name: Tag matches VERSION
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          v="$(tr -d '[:space:]' < VERSION)"
+          if [ "${GITHUB_REF_NAME}" != "v${v}" ]; then
+            echo "::error::Tag ${GITHUB_REF_NAME} does not match VERSION (${v}). / התג לא תואם לקובץ VERSION."
+            exit 1
+          fi
+
+      - name: Decrypt keystore
+        run: |
+          if ! openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:DVLP_KEY_PASS \
+               -in keystore/dvlp-release.jks.enc -out "$RUNNER_TEMP/dvlp.jks"; then
+            echo "::error::Cannot decrypt the keystore: DVLP_KEY_PASS differs from the one used when the key was created. / לא ניתן לפענח: הסוד שונה מזה ששימש ליצירת המפתח."
+            echo "אם שינית את הסוד, מחק את keystore/dvlp-release.jks.enc והרץ שוב 'Rotate signing key' עם force=true (שימו לב: האפליקציה תצטרך להיות מותקנת מחדש)."
+            exit 1
+          fi
+          keytool -list -keystore "$RUNNER_TEMP/dvlp.jks" -storepass:env DVLP_KEY_PASS -alias dvlp > /dev/null
 
       - uses: actions/setup-java@v4
         with:
@@ -23,8 +66,13 @@ jobs:
         with:
           gradle-version: 8.11.1
 
+      - name: Build web assets
+        run: DVLP_SHA="$(git rev-parse --short HEAD)" tools/build.sh android
+
       - name: Build release APK
-        run: gradle :app:assembleRelease --no-daemon --stacktrace -PDVLP_VERSION_CODE=${{ github.run_number }}
+        env:
+          DVLP_STORE_FILE: ${{ runner.temp }}/dvlp.jks
+        run: gradle :app:assembleRelease --no-daemon --stacktrace
 
       - name: Name the APK
         run: |
@@ -37,18 +85,18 @@ jobs:
           path: DVLP.apk
 
       - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.${{ github.run_number }}
-          name: DVLP 1.0.${{ github.run_number }}
+          name: DVLP ${{ github.ref_name }}
           make_latest: true
           files: DVLP.apk
           body: |
             ## DVLP – חדר חושך בכיס
 
             להתקנה: מורידים את **DVLP.apk** מהרשימה למטה, פותחים אותו בטלפון ומאשרים התקנה ממקור זה.
-            גרסה חדשה מותקנת מעל הישנה, בלי למחוק כלום.
+            גרסה חדשה מותקנת מעל הישנה, בלי למחוק כלום (אותה חתימה).
 
-            - 29 פילמים, פיתוח RAW, סטריפים
+            - 26 פילמים, פיתוח RAW, סטריפים
             - עובד לגמרי בלי אינטרנט
             - שיתוף תמונה מכל אפליקציה אל DVLP, והשמירה נעשית לתיקייה Pictures/DVLP

@@ -1,0 +1,76 @@
+name: Rotate signing key
+
+# Creates a NEW release signing key and stores it, encrypted, in the repo (keystore/dvlp-release.jks.enc).
+# The password is the Actions secret DVLP_KEY_PASS; it never appears in the repo or in the logs.
+# Warning: a new key means an installed DVLP must be uninstalled once before the new APK installs.
+on:
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Replace an existing keystore (breaks updates over installed APKs)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  rotate:
+    runs-on: ubuntu-latest
+    env:
+      DVLP_KEY_PASS: ${{ secrets.DVLP_KEY_PASS }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Preconditions
+        run: |
+          if [ "${GITHUB_REF}" != "refs/heads/main" ]; then
+            echo "::error::Run this workflow on the main branch. / יש להריץ על הענף main."; exit 1
+          fi
+          if [ -z "$DVLP_KEY_PASS" ] || [ "${#DVLP_KEY_PASS}" -lt 16 ]; then
+            echo "::error title=Secret missing::DVLP_KEY_PASS is missing or shorter than 16 characters."
+            echo "הסוד DVLP_KEY_PASS חסר או קצר מ-16 תווים. יוצרים אותו ב-https://github.com/EladKaufman105/DVLP/settings/secrets/actions/new (שם: DVLP_KEY_PASS, ערך: סיסמה אקראית ארוכה, ושומרים אותה גם במנהל סיסמאות) ומריצים שוב."
+            echo "Create it at https://github.com/EladKaufman105/DVLP/settings/secrets/actions/new (name DVLP_KEY_PASS, value: a long random password; keep a copy in a password manager) and run again."
+            exit 1
+          fi
+          if [ -f keystore/dvlp-release.jks.enc ] && [ "${{ inputs.force }}" != "true" ]; then
+            echo "::error::keystore/dvlp-release.jks.enc already exists. Run again with force=true only if you really want a new key (installed apps will need a reinstall)."
+            echo "המפתח כבר קיים. אם באמת רוצים מפתח חדש: להריץ שוב עם force=true (האפליקציה המותקנת תצטרך התקנה מחדש)."
+            exit 1
+          fi
+
+      - name: Generate keystore (RSA 4096, 30 years) and encrypt it
+        run: |
+          set -euo pipefail
+          jks="$RUNNER_TEMP/dvlp-new.jks"
+          rm -f "$jks"
+          keytool -genkeypair -keystore "$jks" -storetype PKCS12 -alias dvlp \
+            -keyalg RSA -keysize 4096 -validity 10950 \
+            -dname "CN=DVLP, O=Elad Kaufman, C=IL" \
+            -storepass:env DVLP_KEY_PASS -keypass:env DVLP_KEY_PASS
+          mkdir -p keystore
+          openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -pass env:DVLP_KEY_PASS \
+            -in "$jks" -out keystore/dvlp-release.jks.enc
+          # round trip: decrypt and open it before committing anything
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:DVLP_KEY_PASS \
+            -in keystore/dvlp-release.jks.enc -out "$RUNNER_TEMP/check.jks"
+          keytool -list -keystore "$RUNNER_TEMP/check.jks" -storepass:env DVLP_KEY_PASS -alias dvlp | tail -3
+          rm -f "$jks" "$RUNNER_TEMP/check.jks"
+
+      - name: Commit the encrypted keystore
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f keystore/dvlp-release.jks.enc
+          git commit -m "Add encrypted release keystore"
+          git pull --rebase origin main
+          git push origin HEAD:main
+
+      - name: Start a build to prove the key works
+        # a push made with GITHUB_TOKEN does not start other workflows, so dispatch the APK build explicitly
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run build.yml --ref main

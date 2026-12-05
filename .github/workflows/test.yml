@@ -1,0 +1,54 @@
+name: Test
+
+# Gate for everything that is published. Called by pages.yml and build.yml (needs: test); also runs on pull requests.
+on:
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: tests/requirements.txt
+
+      - run: pip install -r tests/requirements.txt
+
+      - name: Cache Playwright browsers
+        id: pw-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-chromium-1.63.0-${{ runner.os }}
+
+      - name: Install Chromium
+        run: |
+          if [ "${{ steps.pw-cache.outputs.cache-hit }}" = "true" ]; then
+            playwright install-deps chromium
+          else
+            playwright install --with-deps chromium
+          fi
+
+      - name: Android assets are up to date with web/
+        run: |
+          tools/build.sh android
+          if [ -n "$(git status --porcelain -- app/src/main/assets)" ]; then
+            git status --short -- app/src/main/assets
+            echo "::error::app/src/main/assets/web is out of date. Run tools/build.sh locally and commit the result."
+            exit 1
+          fi
+
+      - name: Build PWA and artifact
+        run: DVLP_SHA="$(git rev-parse --short HEAD)" tools/build.sh pwa artifact
+
+      - name: Tests
+        run: python -m pytest tests -v

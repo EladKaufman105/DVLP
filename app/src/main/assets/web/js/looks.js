@@ -14,7 +14,9 @@ FL.LOOKS=[
  {id:'b-soft',he:'אפור עדין',film:'ilford-hp5-plus-400',grain:30,strength:85}
 ];
 FL.LOOKS_KEY='filmlab.looks.v1'; FL.LOOKS_MAX=20;
+/* films removed from the app (no licence): saved looks that used them are remapped to a similar film */
+FL.FILM_REMAP={'fujifilm-pro-neg-std':'fuji-400h','fujifilm-pro-neg-hi':'fuji-superia-400','fujifilm-classic-chrome':'fuji-astia-100f'};
 FL.loadLooks=function(){
-  try{ const a=JSON.parse(localStorage.getItem(FL.LOOKS_KEY)||'[]'); return Array.isArray(a)?a.filter(o=>o&&typeof o.id==='string'&&typeof o.he==='string'&&typeof o.film==='string').slice(0,FL.LOOKS_MAX):[]; }catch(e){ return []; }
+  try{ const a=JSON.parse(localStorage.getItem(FL.LOOKS_KEY)||'[]'); return Array.isArray(a)?a.filter(o=>o&&typeof o.id==='string'&&typeof o.he==='string'&&typeof o.film==='string').slice(0,FL.LOOKS_MAX).map(o=>FL.FILM_REMAP[o.film]?Object.assign({},o,{film:FL.FILM_REMAP[o.film]}):o):[]; }catch(e){ return []; }
 };
 FL.saveLooks=function(a){ try{ localStorage.setItem(FL.LOOKS_KEY,JSON.stringify(a.slice(0,FL.LOOKS_MAX))); return true; }catch(e){ return false; } };

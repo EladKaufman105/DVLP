@@ -1,4 +1,4 @@
-<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0d0b0a"><style>@font-face{font-family:'Barlow Condensed';font-weight:500;font-style:normal;font-display:swap;src:url(fonts/BarlowCondensed-Medium.ttf) format('truetype')}@font-face{font-family:'Barlow Condensed';font-weight:600;font-style:normal;font-display:swap;src:url(fonts/BarlowCondensed-SemiBold.ttf) format('truetype')}@font-face{font-family:'Cousine';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/Cousine-Regular.ttf) format('truetype')}@font-face{font-family:'Cousine';font-weight:700;font-style:normal;font-display:swap;src:url(fonts/Cousine-Bold.ttf) format('truetype')}@font-face{font-family:'IBM Plex Sans Hebrew';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/IBMPlexSansHebrew-Regular.ttf) format('truetype')}@font-face{font-family:'IBM Plex Sans Hebrew';font-weight:500;font-style:normal;font-display:swap;src:url(fonts/IBMPlexSansHebrew-Medium.ttf) format('truetype')}html,body{margin:0;padding:0;background:#0d0b0a}img{max-width:100%}[hidden]{display:none!important}</style><title>DVLP</title>
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0d0b0a"><script>window.DVLP_VERSION="1.1.0";</script><style>@font-face{font-family:'Barlow Condensed';font-weight:500;font-style:normal;font-display:swap;src:url(fonts/BarlowCondensed-Medium.ttf) format('truetype')}@font-face{font-family:'Barlow Condensed';font-weight:600;font-style:normal;font-display:swap;src:url(fonts/BarlowCondensed-SemiBold.ttf) format('truetype')}@font-face{font-family:'Cousine';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/Cousine-Regular.ttf) format('truetype')}@font-face{font-family:'Cousine';font-weight:700;font-style:normal;font-display:swap;src:url(fonts/Cousine-Bold.ttf) format('truetype')}@font-face{font-family:'IBM Plex Sans Hebrew';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/IBMPlexSansHebrew-Regular.ttf) format('truetype')}@font-face{font-family:'IBM Plex Sans Hebrew';font-weight:500;font-style:normal;font-display:swap;src:url(fonts/IBMPlexSansHebrew-Medium.ttf) format('truetype')}html,body{margin:0;padding:0;background:#0d0b0a}img{max-width:100%}[hidden]{display:none!important}</style><title>DVLP</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 /*
@@ -317,6 +317,7 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.4);background:var(-
 .lnk:hover{color:var(--ink)}
 .hnote{margin:14px 0 0;font-size:13px;color:var(--mute);line-height:1.6}
 .hnote2 bdi{white-space:nowrap}
+.hver{margin:10px 0 0;font:400 10px/1.4 var(--mono,'Cousine',monospace);letter-spacing:.04em;color:var(--mute);opacity:.6}
 .hnote2{margin:6px 0 0;font:400 13px/1.6 var(--he);color:var(--mute);max-width:34ch}
 .hdrop{display:none}
 @media (hover:hover) and (pointer:fine){.hdrop{display:block}}
@@ -451,8 +452,9 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.4);background:var(-
       <button type="button" class="lnk" id="hDemo">נסו עם תמונת דוגמה</button>
       <button type="button" class="lnk" id="hInstall" hidden>התקנה כאפליקציה</button>
       <div class="hstat" id="hStat" hidden role="status"><div class="spin" id="hSpin"></div><p id="hTxt"></p><p class="sub" id="hSub"></p><div class="brow"><button type="button" class="pill" id="hCancel">ביטול</button><button type="button" class="pill" id="hErrBtn" hidden>בחירת קובץ אחר</button></div></div>
-      <p class="hnote"><span id="hCount">29</span> פילמים · פיתוח RAW · סטריפים<span class="hdrop"><br>אפשר גם לגרור קבצים לכאן</span></p>
+      <p class="hnote"><span id="hCount">26</span> פילמים · פיתוח RAW · סטריפים<span class="hdrop"><br>אפשר גם לגרור קבצים לכאן</span></p>
       <p class="hnote2">נתמכים <bdi>JPEG, PNG, WebP</bdi> וגם <bdi>RAW (DNG, CR2, CR3, NEF, ARW, RAF)</bdi></p>
+      <p class="hver" id="hVer" dir="ltr" hidden></p>
     </div>
   </main>
   <header class="top">
@@ -567,13 +569,12 @@ const FILMS=[
  ['Fuji Neopan 1600','fuji-neopan-1600',1],['Kodak TMax 3200','kodak-tmax-3200',1],
  ['Fuji Provia 100F','fuji-provia-100f',2],['Fuji Astia 100F','fuji-astia-100f',2],['Fuji Velvia 50','fuji-velvia-50',2],
  ['Kodak Kodachrome 64','kodak-kodachrome-64',2],['Kodak Ektachrome 100 VS','kodak-ektachrome-100-vs',2],
- ['Fujifilm Pro Neg Std','fujifilm-pro-neg-std',3],['Fujifilm Pro Neg Hi','fujifilm-pro-neg-hi',3],['Fujifilm Classic Chrome','fujifilm-classic-chrome',3],
- ['CineStill 800T Style','cinestill-800t-style',4,1,35],
- ['Polaroid 669','polaroid-669',5],['Polaroid PX-70','polaroid-px-70',5],['Fuji FP-100C','fuji-fp-100c',5],
- ['Fuji Superia 200 XPRO','fuji-superia-200-xpro',6],['Kodak Elite 100 XPRO','kodak-elite-100-xpro',6]
+ ['CineStill 800T Style','cinestill-800t-style',3,1,35],
+ ['Polaroid 669','polaroid-669',4],['Polaroid PX-70','polaroid-px-70',4],['Fuji FP-100C','fuji-fp-100c',4],
+ ['Fuji Superia 200 XPRO','fuji-superia-200-xpro',5],['Kodak Elite 100 XPRO','kodak-elite-100-xpro',5]
 ].map(a=>({name:a[0],slug:a[1],g:a[2],approx:!!a[3],hal:a[4]}));
-const GROUPS=['צבע','שחור-לבן','שקופיות','סימולציות פוג\'י','קולנוע','מיידי','קרוס'];
-const GTYPE=['נגטיב צבע','שחור-לבן','שקופית','סימולציית מצלמה','קולנוע','מיידי','קרוס'];
+const GROUPS=['צבע','שחור-לבן','שקופיות','קולנוע','מיידי','קרוס'];
+const GTYPE=['נגטיב צבע','שחור-לבן','שקופית','קולנוע','מיידי','קרוס'];
 const ISOS=[50,64,100,160,200,400,800,1600,3200];
 /* ISO only when it is part of the film's own name ("Portra 400", "Velvia 50"); never inferred */
 function filmIso(name){ for(const t of name.split(/[\s-]+/)){ const m=/^(\d{2,4})[A-Z]?$/.exec(t); if(m&&ISOS.includes(+m[1])) return +m[1]; } return 0; }
@@ -2218,6 +2219,7 @@ if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>invalidat
 try{
   loadPrefs(); buildDock(); buildFilmReel(); buildLookReel(); syncStripUI(); syncAll();
   $('hCount').textContent=FILMS.length;
+  try{ if(window.DVLP_VERSION){ const v=$('hVer'); v.textContent='DVLP '+window.DVLP_VERSION; v.hidden=false; } }catch(e){}
   bindSnap(el.strip,node=>{ const i=+node.dataset.i; if(i!==curFilm()) selectFilm(i,false,true); });
   bindSnap(el.lstrip,node=>{ const L=allLooks().find(l=>l.id===node.dataset.id); if(L&&!(S.look&&S.look.id===L.id)) applyLook(L,false); });
   setTab('films');

@@ -29,13 +29,8 @@ SOURCES AND LICENSES
    These converted profiles and presets are therefore adaptations and are
    shared under the same license, CC BY-SA 4.0.
 
-2) Fuji XTrans III film-simulation HaldCLUTs, by Stuart Sowerby
-   https://blog.sowerby.me/fuji-film-simulation-profiles/
-   Obtained from https://github.com/cedeber/hald-clut (folder "Fujifilm XTrans III").
-   License: the author states no license or usage terms. They are published
-   free for download. Used for: Fujifilm Pro Neg Std, Fujifilm Pro Neg Hi,
-   Fujifilm Classic Chrome. If you need clear redistribution rights, delete
-   those six files (3 profiles, 3 presets).
+2) (removed) Fuji XTrans III film-simulation HaldCLUTs by Stuart Sowerby: they had no stated licence and were removed
+   from DVLP (Fujifilm Pro Neg Std, Pro Neg Hi, Classic Chrome). Replacement original looks are planned.
 
 3) Original approximations: "Gold 200 Style" and "CineStill 800T Style"
    These two looks are NOT from any HaldCLUT collection. They are original
