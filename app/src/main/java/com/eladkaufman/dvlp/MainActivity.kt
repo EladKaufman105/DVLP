@@ -1,0 +1,432 @@
+package com.eladkaufman.dvlp
+
+import android.annotation.SuppressLint
+import android.content.ContentValues
+import android.content.Intent
+import android.graphics.Color
+import android.media.MediaScannerConnection
+import android.net.Uri
+import android.os.Build
+import android.os.Bundle
+import android.os.Environment
+import android.os.Handler
+import android.os.Looper
+import android.provider.MediaStore
+import android.provider.OpenableColumns
+import android.util.Base64
+import android.util.Log
+import android.view.ViewGroup
+import android.webkit.JavascriptInterface
+import android.webkit.ValueCallback
+import android.webkit.WebChromeClient
+import android.webkit.WebResourceRequest
+import android.webkit.WebResourceResponse
+import android.webkit.WebSettings
+import android.webkit.WebView
+import android.webkit.WebViewClient
+import android.widget.FrameLayout
+import androidx.activity.ComponentActivity
+import androidx.activity.OnBackPressedCallback
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
+import androidx.core.content.IntentCompat
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.webkit.WebViewAssetLoader
+import androidx.webkit.WebViewCompat
+import androidx.webkit.WebViewFeature
+import org.json.JSONArray
+import org.json.JSONObject
+import java.io.File
+import java.io.FileOutputStream
+import java.io.InputStream
+import java.io.OutputStream
+import java.util.UUID
+
+class MainActivity : ComponentActivity() {
+
+    private lateinit var root: FrameLayout
+    private lateinit var webView: WebView
+    private lateinit var assetLoader: WebViewAssetLoader
+
+    @Volatile private var pageReady = false
+    @Volatile private var insetsJson = """{"t":0,"r":0,"b":0,"l":0}"""
+
+    private var fileCallback: ValueCallback<Array<Uri>>? = null
+
+    private class SharedItem(val uri: Uri, val name: String, val mime: String)
+    private val sharedLock = Any()
+    private val sharedItems = ArrayList<SharedItem>()
+    private val pending = ArrayList<Int>()
+
+    private val pickMultiple =
+        registerForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris ->
+            finishChooser(uris?.toTypedArray())
+        }
+    private val pickOne =
+        registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+            finishChooser(if (uri != null) arrayOf(uri) else null)
+        }
+
+    private fun finishChooser(uris: Array<Uri>?) {
+        val cb = fileCallback
+        fileCallback = null
+        cb?.onReceiveValue(uris?.takeIf { it.isNotEmpty() })
+    }
+
+    @SuppressLint("SetJavaScriptEnabled")
+    override fun onCreate(savedInstanceState: Bundle?) {
+        val splash = installSplashScreen()
+        super.onCreate(savedInstanceState)
+        splash.setKeepOnScreenCondition { !pageReady }
+        Handler(Looper.getMainLooper()).postDelayed({ pageReady = true }, 4000) // never hold the splash forever
+
+        WindowCompat.setDecorFitsSystemWindows(window, false)
+        window.setBackgroundDrawable(android.graphics.drawable.ColorDrawable(Color.parseColor("#0d0b0a")))
+        if (Build.VERSION.SDK_INT >= 29) {
+            window.isNavigationBarContrastEnforced = false
+            window.isStatusBarContrastEnforced = false
+        }
+        WindowCompat.getInsetsController(window, window.decorView).apply {
+            isAppearanceLightStatusBars = false
+            isAppearanceLightNavigationBars = false
+        }
+
+        assetLoader = WebViewAssetLoader.Builder()
+            .setDomain(HOST)
+            .addPathHandler("/assets/", AppAssetsHandler())
+            .addPathHandler("/shared/", SharedHandler())
+            .build()
+
+        webView = WebView(this).apply {
+            layoutParams = FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
+            setBackgroundColor(Color.parseColor("#0d0b0a"))
+            overScrollMode = WebView.OVER_SCROLL_NEVER
+            settings.apply {
+                javaScriptEnabled = true
+                domStorageEnabled = true
+                mediaPlaybackRequiresUserGesture = false
+                setSupportZoom(false)
+                builtInZoomControls = false
+                displayZoomControls = false
+                allowFileAccess = false
+                allowContentAccess = false
+                textZoom = 100
+                cacheMode = WebSettings.LOAD_DEFAULT
+            }
+            webViewClient = object : WebViewClient() {
+                override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? =
+                    assetLoader.shouldInterceptRequest(request.url)
+
+                override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
+                    if (request.url.host == HOST) return false
+                    try { startActivity(Intent(Intent.ACTION_VIEW, request.url)) } catch (e: Exception) {}
+                    return true
+                }
+
+                override fun onPageStarted(view: WebView, url: String?, favicon: android.graphics.Bitmap?) {
+                    if (!WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) {
+                        view.evaluateJavascript(shimSource, null) // fallback: late, but before any user action
+                    }
+                }
+
+                override fun onPageFinished(view: WebView, url: String?) {
+                    pageReady = true
+                    view.evaluateJavascript("window.__dvlpDeliver&&window.__dvlpDeliver()", null)
+                }
+
+                override fun onRenderProcessGone(view: WebView, detail: android.webkit.RenderProcessGoneDetail): Boolean {
+                    Log.w(TAG, "render process gone")
+                    runOnUiThread { recreate() }
+                    return true
+                }
+            }
+            webChromeClient = object : WebChromeClient() {
+                override fun onShowFileChooser(
+                    webView: WebView, callback: ValueCallback<Array<Uri>>, params: FileChooserParams
+                ): Boolean {
+                    fileCallback?.onReceiveValue(null)
+                    fileCallback = callback
+                    val accept = params.acceptTypes.map { it.trim() }.filter { it.isNotEmpty() }
+                    // RAW files have no reliable mime type: when the page accepts extensions, show everything
+                    val mimes = if (accept.isEmpty() || accept.any { it.startsWith(".") || it == "*/*" }) arrayOf("*/*")
+                    else accept.toTypedArray()
+                    return try {
+                        if (params.mode == FileChooserParams.MODE_OPEN_MULTIPLE) pickMultiple.launch(mimes)
+                        else pickOne.launch(mimes)
+                        true
+                    } catch (e: Exception) {
+                        finishChooser(null)
+                        false
+                    }
+                }
+
+                override fun onConsoleMessage(m: android.webkit.ConsoleMessage): Boolean {
+                    Log.d(TAG, "js: ${m.message()} (${m.sourceId()}:${m.lineNumber()})")
+                    return true
+                }
+            }
+            addJavascriptInterface(Bridge(), "DVLPNative")
+        }
+
+        if (WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) {
+            WebViewCompat.addDocumentStartJavaScript(webView, shimSource, setOf("https://$HOST"))
+        }
+
+        root = FrameLayout(this).apply {
+            setBackgroundColor(Color.parseColor("#0d0b0a"))
+            addView(webView)
+        }
+        setContentView(root)
+
+        ViewCompat.setOnApplyWindowInsetsListener(root) { v, insets ->
+            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
+            val ime = insets.getInsets(WindowInsetsCompat.Type.ime())
+            val d = resources.displayMetrics.density
+            val imeUp = ime.bottom > bars.bottom
+            v.setPadding(0, 0, 0, if (imeUp) ime.bottom else 0)
+            val t = bars.top / d
+            val r = bars.right / d
+            val b = if (imeUp) 0f else bars.bottom / d
+            val l = bars.left / d
+            insetsJson = """{"t":$t,"r":$r,"b":$b,"l":$l}"""
+            webView.evaluateJavascript("window.__dvlpInsets&&window.__dvlpInsets($t,$r,$b,$l)", null)
+            insets
+        }
+        ViewCompat.requestApplyInsets(root)
+
+        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {
+                if (webView.canGoBack()) webView.goBack() else finish()
+            }
+        })
+
+        handleIntent(intent)
+        webView.loadUrl("https://$HOST/assets/web/index.html")
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        handleIntent(intent)
+        if (pageReady) webView.evaluateJavascript("window.__dvlpDeliver&&window.__dvlpDeliver()", null)
+    }
+
+    override fun onDestroy() {
+        finishChooser(null)
+        (webView.parent as? ViewGroup)?.removeView(webView)
+        webView.destroy()
+        super.onDestroy()
+    }
+
+    private val shimSource: String by lazy { assets.open("dvlp-shim.js").bufferedReader(Charsets.UTF_8).use { it.readText() } }
+
+    // ---------------------------------------------------------------- incoming shares
+
+    private fun handleIntent(i: Intent?) {
+        i ?: return
+        if (i.getBooleanExtra(EXTRA_HANDLED, false)) return
+        val uris = ArrayList<Uri>()
+        when (i.action) {
+            Intent.ACTION_SEND -> IntentCompat.getParcelableExtra(i, Intent.EXTRA_STREAM, Uri::class.java)?.let { uris.add(it) }
+            Intent.ACTION_SEND_MULTIPLE ->
+                IntentCompat.getParcelableArrayListExtra(i, Intent.EXTRA_STREAM, Uri::class.java)?.let { uris.addAll(it) }
+            Intent.ACTION_VIEW -> i.data?.let { uris.add(it) }
+            else -> return
+        }
+        if (uris.isEmpty()) {
+            val cd = i.clipData
+            if (cd != null) for (k in 0 until cd.itemCount) cd.getItemAt(k).uri?.let { uris.add(it) }
+        }
+        i.putExtra(EXTRA_HANDLED, true)
+        synchronized(sharedLock) {
+            for (u in uris) {
+                val mime = (try { contentResolver.getType(u) } catch (e: Exception) { null }) ?: ""
+                val name = ensureExtension(displayName(u), mime)
+                sharedItems.add(SharedItem(u, name, mime))
+                pending.add(sharedItems.size - 1)
+            }
+        }
+    }
+
+    private fun displayName(u: Uri): String {
+        try {
+            contentResolver.query(u, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use { c ->
+                if (c.moveToFirst()) { val n = c.getString(0); if (!n.isNullOrBlank()) return n }
+            }
+        } catch (e: Exception) {}
+        return u.lastPathSegment?.substringAfterLast('/') ?: "photo"
+    }
+
+    private fun ensureExtension(name: String, mime: String): String {
+        val safe = name.replace(Regex("[\\\\/\\u0000-\\u001f]"), "_")
+        if (Regex("\\.[A-Za-z0-9]{2,5}$").containsMatchIn(safe)) return safe
+        val ext = when (mime.lowercase()) {
+            "image/jpeg" -> "jpg"; "image/png" -> "png"; "image/webp" -> "webp"
+            "image/heic" -> "heic"; "image/heif" -> "heif"
+            "image/x-adobe-dng", "image/dng" -> "dng"
+            "image/x-canon-cr2" -> "cr2"; "image/x-canon-cr3" -> "cr3"
+            "image/x-nikon-nef" -> "nef"; "image/x-sony-arw" -> "arw"
+            "image/x-fuji-raf" -> "raf"; "image/x-olympus-orf" -> "orf"
+            "image/x-panasonic-rw2" -> "rw2"; "image/x-pentax-pef" -> "pef"
+            else -> "jpg"
+        }
+        return "$safe.$ext"
+    }
+
+    /** Serves https://appassets.androidplatform.net/shared/<n>/<name> by streaming the content URI. */
+    private inner class SharedHandler : WebViewAssetLoader.PathHandler {
+        override fun handle(path: String): WebResourceResponse? {
+            val n = path.substringBefore('/').toIntOrNull() ?: return null
+            val item = synchronized(sharedLock) { sharedItems.getOrNull(n) } ?: return null
+            return try {
+                val stream: InputStream = contentResolver.openInputStream(item.uri) ?: return null
+                WebResourceResponse(item.mime.ifEmpty { "application/octet-stream" }, null, 200, "OK",
+                    mapOf("Cache-Control" to "no-store"), stream)
+            } catch (e: Exception) {
+                Log.w(TAG, "shared open failed", e)
+                null
+            }
+        }
+    }
+
+    /** Serves bundled assets with correct mime types (ES modules, module workers and WASM need them). */
+    private inner class AppAssetsHandler : WebViewAssetLoader.PathHandler {
+        override fun handle(path: String): WebResourceResponse? {
+            if (path.contains("..")) return null
+            return try {
+                val stream = assets.open(path)
+                val ext = path.substringAfterLast('.', "").lowercase()
+                val mime = when (ext) {
+                    "html" -> "text/html"
+                    "js", "mjs" -> "text/javascript"
+                    "css" -> "text/css"
+                    "json" -> "application/json"
+                    "png" -> "image/png"
+                    "jpg", "jpeg" -> "image/jpeg"
+                    "webp" -> "image/webp"
+                    "svg" -> "image/svg+xml"
+                    "ttf" -> "font/ttf"
+                    "otf" -> "font/otf"
+                    "woff2" -> "font/woff2"
+                    "wasm" -> "application/wasm"
+                    "txt" -> "text/plain"
+                    else -> "application/octet-stream"
+                }
+                val enc = if (mime.startsWith("text/") || mime == "application/json") "utf-8" else null
+                WebResourceResponse(mime, enc, stream)
+            } catch (e: Exception) {
+                null
+            }
+        }
+    }
+
+    // ---------------------------------------------------------------- JS bridge
+
+    private class SaveSession(val out: OutputStream, val uri: Uri?, val file: File?)
+    private val sessions = HashMap<String, SaveSession>()
+
+    private inner class Bridge {
+        @JavascriptInterface
+        fun insets(): String = insetsJson
+
+        @JavascriptInterface
+        fun takePending(): String {
+            synchronized(sharedLock) {
+                if (pending.isEmpty()) return ""
+                val arr = JSONArray()
+                for (n in pending) {
+                    val item = sharedItems[n]
+                    arr.put(JSONObject().put("url", "https://$HOST/shared/$n/${Uri.encode(item.name)}")
+                        .put("name", item.name).put("type", item.mime))
+                }
+                pending.clear()
+                return arr.toString()
+            }
+        }
+
+        @JavascriptInterface
+        fun saveBegin(filename: String, mimeHint: String): String {
+            return try {
+                val name = filename.replace(Regex("[\\\\/:*?\"<>|\\u0000-\\u001f]"), "_").ifBlank { "dvlp.jpg" }
+                val mime = mimeFor(name, mimeHint)
+                val s: SaveSession
+                if (Build.VERSION.SDK_INT >= 29) {
+                    val v = ContentValues().apply {
+                        put(MediaStore.Images.Media.DISPLAY_NAME, name)
+                        put(MediaStore.Images.Media.MIME_TYPE, mime)
+                        put(MediaStore.Images.Media.RELATIVE_PATH, "Pictures/DVLP")
+                        put(MediaStore.Images.Media.IS_PENDING, 1)
+                    }
+                    val uri = contentResolver.insert(MediaStore.Images.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY), v)
+                        ?: return ""
+                    val out = contentResolver.openOutputStream(uri, "w")
+                    if (out == null) { contentResolver.delete(uri, null, null); return "" }
+                    s = SaveSession(out, uri, null)
+                } else {
+                    val dir = File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES), "DVLP")
+                    dir.mkdirs()
+                    var f = File(dir, name)
+                    var k = 1
+                    while (f.exists()) { f = File(dir, name.substringBeforeLast('.') + " ($k)." + name.substringAfterLast('.', "jpg")); k++ }
+                    s = SaveSession(FileOutputStream(f), null, f)
+                }
+                val id = UUID.randomUUID().toString()
+                synchronized(sessions) { sessions[id] = s }
+                id
+            } catch (e: Exception) {
+                Log.e(TAG, "saveBegin", e); ""
+            }
+        }
+
+        @JavascriptInterface
+        fun saveAppend(id: String, b64: String): Boolean {
+            val s = synchronized(sessions) { sessions[id] } ?: return false
+            return try { s.out.write(Base64.decode(b64, Base64.DEFAULT)); true }
+            catch (e: Exception) { Log.e(TAG, "saveAppend", e); false }
+        }
+
+        @JavascriptInterface
+        fun saveCommit(id: String): String {
+            val s = synchronized(sessions) { sessions.remove(id) } ?: return ""
+            return try {
+                s.out.flush(); s.out.close()
+                if (s.uri != null) {
+                    val v = ContentValues().apply { put(MediaStore.Images.Media.IS_PENDING, 0) }
+                    contentResolver.update(s.uri, v, null, null)
+                    s.uri.toString()
+                } else {
+                    MediaScannerConnection.scanFile(this@MainActivity, arrayOf(s.file!!.absolutePath), null, null)
+                    s.file.absolutePath
+                }
+            } catch (e: Exception) {
+                Log.e(TAG, "saveCommit", e); discard(s); ""
+            }
+        }
+
+        @JavascriptInterface
+        fun saveAbort(id: String) {
+            val s = synchronized(sessions) { sessions.remove(id) } ?: return
+            discard(s)
+        }
+
+        private fun discard(s: SaveSession) {
+            try { s.out.close() } catch (e: Exception) {}
+            try { if (s.uri != null) contentResolver.delete(s.uri, null, null) else s.file?.delete() } catch (e: Exception) {}
+        }
+
+        private fun mimeFor(name: String, hint: String): String = when (name.substringAfterLast('.', "").lowercase()) {
+            "jpg", "jpeg" -> "image/jpeg"
+            "png" -> "image/png"
+            "webp" -> "image/webp"
+            else -> if (hint.startsWith("image/")) hint else "image/jpeg"
+        }
+    }
+
+    companion object {
+        private const val TAG = "DVLP"
+        private const val HOST = "appassets.androidplatform.net"
+        private const val EXTRA_HANDLED = "com.eladkaufman.dvlp.HANDLED"
+    }
+}

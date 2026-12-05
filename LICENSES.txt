@@ -1,0 +1,5 @@
+DVLP third-party notices
+
+LUTs (app/src/main/assets/web/luts): film looks derived from the free film pack, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). See LICENSE-LUTS.txt for the individual sources.
+RAW decoding (app/src/main/assets/web/raw): libraw-wasm 1.6.0 (ISC) containing LibRaw, dual-licensed LGPL-2.1 / CDDL-1.0, and Little CMS (MIT). Used unmodified. See raw/NOTICE.txt.
+Fonts (app/src/main/assets/web/fonts): Barlow Condensed, Cousine, IBM Plex Sans Hebrew, all SIL Open Font License 1.1 (OFL-*.txt next to the fonts).

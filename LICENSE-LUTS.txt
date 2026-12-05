@@ -1,0 +1,57 @@
+FREE FILM PACK - Lightroom profiles and presets
+=================================================
+
+This pack contains Lightroom/Camera Raw "Look" profiles (colour lookup tables)
+and presets (the same look + light film grain), converted from free HaldCLUT
+film-simulation images. Film names describe the film each HaldCLUT was made to
+approximate. They are approximations, not official film profiles. All trademarks
+belong to their owners; names are used only to say which film a look imitates.
+Not affiliated with or endorsed by Kodak, Fujifilm, Agfa, Ilford, Polaroid, Adobe or any
+other company, or with Latitude / Gerard Needham.
+
+SOURCES AND LICENSES
+--------------------
+1) RawTherapee Film Simulation Collection (version 2015-09-20)
+   Authors: Pat David, Pavlov Dmitry, Michael Ezra
+   License: Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)
+            https://creativecommons.org/licenses/by-sa/4.0/
+   Obtained from the mirror https://github.com/cedeber/hald-clut
+   (folder "Film Simulation"; the mirror repository itself is GPL-3.0).
+   Used for: Kodak Portra 160, Portra 400, Portra 800, Ektar 100,
+   Elite Color 400, Fuji 400H, Fuji 160C, Fuji Superia 400, Agfa Vista 200,
+   Fuji Provia 100F, Fuji Astia 100F, Fuji Velvia 50, Ilford HP5 Plus 400,
+   Kodak Tri-X 400, Ilford Delta 3200, Polaroid 669, Polaroid PX-70,
+   Fuji FP-100C, Kodak Kodachrome 64 (Generic), Kodak Ektachrome 100 VS,
+   Fuji Superia 200 XPRO, Kodak Elite 100 XPRO, Fuji Neopan 1600,
+   Kodak TMax 3200.
+   Changes: each 3D table was resampled to a 32x32x32 grid, stored as a
+   Lightroom RGB table, and (presets only) combined with light film grain.
+   These converted profiles and presets are therefore adaptations and are
+   shared under the same license, CC BY-SA 4.0.
+
+2) Fuji XTrans III film-simulation HaldCLUTs, by Stuart Sowerby
+   https://blog.sowerby.me/fuji-film-simulation-profiles/
+   Obtained from https://github.com/cedeber/hald-clut (folder "Fujifilm XTrans III").
+   License: the author states no license or usage terms. They are published
+   free for download. Used for: Fujifilm Pro Neg Std, Fujifilm Pro Neg Hi,
+   Fujifilm Classic Chrome. If you need clear redistribution rights, delete
+   those six files (3 profiles, 3 presets).
+
+3) Original approximations: "Gold 200 Style" and "CineStill 800T Style"
+   These two looks are NOT from any HaldCLUT collection. They are original
+   approximations created for this pack by procedural colour transforms
+   (tone curve, hue/saturation shifts in the OKLab colour space), written from
+   general knowledge of how these film types look. They are not derived from,
+   measured from, or endorsed by Kodak or CineStill, and are not official or
+   exact profiles. "Gold" and "CineStill" are trademarks of their owners and are
+   used only to indicate the character that is approximated. They are released
+   under the same license as the rest of the pack, CC BY-SA 4.0, for simplicity.
+   (The CineStill look contains no halation; add halation separately if wanted.)
+
+FORMAT REFERENCES (code was written independently; no code copied)
+-------------------------------------------------------------------
+Table layout and checksum conventions were checked against
+mvimercati/xmp2cube (GPL-3.0), alfanick/mini-film (MIT),
+pyrocat101/Fujifilm-LUTs and real profiles from other open repositories.
+
+NO WARRANTY. Provided "as is".
