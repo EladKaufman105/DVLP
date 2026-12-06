@@ -86,7 +86,8 @@ def test_reel_live_selection(page, server, synth_png):
     # the selector overlay is the size of a frame and sits on the centred one
     g = page.evaluate("""()=>{const s=document.querySelector('#stripBox .selr').getBoundingClientRect(),f=document.querySelector('#reel .frame.cur').getBoundingClientRect();
       return {sw:s.width,sh:s.height,fw:f.width,fh:f.height,dx:(s.left+s.width/2)-(f.left+f.width/2),dy:s.top-f.top}}""")
-    assert abs(g["sw"] - g["fw"]) < 1 and abs(g["sh"] - g["fh"]) < 1 and abs(g["dx"]) <= 1.5 and abs(g["dy"]) <= 1.5, g
+    # 1.3.2: the outline sits OUTSIDE the frame and its name (it never covers the name)
+    assert 0 <= g["sw"] - g["fw"] <= 10 and 0 <= g["sh"] - g["fh"] <= 10 and abs(g["dx"]) <= 1.5 and -8 <= g["dy"] <= 0, g
     # commit after the scroll ends: saved
     page.wait_for_timeout(500)
     slug = page.evaluate("()=>window.__filmLab.FILMS[window.__filmLab.S.film].slug")

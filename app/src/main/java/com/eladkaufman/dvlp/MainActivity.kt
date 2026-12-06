@@ -11,10 +11,16 @@ import android.os.Bundle
 import android.os.Environment
 import android.os.Handler
 import android.os.Looper
+import android.os.VibrationAttributes
+import android.os.VibrationEffect
+import android.os.Vibrator
+import android.os.VibratorManager
 import android.provider.MediaStore
 import android.provider.OpenableColumns
+import android.provider.Settings
 import android.util.Base64
 import android.util.Log
+import android.view.HapticFeedbackConstants
 import android.view.ViewGroup
 import android.webkit.JavascriptInterface
 import android.webkit.ValueCallback
@@ -322,12 +328,79 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    // ---------------------------------------------------------------- haptics
+
+    @Volatile private var hapticScale = 0.7f
+    @Volatile private var lastTickAt = 0L
+    private val vibrator: Vibrator? by lazy { findVibrator() }
+
+    @Suppress("DEPRECATION")
+    private fun findVibrator(): Vibrator? = try {
+        if (Build.VERSION.SDK_INT >= 31) (getSystemService(VIBRATOR_MANAGER_SERVICE) as? VibratorManager)?.defaultVibrator
+        else getSystemService(VIBRATOR_SERVICE) as? Vibrator
+    } catch (e: Exception) { null }
+
+    private fun hapticsAllowed(): Boolean = try {
+        Settings.System.getInt(contentResolver, Settings.System.HAPTIC_FEEDBACK_ENABLED, 1) == 1
+    } catch (e: Exception) { true }
+
+    private fun vibrate(effect: VibrationEffect) {
+        val v = vibrator ?: return
+        if (Build.VERSION.SDK_INT >= 33) v.vibrate(effect, VibrationAttributes.createForUsage(VibrationAttributes.USAGE_TOUCH))
+        else v.vibrate(effect)
+    }
+
+    private fun doHaptic(kind: String) {
+        if (kind != "tick" && kind != "click" && kind != "detent" && kind != "shutter") return
+        val now = android.os.SystemClock.uptimeMillis()
+        if (kind == "tick") { if (now - lastTickAt < 35) return; lastTickAt = now }
+        val sc = hapticScale
+        if (sc <= 0f || !hapticsAllowed()) return
+        val v = vibrator
+        if (Build.VERSION.SDK_INT >= 30 && v != null && v.hasVibrator()) {
+            val tickId = if (v.areAllPrimitivesSupported(VibrationEffect.Composition.PRIMITIVE_LOW_TICK)) VibrationEffect.Composition.PRIMITIVE_LOW_TICK else VibrationEffect.Composition.PRIMITIVE_TICK
+            val tickScale = if (tickId == VibrationEffect.Composition.PRIMITIVE_LOW_TICK) 0.45f else 0.35f
+            val c = VibrationEffect.startComposition()
+            val ok = when (kind) {
+                "tick" -> v.areAllPrimitivesSupported(tickId).also { if (it) c.addPrimitive(tickId, (tickScale * sc).coerceAtMost(1f)) }
+                "click" -> v.areAllPrimitivesSupported(VibrationEffect.Composition.PRIMITIVE_CLICK).also { if (it) c.addPrimitive(VibrationEffect.Composition.PRIMITIVE_CLICK, (0.35f * sc).coerceAtMost(1f)) }
+                "detent" -> v.areAllPrimitivesSupported(VibrationEffect.Composition.PRIMITIVE_TICK).also { if (it) c.addPrimitive(VibrationEffect.Composition.PRIMITIVE_TICK, (0.6f * sc).coerceAtMost(1f)) }
+                else -> v.areAllPrimitivesSupported(VibrationEffect.Composition.PRIMITIVE_CLICK, VibrationEffect.Composition.PRIMITIVE_QUICK_FALL).also {
+                    if (it) { c.addPrimitive(VibrationEffect.Composition.PRIMITIVE_CLICK, (0.6f * sc).coerceAtMost(1f)); c.addPrimitive(VibrationEffect.Composition.PRIMITIVE_QUICK_FALL, (0.3f * sc).coerceAtMost(1f), 40) }
+                }
+            }
+            if (ok) { vibrate(c.compose()); return }
+        }
+        if (Build.VERSION.SDK_INT >= 29 && v != null && v.hasVibrator()) {
+            vibrate(VibrationEffect.createPredefined(if (kind == "tick") VibrationEffect.EFFECT_TICK else VibrationEffect.EFFECT_CLICK))
+            return
+        }
+        // older Android: the view's own haptics (they follow the system touch-feedback setting)
+        val constant = when (kind) {
+            "tick" -> HapticFeedbackConstants.CLOCK_TICK
+            "shutter" -> if (Build.VERSION.SDK_INT >= 30) HapticFeedbackConstants.CONFIRM else HapticFeedbackConstants.LONG_PRESS
+            else -> HapticFeedbackConstants.KEYBOARD_TAP
+        }
+        runOnUiThread { try { webView.performHapticFeedback(constant) } catch (e: Exception) {} }
+    }
+
     // ---------------------------------------------------------------- JS bridge
 
     private class SaveSession(val out: OutputStream, val uri: Uri?, val file: File?)
     private val sessions = HashMap<String, SaveSession>()
 
     private inner class Bridge {
+        /* ---- haptics: kinds tick (reel passes a film, slider detent crossed), click (button / chip / toggle), detent (slider at its default), shutter (print) ---- */
+        @JavascriptInterface
+        fun hapticLevel(scale: Float) {
+            hapticScale = scale.coerceIn(0f, 1.5f)
+        }
+
+        @JavascriptInterface
+        fun haptic(kind: String) {
+            try { doHaptic(kind) } catch (e: Exception) { Log.w(TAG, "haptic", e) }
+        }
+
         @JavascriptInterface
         fun insets(): String = insetsJson
 

@@ -95,7 +95,7 @@ def test_single_export_creates_entry_with_xmp_and_source(page, server):
     assert max(e["tw"], e["th"]) <= 360 and e["tsz"] > 100 and e["type"] in ("image/webp", "image/jpeg")
     data = saved_bytes(page)
     x = xmp_of(data)
-    assert x and "https://eladkaufman105.github.io/DVLP/ns/1.0/" in x and 'dvlp:recipe="' in x and 'dvlp:version="1.3.1"' in x and ('dvlp:src="%s"' % e["hash"]) in x
+    assert x and "https://eladkaufman105.github.io/DVLP/ns/1.0/" in x and 'dvlp:recipe="' in x and 'dvlp:version="1.3.2"' in x and ('dvlp:src="%s"' % e["hash"]) in x
     im = Image.open(io.BytesIO(data)); im.load()
     assert "DVLP" in str(im.getexif().get(0x0131)), "EXIF Software is still there next to the XMP"
     assert not page.errors, page.errors
