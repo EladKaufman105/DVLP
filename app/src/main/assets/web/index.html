@@ -1,4 +1,4 @@
-<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0d0b0a"><script>window.DVLP_VERSION="1.3.0";</script><style>@font-face{font-family:'Barlow Condensed';font-weight:500;font-style:normal;font-display:swap;src:url(fonts/BarlowCondensed-Medium.ttf) format('truetype')}@font-face{font-family:'Barlow Condensed';font-weight:600;font-style:normal;font-display:swap;src:url(fonts/BarlowCondensed-SemiBold.ttf) format('truetype')}@font-face{font-family:'Cousine';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/Cousine-Regular.ttf) format('truetype')}@font-face{font-family:'Cousine';font-weight:700;font-style:normal;font-display:swap;src:url(fonts/Cousine-Bold.ttf) format('truetype')}@font-face{font-family:'IBM Plex Sans Hebrew';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/IBMPlexSansHebrew-Regular.ttf) format('truetype')}@font-face{font-family:'IBM Plex Sans Hebrew';font-weight:500;font-style:normal;font-display:swap;src:url(fonts/IBMPlexSansHebrew-Medium.ttf) format('truetype')}html,body{margin:0;padding:0;background:#0d0b0a}img{max-width:100%}[hidden]{display:none!important}</style><title>DVLP</title>
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0d0b0a"><script>window.DVLP_VERSION="1.3.1";</script><style>@font-face{font-family:'Barlow Condensed';font-weight:500;font-style:normal;font-display:swap;src:url(fonts/BarlowCondensed-Medium.ttf) format('truetype')}@font-face{font-family:'Barlow Condensed';font-weight:600;font-style:normal;font-display:swap;src:url(fonts/BarlowCondensed-SemiBold.ttf) format('truetype')}@font-face{font-family:'Cousine';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/Cousine-Regular.ttf) format('truetype')}@font-face{font-family:'Cousine';font-weight:700;font-style:normal;font-display:swap;src:url(fonts/Cousine-Bold.ttf) format('truetype')}@font-face{font-family:'IBM Plex Sans Hebrew';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/IBMPlexSansHebrew-Regular.ttf) format('truetype')}@font-face{font-family:'IBM Plex Sans Hebrew';font-weight:500;font-style:normal;font-display:swap;src:url(fonts/IBMPlexSansHebrew-Medium.ttf) format('truetype')}html,body{margin:0;padding:0;background:#0d0b0a}img{max-width:100%}[hidden]{display:none!important}</style><title>DVLP</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 /*
@@ -119,29 +119,32 @@ button:active:not(:disabled){transform:scale(.96)}
 .tab[aria-selected=true]::after{content:"";position:absolute;left:14px;right:14px;bottom:3px;height:2px;border-radius:1px;background:var(--accent)}
 
 /* film strip: a real 35mm strip, frames 3:2 */
-.strip{margin:0 calc(-1*var(--gxr)) 0 calc(-1*var(--gx));overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;background:linear-gradient(#1b140e,#120d09);border-top:1px solid #2a2118;-webkit-overflow-scrolling:touch;flex:none}
+.rbox{position:relative;margin:0 calc(-1*var(--gxr)) 0 calc(-1*var(--gx));flex:none}
+.strip{overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;background:linear-gradient(#1b140e,#120d09);border-top:1px solid #2a2118;-webkit-overflow-scrolling:touch}
+/* the fixed selector: it never moves, the film under it is the selected one */
+.selr{position:absolute;z-index:2;top:16px;left:50%;width:112px;height:96px;margin-left:-56px;border:2px solid var(--accent);border-radius:6px;box-shadow:0 0 18px rgba(255,90,46,.28);pointer-events:none}
+.selr .ar{position:absolute;left:50%;width:0;height:0;margin-left:-6px;border-left:6px solid transparent;border-right:6px solid transparent}
+.selr .ar:not(.up){top:-9px;border-top:8px solid var(--accent)}
+.selr .ar.up{bottom:-9px;border-bottom:8px solid var(--accent);transform:scale(.7);transform-origin:50% 100%}
 .strip::-webkit-scrollbar{display:none}
-.reel{position:relative;display:flex;width:max-content;padding:15px 8px 16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.05),inset 0 -1px 0 rgba(0,0,0,.7)}
+.reel{position:relative;display:flex;width:max-content;padding:15px calc(50% - 56px) 16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.05),inset 0 -1px 0 rgba(0,0,0,.7)}
 .reel::before,.reel::after{content:"";position:absolute;left:0;right:0;height:9px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='9'%3E%3Crect x='4' width='8' height='9' rx='2' fill='%23080604'/%3E%3C/svg%3E") 0 0/16px 9px repeat-x}
 .reel::before{top:3px}.reel::after{bottom:3px}
 .lead{position:relative;flex:none;width:44px;align-self:stretch;padding:0;border:0;background:none}
 .lead span{position:absolute;left:50%;top:50%;writing-mode:vertical-rl;transform:translate(-50%,-50%) rotate(180deg);font:500 13px/1 var(--he);color:var(--edge);white-space:nowrap}
 .dsm{font-size:13px;font-weight:400}
-.frame{position:relative;flex:none;width:112px;display:flex;flex-direction:column;align-items:center;scroll-snap-align:center}
+.frame{position:relative;flex:none;width:112px;display:flex;flex-direction:column;align-items:center;scroll-snap-align:center;contain:layout paint;opacity:.6;transition:opacity .15s}
+.frame.cur{opacity:1}
+.lead{scroll-snap-align:none}
 .fb{width:100%;padding:0;border:0;background:none;display:flex;flex-direction:column;align-items:center}
 .ep{display:block;width:100%;height:13px;padding:0 3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:ltr;text-align:center;font:500 11px/13px var(--cond);color:var(--edge)}
 .ep.he{font:500 12px/13px var(--mono);direction:rtl}
 .ep.n::before{content:"";display:inline-block;border:3.5px solid transparent;border-left:5px solid currentColor;border-right:0;margin-right:4px;vertical-align:0}
-.th{position:relative;display:block;width:96px;height:64px;margin:3px 0;background:#1d150f;opacity:.55;transform:scale(.94);transition:opacity .2s,transform .2s var(--ease)}
+.th{position:relative;display:block;width:96px;height:64px;margin:3px 0;background:#1d150f}
 .th canvas{display:block;width:96px;height:64px;opacity:0;transition:opacity .45s}
 .th.on canvas{opacity:1}
-.th::after{content:"";position:absolute;inset:-3px;border:2px solid var(--accent);box-shadow:0 0 22px rgba(255,90,46,.32);opacity:0;transition:opacity .18s;pointer-events:none}
-.frame:hover .th{opacity:.85}
-.fb[aria-pressed=true] .th{opacity:1;transform:none}
-.fb[aria-pressed=true] .th::after{opacity:1}
-.fb[aria-pressed=true] .ep{color:var(--accent);font-weight:600}
-.frame.tk .th{animation:thunk .22s var(--ease)}
-@keyframes thunk{0%{transform:scale(1)}35%{transform:scale(.93)}100%{transform:scale(1)}}
+@media (hover:hover){.frame:hover{opacity:.85}}
+.frame.cur .ep{color:var(--accent);font-weight:600}
 .frame.bad .th::before{content:"!";position:absolute;inset:0;z-index:1;display:grid;place-items:center;font-size:22px;color:var(--mute)}
 .lx{position:absolute;top:10px;inset-inline-end:2px;z-index:2;width:44px;height:44px;padding:0;border:0;background:none;display:grid;place-items:center}
 .lx span{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:rgba(13,11,10,.85);font-size:15px;line-height:1}
@@ -450,14 +453,14 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.4);background:var(-
 .app[data-mode=strip] .sw{display:flex}
 .app[data-mode=strip] #view,.app[data-mode=strip] .badge,.app[data-mode=strip] .orig,.app[data-mode=strip] .hint{display:none}
 .app[data-mode=strip] .stage{touch-action:auto;cursor:default;flex:1 1 0;height:auto;min-height:220px;max-height:none;user-select:auto;-webkit-user-select:auto}
-.app[data-mode=strip] .tabs,.app[data-mode=strip] .fxline,.app[data-mode=strip] .ro,.app[data-mode=strip] #lookStrip,.app[data-mode=strip] #favBtn{display:none}
+.app[data-mode=strip] .tabs,.app[data-mode=strip] .fxline,.app[data-mode=strip] .ro,.app[data-mode=strip] #lookBox,.app[data-mode=strip] #favBtn{display:none}
 /* strip maker: the reel opens as a bottom sheet */
 .app[data-mode=strip] .fz{display:none}
 .app[data-mode=strip].fs-open .fz{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;background:#120d09;border-radius:18px 18px 0 0;box-shadow:0 -18px 40px rgba(0,0,0,.6);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--dv-sa-bottom,0px));overflow:hidden}
 .app[data-mode=strip].fs-open .fzh{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px var(--gxr) 0 var(--gx);min-height:48px}
 .fzh b{font-weight:700;font-size:15px}
 .fzh .nmx{font:600 18px/1 var(--cond);text-transform:uppercase;direction:ltr;color:var(--ink);flex:1;text-align:start;padding:0 10px}
-.app[data-mode=strip].fs-open .strip{margin:0}
+.app[data-mode=strip].fs-open .rbox{margin:0}
 
 /* home */
 .home{position:relative;z-index:1;flex:1;min-height:100svh;align-items:center;justify-content:center;overflow:hidden;padding:32px 0 max(56px,max(env(safe-area-inset-bottom,0px),var(--dv-sa-bottom,0px)));margin:0 calc(-1*var(--gxr)) 0 calc(-1*var(--gx))}
@@ -556,7 +559,7 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.4);background:var(-
   .stage,.app[data-mode=edit] .stage{margin:0;flex:none;max-height:none;min-height:0;grid-row:2;grid-column:2;border-radius:6px}
   .badge{inset-inline-start:14px}
   .side{grid-row:2;grid-column:1;overflow-y:auto;overflow-x:clip;min-height:0;scrollbar-width:thin}
-  .strip,.bar{margin-left:0;margin-right:0}
+  .rbox,.bar{margin-left:0;margin-right:0}
   .bar{padding:12px 0 0;margin-top:12px;position:sticky;bottom:0}
   .adj{display:none}
   .toast{bottom:90px}
@@ -600,7 +603,7 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.4);background:var(-
   .app:not([data-mode=home]) .top{grid-column:1/-1}
   .app:not([data-mode=home]) .stage,.app[data-mode=edit] .stage,.app[data-mode=strip] .stage{margin:0;flex:none;max-height:none;min-height:0;height:auto;grid-row:2;grid-column:2;border-radius:6px}
   .app:not([data-mode=home]) .side{grid-row:2;grid-column:1;overflow-y:auto;overflow-x:clip;min-height:0;scrollbar-width:thin}
-  .strip,.bar,.sheet{margin-left:0;margin-right:0}
+  .rbox,.bar,.sheet{margin-left:0;margin-right:0}
   .bar{padding-inline:0}
   .sheet{padding-inline:0}
 }
@@ -619,7 +622,7 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.4);background:var(-
   .safe{animation:none;opacity:.2}.dot,.pr .lamp{animation:none}
   .spin{animation-duration:2s}
   .app.dock-open .sheet{animation:none}
-  .ro.swap .col,.frame.tk .th{animation:none}
+  .ro.swap .col{animation:none}
   .pr.in .paper{animation:none;transform:none}
   .pr.in .veil{animation-duration:.25s;animation-delay:.05s}
   .pr.in .tint{animation-duration:.25s;animation-delay:.05s}
@@ -722,7 +725,7 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.4);background:var(-
       <div class="fzh"><b>בחירת פילם</b><span class="nmx" id="fzName"></span><button type="button" class="txt go" id="fzDone">סיום</button></div>
       <section class="ro" id="ro" aria-label="הפילם הנבחר">
         <div class="col">
-          <div class="nm" id="curName" dir="ltr"><span class="br" id="curBr"></span><span class="ti" id="curTi"></span></div>
+          <div class="nm" id="curName" dir="ltr" aria-live="polite" aria-atomic="true"><span class="br" id="curBr"></span><span class="ti" id="curTi"></span></div>
           <div class="vibe" id="curVibe"></div>
           <div class="mt" id="curMt"></div>
         </div>
@@ -733,8 +736,8 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.4);background:var(-
       </section>
       <div class="fxline" id="fxline" hidden aria-label="אפקטים פעילים"></div>
       <div class="tabs" role="tablist" aria-label="פילמים או לוקים"><button type="button" class="tab" role="tab" id="tabF" aria-selected="true" aria-controls="strip">פילמים</button><button type="button" class="tab" role="tab" id="tabL" aria-selected="false" aria-controls="lookStrip">לוקים</button></div>
-      <div class="strip" id="strip" role="group" aria-label="פילמים. חצים במקלדת מחליפים פילם"><div class="reel" id="reel"></div></div>
-      <div class="strip" id="lookStrip" role="group" aria-label="לוקים. חצים במקלדת מחליפים לוק" hidden><div class="reel" id="lreel"></div></div>
+      <div class="rbox" id="stripBox"><div class="strip" id="strip" role="group" aria-label="פילמים. חצים במקלדת מחליפים פילם"><div class="reel" id="reel"></div></div><div class="selr" aria-hidden="true"><i class="ar"></i><i class="ar up"></i></div></div>
+      <div class="rbox" id="lookBox" hidden><div class="strip" id="lookStrip" role="group" aria-label="לוקים. חצים במקלדת מחליפים לוק"><div class="reel" id="lreel"></div></div><div class="selr" aria-hidden="true"><i class="ar"></i><i class="ar up"></i></div></div>
     </div>
 
     <section class="sheet" id="sheet" aria-label="כיוונון">
@@ -906,10 +909,11 @@ const SCANS=['none','frontier','noritsu'], PUSHES=[-1,0,1,2];
 const STORE='dvlp.v1', FAVKEY='dvlp.fav.v1', SEEN_HOLD='dvlp.seen.hold', SEEN_REEL='dvlp.seen.reel', TABKEY='dvlp.tab';
 const SRC_MAX=1800;      // strip maker: longest side of each stored photo
 const TW=180, TH=120;    // thumbnail render size in px (shown at 96x64 css px, 3:2 like a real frame)
-const DEV_FILM=800, DEV_QUICK=350, DEV_LOAD=1250;   // develop durations (ms)
+const DEV_SWAP=240, DEV_LOAD=550;   // develop durations (ms): the optional film-swap wave, and a new photo
+const DEVKEY='dvlp.devswap';
 
 const $=id=>document.getElementById(id);
-const el={app:$('app'),stage:$('stage'),view:$('view'),file:$('file'),reel:$('reel'),strip:$('strip'),lreel:$('lreel'),lstrip:$('lookStrip'),ro:$('ro'),side:$('side'),
+const el={app:$('app'),stage:$('stage'),view:$('view'),file:$('file'),reel:$('reel'),strip:$('strip'),sbox:$('stripBox'),lbox:$('lookBox'),lreel:$('lreel'),lstrip:$('lookStrip'),ro:$('ro'),side:$('side'),
   br:$('curBr'),ti:$('curTi'),mt:$('curMt'),fav:$('favBtn'),fxline:$('fxline'),tabF:$('tabF'),tabL:$('tabL'),
   demo:$('demoBadge'),hint:$('hint'),orig:$('origChip'),busy:$('busyMsg'),err:$('errMsg'),errTxt:$('errTxt'),errBtn:$('errBtn'),
   save:$('saveBtn'),saveTxt:$('saveTxt'),reset:$('resetBtn'),toast:$('toast'),toastTxt:$('toastTxt'),toastBtn:$('toastBtn'),toastX:$('toastX'),toastIc:$('toastIc'),
@@ -936,7 +940,7 @@ const S={mode:'home',film:Math.max(0,FILMS.findIndex(f=>f.slug==='kodak-portra-4
   raw:null /* RAW photo being developed: {w,h,data,autoEv,baseline,file,js,...} */, rawP:{ev:0,temp:0,tint:0,hi:0},
   lt:Object.assign({},FL.LT_DEF), det:Object.assign({},FL.DET_DEF), crop:FL.cropDef(), hist:false, clip:null, batch:null,
   tab:lsGet(TABKEY)==='films'?'films':'looks', look:null /* {id,snap} */, favs:[], saved:[], resume:null, seenHold:false, seenReel:false, lastSelAt:0, printN:0, dk:null, dkSet:false,
-  loading:false, cancelFn:null, errShown:false};
+  loading:false, cancelFn:null, errShown:false, devAnim:lsGet(DEVKEY)==='1'};
 const RAWDEF={ev:0,temp:0,tint:0,hi:0};
 /* the RAW develop pass owns exposure, temperature, tint and highlight recovery; everything else of the light group runs in the shader on top */
 function syncRawP(){ S.rawP={ev:S.lt.ev,temp:S.lt.temp,tint:S.lt.tint,hi:Math.max(0,-S.lt.hi)}; }
@@ -946,7 +950,7 @@ const RAW_EXT=/\.(dng|cr2|cr3|crw|nef|nrw|arw|srf|sr2|raf|orf|rw2|pef|srw|raw|rw
 const RAW_MIME=/(^|[\/-])(dng|raw)|x-(adobe|canon|nikon|sony|fuji|olympus|panasonic|pentax|samsung|leica|hasselblad)/i;
 const isRawFile=f=>RAW_EXT.test(f.name||'')||(!!f.type&&RAW_MIME.test(f.type)&&!/^image\/(jpeg|png|webp|gif|avif|heic|heif|bmp)$/i.test(f.type));
 /* develop state: t is the uDevelop uniform (0 = start of the bath, exactly 1 = done and a no-op in the shader) */
-const DEV={t:1,t0:0,dur:DEV_FILM,mode:0,on:false,armed:false,raf:0,key:0};
+const DEV={t:1,t0:0,dur:DEV_SWAP,mode:0,on:false,armed:false,raf:0,key:0};
 const filmIdx=slug=>FILMS.findIndex(f=>f.slug===slug);
 const speedTxt=f=>f.speed?'⁦'+f.speed.kind+' '+f.speed.value+'⁩':'';
 const statusTxt=f=>f.status==='discontinued'?'הופסק בייצור'+(f.statusYear?' · ⁦'+f.statusYear+'⁩':''):'';
@@ -1397,7 +1401,7 @@ function beginDevelop(mode,quick){
     }catch(e){ console.warn('prev frame',e); mode=1; }
   }
   DEV.mode=mode; DEV.key++; DEV.t=0; DEV.armed=true; DEV.on=true;
-  DEV.dur=RM()?160:(mode?DEV_LOAD:(quick?DEV_QUICK:DEV_FILM));
+  DEV.dur=RM()?160:(mode?DEV_LOAD:DEV_SWAP);
   if(!quick) setHot(true);
   if(!DEV.raf) DEV.raf=requestAnimationFrame(devLoop);
 }
@@ -1411,7 +1415,7 @@ function devLoop(now){
   DEV.t=x>=1?1:x;
   if(x>=1) DEV.on=false;
   paint();
-  if(x>=1){ if(!S.exporting) setHot(false); if(DEV.mode===1) setTimeout(maybeNudge,250); return; }
+  if(x>=1){ if(!S.exporting) setHot(false); return; }
   DEV.raf=requestAnimationFrame(devLoop);
 }
 
@@ -1434,7 +1438,6 @@ function mkLead(name,onClick){
   const lead=document.createElement('button'); lead.type='button'; lead.className='lead'; lead.tabIndex=-1; lead.setAttribute('aria-label','דלג אל '+name);
   const sp=document.createElement('span'); sp.textContent=name; lead.appendChild(sp); lead.addEventListener('click',onClick); return lead;
 }
-function centerOf(strip,node){ const b=node.getBoundingClientRect(),s=strip.getBoundingClientRect(); return strip.scrollLeft+(b.left+b.width/2)-(s.left+s.width/2); }
 function buildFilmReel(){
   el.reel.textContent=''; fr.films=FILMS.map(()=>[]);
   const groups=[], fav=FILMS.map((f,i)=>i).filter(i=>S.favs.includes(FILMS[i].slug));
@@ -1442,7 +1445,7 @@ function buildFilmReel(){
   GROUPS.forEach((n,g)=>groups.push({n,ids:FILMS.map((f,i)=>f.g===g?i:-1).filter(i=>i>=0)}));
   for(const gr of groups){
     let first=null;
-    const lead=mkLead(gr.n,()=>{ if(first) glideTo(el.strip,centerOf(el.strip,first)); });
+    const lead=mkLead(gr.n,()=>{ if(first) selectFilm(+first.dataset.i,true,true,first); });
     el.reel.appendChild(lead);
     for(const i of gr.ids){
       const f=FILMS[i];
@@ -1451,7 +1454,7 @@ function buildFilmReel(){
     }
   }
   FILMS.forEach((f,i)=>{ if(tCache[i]) fr.films[i].forEach(o=>blit(o,tCache[i])); });
-  syncReel();
+  RF.rebuilt(); syncReel();
 }
 const allLooks=()=>S.saved.concat(FL.LOOKS);
 function buildLookReel(){
@@ -1459,7 +1462,7 @@ function buildLookReel(){
   const sets=[]; if(S.saved.length) sets.push({n:'שמורים',a:S.saved,saved:1}); sets.push({n:'לוקים',a:FL.LOOKS});
   for(const st of sets){
     let first=null;
-    el.lreel.appendChild(mkLead(st.n,()=>{ if(first) glideTo(el.lstrip,centerOf(el.lstrip,first)); }));
+    el.lreel.appendChild(mkLead(st.n,()=>{ if(first){ const L=allLooks().find(l=>l.id===first.dataset.id); if(L) applyLook(L,true,first); } }));
     for(const L of st.a){
       const fi=filmIdx(L.film); if(fi<0) continue;
       const o=mkFrame(L.he,true,shortLbl(FILMS[fi]),'לוק '+L.he+', '+FILMS[fi].name,()=>applyLook(L,true,o.root));
@@ -1468,7 +1471,7 @@ function buildLookReel(){
       if(lCache[L.id]) blit(o,lCache[L.id]);
     }
   }
-  syncReel();
+  RL.rebuilt(); syncReel();
 }
 function blit(o,c){ o.ctx.drawImage(c,0,0); o.th.classList.add('on'); }
 function syncReel(){
@@ -1477,6 +1480,10 @@ function syncReel(){
   let lk=false;
   for(const id in fr.looks){ const on=!!(S.look&&S.look.id===id&&S.mode==='edit'); fr.looks[id].fb.setAttribute('aria-pressed',on?'true':'false'); if(on&&!lk){ lk=true; fr.looks[id].fb.tabIndex=0; } else fr.looks[id].fb.tabIndex=-1; }
   if(!lk){ const f=Object.values(fr.looks)[0]; if(f) f.fb.tabIndex=0; }
+  // the film / look under the fixed selector must be the selected one
+  const sm=reelSmooth, tn=reelNode; reelSmooth=false; reelNode=null;
+  const fa=fr.films[cf]; if(fa&&fa.length&&!(RF.cur&&+RF.cur.dataset.i===cf)) RF.go((tn&&fa.some(o=>o.root===tn))?tn:fa[0].root,sm);
+  const lo=S.look&&S.mode==='edit'&&fr.looks[S.look.id]; if(lo&&RL.cur!==lo.root) RL.go(lo.root,sm);
 }
 let thumbQ=[],thumbRun=false,thumbTT=0;
 const thumbX=()=>editCtx()&&S.img?extras():{};
@@ -1500,6 +1507,7 @@ function queueFilm(i){ if(!S.img) return; thumbQ.push({f:i}); for(const L of all
 function pumpThumbs(){
   if(thumbRun) return; thumbRun=true;
   const step=()=>{
+    if(RF.moving||RL.moving){ setTimeout(()=>requestAnimationFrame(step),120); return; }   // never re-render thumbnails while a reel is moving
     let n=0;
     while(thumbQ.length&&n<3){
       const it=thumbQ.shift();
@@ -1531,7 +1539,7 @@ function loadLut(i){
     const im=new Image(); im.decoding='async';
     im.onload=()=>{ try{ loaded[i]=im; engine.setLut(i,im); }catch(e){ failed[i]=true; fr.films[i].forEach(o=>o.root.classList.add('bad')); }
       if(S.img&&engine.hasLut(i)){ queueFilm(i);
-        if(i===S.film){ if(S.pend){ S.pend=false; beginDevelop(0); } invalidate(); } }
+        if(i===S.film) invalidate(); }
       if(S.mode==='strip') invalidate();
       if(S.mode==='home'&&i===S.film) renderHome();
       res(); };
@@ -1545,50 +1553,93 @@ async function loadAllLuts(){
   await Promise.all(order.slice(1).map(loadLut));
 }
 
-/* ---------- film advance: eased slide with a small thunk ---------- */
-const glideS={raf:0,strip:null};
-let userScroll=false;   // set by a finger/wheel on a reel, cleared by any programmatic scroll
-function stopGlide(){ if(glideS.raf){cancelAnimationFrame(glideS.raf);glideS.raf=0;if(glideS.strip) glideS.strip.style.scrollSnapType='';} }
-function glideTo(s,target,done){
-  stopGlide(); userScroll=false;
-  const max=s.scrollWidth-s.clientWidth;
-  target=Math.max(-max,Math.min(max,target));
-  const from=s.scrollLeft,d=target-from;
-  if(Math.abs(d)<1||RM()){ s.scrollLeft=target; done&&done(); return; }
-  const dur=Math.min(560,300+Math.abs(d)*.3),t0=performance.now(),c1=1.1,c3=c1+1;
-  s.style.scrollSnapType='none'; glideS.strip=s;
-  const tick=now=>{
-    const x=Math.min(1,(now-t0)/dur),u=x-1,e=1+c3*u*u*u+c1*u*u;   // easeOutBack: a hair of overshoot, like film seating
-    s.scrollLeft=from+d*e;
-    if(x<1) glideS.raf=requestAnimationFrame(tick); else { glideS.raf=0; s.scrollLeft=target; s.style.scrollSnapType=''; done&&done(); }
+/* ---------- reel component: fixed centre selector, native momentum scrolling, live selection ---------- */
+/* Every frame snaps to the centre (CSS scroll-snap). The frame whose centre is nearest the selector is the selected film: while the reel
+   moves it is applied at once (an instant swap) and a class marks it; when the scroll ends the choice is committed (prefs, readout, dock).
+   Geometry is cached (frame centres in reel coordinates + one offset), so the scroll handler reads no layout. Works in LTR and RTL: the
+   offset is calibrated from the live bounding boxes, whatever sign scrollLeft has. */
+let reelSmooth=false, reelNode=null;     // set by selectFilm / applyLook for the syncReel that follows
+function Reel(strip,box,reel,pick,commit){
+  const R={strip,box,reel,cs:[],ns:[],base:0,dirty:true,cur:null,raf:0,prog:false,progT:0,endT:0,moving:false,picked:false};
+  const measure=()=>{
+    const W=strip.clientWidth; if(!W) return false;
+    const sr=strip.getBoundingClientRect(),rr=reel.getBoundingClientRect();
+    R.base=W/2-(rr.left-sr.left-strip.clientLeft)-strip.scrollLeft;
+    const a=[]; reel.querySelectorAll('.frame').forEach(n=>a.push([n.offsetLeft+n.offsetWidth/2,n]));
+    a.sort((x,y)=>x[0]-y[0]); R.cs=a.map(x=>x[0]); R.ns=a.map(x=>x[1]); R.dirty=false; return true;
   };
-  glideS.raf=requestAnimationFrame(tick);
-}
-/* snapping the reel selects the centred frame (like a real film advance): debounced, only after the user moved it */
-function bindSnap(strip,pick){
-  let t=0,down=false;
-  const arm=()=>{ clearTimeout(t); t=setTimeout(fire,180); };
-  const fire=()=>{
-    if(down||glideS.raf) { arm(); return; }
-    if(!userScroll) return; userScroll=false;
-    const s=strip.getBoundingClientRect(),cx=s.left+s.width/2; let best=null,bd=1e9;
-    strip.querySelectorAll('.frame').forEach(f=>{ const b=f.getBoundingClientRect(),d=Math.abs(b.left+b.width/2-cx); if(d<bd){bd=d;best=f;} });
-    if(best) pick(best);
+  const nearest=x=>{
+    const c=R.cs; let lo=0,hi=c.length-1; if(hi<0) return null;
+    while(hi-lo>1){ const m=(lo+hi)>>1; if(c[m]<x) lo=m; else hi=m; }
+    return R.ns[Math.abs(c[lo]-x)<=Math.abs(c[hi]-x)?lo:hi];
   };
-  strip.addEventListener('pointerdown',()=>{ down=true; userScroll=true; stopGlide(); },{passive:true});
-  for(const ev of ['pointerup','pointercancel']) strip.addEventListener(ev,()=>{ down=false; arm(); },{passive:true});
-  strip.addEventListener('touchstart',()=>{ userScroll=true; stopGlide(); },{passive:true});
-  strip.addEventListener('wheel',()=>{ userScroll=true; stopGlide(); },{passive:true});
-  strip.addEventListener('scroll',()=>{ if(userScroll) arm(); },{passive:true});
+  const setCur=n=>{ if(R.cur===n) return; if(R.cur) R.cur.classList.remove('cur'); R.cur=n; if(n) n.classList.add('cur'); };
+  const hold=ms=>{ R.prog=true; clearTimeout(R.progT); R.progT=setTimeout(()=>{ R.prog=false; },ms); };
+  let update;
+  const end=()=>{
+    clearTimeout(R.endT); R.moving=false; R.prog=false; clearTimeout(R.progT);
+    if(R.raf){ cancelAnimationFrame(R.raf); update(); }   // scrollend can land before the pending frame: settle the last position first
+    if(R.picked){ R.picked=false; commit(R.cur); }
+  };
+  update=()=>{
+    R.raf=0;
+    if(R.dirty&&!measure()) return;
+    if(R.prog) return;
+    const n=nearest(R.base+strip.scrollLeft);
+    if(n&&n!==R.cur){ setCur(n); R.picked=true; pick(n); try{ if(!RM()&&navigator.vibrate) navigator.vibrate(4); }catch(e){} }
+  };
+  strip.addEventListener('scroll',()=>{
+    R.moving=true;
+    if(R.prog) hold(200);
+    if(!R.raf) R.raf=requestAnimationFrame(update);
+    clearTimeout(R.endT); R.endT=setTimeout(end,160);
+  },{passive:true});
+  strip.addEventListener('scrollend',end,{passive:true});
+  const user=()=>{ R.prog=false; clearTimeout(R.progT); };
+  for(const ev of ['pointerdown','touchstart','wheel']) strip.addEventListener(ev,user,{passive:true});
+  if(window.ResizeObserver) new ResizeObserver(()=>{ R.dirty=true; if(R.cur&&strip.clientWidth) R.go(R.cur,false); }).observe(strip);
+  else window.addEventListener('resize',()=>{ R.dirty=true; });
+  Object.assign(R,{
+    // scroll a frame to the centre; it becomes the current one without a pick (the caller has selected it already)
+    go(node,smooth){
+      if(!node) return;
+      setCur(node); hold(smooth?900:200);
+      if(!strip.clientWidth) return;
+      if(R.dirty) measure();
+      if(smooth&&!RM()) node.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});
+      else strip.scrollLeft=node.offsetLeft+node.offsetWidth/2-R.base;
+    },
+    rebuilt(){ R.dirty=true; R.cur=null; R.cs=[]; R.ns=[]; hold(400); },
+    measure
+  });
+  return R;
 }
-function thunk(root){ if(!root) return; root.classList.remove('tk'); void root.offsetWidth; if(!RM()) root.classList.add('tk'); }
-function nudge(){
-  const s=el.strip; userScroll=false; if(RM()||!s.clientWidth) return;
-  const from=s.scrollLeft,t0=performance.now(),dur=700; s.style.scrollSnapType='none';
-  const tick=now=>{ const x=Math.min(1,(now-t0)/dur); s.scrollLeft=from-90*Math.sin(Math.PI*x); if(x<1&&!glideS.raf) requestAnimationFrame(tick); else s.style.scrollSnapType=''; };
-  requestAnimationFrame(tick);
+const RF=Reel(el.strip,el.sbox,el.reel,node=>liveFilm(+node.dataset.i),()=>commitFilm());
+const RL=Reel(el.lstrip,el.lbox,el.lreel,node=>{ const L=allLooks().find(l=>l.id===node.dataset.id); if(L&&!(S.look&&S.look.id===L.id)) applyLook(L,false,null,true); },()=>commitLook());
+/* live (while the reel moves): swap the picture at once; nothing is saved and no dock / list is rebuilt until the scroll ends */
+function liveFilm(i){
+  if(S.mode==='home'||i===curFilm()||i<0||i>=FILMS.length) return;
+  if(S.mode==='strip'&&ST.test){ const p=ST.photos[ST.sel]; if(!p) return; p.film=i; }
+  else{ S.film=i; S.look=null; }
+  syncReadout(); invalidate();
 }
-function maybeNudge(){ if(S.seenReel||S.mode!=='edit'||S.tab!=='films'||!S.img||!engine.hasLut(S.film)) return; S.seenReel=true; lsSet(SEEN_REEL,'1'); nudge(); }
+function commitFilm(){
+  if(S.mode==='home') return;
+  const i=curFilm();
+  if(!(S.mode==='strip'&&ST.test)){ if(S.mode==='edit'&&S.img) suggestFrame(i); savePrefs(); }
+  hideDone(); syncAll(); invalidate();
+}
+function commitLook(){ if(S.mode==='home') return; savePrefs(); syncAll(); invalidate(); }
+/* a film swap is instant (A/B comparison). Only if the owner turned the setting on does it develop again, briefly. */
+function swapAnim(i){ if(S.devAnim&&S.img&&S.mode==='edit'&&engine.hasLut(i)) beginDevelop(0,true); }
+/* any tap skips the develop animation of a new photo */
+function skipDevelop(){
+  if(!DEV.on||DEV.mode!==1) return;
+  DEV.on=false; DEV.armed=false; DEV.t=1; if(DEV.raf){ cancelAnimationFrame(DEV.raf); DEV.raf=0; }
+  if(!S.exporting) setHot(false);
+  invalidate();
+}
+document.addEventListener('pointerdown',skipDevelop,{capture:true,passive:true});
 
 /* ---------- selection: films, looks, favourites ---------- */
 function lookDirty(){ return !!(S.look&&S.look.snap!==snapKey()); }
@@ -1596,22 +1647,17 @@ const snapKey=()=>[S.film,S.strength,effGrain(),effHal(),S.fx.leak,S.fx.dust,S.f
 function selectFilm(i,scroll,animate,node,silent){
   if(i<0||i>=FILMS.length) return;
   if(S.mode==='strip'&&ST.test){
-    const p=ST.photos[ST.sel]; if(!p) return; p.film=i; syncAll(); invalidate();
-    if(scroll){ const f=fr.films[i][0]; if(f) glideTo(el.strip,centerOf(el.strip,node||f.root),()=>thunk(node||f.root)); }
+    const p=ST.photos[ST.sel]; if(!p) return; p.film=i; reelSmooth=!!scroll; reelNode=node||null; syncAll(); invalidate();
     return;
   }
   const changed=i!==S.film;
   if(changed){ S.look=null; hideDone(); }
-  if(animate&&changed&&S.img&&S.mode==='edit'){
-    const now=performance.now(),quick=now-S.lastSelAt<600; S.lastSelAt=now;
-    if(engine.hasLut(i)) beginDevelop(0,quick); else S.pend=true;
-    hap(6);
-  }
+  if(animate&&changed&&S.img&&S.mode==='edit'){ swapAnim(i); hap(6); }
   S.film=i;
   if(changed&&S.mode==='edit'&&S.img) suggestFrame(i);
   savePrefs();
+  reelSmooth=!!scroll; reelNode=node||null;
   syncAll(changed);
-  if(scroll){ const f=node||(fr.films[i][0]&&fr.films[i][0].root); if(f) glideTo(el.strip,centerOf(el.strip,f),()=>thunk(f)); }
   invalidate();
 }
 /* instant films suggest their own frame (Polaroid / Instax). Suggested, never forced: only when no frame is set, with an undo; leaving the film takes a suggested frame away again. */
@@ -1625,17 +1671,19 @@ function suggestFrame(i){
   }else if(S.fx.autoFrame&&S.fx.frame===S.fx.autoFrame){ S.fx.frame='none'; S.fx.autoFrame=null; }
   else S.fx.autoFrame=null;
 }
-function applyLook(L,scroll,node){
+function applyLook(L,scroll,node,live){
   const p=lookParams(L); if(p.fi<0) return;
   hideDone();
-  if(S.img&&S.mode==='edit'){ const now=performance.now(),quick=now-S.lastSelAt<600; S.lastSelAt=now; if(engine.hasLut(p.fi)) beginDevelop(0,quick); else S.pend=true; hap(6); }
+  if(!live&&S.img&&S.mode==='edit'){ swapAnim(p.fi); hap(6); }
   S.film=p.fi; S.strength=p.strength; S.grain=p.grain; S.grainT=p.grainT; S.scan=p.scan; S.push=p.push;
   if(L.hal!=null){ S.hal=L.hal; S.halT=true; } else { S.hal=0; S.halT=false; }
   S.fx.leak=p.leak; S.fx.dust=p.dust; S.fx.seed=p.seed; S.fx.frame=p.frame; S.fx.date=p.date; S.fx.autoFrame=null; if(p.dfmt) S.fx.dfmt=p.dfmt;
   if(p.lt||p.det){ if(p.lt) S.lt=p.lt; if(p.det) S.det=p.det; syncRawP(); if(S.raw) rawChanged(); thumbsSoon(); }
-  S.look={id:L.id,snap:snapKey()}; savePrefs();
+  S.look={id:L.id,snap:snapKey()};
+  if(live){ syncReadout(); invalidate(); return; }
+  savePrefs();
+  reelSmooth=!!scroll; reelNode=null;
   syncAll(true);
-  if(scroll&&node) glideTo(el.lstrip,centerOf(el.lstrip,node),()=>thunk(node));
   invalidate();
 }
 function toggleFav(){
@@ -1665,11 +1713,11 @@ function setTab(t,remember){
   S.tab=t; const f=t==='films';
   if(remember) lsSet(TABKEY,t);
   el.tabF.setAttribute('aria-selected',f?'true':'false'); el.tabL.setAttribute('aria-selected',f?'false':'true');
-  el.strip.hidden=!f; el.lstrip.hidden=f;
+  el.sbox.hidden=!f; el.lbox.hidden=f;
   requestAnimationFrame(()=>{ if(f) centerFilm(); else centerLook(); });
 }
-function centerFilm(){ requestAnimationFrame(()=>{ userScroll=false; const a=fr.films[curFilm()]; if(!a||!a[0]||!el.strip.clientWidth) return; el.strip.scrollLeft=centerOf(el.strip,a[0].root); }); }
-function centerLook(){ requestAnimationFrame(()=>{ userScroll=false; if(!el.lstrip.clientWidth) return; const o=S.look&&fr.looks[S.look.id]; el.lstrip.scrollLeft=o?centerOf(el.lstrip,o.root):(()=>{ const f=el.lreel.querySelector('.frame'); return f?centerOf(el.lstrip,f):0; })(); }); }
+function centerFilm(){ requestAnimationFrame(()=>{ const a=fr.films[curFilm()]; if(a&&a[0]) RF.go(RF.cur&&+RF.cur.dataset.i===curFilm()?RF.cur:a[0].root,false); }); }
+function centerLook(){ requestAnimationFrame(()=>{ const o=S.look&&fr.looks[S.look.id]; if(o) RL.go(o.root,false); else { const f=el.lreel.querySelector('.frame'); if(f) RL.go(f,false); } }); }
 function stepFilm(d){ if(S.mode==='strip'&&!ST.test) return; selectFilm(curFilm()+d,true,true); }
 
 /* ---------- controls: the dock (4 groups + "more"; one short list at a time on phones) / the whole list inline on desktop ---------- */
@@ -2948,7 +2996,7 @@ function applyRecipe(r,cats){
   if(has('look')){
     const i=filmIdx(r.film);
     if(i>=0){
-      if(i!==S.film){ S.look=null; if(S.mode==='edit'&&S.img&&engine.hasLut(i)) beginDevelop(0,true); S.film=i; }
+      if(i!==S.film){ S.look=null; swapAnim(i); S.film=i; }
       S.strength=num(r.strength,0,100,DEF.strength); S.grainT=!!r.grainT; S.grain=r.grainT?num(r.grain,0,100,DEF.grain):DEF.grain; S.halT=!!r.halT; S.hal=r.halT?num(r.hal,0,100,0):0;
       S.scan=SCANS.includes(r.scan)?r.scan:'none'; S.push=PUSHES.includes(r.push)?r.push:0;
     }
@@ -3344,6 +3392,12 @@ async function renderRollSet(){
     b.addEventListener('click',()=>{ const on=b.getAttribute('aria-checked')!=='true'; FL.roll.setCfg(k,on); b.setAttribute('aria-checked',on?'true':'false'); });
     L.appendChild(b);
   }
+  { // not a roll setting: the film swap is instant unless this is on
+    const b=document.createElement('button'); b.type='button'; b.setAttribute('role','checkbox'); b.id='devSwapSet'; b.setAttribute('aria-checked',S.devAnim?'true':'false');
+    b.innerHTML='<i aria-hidden="true">✓</i><span><span class="cn"></span><small></small></span>'; b.querySelector('.cn').textContent='אנימציית פיתוח בהחלפת פילם'; b.querySelector('small').textContent='כבוי כברירת מחדל: הפילם מתחלף מיד, כדי שאפשר יהיה להשוות. כשמופעל, כל החלפה מפתחת את התמונה מחדש בקצרה';
+    b.addEventListener('click',()=>{ S.devAnim=!S.devAnim; lsSet(DEVKEY,S.devAnim?'1':'0'); b.setAttribute('aria-checked',S.devAnim?'true':'false'); });
+    L.appendChild(b);
+  }
   try{
     const st=await FL.roll.stats(),cap=await FL.roll.capBytes();
     $('rsUsed').textContent=fmtMB(st.total)+' / '+fmtMB(cap); $('rsCount').textContent=String(st.count); $('rsSrc').textContent=st.srcCount+' · '+fmtMB(st.srcBytes);
@@ -3550,14 +3604,12 @@ try{
   loadPrefs(); buildDock(); buildFilmReel(); buildLookReel(); syncStripUI(); syncAll();
   $('hCount').textContent=FILMS.length;
   try{ if(window.DVLP_VERSION){ const v=$('hVer'); v.textContent='DVLP '+window.DVLP_VERSION; v.hidden=false; } }catch(e){}
-  bindSnap(el.strip,node=>{ const i=+node.dataset.i; if(i!==curFilm()) selectFilm(i,false,true); });
-  bindSnap(el.lstrip,node=>{ const L=allLooks().find(l=>l.id===node.dataset.id); if(L&&!(S.look&&S.look.id===L.id)) applyLook(L,false); });
   setTab(S.tab);
   try{ if(lsGet('dvlp.hist')==='1'){ S.hist=true; $('histBtn').setAttribute('aria-pressed','true'); $('hist').classList.add('on'); } }catch(e){}
   checkHashLook();
   loadAllLuts();
   rollInit();
-  window.__filmLab={S,ST,DEV,NAV,FILMS,FL,CTL,grainer,backupObj,restoreBackup,renderHome,nextHomeLook,suggestFrame,hasLut:i=>engine.hasLut(i),glTest:a=>engine.ctxTest?engine.ctxTest(a):false,dockSel,openDock,syncDock,toneArr,grainFor,frameCrop,photoDims,effGrain,effHal,showDone,hideDone,renderFull,selectFilm,applyLook,goHome,enterMode,startTestStrip,saveLook,toggleFav,fr,rawGain,rawWB,engineKind:()=>engine.kind,drawStrip,renderStripBlob,renderStripBlobs,carPlan,carCanvas,storyCanvas,collageCanvas,applyRecipe,recipeNow,CATS_ALL,ROLL,rollRefresh,rollReedit,rollDelete,rollRecord,openRollAll,openRollEntry,restoreRoll,rollExport,maybeBanner,pickForRecipe,doExport,xmpSegFor,openRollSet,beginBatch,batchRun,importLook,lookCodeNow,curLook,beginStrip,addPhotos,stripUsed,syncStripUI,paintStrip,
+  window.__filmLab={S,ST,DEV,NAV,FILMS,FL,CTL,grainer,backupObj,restoreBackup,renderHome,nextHomeLook,suggestFrame,hasLut:i=>engine.hasLut(i),glTest:a=>engine.ctxTest?engine.ctxTest(a):false,dockSel,openDock,syncDock,toneArr,grainFor,frameCrop,photoDims,effGrain,effHal,showDone,hideDone,renderFull,selectFilm,applyLook,RF,RL,swapAnim,skipDevelop,goHome,enterMode,startTestStrip,saveLook,toggleFav,fr,rawGain,rawWB,engineKind:()=>engine.kind,drawStrip,renderStripBlob,renderStripBlobs,carPlan,carCanvas,storyCanvas,collageCanvas,applyRecipe,recipeNow,CATS_ALL,ROLL,rollRefresh,rollReedit,rollDelete,rollRecord,openRollAll,openRollEntry,restoreRoll,rollExport,maybeBanner,pickForRecipe,doExport,xmpSegFor,openRollSet,beginBatch,batchRun,importLook,lookCodeNow,curLook,beginStrip,addPhotos,stripUsed,syncStripUI,paintStrip,
     rawPNG(i,p){ engine.render(i,S.img.w,S.img.h,Object.assign({strength:1,grain:0,hal:0,dev:1},p||{})); const c=document.createElement('canvas');c.width=S.img.w;c.height=S.img.h;c.getContext('2d').drawImage(engine.out,0,0);return c.toDataURL('image/png'); }};
 }catch(e){ console.error(e); showErr('אירעה שגיאה בטעינת היישום. נסו לרענן.'); }
 }
