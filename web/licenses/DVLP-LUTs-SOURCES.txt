@@ -1,12 +1,13 @@
-DVLP LIGHTROOM PACK - Lightroom/Camera Raw "Look" profiles and presets
-=======================================================================
+DVLP FILM LOOKS - sources and licences of the colour lookup tables (LUTs) used by DVLP
+======================================================================================
 
-This pack contains Lightroom/Camera Raw "Look" profiles (colour lookup tables) and
-presets (the same look + film grain suited to the stock). Film names say which film
-a look is meant to resemble. They are approximations, not official film profiles.
+DVLP contains 37 film looks (32x32x32 colour lookup tables). Film names say which film a
+look is meant to resemble. They are approximations, not official film profiles.
 All trademarks belong to their owners; names are used only to say which film a look
 imitates. Not affiliated with or endorsed by Kodak, Fujifilm, Agfa, Ilford, Polaroid,
-CineStill, Adobe or any other company.
+CineStill or any other company.
+(The separate "DVLP Lightroom Pack" that earlier releases attached is no longer distributed.
+Copies of earlier releases remain under the licence they were published with.)
 
 SOURCES AND LICENSES
 --------------------
@@ -27,8 +28,8 @@ SOURCES AND LICENSES
    highlight roll-off), Polaroid PX-70 (less yellow cast in mid-tones/highlights), Fuji Superia 200
    XPRO and Kodak Elite 100 XPRO (grey-axis tint reduced to 60%).
    Changes (all files): each 3D table was resampled to a 32x32x32 grid and stored as a
-   Lightroom RGB table; presets are combined with film grain. These are adaptations and are
-   shared under the same license, CC BY-SA 4.0.
+   32x32x32 lookup table. These are adaptations and are shared under the same license,
+   CC BY-SA 4.0.
 
 2) Original approximations made for DVLP (procedural colour transforms: tone curve, hue/chroma
    shifts in the OKLab colour space; no third-party image or LUT data used):
@@ -38,7 +39,13 @@ SOURCES AND LICENSES
    Pro Neg Std Style, Pro Neg Hi Style and Classic Chrome Style (written from Fujifilm's
    published descriptions of the simulations, not from any LUT file).
    They are not derived from, measured from, or endorsed by the film makers and are not exact
-   profiles. Released under CC BY-SA 4.0 for simplicity.
+   profiles.
+   LICENCE: from DVLP v1.4.1 these ten looks are (c) Elad Kaufman. All rights reserved.
+   They are not offered under CC BY-SA 4.0 or any other open licence. Copies that were
+   published in DVLP releases up to and including v1.4.0 (and in the Lightroom pack) remain
+   available under CC BY-SA 4.0, the licence they were released with; that grant is
+   irrevocable for those copies. The RawTherapee-based looks (section 1, including the ones
+   marked "adjusted") are not affected and stay under CC BY-SA 4.0 with attribution.
 
 3) REMOVED: the earlier "Fujifilm Pro Neg Std / Pro Neg Hi / Classic Chrome" profiles converted from
    Stuart Sowerby's X-Trans III HaldCLUTs had no stated license and are no longer included. The

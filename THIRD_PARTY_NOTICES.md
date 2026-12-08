@@ -1,6 +1,6 @@
 # DVLP third-party notices
 
-DVLP (c) Elad Kaufman. DVLP's own code is not licensed for reuse: all rights reserved. The original DVLP film looks are (c) Elad Kaufman under CC BY-SA 4.0.
+DVLP (c) Elad Kaufman. DVLP's own code is not licensed for reuse: all rights reserved. The 10 original DVLP film looks are, from v1.4.1, (c) Elad Kaufman, all rights reserved (releases up to v1.4.0 remain available under CC BY-SA 4.0). The RawTherapee-based looks stay under CC BY-SA 4.0.
 
 The same information is shown in the app under "רישיונות וקרדיטים" (home screen footer and the roll settings). Full licence texts, as published, are in [`web/licenses/`](web/licenses/) and are shipped in the APK/AAB, the PWA and the claude.ai artifact.
 Privacy policy: https://eladkaufman105.github.io/DVLP/privacy.html
@@ -10,10 +10,10 @@ Privacy policy: https://eladkaufman105.github.io/DVLP/privacy.html
 | Component | Version | Author / copyright | Licence | Texts |
 |---|---|---|---|---|
 | RawTherapee Film Simulation Collection | 2015-09-20 | Pat David, Pavlov Dmitry, Michael Ezra | CC BY-SA 4.0 | `CC-BY-SA-4.0.txt`, `RawTherapee-Film-Simulation-README.txt`, `DVLP-LUTs-SOURCES.txt` |
-| DVLP original looks | | (c) Elad Kaufman | CC BY-SA 4.0 | `CC-BY-SA-4.0.txt` |
+| DVLP original looks (10) | 1.4.1 | (c) Elad Kaufman | All rights reserved (v1.4.0 and earlier: CC BY-SA 4.0) | `DVLP-LUTs-SOURCES.txt` |
 
 Source: https://rawpedia.rawtherapee.com/Film_Emulation (obtained from the mirror https://github.com/cedeber/hald-clut). Licence: https://creativecommons.org/licenses/by-sa/4.0/ , legal code https://creativecommons.org/licenses/by-sa/4.0/legalcode .
-**Changes:** the original Hald CLUTs were converted to 32x32x32 lookup tables; some were adjusted by DVLP (marked "מכויל" in the app: Kodak Ektar 100, Polaroid PX-70, Fuji Superia 200 XPRO, Kodak Elite 100 XPRO). 27 of the 37 looks are based on the collection; the other 10 are original DVLP approximations (Gold 200 Style, Kodak UltraMax 400 Style, Kodak ColorPlus 200 Style, Kodak Ektachrome E100 Style, Pro Neg Std Style, Pro Neg Hi Style, Classic Chrome Style, CineStill 800T Style, Kodak Vision3 500T Style, Fujifilm Instax Mini Style). Adaptations are shared under the same licence, CC BY-SA 4.0.
+**Changes:** the original Hald CLUTs were converted to 32x32x32 lookup tables; some were adjusted by DVLP (marked "מכויל" in the app: Kodak Ektar 100, Polaroid PX-70, Fuji Superia 200 XPRO, Kodak Elite 100 XPRO). 27 of the 37 looks are based on the collection; the other 10 are original DVLP approximations (Gold 200 Style, Kodak UltraMax 400 Style, Kodak ColorPlus 200 Style, Kodak Ektachrome E100 Style, Pro Neg Std Style, Pro Neg Hi Style, Classic Chrome Style, CineStill 800T Style, Kodak Vision3 500T Style, Fujifilm Instax Mini Style). Adaptations of the collection are shared under the same licence, CC BY-SA 4.0. The 10 original looks are not part of the collection: from v1.4.1 they are (c) Elad Kaufman, all rights reserved; copies published in earlier releases stay under CC BY-SA 4.0. The DVLP Lightroom pack is no longer distributed.
 Earlier looks converted from Stuart Sowerby's X-Trans III HaldCLUTs had no stated licence and were removed; the GitHub releases v1.0.1 and v1.0.2, which still contained them, were deleted by the owner on 2026-12-08.
 
 ## RAW decoding (web/raw, unmodified)

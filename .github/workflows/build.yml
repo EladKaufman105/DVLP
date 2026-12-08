@@ -132,7 +132,6 @@ jobs:
           files: |
             DVLP.apk
             DVLP.aab
-            extras/DVLP-Lightroom-Pack.zip
           body: |
             ## DVLP – חדר חושך בכיס
 
@@ -141,6 +140,5 @@ jobs:
 
             - **DVLP.aab**: חבילה להעלאה ל-Google Play (לא להתקנה ישירה)
             - 37 פילמים, פיתוח RAW, סטריפים
-            - **DVLP-Lightroom-Pack.zip**: אותם פילמים כפריסטים ל-Lightroom (אופציונלי)
             - עובד לגמרי בלי אינטרנט
             - שיתוף תמונה מכל אפליקציה אל DVLP, והשמירה נעשית לתיקייה Pictures/DVLP

@@ -370,15 +370,16 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.4);background:var(-
 .lic-t pre{margin:0;padding:8px 10px 12px;white-space:pre-wrap;overflow-wrap:anywhere;font:400 11px/1.5 var(--mono);color:var(--mute);max-height:50svh;overflow:auto}
 
 /* הגליל: the roll of prints. Home strip, full contact-sheet view, entry sheet, storage settings, the "made in DVLP" banner */
-.roll{width:100%;margin-top:22px;display:flex;flex-direction:column;gap:8px}
-.rtop{display:flex;align-items:center;gap:4px}
-.rtop h2{margin:0;flex:1;font:500 17px/1.2 var(--he);text-align:start}
-.rtop .rcnt{font:500 13px/1 var(--mono);color:var(--mute);margin-inline-end:4px;direction:ltr}
+.roll{width:100%;margin:0;display:flex;flex-direction:column;gap:0}
+.rtop{display:flex;align-items:center;gap:0;min-height:44px}
+.rtop h2{margin:0;font:500 17px/1.2 var(--he);text-align:start}
+.rtop .rcnt{font:500 13px/1 var(--mono);color:var(--mute);margin-inline-start:8px;flex:1;direction:ltr;text-align:start}
+.rtop #rollSetBtn{margin-inline-end:-12px}
 .rb{min-height:44px;min-width:44px;padding:0 10px;border:0;border-radius:22px;background:none;color:var(--mute);font:500 14px var(--he);display:grid;place-items:center}
 .rb:hover{color:var(--ink)}
 .rb svg{width:20px;height:20px}
 .rb.go{color:var(--accent);font-weight:500}
-.rstrip{position:relative;margin:0 calc(-1*var(--gx));overflow-x:auto;overflow-y:hidden;scrollbar-width:none;background:linear-gradient(#1b140e,#120d09);border-top:1px solid #2a2118;border-bottom:1px solid #0a0705;-webkit-overflow-scrolling:touch}
+.rstrip{position:relative;margin:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;background:linear-gradient(#1b140e,#120d09);border:1px solid #2a2118;border-radius:var(--hc,16px);-webkit-overflow-scrolling:touch}
 .rstrip::-webkit-scrollbar{display:none}
 .rrow{position:relative;display:flex;width:max-content;min-width:100%;padding:15px 10px 16px;gap:6px}
 .rrow::before,.rrow::after,.rcs::before,.rcs::after{content:"";position:absolute;left:0;right:0;height:9px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='9'%3E%3Crect x='4' width='8' height='9' rx='2' fill='%23080604'/%3E%3C/svg%3E") 0 0/16px 9px repeat-x}
@@ -394,9 +395,9 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.4);background:var(-
 .rf.gh{pointer-events:none}
 .rf.gh .rth{background:transparent;border:1px dashed #3a2f26;opacity:.7}
 .rf.gh .ep{opacity:.5}
-.rempty{margin:2px 0 0;font:400 14px/1.5 var(--he);color:var(--mute);text-align:center}
+.rempty{margin:8px 0 0;font:400 13px/1.5 var(--he);color:var(--mute);text-align:start}
 .roll[data-empty="0"] .rempty{display:none}
-.rnote{margin:20px 0 0;font:400 13px/1.5 var(--he);color:var(--mute);text-align:center;max-width:34ch}
+.rnote{margin:0;font:400 13px/1.5 var(--he);color:var(--mute);text-align:start}
 #rollOv{justify-content:flex-start;align-items:stretch;gap:0;padding:0 0 max(24px,env(safe-area-inset-bottom,0px));background:#0b0908}
 .rw2{width:100%;max-width:960px;margin:0 auto;padding:0 var(--gx)}
 .rhd{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:2px;min-height:60px;padding:max(8px,env(safe-area-inset-top,0px)) var(--gx) 8px;background:rgba(11,9,8,.96);border-bottom:1px solid #1d1814}
@@ -504,53 +505,74 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.4);background:var(-
 .fzh .nmx{font:600 18px/1 var(--cond);text-transform:uppercase;direction:ltr;color:var(--ink);flex:1;text-align:start;padding:0 10px}
 .app[data-mode=strip].fs-open .rbox{margin:0}
 
-/* home */
-.home{position:relative;z-index:1;flex:1;min-height:100svh;align-items:center;justify-content:center;overflow:hidden;padding:32px 0 max(56px,env(safe-area-inset-bottom,0px));margin:0 calc(-1*var(--gxr)) 0 calc(-1*var(--gx))}
-.dw{position:absolute;left:-6%;right:-6%;height:140px;pointer-events:none;opacity:.5;direction:ltr;overflow:visible}
-.dw.a{top:9%;transform:rotate(-4deg)}
-.dw.b{bottom:8%;transform:rotate(3deg);opacity:.4}
-.dw svg{position:absolute;left:0;top:0;display:block;width:3200px;max-width:none;height:140px;animation:drift 90s linear infinite;will-change:transform}
-.dw.b svg{animation-duration:140s;animation-direction:reverse}
-@keyframes drift{to{transform:translateX(-640px)}}
-.hc{position:relative;display:flex;flex-direction:column;align-items:center;width:min(86vw,360px);text-align:center}
-.hc>*{animation:rise .7s var(--ease) both}
-.hc>:nth-child(2){animation-delay:.08s}.hc>:nth-child(3){animation-delay:.16s}.hc>:nth-child(4){animation-delay:.22s}.hc>:nth-child(5){animation-delay:.28s}.hc>:nth-child(6){animation-delay:.34s}.hc>:nth-child(7){animation-delay:.4s}.hc>:nth-child(8){animation-delay:.46s}
-@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.hmark{display:flex;align-items:center;gap:14px;margin:0;font:600 clamp(60px,19vw,92px)/.9 var(--cond);direction:ltr;letter-spacing:-.005em}
-.hmark .dot{width:13px;height:13px}
-.htag{margin:14px 0 18px;font-size:15px;color:var(--mute)}
-.hba{position:relative;display:block;width:100%;aspect-ratio:2/1;margin:0 0 6px;padding:0;border:1px solid #2c241e;border-radius:14px;overflow:hidden;background:#120d09}
-.hba canvas{display:block;width:100%;height:100%}
-.hba .hl{position:absolute;bottom:8px;padding:2px 9px;border-radius:9px;background:rgba(13,11,10,.72);font:500 12px/1.5 var(--he);color:var(--ink)}
-.hba .hl.b{inset-inline-start:8px}.hba .hl.a{inset-inline-end:8px;color:var(--accent)}
-.hbc{margin:0 0 20px;min-height:20px;font:400 13px/1.5 var(--he);color:var(--mute);direction:rtl}
-.hbc bdi{direction:ltr;color:#cfc6b9}
-.resume{width:100%;display:flex;align-items:center;gap:14px;min-height:72px;margin:0 0 14px;padding:8px 10px;border-radius:18px;border:1px solid var(--ctl);background:rgba(255,255,255,.04);text-align:start}
-.resume canvas{width:56px;height:56px;border-radius:10px;flex:none;background:#1d150f}
-.resume .rt{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
-.resume b{font-size:16px;font-weight:500}
-.resume .rs{font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:ltr;text-align:start}
+/* home: ONE column (440px, 16/24px gutters), ONE alignment (start = right in RTL), an 8px spacing scale, ONE button family (60px tall, 30px pills,
+   1px borders) and 16px cards. >=900px: actions + roll on the right, the before/after picture on the left. Only transform/opacity move. */
+.app[data-mode=home]{padding-left:0;padding-right:0}
+.home{--hb:60px;--hr:30px;--hc:16px;position:relative;z-index:1;flex:1;width:100%;align-items:flex-start;justify-content:center;
+  padding:max(24px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(40px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.hgrid{width:100%;max-width:440px;display:grid;grid-template-columns:minmax(0,1fr);row-gap:24px;justify-items:stretch;text-align:start}
+.hgrid>*{animation:rise .6s var(--ease) both}
+.hgrid>.hact{animation-delay:.1s}.hgrid>.roll{animation-delay:.16s}.hgrid>.hfoot{animation-delay:.2s}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.hhead{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.hmark{display:flex;align-items:center;gap:12px;margin:0;font:600 56px/.9 var(--cond);direction:ltr;letter-spacing:-.005em}
+.hmark .dot{width:11px;height:11px}
+.htag{margin:0;font-size:15px;color:var(--mute)}
+.hhero{display:flex;flex-direction:column;gap:0}
+.hba{position:relative;display:block;width:100%;aspect-ratio:4/5;padding:0;border:1px solid #2c241e;border-radius:var(--hc);overflow:hidden;background:#120d09;direction:ltr;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none}
+.hba canvas{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none}
+.hba .hl{position:absolute;top:12px;padding:2px 10px;border-radius:12px;background:rgba(13,11,10,.72);font:500 12px/1.5 var(--he);color:var(--ink);pointer-events:none;direction:rtl}
+.hba .hl.b{right:12px}.hba .hl.a{left:12px;color:var(--accent)}
+.hdiv{position:absolute;left:0;top:0;bottom:0;width:0;pointer-events:none;will-change:transform}
+.hdiv::before{content:"";position:absolute;left:-1px;top:0;bottom:0;width:2px;background:rgba(239,232,222,.88);box-shadow:0 0 0 1px rgba(13,11,10,.25)}
+.hdiv b{position:absolute;left:-16px;top:50%;margin-top:-16px;width:32px;height:32px;border-radius:50%;background:rgba(13,11,10,.78);border:1px solid rgba(239,232,222,.88);display:grid;place-items:center}
+.hdiv svg{width:16px;height:16px;color:var(--ink)}
+.hba:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.hcap{display:flex;align-items:center;gap:8px;min-height:44px;direction:rtl}
+.hbc{flex:1;margin:0;font:400 13px/1.5 var(--he);color:var(--mute)}
+.hbc bdi{font:500 17px/1.2 var(--cond);letter-spacing:.03em;text-transform:uppercase;color:var(--ink);direction:ltr}
+.hfl{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--mute);font:400 13px/1.2 var(--he);text-decoration:underline;text-underline-offset:4px}
+.hfl:hover{color:var(--ink)}
+.hact{display:flex;flex-direction:column;align-items:stretch;gap:0}
+.resume{width:100%;display:flex;align-items:center;gap:16px;height:var(--hb);min-height:var(--hb);margin:0 0 8px;padding:0 8px 0 16px;border-radius:var(--hr);border:1px solid var(--ctl);background:rgba(255,255,255,.04);text-align:start}
+.resume canvas{width:44px;height:44px;border-radius:50%;flex:none;background:#1d150f}
+.resume .rt{flex:1;display:flex;flex-direction:column;gap:0;min-width:0}
+.resume b{font-size:15px;font-weight:500;line-height:1.3}
+.resume .rs{font-size:12px;line-height:1.3;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:ltr;text-align:start}
 .resume svg{width:20px;height:20px;flex:none;color:var(--mute)}
-.big{width:100%;min-height:60px;border:0;border-radius:30px;background:var(--accent);color:var(--accent-ink);font-size:19px;font-weight:500}
-.htiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%;margin-top:10px}
-.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:78px;padding:8px 4px;border-radius:18px;border:1px solid var(--ctl);background:rgba(255,255,255,.035);color:var(--ink);font:500 14px/1.2 var(--he)}
-.tile svg{width:24px;height:24px;color:var(--edge)}
-.tile:hover{border-color:var(--ink)}
-.tile span{white-space:nowrap}
-.big:disabled{opacity:.5;cursor:default}
-.lnk{margin-top:10px;min-height:44px;padding:0 16px;border:0;background:none;color:var(--mute);font-size:14px;text-decoration:underline;text-underline-offset:4px}
-.lnk:hover{color:var(--ink)}
-.hnote{margin:14px 0 0;font-size:13px;color:var(--mute);line-height:1.6}
-.hnote2 bdi{white-space:nowrap}
-.hver{margin:10px 0 0;font:400 10px/1.4 var(--mono,'Cousine',monospace);letter-spacing:.04em;color:var(--mute);opacity:.6}
-.hnote2{margin:6px 0 0;font:400 13px/1.6 var(--he);color:var(--mute);max-width:34ch}
-.hdrop{display:none}
-@media (hover:hover) and (pointer:fine){.hdrop{display:block}}
-.hstat{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;margin:14px 0 0;padding:14px 16px;border-radius:16px;border:1px solid #3a322b;background:rgba(31,26,23,.9);font:400 15px/1.55 var(--he)}
+.hbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:var(--hb);padding:0 16px;border:1px solid var(--accent);border-radius:var(--hr);background:var(--accent);color:var(--accent-ink);font:500 18px/1 var(--he)}
+.hbtn svg{width:22px;height:22px;flex:none}
+.hbtn:disabled{opacity:.5;cursor:default}
+.hact .hfl{align-self:flex-start}
+.hseg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;height:var(--hb);border:1px solid var(--ctl);border-radius:var(--hr);overflow:hidden;background:rgba(255,255,255,.035)}
+.hcell{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:100%;padding:0 4px;border:0;border-radius:0;background:none;color:var(--ink);font:500 13px/16px var(--he)}
+.hcell+.hcell{border-inline-start:1px solid var(--ctl)}
+.hcell svg{width:22px;height:22px;color:var(--edge)}
+.hcell span{white-space:nowrap}
+.hcell:hover{background:rgba(255,255,255,.06)}
+.hcell:active:not(:disabled){transform:none;background:rgba(255,255,255,.1)}
+.hcell:focus-visible{outline-offset:-4px;border-radius:var(--hr)}
+.hstat{display:flex;flex-direction:column;align-items:flex-start;gap:8px;width:100%;margin:8px 0 0;padding:16px;border-radius:var(--hc);border:1px solid #3a322b;background:rgba(31,26,23,.9);font:400 15px/1.55 var(--he)}
 .hstat p{margin:0}
 .hstat .sub{font-size:14px;color:var(--mute)}
 .hstat.err{border-color:rgba(255,90,46,.45)}
-.hstat .brow{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.hstat .brow{display:flex;gap:8px;flex-wrap:wrap}
+.hfoot{display:flex;flex-direction:column;gap:0;color:var(--mute)}
+.hnote{margin:0;font:400 13px/1.6 var(--he);color:var(--mute)}
+.hnote2 bdi{white-space:nowrap}
+.hnote2{margin:0;font:400 13px/1.6 var(--he);color:var(--mute)}
+.hdrop{display:none}
+@media (min-width:900px) and (hover:hover) and (pointer:fine){.hdrop{display:inline}.hdrop::before{content:" · "}}
+.hlinks{display:flex;flex-wrap:wrap;align-items:center;gap:0 12px;margin-top:8px}
+.hver{display:inline-flex;align-items:center;min-height:44px;font:400 12px/1.4 var(--mono,'Cousine',monospace);letter-spacing:.04em;color:var(--mute);opacity:.7}
+@media (min-width:600px){.home{padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}.hgrid{max-width:480px}}
+@media (min-width:900px){
+  .home{align-items:center}
+  .hgrid{max-width:1040px;width:auto;grid-template-columns:minmax(320px,440px) minmax(0,clamp(240px,calc((100svh - 128px)*.8),520px));grid-template-areas:"head hero" "act hero" "roll hero" "foot hero";grid-template-rows:auto auto auto 1fr;column-gap:clamp(32px,5vw,64px);align-content:center}
+  .hhead{grid-area:head}.hhero{grid-area:hero;align-self:center}.hact{grid-area:act}.roll{grid-area:roll}.hfoot{grid-area:foot;align-self:start}
+  .hmark{font-size:64px}
+  .rnote{grid-area:roll}
+}
 .app.drag .home{outline:1px dashed var(--accent);outline-offset:-10px}
 
 /* strip maker */
@@ -606,7 +628,6 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.4);background:var(-
   .adj{display:none}
   .toast{bottom:90px}
   .app[data-mode=strip] .stage{height:auto}
-  .home{margin:0}
   /* desktop: reel first, then the whole control list inline */
   .fz{order:1}
   .app.dock-open .fz{display:flex}
@@ -652,7 +673,7 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.4);background:var(-
   .app[data-mode=strip].fs-open .fz{position:fixed}
   .toast{bottom:84px}
 }
-.tab,.seg button,.chip,.tact button,.lnk{font-size:13px;font-weight:500;letter-spacing:0}
+.tab,.seg button,.chip,.tact button{font-size:13px;font-weight:500;letter-spacing:0}
 @media (max-width:899px) and (orientation:portrait){
 /* the photo stage keeps one box: readout + tabs + reel (and the dock that replaces them) have a constant height */
 .app[data-mode=edit] .zone{display:block;position:relative;height:var(--zone-h);flex:none}
@@ -671,7 +692,7 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.4);background:var(-
   .pr.in .veil{animation-duration:.25s;animation-delay:.05s}
   .pr.in .tint{animation-duration:.25s;animation-delay:.05s}
   .pdone{transition-duration:.01s}
-  .dw svg{animation:none}.hc>*{animation:none}.app[data-mode=home] .safe{animation:none;opacity:.3}
+  .hgrid>*{animation:none}.app[data-mode=home] .safe{animation:none;opacity:.3}
   .pr.h.in .paper{animation:none;transform:none}
   .swt::after{transition-duration:.01s}
   .toast{transition-duration:.01s}
@@ -680,34 +701,41 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.4);background:var(-
 
 <div class="app" id="app" dir="rtl" lang="he" data-mode="home">
   <div class="safe" aria-hidden="true"></div><div class="safe hotl" aria-hidden="true"></div>
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="fs" viewBox="0 0 3200 140"><defs><pattern id="hp" width="20" height="140" patternUnits="userSpaceOnUse"><rect x="5" y="8" width="10" height="7" rx="2" fill="#0d0b0a"/><rect x="5" y="125" width="10" height="7" rx="2" fill="#0d0b0a"/></pattern><linearGradient id="g0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17284f"/><stop offset=".55" stop-color="#d9687a"/><stop offset="1" stop-color="#f59a52"/></linearGradient><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d5c6b"/><stop offset=".6" stop-color="#6f8f6a"/><stop offset="1" stop-color="#c9b27a"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7a3a22"/><stop offset=".6" stop-color="#c8722f"/><stop offset="1" stop-color="#f0c78a"/></linearGradient><linearGradient id="g3" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#1b1f33"/><stop offset=".6" stop-color="#4a5a82"/><stop offset="1" stop-color="#b9a7c9"/></linearGradient></defs><rect width="3200" height="140" fill="#1a120d"/><rect width="3200" height="140" fill="url(#hp)"/><rect x="8" y="22" width="144" height="96" rx="2" fill="url(#g0)"/><rect x="168" y="22" width="144" height="96" rx="2" fill="url(#g1)"/><rect x="328" y="22" width="144" height="96" rx="2" fill="url(#g2)"/><rect x="488" y="22" width="144" height="96" rx="2" fill="url(#g3)"/><rect x="648" y="22" width="144" height="96" rx="2" fill="url(#g0)"/><rect x="808" y="22" width="144" height="96" rx="2" fill="url(#g1)"/><rect x="968" y="22" width="144" height="96" rx="2" fill="url(#g2)"/><rect x="1128" y="22" width="144" height="96" rx="2" fill="url(#g3)"/><rect x="1288" y="22" width="144" height="96" rx="2" fill="url(#g0)"/><rect x="1448" y="22" width="144" height="96" rx="2" fill="url(#g1)"/><rect x="1608" y="22" width="144" height="96" rx="2" fill="url(#g2)"/><rect x="1768" y="22" width="144" height="96" rx="2" fill="url(#g3)"/><rect x="1928" y="22" width="144" height="96" rx="2" fill="url(#g0)"/><rect x="2088" y="22" width="144" height="96" rx="2" fill="url(#g1)"/><rect x="2248" y="22" width="144" height="96" rx="2" fill="url(#g2)"/><rect x="2408" y="22" width="144" height="96" rx="2" fill="url(#g3)"/><rect x="2568" y="22" width="144" height="96" rx="2" fill="url(#g0)"/><rect x="2728" y="22" width="144" height="96" rx="2" fill="url(#g1)"/><rect x="2888" y="22" width="144" height="96" rx="2" fill="url(#g2)"/><rect x="3048" y="22" width="144" height="96" rx="2" fill="url(#g3)"/></symbol></svg>
   <main class="home" id="home" aria-label="מסך הבית">
-    <div class="dw a" aria-hidden="true"><svg width="3200" height="140" viewBox="0 0 3200 140"><use href="#fs"/></svg></div>
-    <div class="dw b" aria-hidden="true"><svg width="3200" height="140" viewBox="0 0 3200 140"><use href="#fs"/></svg></div>
-    <div class="hc">
+    <div class="hgrid">
+    <header class="hhead">
       <h1 class="hmark"><i class="dot"></i><span>DVLP</span></h1>
       <p class="htag">חדר חושך בכיס</p>
-      <button type="button" class="hba" id="hba" aria-label="לפני ואחרי: תמונת הדוגמה דרך הפילם הנבחר. הקישו להחלפת לוק"><canvas id="hbaCv" width="640" height="320" aria-hidden="true"></canvas><span class="hl a">אחרי</span><span class="hl b">לפני</span></button>
-      <p class="hbc" id="hbaCap" aria-live="polite"></p>
+    </header>
+    <section class="hhero" aria-label="לפני ואחרי">
+      <div class="hba" id="hba" role="slider" tabindex="0" aria-label="לפני ואחרי: תמונת הדוגמה דרך הפילם הנבחר. גררו להשוואה, הקישו להחלפת לוק" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><canvas id="hbaCv" width="720" height="900" aria-hidden="true"></canvas><span class="hl b">לפני</span><span class="hl a">אחרי</span><i class="hdiv" id="hdiv" aria-hidden="true"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7l-4 5 4 5M15 7l4 5-4 5"/></svg></b></i></div>
+      <div class="hcap"><p class="hbc" id="hbaCap" aria-live="polite"></p><button type="button" class="hfl" id="hbaNext">לוק הבא</button></div>
+    </section>
+    <div class="hact">
       <button type="button" class="resume" id="resume" hidden><canvas id="resCv" width="112" height="112" aria-hidden="true"></canvas><span class="rt"><b>המשך עריכה</b><span class="rs" id="resSub"></span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <button type="button" class="big" id="hOpen">פתיחת תמונה</button>
-      <div class="htiles"><button type="button" class="tile" id="hStrip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="1.5"/><path d="M9 6v12M15 6v12M3 9h2M3 15h2M19 9h2M19 15h2"/></svg><span>סטריפ</span></button><button type="button" class="tile" id="hCollage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="8" height="10" rx="1"/><rect x="13.5" y="6.5" width="7" height="7" rx="1"/><rect x="5.5" y="15.5" width="7" height="5" rx="1"/><rect x="14.5" y="15.5" width="6" height="5" rx="1"/></svg><span>קולאז'</span></button><button type="button" class="tile" id="hBatch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3.5" width="13" height="13" rx="1.5"/><path d="M4 7v12.5h12.5M11 14l2.5-3 2 2 2-2.5 2 2.5"/></svg><span>עריכה מרובה</span></button></div>
-      <section class="roll" id="roll" aria-label="הגליל" data-empty="1" hidden>
-        <div class="rtop"><h2>הגליל</h2><span class="rcnt" id="rollCnt"></span>
-          <button type="button" class="rb" id="rollSetBtn" aria-label="אחסון והגדרות הגליל"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button>
-          <button type="button" class="rb go" id="rollAll" hidden>הכול</button></div>
-        <div class="rstrip" id="rollStrip" role="list" aria-label="ההדפסות האחרונות"></div>
-        <p class="rempty" id="rollEmpty">הגליל ריק עדיין — כל הדפסה תופיע כאן</p>
-      </section>
-      <p class="rnote" id="rollNote" hidden>הגליל לא זמין כאן: אין אחסון מקומי בסביבה הזאת.</p>
-      <button type="button" class="lnk" id="hDemo">נסו עם תמונת דוגמה</button>
-      <button type="button" class="lnk" id="hInstall" hidden>התקנה כאפליקציה</button>
-      <button type="button" class="lnk" id="hBackup">גיבוי ושחזור</button>
-      <button type="button" class="lnk" id="hLic">רישיונות וקרדיטים</button>
+      <button type="button" class="hbtn" id="hOpen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-9 8.5"/></svg><span>פתיחת תמונה</span></button>
+      <button type="button" class="hfl" id="hDemo">נסו עם תמונת דוגמה</button>
+      <div class="hseg" role="group" aria-label="עוד דרכים להתחיל"><button type="button" class="hcell" id="hStrip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="1.5"/><path d="M9 6v12M15 6v12M3 9h2M3 15h2M19 9h2M19 15h2"/></svg><span>סטריפ</span></button><button type="button" class="hcell" id="hCollage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="8" height="10" rx="1"/><rect x="13.5" y="6.5" width="7" height="7" rx="1"/><rect x="5.5" y="15.5" width="7" height="5" rx="1"/><rect x="14.5" y="15.5" width="6" height="5" rx="1"/></svg><span>קולאז'</span></button><button type="button" class="hcell" id="hBatch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3.5" width="13" height="13" rx="1.5"/><path d="M4 7v12.5h12.5M11 14l2.5-3 2 2 2-2.5 2 2.5"/></svg><span>עריכה מרובה</span></button></div>
       <div class="hstat" id="hStat" hidden role="status"><div class="spin" id="hSpin"></div><p id="hTxt"></p><p class="sub" id="hSub"></p><div class="brow"><button type="button" class="pill" id="hCancel">ביטול</button><button type="button" class="pill" id="hErrBtn" hidden>בחירת קובץ אחר</button></div></div>
-      <p class="hnote"><span id="hCount">26</span> פילמים · פיתוח RAW · סטריפים<span class="hdrop"><br>אפשר גם לגרור קבצים לכאן</span></p>
-      <p class="hnote2">נתמכים <bdi>JPEG, PNG, WebP</bdi> וגם <bdi>RAW (DNG, CR2, CR3, NEF, ARW, RAF)</bdi></p>
-      <p class="hver" id="hVer" dir="ltr" hidden></p>
+    </div>
+    <section class="roll" id="roll" aria-label="הגליל" data-empty="1" hidden>
+      <div class="rtop"><h2>הגליל</h2><span class="rcnt" id="rollCnt"></span>
+        <button type="button" class="rb go" id="rollAll" hidden>הכול</button>
+        <button type="button" class="rb" id="rollSetBtn" aria-label="אחסון והגדרות הגליל"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button></div>
+      <div class="rstrip" id="rollStrip" role="list" aria-label="ההדפסות האחרונות"></div>
+      <p class="rempty" id="rollEmpty">הגליל ריק עדיין — כל הדפסה תופיע כאן</p>
+    </section>
+    <p class="rnote" id="rollNote" hidden>הגליל לא זמין כאן: אין אחסון מקומי בסביבה הזאת.</p>
+    <footer class="hfoot">
+      <p class="hnote"><span id="hCount">26</span> פילמים · פיתוח RAW · סטריפים</p>
+      <p class="hnote2">נתמכים <bdi>JPEG, PNG, WebP</bdi> וגם <bdi>RAW (DNG, CR2, CR3, NEF, ARW, RAF)</bdi><span class="hdrop">אפשר גם לגרור קבצים לכאן</span></p>
+      <nav class="hlinks" aria-label="מידע וכלים">
+        <span class="hver" id="hVer" dir="ltr" hidden></span>
+        <button type="button" class="hfl" id="hLic">רישיונות וקרדיטים</button>
+        <button type="button" class="hfl" id="hBackup">גיבוי ושחזור</button>
+        <button type="button" class="hfl" id="hInstall" hidden>התקנה כאפליקציה</button>
+      </nav>
+    </footer>
     </div>
   </main>
   <header class="top">
@@ -2938,8 +2966,42 @@ function setFilmSheet(on,silent){
 }
 async function openDemo(){ startEdit(); const c=FL.makeDemo(); setPhoto(c,c.width,c.height,'dvlp-demo',true,{date:null,dt:null}); }
 
-/* ---------- home: the sample scene through the current film / look, split before | after (live; tap = next built-in look) ---------- */
-let homeSrc=null,homeScene=null,homeLook=-1;
+/* ---------- home: one 4:5 before | after picture through the current film / look. The picture is a photo from demo/*.webp when the build found any
+   (HERO_IMGS, one picked per launch), else the procedural scene. The divider sweeps by itself (4 s loop, only while idle, paused by touch);
+   drag = compare, tap / "לוק הבא" = next built-in look. prefers-reduced-motion: static 50/50. ---------- */
+const HERO_IMGS=/*HERO_LIST*/[];
+let homeSrc=null,homeScene=null,homeLook=-1,homeLoading=false;
+const HB={W:720,H:900,p:.5,ph:0,last:0,drag:null,idle:0,raf:0,grad:null,reduced:false};
+try{ HB.reduced=matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
+function homeCover(img,fx){   // any image / canvas -> the 4:5 scene canvas (cover; fx = horizontal focus 0..1)
+  const c=document.createElement('canvas'); c.width=HB.W; c.height=HB.H;
+  const sw=img.naturalWidth||img.width,sh=img.naturalHeight||img.height,k=Math.max(HB.W/sw,HB.H/sh),cw=HB.W/k,ch=HB.H/k;
+  c.getContext('2d').drawImage(img,(sw-cw)*fx,(sh-ch)*.5,cw,ch,0,0,HB.W,HB.H); return c;
+}
+function loadHomeScene(){
+  if(homeScene||homeLoading) return;
+  if(!HERO_IMGS.length){ homeScene=homeCover(FL.makeDemo(),.62); return; }
+  homeLoading=true;
+  const f=HERO_IMGS[Math.floor(Math.random()*HERO_IMGS.length)],im=new Image();
+  im.onload=()=>{ homeScene=homeCover(im,.5); homeLoading=false; renderHome(); };
+  im.onerror=()=>{ console.info('hero image failed',f); HERO_IMGS.length=0; homeLoading=false; renderHome(); };
+  im.src='demo/'+f;
+}
+function hbaDraw(){
+  const cv=$('hbaCv'); if(!cv||!homeScene) return;
+  const x=cv.getContext('2d'),W=HB.W,H=HB.H,px=Math.round(HB.p*W);
+  x.drawImage(HB.grad||homeScene,0,0);
+  if(HB.grad){ x.save(); x.beginPath(); x.rect(px,0,W-px,H); x.clip(); x.drawImage(homeScene,0,0); x.restore(); }
+  const d=$('hdiv'); d.style.transform='translateX('+(HB.p*cv.clientWidth).toFixed(1)+'px)';
+  $('hba').setAttribute('aria-valuenow',String(Math.round(HB.p*100)));
+}
+function hbaLoop(ts){
+  HB.raf=0; if(S.mode!=='home'||document.hidden||!HB.grad) return;
+  if(!HB.reduced&&!HB.drag&&ts>=HB.idle){ const dt=Math.min(64,ts-(HB.last||ts)); HB.ph+=dt/4000*Math.PI*2; HB.p=.5+.3*Math.sin(HB.ph); hbaDraw(); }
+  HB.last=ts; HB.raf=requestAnimationFrame(hbaLoop);
+}
+function hbaKick(){ if(HB.reduced||HB.raf||S.mode!=='home'||document.hidden) return; HB.last=0; HB.raf=requestAnimationFrame(hbaLoop); }
+function hbaSettle(ms){ HB.ph=Math.asin(Math.max(-1,Math.min(1,(HB.p-.5)/.3))); HB.idle=performance.now()+ms; HB.last=0; }
 function renderHome(){
   if(S.mode!=='home') return;
   const cv=$('hbaCv'),cap=$('hbaCap'); if(!cv) return;
@@ -2949,14 +3011,14 @@ function renderHome(){
   if(!engine.fx){ P.leak=0; P.dust=0; }
   if(fi<0||!engine.hasLut(fi)) return;
   try{
-    if(!homeScene){ const s=FL.makeDemo(),k=900/s.width; homeScene=document.createElement('canvas'); homeScene.width=900; homeScene.height=Math.round(s.height*k); homeScene.getContext('2d').drawImage(s,0,0,homeScene.width,homeScene.height); }
+    loadHomeScene(); if(!homeScene) return;
     if(!homeSrc) homeSrc=engine.makeSource(homeScene);
     if(!homeSrc) return;
-    const W=cv.width,H=cv.height,x=cv.getContext('2d'),sc=homeScene,sq=sc.height,sx=Math.round(sc.width*.1);   // two squares: graded (left) | original (right, "before" first in RTL)
-    if(!engine.render(fi,H,H,Object.assign(P,{dev:1}),[sq/sc.width,1,sx/sc.width,0],homeSrc)) return;
-    x.setTransform(1,0,0,1,0,0); x.fillStyle='#0d0b0a'; x.fillRect(0,0,W,H);
-    x.drawImage(engine.out,0,0,H,H);
-    x.drawImage(sc,sx,0,sq,sq,W-H,0,H,H);
+    if(!engine.render(fi,HB.W,HB.H,Object.assign(P,{dev:1}),[1,1,0,0],homeSrc)) return;
+    if(!HB.grad){ HB.grad=document.createElement('canvas'); HB.grad.width=HB.W; HB.grad.height=HB.H; }
+    const g=HB.grad.getContext('2d'); g.setTransform(1,0,0,1,0,0); g.drawImage(engine.out,0,0,HB.W,HB.H);
+    if(HB.reduced) HB.p=.5;
+    hbaDraw(); hbaKick();
     cap.textContent=''; if(lk) cap.append(document.createTextNode('לוק '+lk+' · ')); const b=document.createElement('bdi'); b.textContent=label; cap.appendChild(b);
   }catch(e){ console.warn('home preview',e); }
 }
@@ -2964,6 +3026,21 @@ function nextHomeLook(){
   for(let k=0;k<FL.LOOKS.length;k++){ homeLook=(homeLook+1)%FL.LOOKS.length; const fi=filmIdx(FL.LOOKS[homeLook].film); if(fi>=0&&engine.hasLut(fi)) break; }
   renderHome();
 }
+(function(){
+  const hb=$('hba'); if(!hb) return;
+  const at=e=>{ const r=hb.getBoundingClientRect(); return Math.max(.04,Math.min(.96,(e.clientX-r.left)/r.width)); };
+  hb.addEventListener('pointerdown',e=>{ if(e.button>0) return; HB.drag={x:e.clientX,moved:false}; try{ hb.setPointerCapture(e.pointerId); }catch(_){} });
+  hb.addEventListener('pointermove',e=>{ const d=HB.drag; if(!d) return; if(!d.moved&&Math.abs(e.clientX-d.x)<8) return; d.moved=true; HB.p=at(e); hbaDraw(); });
+  hb.addEventListener('pointerup',e=>{ const d=HB.drag; HB.drag=null; if(!d) return; if(d.moved){ hbaSettle(5000); } else { hbaSettle(2500); nextHomeLook(); } });
+  hb.addEventListener('pointercancel',()=>{ HB.drag=null; hbaSettle(2500); });
+  hb.addEventListener('keydown',e=>{
+    if(e.key==='ArrowLeft'||e.key==='ArrowRight'){ HB.p=Math.max(.04,Math.min(.96,HB.p+(e.key==='ArrowLeft'?-.05:.05))); hbaDraw(); hbaSettle(5000); e.preventDefault(); }
+    else if(e.key==='Enter'||e.key===' '){ nextHomeLook(); e.preventDefault(); }
+  });
+  $('hbaNext').addEventListener('click',nextHomeLook);
+  document.addEventListener('visibilitychange',()=>{ if(!document.hidden) hbaKick(); });
+  window.addEventListener('resize',()=>{ if(S.mode==='home') hbaDraw(); });
+})();
 
 /* ---------- backup + restore: favourites, saved looks and settings in one small JSON file ---------- */
 function backupObj(){ return {app:'DVLP',v:1,created:new Date().toISOString(),version:String(window.DVLP_VERSION||''),favs:S.favs.slice(),looks:S.saved.slice(),prefs:prefsObj(),tab:S.tab}; }
@@ -3020,7 +3097,6 @@ $('bkFile').addEventListener('change',async()=>{
   }
   catch(e){ st.textContent='זה לא קובץ גיבוי של DVLP.'; }
 });
-$('hba').addEventListener('click',nextHomeLook);
 
 /* ---------- stage gestures: hold = original; in the crop panel (or after a drag, when the crop leaves room) the picture pans, two fingers zoom ---------- */
 const PT=new Map(); let GS=null;

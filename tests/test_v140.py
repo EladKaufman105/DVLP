@@ -19,7 +19,7 @@ def read(p):
 
 
 def test_version():
-    assert read(os.path.join(ROOT, "VERSION")).strip() == "1.4.0"
+    assert read(os.path.join(ROOT, "VERSION")).strip() == "1.4.1"
 
 
 # ---------------------------------------------------------------- licences
@@ -57,6 +57,16 @@ def test_film_origin_split():
     assert {f["name"] for f in films if f.get("adjusted") and f["origin"] == "rt"} == {"Kodak Ektar 100", "Polaroid PX-70", "Fuji Superia 200 XPRO", "Kodak Elite 100 XPRO"}
 
 
+def test_original_looks_all_rights_reserved_and_no_lightroom_pack():
+    src = read(os.path.join(ROOT, "LICENSE-LUTS.txt"))
+    assert "All rights reserved" in src and "v1.4.0" in src and "Lightroom pack" in src
+    assert "All rights reserved" in read(os.path.join(ROOT, "THIRD_PARTY_NOTICES.md"))
+    assert not os.path.exists(os.path.join(ROOT, "extras", "DVLP-Lightroom-Pack.zip"))
+    assert "Lightroom" not in read(os.path.join(ROOT, ".github/workflows/build.yml"))
+    films = json.load(open(os.path.join(ROOT, "web/films.json"), encoding="utf-8"))
+    assert len([f for f in films if f["origin"] == "dvlp"]) == 10
+
+
 def test_licence_text_files_identical_to_sources():
     assert read(os.path.join(ROOT, "LICENSE-LUTS.txt")) == read(os.path.join(ROOT, "web/licenses/DVLP-LUTs-SOURCES.txt"))
     assert "CC BY-SA 4.0" in read(os.path.join(ROOT, "web/licenses/RawTherapee-Film-Simulation-README.txt"))
@@ -82,10 +92,16 @@ def test_licences_screen(page, server):
     page.wait_for_selector("#licOv.show")
     assert page.locator(".lic-c").count() == len(page.evaluate("FL.credits.COMPONENTS"))
     body = page.inner_text("#licBody")
-    for n in ["Pat David", "Pavlov Dmitry", "Michael Ezra", "CC BY-SA 4.0", "מכויל", "© Elad Kaufman", "LibRaw", "libraw-wasm", "Little CMS", "qrcode-generator",
+    for n in ["Pat David", "Pavlov Dmitry", "Michael Ezra", "CC BY-SA 4.0", "מכויל", "© Elad Kaufman. All rights reserved.", "LibRaw", "libraw-wasm", "Little CMS", "qrcode-generator",
               "Barlow Condensed", "Cousine", "IBM Plex Sans Hebrew", "not affiliated with or endorsed by", "אינה קשורה", "privacy"]:
         assert n.lower() in body.lower(), n
     assert page.locator("#licRt").inner_text().count("·") == 26 and page.locator("#licOwn").inner_text().count("·") == 9
+    assert "All rights reserved" in page.locator("#licOwnLic").inner_text() and "CC BY-SA 4.0" not in page.locator("#licOwnLic").inner_text()
+    assert "CC BY-SA 4.0" in page.locator("#licRtLic").inner_text()
+    own = page.locator("#licOwn").inner_text()
+    assert all(n in own for n in ["Gold 200 Style", "CineStill 800T Style", "Pro Neg Std Style", "Classic Chrome Style", "Instax Mini Style"])
+    assert "All rights reserved" in page.locator(".lic-c", has_text="DVLP original looks").locator("summary").first.inner_text()
+    assert "CC BY-SA 4.0" in page.locator(".lic-c", has_text="RawTherapee Film Simulation Collection").locator("summary").first.inner_text()
     hrefs = page.eval_on_selector_all("#licBody a", "a=>a.map(x=>x.href)")
     assert "https://eladkaufman105.github.io/DVLP/privacy.html" in hrefs
     assert "https://creativecommons.org/licenses/by-sa/4.0/legalcode" in hrefs
@@ -166,7 +182,7 @@ def test_store_text(loc):
         t = read(os.path.join(d, f)).strip()
         assert 0 < len(t) <= n, (loc, f, len(t))
     ch = read(os.path.join(d, "changelogs/default.txt"))
-    assert 0 < len(ch) <= 500 and "1.4.0" in ch
+    assert 0 < len(ch) <= 500 and re.search(r"1\.4\.\d", ch)
     for f in list(LIM) + ["changelogs/default.txt"]:
         t = read(os.path.join(d, f))
         for b in BRANDS:
@@ -186,11 +202,15 @@ def test_store_graphics():
     icon = Image.open(os.path.join(g, "icon-512.png"))
     assert icon.size == (512, 512) and icon.mode == "RGBA" and os.path.getsize(os.path.join(g, "icon-512.png")) < 1024 * 1024
     assert Image.open(os.path.join(g, "feature-graphic-1024x500.png")).size == (1024, 500)
-    shots = sorted(glob.glob(os.path.join(g, "phone-*.png")))
-    assert len(shots) == 6
-    for s in shots:
-        w, h = Image.open(s).size
-        assert (w, h) == (1080, 2160) and max(w, h) / min(w, h) <= 2 and 320 <= min(w, h) and max(w, h) <= 3840, s
+    for lang in ("he", "en"):
+        shots = sorted(glob.glob(os.path.join(g, lang, "0[1-8]-*.jpg")))
+        assert len(shots) == 8, lang
+        for s in shots:
+            im = Image.open(s)
+            w, h = im.size
+            assert (w, h) == (1080, 1920) and max(w, h) / min(w, h) <= 2 and 320 <= min(w, h) and max(w, h) <= 3840, s
+            assert im.mode == "RGB" and os.path.getsize(s) < 8 * 1024 * 1024, s
+    assert not glob.glob(os.path.join(g, "phone-*.png"))
     assert os.path.getsize(os.path.join(g, "feature-graphic-1024x500.png")) < 15 * 1024 * 1024
 
 

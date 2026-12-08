@@ -49,12 +49,26 @@ def index_source():
         f.pop("sources", None)
     marker = "/*FILMS_JSON*/[]"
     assert frag.count(marker) == 1, "FILMS_JSON marker missing in web/index.html"
-    return frag.replace(marker, json.dumps(films, ensure_ascii=False, separators=(",", ":")), 1)
+    frag = frag.replace(marker, json.dumps(films, ensure_ascii=False, separators=(",", ":")), 1)
+    hero = "/*HERO_LIST*/[]"
+    assert frag.count(hero) == 1, "HERO_LIST marker missing in web/index.html"
+    return frag.replace(hero, json.dumps(hero_images()), 1)
+
+
+def hero_images():
+    """web/demo/*.webp: optional home-screen photos (picked at random per launch). None are shipped yet: the procedural scene is the fallback."""
+    d = os.path.join(WEB, "demo")
+    return sorted(f for f in os.listdir(d) if f.lower().endswith(".webp")) if os.path.isdir(d) else []
 
 
 def copy_web(dst):
     for d in SUBDIRS:
         shutil.copytree(os.path.join(WEB, d), os.path.join(dst, d))
+    imgs = hero_images()
+    if imgs:
+        os.makedirs(os.path.join(dst, "demo"))
+        for f in imgs:
+            shutil.copy(os.path.join(WEB, "demo", f), os.path.join(dst, "demo", f))
 
 
 FONT_FACES = [

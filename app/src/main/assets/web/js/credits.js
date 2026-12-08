@@ -1,4 +1,4 @@
-/* DVLP - licences and credits screen ("רישיונות וקרדיטים"): the list of bundled third-party components, the film-look credit (CC BY-SA 4.0),
+/* DVLP - licences and credits screen ("רישיונות וקרדיטים"): the list of bundled third-party components, the film-look credit (RawTherapee looks CC BY-SA 4.0; DVLP originals all rights reserved),
    the trademark disclaimer. Licence texts are the files in licenses/ (English, as published), loaded only when a section is opened.
    FL.credits.COMPONENTS is the single list: tests check that every bundled component appears in it and has its licence file. */
 window.FL=window.FL||{};
@@ -13,9 +13,9 @@ FL.credits=(function(){
       what:'לוקים של הפילמים של DVLP (27 מתוך 37), הומרו לטבלאות 32³',
       links:[[RT_URL,'RawPedia'],['https://github.com/cedeber/hald-clut','העתק (mirror) שממנו נלקחו הקבצים']],
       texts:[['CC-BY-SA-4.0.txt','CC BY-SA 4.0 legal code'],['RawTherapee-Film-Simulation-README.txt','README of the collection (credits, disclaimer)'],['DVLP-LUTs-SOURCES.txt','DVLP: sources and changes']]},
-    {id:'dvlp-looks',name:'DVLP original looks',ver:'',by:'© Elad Kaufman',lic:'CC BY-SA 4.0',
-      what:'10 לוקים מקוריים של DVLP (הדמיות חישוביות, בלי נתונים של צד שלישי)',links:[[CC_DEED,'CC BY-SA 4.0']],
-      texts:[['CC-BY-SA-4.0.txt','CC BY-SA 4.0 legal code']]},
+    {id:'dvlp-looks',name:'DVLP original looks',ver:'1.4.1',by:'© Elad Kaufman. All rights reserved.',lic:'All rights reserved',
+      what:'10 לוקים מקוריים של DVLP (הדמיות חישוביות, בלי נתונים של צד שלישי). מגרסה 1.4.1 כל הזכויות שמורות; עותקים שפורסמו בגרסאות עד 1.4.0 נשארים תחת CC BY-SA 4.0.',links:[],
+      texts:[['DVLP-LUTs-SOURCES.txt','DVLP: sources, changes and licence of the looks']]},
     {id:'libraw',name:'LibRaw',ver:'0.22.1',by:'Copyright (C) 2008-2025 LibRaw LLC',lic:'CDDL-1.0 or LGPL-2.1',
       what:'פיתוח RAW. DVLP משתמשת ב-LibRaw לפי רישיון CDDL-1.0 (לחלופין LGPL-2.1), ללא שינוי. קוד המקור המדויק שממנו נבנה ה-WASM:',
       links:[['https://github.com/LibRaw/LibRaw/tree/0.22.1','LibRaw 0.22.1 source (tag 0.22.1)'],['https://github.com/LibRaw/LibRaw/archive/refs/tags/0.22.1.tar.gz','source tarball'],['https://www.libraw.org','libraw.org']],
@@ -82,13 +82,13 @@ FL.credits=(function(){
     const lk=section('הלוקים של הפילמים');
     const rt=films.filter(f=>f.origin==='rt'), own=films.filter(f=>f.origin!=='rt');
     const cr=el('p',null,'RawTherapee Film Simulation Collection — Pat David, Pavlov Dmitry, Michael Ezra'); cr.dir='ltr'; lk.appendChild(cr);
-    const cl=el('p',null,'License: CC BY-SA 4.0'); cl.dir='ltr'; lk.appendChild(cl);
+    const cl=el('p',null,'License (RawTherapee-based looks): CC BY-SA 4.0'); cl.dir='ltr'; cl.id='licRtLic'; lk.appendChild(cl);
     const l1=el('p','lic-links'); l1.appendChild(link(RT_URL,'RawPedia: Film Emulation')); l1.appendChild(link(CC_DEED,'CC BY-SA 4.0')); l1.appendChild(link(CC_CODE,'Legal code')); lk.appendChild(l1);
     const ch=el('p','lic-note',FILM_NOTICE); ch.dir='ltr'; lk.appendChild(ch); lk.appendChild(el('p',null,FILM_NOTICE_HE));
     const a=el('p','lic-list'); a.dir='ltr'; a.id='licRt'; a.textContent=rt.map(f=>f.name+(f.adjusted?' (מכויל)':'')).join(' · '); lk.appendChild(el('h4',null,'מבוססי RawTherapee ('+rt.length+')')); lk.appendChild(a);
     lk.appendChild(el('h4',null,'לוקים מקוריים ('+own.length+')'));
     const b=el('p','lic-list'); b.dir='ltr'; b.id='licOwn'; b.textContent=own.map(f=>f.name+(f.adjusted?' (מכויל)':'')).join(' · '); lk.appendChild(b);
-    const oc=el('p',null,'© Elad Kaufman — CC BY-SA 4.0'); oc.dir='ltr'; lk.appendChild(oc); lk.appendChild(el('p',null,'הדמיות חישוביות שנכתבו עבור האפליקציה, בלי נתונים מקבצי LUT או מתמונות של אחרים.'));
+    const oc=el('p',null,'© Elad Kaufman. All rights reserved.'); oc.dir='ltr'; oc.id='licOwnLic'; lk.appendChild(oc); lk.appendChild(el('p',null,'הדמיות חישוביות שנכתבו עבור האפליקציה, בלי נתונים מקבצי LUT או מתמונות של אחרים. מגרסה 1.4.1 כל הזכויות שמורות. גרסאות קודמות (עד 1.4.0) פורסמו תחת CC BY-SA 4.0 והעותקים שלהן נשארים תחת הרישיון הזה.'));
     root.appendChild(lk);
 
     const cs=section('רכיבים של צד שלישי');
