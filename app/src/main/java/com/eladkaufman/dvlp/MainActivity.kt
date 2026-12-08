@@ -59,6 +59,12 @@ class MainActivity : ComponentActivity() {
     @Volatile private var pageReady = false
     @Volatile private var insetsJson = """{"t":0,"r":0,"b":0,"l":0}"""
 
+    private val backCallback = object : OnBackPressedCallback(false) {
+        override fun handleOnBackPressed() {
+            if (webView.canGoBack()) webView.goBack() else { isEnabled = false; onBackPressedDispatcher.onBackPressed() }
+        }
+    }
+
     private var fileCallback: ValueCallback<Array<Uri>>? = null
 
     private class SharedItem(val uri: Uri, val name: String, val mime: String)
@@ -87,6 +93,9 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         splash.setKeepOnScreenCondition { !pageReady }
         Handler(Looper.getMainLooper()).postDelayed({ pageReady = true }, 4000) // never hold the splash forever
+
+        // Remote debugging only in debuggable (debug) builds
+        if ((applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0) WebView.setWebContentsDebuggingEnabled(true)
 
         WindowCompat.setDecorFitsSystemWindows(window, false)
         window.setBackgroundDrawable(android.graphics.drawable.ColorDrawable(Color.parseColor("#0d0b0a")))
@@ -127,6 +136,8 @@ class MainActivity : ComponentActivity() {
 
                 override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
                     if (request.url.host == HOST) return false
+                    val scheme = request.url.scheme
+                    if (scheme != "https" && scheme != "http") return true   // never hand other schemes to the system
                     try { startActivity(Intent(Intent.ACTION_VIEW, request.url)) } catch (e: Exception) {}
                     return true
                 }
@@ -135,6 +146,10 @@ class MainActivity : ComponentActivity() {
                     if (!WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) {
                         view.evaluateJavascript(shimSource, null) // fallback: late, but before any user action
                     }
+                }
+
+                override fun doUpdateVisitedHistory(view: WebView, url: String?, isReload: Boolean) {
+                    backCallback.isEnabled = view.canGoBack()   // predictive back: when the page has nothing to go back to, the system handles it (back-to-home animation)
                 }
 
                 override fun onPageFinished(view: WebView, url: String?) {
@@ -202,11 +217,7 @@ class MainActivity : ComponentActivity() {
         }
         ViewCompat.requestApplyInsets(root)
 
-        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
-            override fun handleOnBackPressed() {
-                if (webView.canGoBack()) webView.goBack() else finish()
-            }
-        })
+        onBackPressedDispatcher.addCallback(this, backCallback)
 
         handleIntent(intent)
         webView.loadUrl("https://$HOST/assets/web/index.html")

@@ -20,6 +20,7 @@
   "halation": 0,
   "negBase": "orange",
   "frame": "neg35",
+  "origin": "rt",
   "sources": [
    "https://rawpedia.rawtherapee.com/Film_Emulation",
    "https://github.com/cedeber/hald-clut"
@@ -46,6 +47,7 @@
   "halation": 0,
   "negBase": "orange",
   "frame": "neg35",
+  "origin": "rt",
   "sources": [
    "https://rawpedia.rawtherapee.com/Film_Emulation",
    "https://github.com/cedeber/hald-clut"
@@ -72,6 +74,7 @@
   "halation": 0,
   "negBase": "orange",
   "frame": "neg35",
+  "origin": "rt",
   "sources": [
    "https://rawpedia.rawtherapee.com/Film_Emulation",
    "https://github.com/cedeber/hald-clut"
@@ -99,6 +102,7 @@
   "halation": 0,
   "negBase": "orange",
   "frame": "neg35",
+  "origin": "rt",
   "sources": [
    "https://www.kodak.com/en/still-film/products/professional/",
    "https://rawpedia.rawtherapee.com/Film_Emulation",
@@ -126,6 +130,7 @@
   "halation": 0,
   "negBase": "orange",
   "frame": "neg35",
+  "origin": "rt",
   "sources": [
    "https://rawpedia.rawtherapee.com/Film_Emulation",
    "https://github.com/cedeber/hald-clut"
@@ -153,6 +158,7 @@
   "halation": 0,
   "negBase": "orange",
   "frame": "neg35",
+  "origin": "rt",
   "sources": [
    "https://petapixel.com/2021/01/15/fujifilm-has-discontinued-its-pro-400h-color-negative-film",
    "https://en.wikipedia.org/wiki/Fujicolor_Pro",
@@ -182,6 +188,7 @@
   "halation": 0,
   "negBase": "orange",
   "frame": "neg35",
+  "origin": "rt",
   "sources": [
    "https://en.wikipedia.org/wiki/Fujicolor_Pro",
    "https://rawpedia.rawtherapee.com/Film_Emulation",
@@ -209,6 +216,7 @@
   "halation": 0,
   "negBase": "orange",
   "frame": "neg35",
+  "origin": "rt",
   "sources": [
    "https://rawpedia.rawtherapee.com/Film_Emulation",
    "https://github.com/cedeber/hald-clut"
@@ -236,6 +244,7 @@
   "halation": 0,
   "negBase": "orange",
   "frame": "neg35",
+  "origin": "rt",
   "sources": [
    "https://petapixel.com/2018/03/09/agfa-vista-film-dead-report",
    "https://en.wikipedia.org/wiki/List_of_discontinued_photographic_films",
@@ -265,6 +274,7 @@
   "halation": 0,
   "negBase": "orange",
   "frame": "neg35",
+  "origin": "dvlp",
   "sources": [
    "https://www.kodak.com/en/still-film/products/consumer/"
   ]
@@ -290,6 +300,7 @@
   "halation": 0,
   "negBase": "orange",
   "frame": "neg35",
+  "origin": "dvlp",
   "sources": [
    "https://www.kodak.com/en/still-film/products/consumer/"
   ]
@@ -315,6 +326,7 @@
   "halation": 0,
   "negBase": "orange",
   "frame": "neg35",
+  "origin": "dvlp",
   "sources": []
  },
  {
@@ -338,6 +350,7 @@
   "halation": 0,
   "negBase": "neutral",
   "frame": "neg35",
+  "origin": "rt",
   "sources": [
    "https://cinestillfilm.com/collections/ilford-photo",
    "https://rawpedia.rawtherapee.com/Film_Emulation",
@@ -365,6 +378,7 @@
   "halation": 0,
   "negBase": "neutral",
   "frame": "neg35",
+  "origin": "rt",
   "sources": [
    "https://www.kodak.com/en/still-film/products/professional/",
    "https://rawpedia.rawtherapee.com/Film_Emulation",
@@ -392,6 +406,7 @@
   "halation": 0,
   "negBase": "neutral",
   "frame": "neg35",
+  "origin": "rt",
   "sources": [
    "https://en.wikipedia.org/wiki/Ilford_Delta",
    "https://cinestillfilm.com/collections/ilford-photo",
@@ -420,6 +435,7 @@
   "halation": 0,
   "negBase": "neutral",
   "frame": "neg35",
+  "origin": "rt",
   "sources": [
    "https://www.photrio.com/forum/threads/fuji-discontinues-astia-100f-135-36-and-neopan-1600.70187/latest",
    "https://rawpedia.rawtherapee.com/Film_Emulation",
@@ -447,6 +463,7 @@
   "halation": 0,
   "negBase": "neutral",
   "frame": "neg35",
+  "origin": "rt",
   "sources": [
    "https://thephoblographer.com/2018/04/30/kodak-no-kodak-tmax-p3200-isnt-an-iso-3200-film",
    "https://rawpedia.rawtherapee.com/Film_Emulation",
@@ -474,6 +491,7 @@
   "halation": 0,
   "negBase": "neutral",
   "frame": "neg35",
+  "origin": "rt",
   "sources": [
    "https://cinestillfilm.com/collections/ilford-photo",
    "https://rawpedia.rawtherapee.com/Film_Emulation",
@@ -501,6 +519,7 @@
   "halation": 0,
   "negBase": "neutral",
   "frame": "neg35",
+  "origin": "rt",
   "sources": [
    "https://en.wikipedia.org/wiki/Ilford_Delta",
    "https://cinestillfilm.com/collections/ilford-photo",
@@ -529,6 +548,7 @@
   "halation": 0,
   "negBase": "neutral",
   "frame": "neg35",
+  "origin": "rt",
   "sources": [
    "https://cinestillfilm.com/collections/ilford-photo",
    "https://rawpedia.rawtherapee.com/Film_Emulation",
@@ -556,6 +576,7 @@
   "halation": 0,
   "negBase": "none",
   "frame": "none",
+  "origin": "rt",
   "sources": [
    "https://petapixel.com/2021/10/16/fujifilm-ends-the-fujicolor-pro-line-and-velvia-50-sheet-film",
    "https://rawpedia.rawtherapee.com/Film_Emulation",
@@ -583,6 +604,7 @@
   "halation": 0,
   "negBase": "none",
   "frame": "none",
+  "origin": "rt",
   "sources": [
    "https://www.photrio.com/forum/threads/fuji-discontinues-astia-100f-135-36-and-neopan-1600.70187/latest",
    "https://rawpedia.rawtherapee.com/Film_Emulation",
@@ -610,6 +632,7 @@
   "halation": 0,
   "negBase": "none",
   "frame": "none",
+  "origin": "rt",
   "sources": [
    "https://petapixel.com/2021/10/16/fujifilm-ends-the-fujicolor-pro-line-and-velvia-50-sheet-film",
    "https://rawpedia.rawtherapee.com/Film_Emulation",
@@ -638,6 +661,7 @@
   "halation": 0,
   "negBase": "none",
   "frame": "none",
+  "origin": "rt",
   "sources": [
    "https://en.wikipedia.org/wiki/Kodachrome",
    "https://rawpedia.rawtherapee.com/Film_Emulation",
@@ -666,6 +690,7 @@
   "halation": 0,
   "negBase": "none",
   "frame": "none",
+  "origin": "rt",
   "sources": [
    "https://en.wikipedia.org/wiki/Kodak_Ektachrome",
    "https://petapixel.com/2012/03/01/kodak-kills-off-its-color-reversal-films",
@@ -694,6 +719,7 @@
   "halation": 0,
   "negBase": "none",
   "frame": "none",
+  "origin": "dvlp",
   "sources": [
    "https://en.wikipedia.org/wiki/Kodak_Ektachrome",
    "https://www.kodak.com/en/still-film/products/professional/"
@@ -717,6 +743,7 @@
   "halation": 0,
   "negBase": "none",
   "frame": "none",
+  "origin": "dvlp",
   "sources": [
    "https://www.fujifilm-x.com/en-us/products/film-simulation/pro-neg-std/",
    "https://www.fujifilm-x.com/en-us/products/film-simulation/"
@@ -740,6 +767,7 @@
   "halation": 0,
   "negBase": "none",
   "frame": "none",
+  "origin": "dvlp",
   "sources": [
    "https://www.fujifilm-x.com/global/products/film-simulation/pro-neg-hi/",
    "https://www.fujifilm-x.com/en-us/products/film-simulation/"
@@ -763,6 +791,7 @@
   "halation": 0,
   "negBase": "none",
   "frame": "none",
+  "origin": "dvlp",
   "sources": [
    "https://www.fujifilm-x.com/global/products/film-simulation/classic-chrome/",
    "https://www.fujifilm-x.com/en-us/products/film-simulation/"
@@ -789,6 +818,7 @@
   "halation": 35,
   "negBase": "orange",
   "frame": "neg35",
+  "origin": "dvlp",
   "sources": [
    "https://en.wikipedia.org/wiki/Cinestill"
   ]
@@ -814,6 +844,7 @@
   "halation": 0,
   "negBase": "orange",
   "frame": "neg35",
+  "origin": "dvlp",
   "sources": [
    "https://www.kodak.com/content/products-brochures/Film/VISION3-500T-Color-Negative-Film-7219-TECHNICAL-DATA.pdf",
    "https://en.wikipedia.org/wiki/Cinestill"
@@ -837,6 +868,7 @@
   "halation": 0,
   "negBase": "none",
   "frame": "polaroid",
+  "origin": "rt",
   "sources": [
    "https://rawpedia.rawtherapee.com/Film_Emulation",
    "https://github.com/cedeber/hald-clut"
@@ -861,6 +893,7 @@
   "halation": 0,
   "negBase": "none",
   "frame": "polaroid",
+  "origin": "rt",
   "sources": [
    "https://rawpedia.rawtherapee.com/Film_Emulation",
    "https://github.com/cedeber/hald-clut"
@@ -888,6 +921,7 @@
   "halation": 0,
   "negBase": "none",
   "frame": "polaroid",
+  "origin": "rt",
   "sources": [
    "https://www.japancamerahunter.com/2016/03/film-news-fujifilm-discontinues-peel-apart-instant-film/",
    "https://rawpedia.rawtherapee.com/Film_Emulation",
@@ -915,6 +949,7 @@
   "halation": 0,
   "negBase": "none",
   "frame": "instax",
+  "origin": "dvlp",
   "sources": [
    "https://en.wikipedia.org/wiki/Instax"
   ]
@@ -941,6 +976,7 @@
   "halation": 0,
   "negBase": "none",
   "frame": "none",
+  "origin": "rt",
   "sources": [
    "https://rawpedia.rawtherapee.com/Film_Emulation",
    "https://github.com/cedeber/hald-clut"
@@ -968,6 +1004,7 @@
   "halation": 0,
   "negBase": "none",
   "frame": "none",
+  "origin": "rt",
   "sources": [
    "https://rawpedia.rawtherapee.com/Film_Emulation",
    "https://github.com/cedeber/hald-clut"

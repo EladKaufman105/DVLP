@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 12+ backup / device transfer. Only the WebView's own storage is included: settings, favourites and saved looks
+     (Local Storage) and the roll (IndexedDB). Nothing here is sensitive, and nothing leaves the user's own Google backup. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <include domain="root" path="app_webview/Default/Local Storage" />
+    </cloud-backup>
+    <device-transfer>
+        <include domain="root" path="app_webview/Default/Local Storage" />
+        <include domain="root" path="app_webview/Default/IndexedDB" />
+    </device-transfer>
+</data-extraction-rules>

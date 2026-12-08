@@ -42,7 +42,8 @@ SOURCES AND LICENSES
 
 3) REMOVED: the earlier "Fujifilm Pro Neg Std / Pro Neg Hi / Classic Chrome" profiles converted from
    Stuart Sowerby's X-Trans III HaldCLUTs had no stated license and are no longer included. The
-   "Style" looks above replace them and share none of their data.
+   "Style" looks above replace them and share none of their data. The GitHub releases v1.0.1 and v1.0.2, which still contained those LUTs, were deleted by the
+   owner on 2026-12-08.
 
 FORMAT REFERENCES (code written independently; no code copied)
 ---------------------------------------------------------------

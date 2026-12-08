@@ -14,7 +14,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 WEB = os.path.join(ROOT, "web")
 ANDROID = os.path.join(ROOT, "app/src/main/assets/web")
 DIST = os.path.join(ROOT, "dist")
-SUBDIRS = ("js", "luts", "raw")
+SUBDIRS = ("js", "luts", "raw", "licenses")
 
 
 def read(p):
@@ -107,6 +107,8 @@ def build_pwa():
     shutil.copytree(os.path.join(ROOT, "tools/fonts"), os.path.join(out, "fonts"))
     shutil.copytree(os.path.join(ROOT, "tools/pwa/icons"), os.path.join(out, "icons"))
     shutil.copy(os.path.join(ROOT, "tools/pwa/pwa-boot.js"), os.path.join(out, "pwa-boot.js"))
+    # privacy policy: published on Pages (https://eladkaufman105.github.io/DVLP/privacy.html), linked from the licences screen and the store listing
+    shutil.copy(os.path.join(WEB, "privacy.html"), os.path.join(out, "privacy.html"))
     manifest = {
         "name": "DVLP", "short_name": "DVLP",
         "description": "DVLP – חדר חושך בכיס: פילמים, פיתוח RAW וסטריפים, הכל במכשיר ובלי אינטרנט.",

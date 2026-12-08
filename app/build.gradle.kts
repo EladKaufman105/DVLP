@@ -14,14 +14,18 @@ val dvlpVersionCode: Int = (findProperty("DVLP_VERSION_CODE") as String?)?.toInt
 val dvlpStoreFile: String? = System.getenv("DVLP_STORE_FILE")?.takeIf { it.isNotBlank() }
 val dvlpKeyPass: String? = (System.getenv("DVLP_STORE_PASS") ?: System.getenv("DVLP_KEY_PASS"))?.takeIf { it.isNotBlank() }
 
+kotlin {
+    compilerOptions { jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17) }
+}
+
 android {
     namespace = "com.eladkaufman.dvlp"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.eladkaufman.dvlp"
         minSdk = 26
-        targetSdk = 35
+        targetSdk = 36
         versionCode = dvlpVersionCode
         versionName = dvlpVersionName
     }
@@ -50,7 +54,11 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
-    kotlinOptions { jvmTarget = "17" }
+
+    // Play: one AAB for the store, one APK for sideloading; no native code, so nothing to align to 16 KB pages.
+    bundle {
+        language { enableSplit = false }   // the UI is Hebrew only: do not split by language
+    }
 
     lint {
         checkReleaseBuilds = false
@@ -59,8 +67,8 @@ android {
 }
 
 dependencies {
-    implementation("androidx.core:core-ktx:1.13.1")
-    implementation("androidx.activity:activity-ktx:1.9.3")
-    implementation("androidx.webkit:webkit:1.12.1")
+    implementation("androidx.core:core-ktx:1.17.0")
+    implementation("androidx.activity:activity-ktx:1.11.0")
+    implementation("androidx.webkit:webkit:1.14.0")
     implementation("androidx.core:core-splashscreen:1.0.1")
 }

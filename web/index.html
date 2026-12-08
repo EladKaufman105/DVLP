@@ -348,6 +348,27 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.4);background:var(-
 .bkw .bks{min-height:22px;font:500 14px/1.5 var(--he);color:var(--accent)}
 .bkw .pill{margin-top:0}
 
+/* licences and credits */
+#licOv{justify-content:flex-start;padding-top:0}
+.licw{width:min(94vw,640px);margin:0 auto;display:flex;flex-direction:column;gap:14px;padding-bottom:24px}
+.lichd{display:flex;align-items:center;gap:10px;position:sticky;top:0;background:#080706;padding:max(16px,env(safe-area-inset-top,0px)) 0 8px;z-index:1}
+.lichd h2{margin:0;font:500 22px/1.2 var(--he);flex:1}
+.lic-s{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line);padding-top:12px}
+.lic-s h3{margin:0;font:500 17px/1.3 var(--he)}
+.lic-s h4{margin:6px 0 0;font:500 14px/1.3 var(--he);color:var(--mute)}
+.ov .lic-s p{margin:0;text-align:start;color:var(--ink);font-size:14px;font-family:var(--he);font-weight:400}
+.lic-s a{color:var(--accent);text-decoration:underline;text-underline-offset:3px;margin-inline-end:14px;overflow-wrap:anywhere}
+.lic-links{display:flex;flex-wrap:wrap;gap:4px 0}
+.ov .lic-s p.lic-note,.ov .lic-s p.lic-by,.ov .lic-s p.lic-list{font-family:var(--mono);font-size:12px;color:var(--mute);overflow-wrap:anywhere}
+.lic-c,.lic-t{border:1px solid var(--line);border-radius:10px;background:#120f0d}
+.lic-c>summary{display:flex;align-items:baseline;gap:10px;padding:10px 12px;cursor:pointer;min-height:44px;align-items:center}
+.lic-c>summary b{font-weight:500;flex:1}
+.lic-l{font:400 11px/1.3 var(--mono);color:var(--mute)}
+.lic-b{padding:0 12px 12px;display:flex;flex-direction:column;gap:8px}
+.lic-t{margin-top:2px}
+.lic-t>summary{padding:8px 10px;cursor:pointer;font:400 12px/1.3 var(--mono);color:var(--mute);min-height:40px;display:flex;align-items:center}
+.lic-t pre{margin:0;padding:8px 10px 12px;white-space:pre-wrap;overflow-wrap:anywhere;font:400 11px/1.5 var(--mono);color:var(--mute);max-height:50svh;overflow:auto}
+
 /* הגליל: the roll of prints. Home strip, full contact-sheet view, entry sheet, storage settings, the "made in DVLP" banner */
 .roll{width:100%;margin-top:22px;display:flex;flex-direction:column;gap:8px}
 .rtop{display:flex;align-items:center;gap:4px}
@@ -682,6 +703,7 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.4);background:var(-
       <button type="button" class="lnk" id="hDemo">נסו עם תמונת דוגמה</button>
       <button type="button" class="lnk" id="hInstall" hidden>התקנה כאפליקציה</button>
       <button type="button" class="lnk" id="hBackup">גיבוי ושחזור</button>
+      <button type="button" class="lnk" id="hLic">רישיונות וקרדיטים</button>
       <div class="hstat" id="hStat" hidden role="status"><div class="spin" id="hSpin"></div><p id="hTxt"></p><p class="sub" id="hSub"></p><div class="brow"><button type="button" class="pill" id="hCancel">ביטול</button><button type="button" class="pill" id="hErrBtn" hidden>בחירת קובץ אחר</button></div></div>
       <p class="hnote"><span id="hCount">26</span> פילמים · פיתוח RAW · סטריפים<span class="hdrop"><br>אפשר גם לגרור קבצים לכאן</span></p>
       <p class="hnote2">נתמכים <bdi>JPEG, PNG, WebP</bdi> וגם <bdi>RAW (DNG, CR2, CR3, NEF, ARW, RAF)</bdi></p>
@@ -825,6 +847,7 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.4);background:var(-
       <div class="bks" id="rsStat" role="status"></div>
       <button type="button" class="pill" id="rsClearSrc">מחיקת המקורות בלבד</button>
       <button type="button" class="pill" id="rsClearAll">ריקון הגליל</button>
+      <button type="button" class="pill" id="rsLic">רישיונות וקרדיטים</button>
       <button type="button" class="pill go" id="rsClose">סגירה</button>
     </div>
   </div>
@@ -841,6 +864,13 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.4);background:var(-
       <button type="button" class="pill" id="bkRestore">שחזור מקובץ</button>
       <button type="button" class="pill" id="bkClose">סגירה</button>
       <input type="file" id="bkFile" accept=".json,application/json" hidden>
+    </div>
+  </div>
+
+  <div class="ov" id="licOv" role="dialog" aria-modal="true" aria-labelledby="licTitle">
+    <div class="licw">
+      <div class="lichd"><h2 id="licTitle">רישיונות וקרדיטים</h2><button type="button" class="pill go" id="licClose">סגירה</button></div>
+      <div id="licBody"></div>
     </div>
   </div>
 
@@ -905,6 +935,7 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.4);background:var(-
 <script src="js/lookcode.js"></script>
 <script src="js/social.js"></script>
 <script src="js/collage.js"></script>
+<script src="js/credits.js"></script>
 <script>
 {
 /* LUT strip layout (luts/<slug>.png): 1024x32 RGB. 32 tiles of 32x32 side by side.
@@ -922,7 +953,7 @@ function splitFilm(name,brand){
 }
 const FILMS=FILMS_DATA.map(f=>{
   const nm=splitFilm(f.name,f.brand);
-  return {name:f.name,slug:f.slug,g:GROUPS.indexOf(f.group),type:f.type,speed:f.speed||null,status:f.status||null,statusYear:f.statusYear||0,approx:!!f.approx,adjusted:!!f.adjusted,
+  return {name:f.name,slug:f.slug,g:GROUPS.indexOf(f.group),type:f.type,speed:f.speed||null,status:f.status||null,statusYear:f.statusYear||0,approx:!!f.approx,adjusted:!!f.adjusted,origin:f.origin||'dvlp',
     vibe:f.vibe||'',grain:f.grain||{size:1,chroma:0,amount:25},hal:f.halation||0,negBase:f.negBase||'none',frame:f.frame||'none',brand:nm[0],title:nm[1].replace(/ Style$/,'')};
 });
 /* the name as printed on the film edge: never "STYLE" */
@@ -2966,6 +2997,14 @@ function openBackup(){
   if(dockOpen()){ dockThen(openBackup); return; }
   $('bkStat').textContent=''; $('bkRollWrap').hidden=!(ROLL.on&&ROLL.entries.length); $('bkOv').classList.add('show'); openLayer('backup',()=>$('bkOv').classList.remove('show')); $('bkSave').focus({preventScroll:true});
 }
+function openLic(){
+  if(dockOpen()){ dockThen(openLic); return; }
+  const b=$('licBody'); if(!b.firstChild) FL.credits.render(b,FILMS);
+  $('licOv').classList.add('show'); $('licOv').scrollTop=0; openLayer('lic',()=>$('licOv').classList.remove('show')); $('licClose').focus({preventScroll:true});
+}
+$('hLic').addEventListener('click',openLic);
+$('rsLic').addEventListener('click',openLic);
+$('licClose').addEventListener('click',()=>closeLayerUI('lic'));
 $('bkSave').addEventListener('click',saveBackup);
 $('bkRoll').addEventListener('click',()=>{ const b=$('bkRoll'); b.setAttribute('aria-checked',b.getAttribute('aria-checked')==='true'?'false':'true'); });
 $('bkRestore').addEventListener('click',()=>$('bkFile').click());

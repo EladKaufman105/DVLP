@@ -96,6 +96,16 @@ for d, px in (("mdpi", 48), ("hdpi", 72), ("xhdpi", 96), ("xxhdpi", 144), ("xxxh
     legacy(px, "squircle").save(RES + "/mipmap-%s/ic_launcher.png" % d)
     legacy(px, "round").save(RES + "/mipmap-%s/ic_launcher_round.png" % d)
 
+# Google Play store icon: 512x512, 32-bit PNG with alpha, full-bleed square (Play applies its own mask)
+def store_icon():
+    body = '<path fill="%s" d="%s"/><path fill="%s" d="%s"/>' % (INK, path, ACCENT, circle(dot_cx, dot_cy, DOT_R))
+    vb = (108 - 80) / 2
+    svg_ = '<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="%g %g 80 80"><rect x="0" y="0" width="108" height="108" fill="%s"/>%s</svg>' % (vb, vb, GROUND, body)
+    out = subprocess.run(["rsvg-convert", "-w", "512", "-h", "512"], input=svg_.encode(), capture_output=True, check=True).stdout
+    os.makedirs(ROOT + "/store/graphics", exist_ok=True)
+    Image.open(io.BytesIO(out)).convert("RGBA").save(ROOT + "/store/graphics/icon-512.png")
+store_icon()
+
 # previews
 prev = ROOT + "/../dvlp-icon-preview.png"
 legacy(512, "squircle").save(os.path.abspath(prev))

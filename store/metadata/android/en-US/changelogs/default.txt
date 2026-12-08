@@ -1,0 +1,1 @@
+Version 1.4.0: new "Licences and credits" screen with all licence texts, privacy policy, Android 16 support with updated Back behaviour, and preparation for Google Play.

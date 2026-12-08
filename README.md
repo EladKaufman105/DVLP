@@ -23,7 +23,7 @@
 ## גרסאות ושחרור
 - הגרסה נמצאת בקובץ `VERSION`. `versionCode` הוא מספר ה-commits.
 - כל דחיפה ל-`main` מריצה בדיקות ומפרסמת את האתר ב-Pages (ללא קשר למפתח).
-- **שחרור APK:** מעדכנים את `VERSION`, ואז `git tag vX.Y.Z && git push origin vX.Y.Z`. התג חייב להיות זהה ל-`VERSION`. ה-APK יופיע ב-Releases.
+- **שחרור APK + AAB:** מעדכנים את `VERSION`, ואז `git tag vX.Y.Z && git push origin vX.Y.Z`. התג חייב להיות זהה ל-`VERSION`. ה-APK יופיע ב-Releases.
 - הגרסה מוצגת בתחתית מסך הבית באפליקציה.
 
 ## מפתח החתימה
@@ -34,11 +34,17 @@
 - בפעם הראשונה צריך להסיר את האפליקציה הישנה ולהתקין את החדשה (החתימה השתנתה). מפתח חדש בעתיד = התקנה מחדש.
 
 ## רישיונות
-- ה-LUT של הפילמים: CC BY-SA 4.0 (פירוט ב-`LICENSE-LUTS.txt`).
-- פיתוח RAW: LibRaw (LGPL-2.1 / CDDL-1.0) דרך libraw-wasm (ISC), בלי שינוי (`app/src/main/assets/web/raw/NOTICE.txt`).
-- גופנים: Barlow Condensed, Cousine, IBM Plex Sans Hebrew, כולם SIL OFL 1.1.
-- פירוט מלא: `LICENSES.txt`.
+- רשימה מלאה, גרסאות וקישורים למקור: `THIRD_PARTY_NOTICES.md`. נוסחי הרישיונות המלאים נמצאים ב-`web/licenses/` ומוצגים באפליקציה במסך "רישיונות וקרדיטים" (תחתית מסך הבית והגדרות הגליל).
+- הלוקים של הפילמים: 27 מבוססים על RawTherapee Film Simulation Collection (Pat David, Pavlov Dmitry, Michael Ezra, CC BY-SA 4.0, הומרו ל-LUT בגודל 32³, חלקם מכוילים), ו-10 לוקים מקוריים של DVLP (© Elad Kaufman, CC BY-SA 4.0). פירוט ב-`LICENSE-LUTS.txt`.
+- פיתוח RAW: LibRaw 0.22.1 (CDDL-1.0 או LGPL-2.1) דרך libraw-wasm 1.6.0 (ISC), עם Little CMS (MIT) ו-libjpeg של IJG. בלי שינוי.
+- גופנים: Barlow Condensed, Cousine, IBM Plex Sans Hebrew, כולם SIL OFL 1.1. קודי QR: qrcode-generator (MIT).
+- הגרסאות v1.0.1 ו-v1.0.2 (שכללו LUT של Fujifilm בלי רישיון ברור) נמחקו מ-Releases על ידי הבעלים ב-2026-12-08.
 - הקוד שנכתב עבור DVLP (מחוץ לרכיבים שלמעלה) אינו מוגדר ברישיון: כל הזכויות שמורות.
+- מדיניות פרטיות: https://eladkaufman105.github.io/DVLP/privacy.html (`web/privacy.html`).
+
+## Google Play
+- ה-workflow `build.yml` בונה גם `DVLP.aab` (להעלאה ל-Play, חתום במפתח ההעלאה) לצד `DVLP.apk`. היעד: Android 16 (API 36).
+- הטקסטים, התמונות והמדריך למילוי Play Console נמצאים ב-`store/` (התחילו מ-`store/PLAY_CONSOLE.md`).
 
 ## התקנה מהדפדפן (PWA)
 האתר מתפרסם ב-GitHub Pages: https://eladkaufman105.github.io/DVLP/ . ב-Chrome באנדרואיד: תפריט > "התקנת אפליקציה" (או הכפתור "התקנה כאפליקציה" במסך הבית). האפליקציה עובדת בלי אינטרנט ומופיעה בתפריט השיתוף. הבנייה: `tools/build.sh pwa` (workflow: `.github/workflows/pages.yml`).

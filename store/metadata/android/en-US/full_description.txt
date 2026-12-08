@@ -1,0 +1,28 @@
+DVLP is a darkroom in your pocket: a film-look photo lab that runs entirely on your device.
+
+37 film-inspired looks: colour negative, slide, black and white, instant, cinema and cross-process. Every look is an approximation, not an official profile from any manufacturer, and every look is adjustable: strength, grain, halation, light leaks, dust, a date stamp and frames.
+
+What you can do
+• Open JPEG, PNG, WebP and RAW files (DNG, CR2, CR3, NEF, ARW, RAF and more) and develop them right in the app.
+• Flip through looks on a film reel and see the result instantly.
+• Crop and straighten, adjust light, contrast, shadows and detail, and check the histogram.
+• Apply one look to many photos at once (batch edit).
+• Make a 35 mm film strip, contact sheet, collage, story or carousel for social media.
+• Save your own looks, copy and paste settings between photos, and share a look as a code or QR.
+• "The roll": a history of your prints on the home screen, with the option to re-edit them.
+• Back up and restore your favourites, looks and settings as a single file.
+• Share a photo to DVLP from any app; results are saved to Pictures/DVLP.
+
+Privacy and transparency
+• All processing happens on your device. Your photos are never sent anywhere.
+• No account, no ads, no analytics, no tracking.
+• The app has no internet permission and works in airplane mode.
+• The only permissions: vibration (haptic feedback, can be turned off) and, on Android 9 and below, saving to storage.
+• Privacy policy: https://eladkaufman105.github.io/DVLP/privacy.html
+
+Open source and licences
+Some looks are based on the RawTherapee Film Simulation Collection (CC BY-SA 4.0), RAW development uses LibRaw, and there are other open-source components. Full details and licence texts are in the app under "Licences and credits" (רישיונות וקרדיטים).
+
+The interface is in Hebrew.
+
+DVLP is not affiliated with or endorsed by any film or camera manufacturer. Film stock names appear in the app only to describe which stock a look approximates. All trademarks belong to their owners.

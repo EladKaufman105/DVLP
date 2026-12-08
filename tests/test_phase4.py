@@ -1,11 +1,11 @@
 """Phase 4: the roll (IndexedDB history of prints), re-edit, the recipe inside the JPEG (XMP), eviction, undo, backup, no-IndexedDB mode."""
-import base64, io, json, re
+import os, base64, io, json, re
 
 import numpy as np
 import pytest
 from PIL import Image
 
-from conftest import synthetic_image, CHROMIUM_ARGS
+from conftest import ROOT, synthetic_image, CHROMIUM_ARGS
 
 SAVE_HOOK = """()=>{ window.__saved=[]; window.claude={use:async n=>({save:async o=>{ const b=o.data instanceof Blob?o.data:new Blob([o.data]); const u=new Uint8Array(await b.arrayBuffer()); let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192)); window.__saved.push({filename:o.filename,b64:btoa(s)}); return {uri:'content://x/'+o.filename,where:'downloads'}; }})}; }"""
 
@@ -95,7 +95,7 @@ def test_single_export_creates_entry_with_xmp_and_source(page, server):
     assert max(e["tw"], e["th"]) <= 360 and e["tsz"] > 100 and e["type"] in ("image/webp", "image/jpeg")
     data = saved_bytes(page)
     x = xmp_of(data)
-    assert x and "https://eladkaufman105.github.io/DVLP/ns/1.0/" in x and 'dvlp:recipe="' in x and 'dvlp:version="1.3.2"' in x and ('dvlp:src="%s"' % e["hash"]) in x
+    assert x and "https://eladkaufman105.github.io/DVLP/ns/1.0/" in x and 'dvlp:recipe="' in x and ('dvlp:version="%s"' % open(os.path.join(ROOT, 'VERSION')).read().strip()) in x and ('dvlp:src="%s"' % e["hash"]) in x
     im = Image.open(io.BytesIO(data)); im.load()
     assert "DVLP" in str(im.getexif().get(0x0131)), "EXIF Software is still there next to the XMP"
     assert not page.errors, page.errors

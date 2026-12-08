@@ -74,25 +74,48 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: 8.11.1
+          gradle-version: 8.14.3
 
       - name: Build web assets
         run: DVLP_SHA="$(git rev-parse --short HEAD)" tools/build.sh android
 
-      - name: Build release APK
+      - name: Build release APK and AAB
         env:
           DVLP_STORE_FILE: ${{ runner.temp }}/dvlp.jks
-        run: gradle :app:assembleRelease --no-daemon --stacktrace
+        run: gradle :app:assembleRelease :app:bundleRelease --no-daemon --stacktrace
 
-      - name: Name the APK
+      - name: Name the files
         run: |
           cp app/build/outputs/apk/release/app-release.apk DVLP.apk
-          ls -la DVLP.apk
+          cp app/build/outputs/bundle/release/app-release.aab DVLP.aab
+          ls -la DVLP.apk DVLP.aab
+
+      - name: Play checks (merged manifest, permissions, APK contents)
+        run: |
+          set -e
+          M="$(find app/build/intermediates -path '*merged_manifests/release*' -name AndroidManifest.xml | head -1)"
+          echo "=== merged manifest: $M ==="
+          cat "$M"
+          echo "=== uses-permission ==="
+          grep -o '<uses-permission[^>]*>' "$M" || true
+          if grep -q 'android.permission.INTERNET' "$M"; then echo "::error::INTERNET permission is present but DVLP needs no network"; exit 1; fi
+          echo "=== APK: files by type ==="
+          unzip -Z1 DVLP.apk | sed -E 's/.*\.([A-Za-z0-9]+)$/\1/' | sort | uniq -c | sort -rn
+          echo "=== APK: top level and native code ==="
+          unzip -Z1 DVLP.apk | grep -v '^assets/web/' | head -60
+          if unzip -Z1 DVLP.apk | grep -q '\.so$'; then echo "::error::native .so found: 16 KB page-size alignment would be required"; exit 1; fi
+          echo "no native .so in the APK (16 KB page-size rule does not apply)"
+          echo "=== AAB ==="
+          unzip -l DVLP.aab | tail -3
+          BT="$(find "$ANDROID_HOME/build-tools" -name aapt2 | sort | tail -1)"
+          "$BT" dump badging DVLP.apk | grep -E "^(package|sdkVersion|targetSdkVersion|uses-permission|application-label:)"
 
       - uses: actions/upload-artifact@v4
         with:
-          name: DVLP-apk
-          path: DVLP.apk
+          name: DVLP-apk-aab
+          path: |
+            DVLP.apk
+            DVLP.aab
 
       - name: Release tag name
         id: rel
@@ -108,6 +131,7 @@ jobs:
           make_latest: true
           files: |
             DVLP.apk
+            DVLP.aab
             extras/DVLP-Lightroom-Pack.zip
           body: |
             ## DVLP – חדר חושך בכיס
@@ -115,6 +139,7 @@ jobs:
             להתקנה: מורידים את **DVLP.apk** מהרשימה למטה, פותחים אותו בטלפון ומאשרים התקנה ממקור זה.
             גרסה חדשה מותקנת מעל הישנה, בלי למחוק כלום (אותה חתימה).
 
+            - **DVLP.aab**: חבילה להעלאה ל-Google Play (לא להתקנה ישירה)
             - 37 פילמים, פיתוח RAW, סטריפים
             - **DVLP-Lightroom-Pack.zip**: אותם פילמים כפריסטים ל-Lightroom (אופציונלי)
             - עובד לגמרי בלי אינטרנט

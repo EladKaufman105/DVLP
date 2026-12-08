@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 6-11 auto backup: same scope as data_extraction_rules.xml (settings, favourites and saved looks only). -->
+<full-backup-content>
+    <include domain="root" path="app_webview/Default/Local Storage" />
+</full-backup-content>
