@@ -13,7 +13,8 @@
 | מה חדש בגרסה | `changelogs/default.txt` באותן תיקיות |
 | אייקון 512×512 | `store/graphics/icon-512.png` |
 | גרפיקה ראשית 1024×500 | `store/graphics/feature-graphic-1024x500.png` |
-| צילומי מסך (6, 1080×2160) | `store/graphics/phone-1-home.png` עד `phone-6-collage.png` |
+| צילומי מסך, עברית he-IL (8, 1080×1920) | `store/graphics/he/01-darkroom.jpg` עד `08-private.jpg` |
+| צילומי מסך, אנגלית en-US (8, 1080×1920) | `store/graphics/en/01-darkroom.jpg` עד `08-private.jpg` (הממשק באפליקציה נשאר בעברית) |
 | מדיניות פרטיות | https://eladkaufman105.github.io/DVLP/privacy.html (מקור: `web/privacy.html`) |
 
 ## 1. יצירת האפליקציה
@@ -25,8 +26,8 @@
 - **Category**: Photography (צילום). Tags: Photo editor.
 - **Contact details**: Email `eladkaufman105@gmail.com`. Website (לא חובה): https://github.com/EladKaufman105/DVLP . טלפון לא חובה.
 - **Main store listing** (עברית): שם, תיאור קצר ותיאור מלא מהקבצים שבטבלה. מוסיפים תרגום באנגלית (en-US) מהקבצים המקבילים (לא חובה).
-- **Graphics**: אייקון, גרפיקה ראשית, 6 צילומי מסך לטלפון (מעלים לפי הסדר 1 עד 6). טאבלט: לא חובה.
-- בטקסטים של החנות אין שמות מותגי פילם, לכן אין בעיית סימן מסחר בכרטיס. הצילומים מציגים באופן קטן שמות של סוגי פילם כפי שהם מופיעים באפליקציה, לצד ההצהרה שבתיאור שאין קשר ליצרנים. אם Google תבקש, אפשר להחליף צילומים (`tools/make_store_screenshots.py`).
+- **Graphics**: אייקון, גרפיקה ראשית, 8 תמונות לטלפון (מעלים לפי הסדר 1 עד 8: מהתיקייה `he/` לרישום he-IL, מהתיקייה `en/` לתרגום en-US). טאבלט: לא חובה.
+- בטקסטים של החנות אין שמות מותגי פילם, לכן אין בעיית סימן מסחר בכרטיס. הצילומים מציגים באופן קטן שמות של סוגי פילם כפי שהם מופיעים באפליקציה, לצד ההצהרה שבתיאור שאין קשר ליצרנים. אם Google תבקש, אפשר להחליף את התמונות: `python3 tools/make_store_art.py --photos <תיקיית תמונות>` (אחרי `tools/build.sh pwa`).
 
 ## 3. הצהרות (App content)
 | סעיף | מה לסמן |
