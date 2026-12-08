@@ -41,6 +41,7 @@ SOURCES AND LICENSES
    They are not derived from, measured from, or endorsed by the film makers and are not exact
    profiles.
    LICENCE: from DVLP v1.4.1 these ten looks are (c) Elad Kaufman. All rights reserved.
+   (Version numbering restarted at 0.1.0 after v1.4.4; all 0.x releases are covered too.)
    They are not offered under CC BY-SA 4.0 or any other open licence. Copies that were
    published in DVLP releases up to and including v1.4.0 (and in the Lightroom pack) remain
    available under CC BY-SA 4.0, the licence they were released with; that grant is

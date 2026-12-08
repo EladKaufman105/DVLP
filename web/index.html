@@ -1016,10 +1016,10 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.4);background:var(-
         <div class="qrbox"><canvas id="shQr" width="10" height="10" role="img" aria-label="קוד QR של הלוק"></canvas></div>
       </div>
       <div class="pane" id="shPaneI" hidden>
-        <p class="note" style="margin:0">קיבלתם קוד, קישור או הודעה עם לוק? העתיקו אותה ואז לחצו כאן.</p>
+        <p class="note" style="margin:0">קיבלתם קוד לוק או הודעה שיש בה קוד? העתיקו אותה ואז לחצו כאן.</p>
         <button type="button" class="pill go" id="shPaste">הדבקה מהלוח</button>
         <label class="fl" for="shIn">או הדביקו כאן</label>
-        <textarea id="shIn" dir="auto" inputmode="text" rows="3" placeholder="קוד, קישור או הודעה" aria-label="קוד לוק, קישור או הודעה" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+        <textarea id="shIn" dir="auto" inputmode="text" rows="3" placeholder="קוד לוק או הודעה" aria-label="קוד לוק או הודעה" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
         <button type="button" class="pill" id="shImport">ייבוא</button>
       </div>
       <div class="stat" id="shStat" role="status" aria-live="polite"></div>
@@ -1031,7 +1031,7 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.4);background:var(-
     <div class="shw">
       <h2 id="addTitle">לוק חדש</h2>
       <button type="button" class="bigopt go" id="addSave"><b>שמירת הלוק הנוכחי</b><small>נותנים שם ללוק של התמונה הפתוחה</small></button>
-      <button type="button" class="bigopt" id="addPaste"><b>הדבקת קוד לוק</b><small>קיבלתם קוד, קישור או הודעה מחבר</small></button>
+      <button type="button" class="bigopt" id="addPaste"><b>הדבקת קוד לוק</b><small>קיבלתם קוד לוק מחבר</small></button>
       <button type="button" class="pill" id="addClose">סגירה</button>
     </div>
   </div>
@@ -3572,10 +3572,10 @@ function shTab(t){
 function shName(){ return FL.look.cleanName($('shName').value,48)||SHARE_DEF; }
 function shRefresh(){
   if(!SH.base) return;
-  SH.code=FL.look.encode(Object.assign({},SH.base,{he:shName()})); SH.url=FL.look.link(SH.code);
+  SH.code=FL.look.encode(Object.assign({},SH.base,{he:shName()}));
   $('shCode').textContent=SH.code;
   const qb=document.querySelector('#shareOv .qrbox'); qb.hidden=false;
-  try{ FL.look.qr(SH.url,$('shQr')); }catch(e){ console.warn('qr',e); qb.hidden=true; }
+  try{ FL.look.qr(SH.code,$('shQr')); }catch(e){ console.warn('qr',e); qb.hidden=true; }
 }
 const shStat=t=>{ $('shStat').textContent=t; };
 function selectNode(n){ try{ const r=document.createRange(); r.selectNodeContents(n); const g=getSelection(); g.removeAllRanges(); g.addRange(r); n.focus({preventScroll:true}); }catch(e){} }
@@ -3606,13 +3606,13 @@ $('shCopyCode').addEventListener('click',async()=>{
   if(ok) shStat('הקוד הועתק'); else { shStat('לא הצלחנו להעתיק. סמנו את הקוד והעתיקו ידנית'); selectNode($('shCode')); }
 });
 $('shSend').addEventListener('click',()=>{
-  const txt='לוק ל-DVLP: '+shName()+'\n\nקוד (באפליקציה: הדבקת קוד לוק):\n'+SH.code+'\n\nקישור:\n'+SH.url;
+  const txt='לוק ל-DVLP: '+shName()+'\nקוד (באפליקציה: הדבקת קוד לוק):\n'+SH.code;
   const n=NAT(); try{ if(n&&typeof n.shareText==='function'&&n.shareText(txt)) return; }catch(e){}
   try{ navigator.share({title:'DVLP',text:txt}).catch(()=>{}); }catch(e){}
 });
 $('shSaveQr').addEventListener('click',()=>{ $('shQr').toBlob(async b=>{ if(!b) return; const r=await saveBlob('dvlp-look-qr.png',b); shStat(r.status==='saved'?'הקוד נשמר':'השמירה לא הצליחה'); },'image/png'); });
 function runImport(text){
-  if(!String(text||'').trim()){ shStat('אין כאן קוד. הדביקו קוד, קישור או הודעה'); return; }
+  if(!String(text||'').trim()){ shStat('אין כאן קוד. הדביקו קוד לוק או הודעה'); return; }
   const r=importLook(text);
   if(r.ok||r.why==='dup'){ closeLayerUI('share'); finishImport(r); }
   else shStat(IMP_ERR[r.why]||IMP_ERR.bad);
@@ -3883,7 +3883,7 @@ $('rselDel').addEventListener('click',()=>{ if(ROLL.sel&&ROLL.sel.size) rollDele
 $('raClose').addEventListener('click',()=>closeLayerUI('rollAct'));
 $('raEdit').addEventListener('click',()=>{ if(ROLL.cur) rollReedit(ROLL.cur); });
 $('raApply').addEventListener('click',()=>{ if(ROLL.cur) pickForRecipe(ROLL.cur.recipe); });
-$('raCode').addEventListener('click',async()=>{ const e=ROLL.cur; if(!e) return; const ok=await copyText(FL.look.link(e.code)); toast(ok?'קוד הלוק הועתק':'ההעתקה לא הצליחה',{icon:ok,ms:2600}); });
+$('raCode').addEventListener('click',async()=>{ const e=ROLL.cur; if(!e) return; const ok=await copyText(e.code); toast(ok?'קוד הלוק הועתק':'ההעתקה לא הצליחה',{icon:ok,ms:2600}); });
 $('raDel').addEventListener('click',async()=>{ const e=ROLL.cur; if(!e) return; closeLayerUI('rollAct'); await sleep(60); rollDelete([e.id]); });
 /* storage + settings */
 const fmtMB=b=>b>=1048576?(b/1048576).toFixed(b>=1.07e8?0:1)+' MB':Math.max(1,Math.round(b/1024))+' KB';

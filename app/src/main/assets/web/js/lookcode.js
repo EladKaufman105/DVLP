@@ -1,4 +1,4 @@
-/* DVLP - share a look: film + every setting in a short, versioned code (base64url), a link (https://eladkaufman105.github.io/DVLP/#look=<code>) and a QR code drawn locally (js/qrcode.js).
+/* DVLP - share a look: film + every setting as a short, versioned text code (base64url) that people copy and paste, and a QR code of the same text drawn locally (js/qrcode.js). Old links (…/DVLP/#look=<code>) still import, but the app no longer makes links.
    Layout (bytes): 0 version | 1-2 film hash | 3 strength | 4 grain | 5 flags | 6 scan/push/frame | 7 leak | 8 dust | 9-11 seed | [hal] | [7 x int8 light] | [2 x sharp, denoise] | [name len + utf8] | last: checksum.
    flags: 1 hal, 2 date, 4 light, 8 details, 16 name, 32+64 date format.   The film is a 16-bit hash of its slug, so the order of the film list can change without breaking old codes. */
 window.FL=window.FL||{};

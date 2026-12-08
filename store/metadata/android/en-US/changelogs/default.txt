@@ -1,1 +1,1 @@
-Version 1.4.0: new "Licences and credits" screen with all licence texts, privacy policy, Android 16 support with updated Back behaviour, and preparation for Google Play.
+Version 0.1.0: a one-screen home, share looks as a text code to copy and paste, rename saved looks, a cleaner interface and smoother motion.

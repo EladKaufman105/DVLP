@@ -35,7 +35,7 @@
 
 ## רישיונות
 - רשימה מלאה, גרסאות וקישורים למקור: `THIRD_PARTY_NOTICES.md`. נוסחי הרישיונות המלאים נמצאים ב-`web/licenses/` ומוצגים באפליקציה במסך "רישיונות וקרדיטים" (תחתית מסך הבית והגדרות הגליל).
-- הלוקים של הפילמים: 27 מבוססים על RawTherapee Film Simulation Collection (Pat David, Pavlov Dmitry, Michael Ezra, CC BY-SA 4.0, הומרו ל-LUT בגודל 32³, חלקם מכוילים), ו-10 לוקים מקוריים של DVLP. מגרסה 1.4.1 הלוקים המקוריים הם © Elad Kaufman, כל הזכויות שמורות; גרסאות קודמות (עד 1.4.0) פורסמו תחת CC BY-SA 4.0 והעותקים שלהן נשארים תחת הרישיון הזה. הלוקים שמבוססים על RawTherapee (כולל המכוילים) נשארים CC BY-SA 4.0 עם ייחוס. פירוט ב-`LICENSE-LUTS.txt`.
+- הלוקים של הפילמים: 27 מבוססים על RawTherapee Film Simulation Collection (Pat David, Pavlov Dmitry, Michael Ezra, CC BY-SA 4.0, הומרו ל-LUT בגודל 32³, חלקם מכוילים), ו-10 לוקים מקוריים של DVLP. מגרסה 1.4.1 הלוקים המקוריים הם © Elad Kaufman, כל הזכויות שמורות (מספור הגרסאות התחיל מחדש ב-0.1.0 אחרי 1.4.4, וגם גרסאות 0.x כפופות לכך); גרסאות קודמות (עד 1.4.0) פורסמו תחת CC BY-SA 4.0 והעותקים שלהן נשארים תחת הרישיון הזה. הלוקים שמבוססים על RawTherapee (כולל המכוילים) נשארים CC BY-SA 4.0 עם ייחוס. פירוט ב-`LICENSE-LUTS.txt`.
 - פיתוח RAW: LibRaw 0.22.1 (CDDL-1.0 או LGPL-2.1) דרך libraw-wasm 1.6.0 (ISC), עם Little CMS (MIT) ו-libjpeg של IJG. בלי שינוי.
 - גופנים: Barlow Condensed, Cousine, IBM Plex Sans Hebrew, כולם SIL OFL 1.1. קודי QR: qrcode-generator (MIT).
 - הגרסאות v1.0.1 ו-v1.0.2 (שכללו LUT של Fujifilm בלי רישיון ברור) נמחקו מ-Releases על ידי הבעלים ב-2026-12-08.

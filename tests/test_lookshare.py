@@ -333,3 +333,26 @@ def test_no_overflow(page, server, synth_png, size):
     page.evaluate("id=>window.__filmLab.openLookSheet(id)", lid)
     page.wait_for_selector("#lkOv.show")
     check("#lkOv")
+
+
+def test_share_is_plain_text_code_without_link(page, server, synth_png):
+    """0.1.0: copy, send and the QR all carry the bare text code; the app never makes a website link."""
+    page.add_init_script("window.DVLPNative={copyText:t=>{window.__c=t;return true},readClipboard:()=>window.__c||'',shareText:t=>{window.__s=t;return true}}")
+    open_image(page, server, synth_png)
+    page.evaluate("()=>window.__filmLab.openShare()")
+    page.wait_for_selector("#shareOv.show")
+    code = page.inner_text("#shCode").strip()
+    page.click("#shCopyCode")
+    page.wait_for_function("window.__c!=null")
+    assert page.evaluate("window.__c") == code
+    page.click("#shSend")
+    sent = page.evaluate("window.__s")
+    assert code in sent and "http" not in sent and "#look=" not in sent
+    # the text the share sheet copies/sends imports back
+    page.evaluate("()=>window.__filmLab.openShare({tab:'import'})")
+    page.wait_for_selector("#shareOv.show")
+    page.evaluate("t=>{ window.__c=t; }", sent)
+    page.click("#shPaste")
+    page.wait_for_function("window.__filmLab.S.saved.length>=1 || /כבר|שמור/.test(document.getElementById('shStat').textContent)")
+    src = open(__file__.replace("tests/test_lookshare.py", "web/index.html"), encoding="utf8").read()
+    assert "FL.look.link(" not in src

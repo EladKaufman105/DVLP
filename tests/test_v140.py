@@ -19,7 +19,7 @@ def read(p):
 
 
 def test_version():
-    assert read(os.path.join(ROOT, "VERSION")).strip() == "1.4.4"
+    assert read(os.path.join(ROOT, "VERSION")).strip() == "0.1.0"
 
 
 # ---------------------------------------------------------------- licences
@@ -182,7 +182,7 @@ def test_store_text(loc):
         t = read(os.path.join(d, f)).strip()
         assert 0 < len(t) <= n, (loc, f, len(t))
     ch = read(os.path.join(d, "changelogs/default.txt"))
-    assert 0 < len(ch) <= 500 and re.search(r"1\.4\.\d", ch)
+    assert 0 < len(ch) <= 500 and re.search(r"\d+\.\d+\.\d+", ch)
     for f in list(LIM) + ["changelogs/default.txt"]:
         t = read(os.path.join(d, f))
         for b in BRANDS:

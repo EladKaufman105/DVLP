@@ -1,6 +1,6 @@
 # DVLP third-party notices
 
-DVLP (c) Elad Kaufman. DVLP's own code is not licensed for reuse: all rights reserved. The 10 original DVLP film looks are, from v1.4.1, (c) Elad Kaufman, all rights reserved (releases up to v1.4.0 remain available under CC BY-SA 4.0). The RawTherapee-based looks stay under CC BY-SA 4.0.
+DVLP (c) Elad Kaufman. DVLP's own code is not licensed for reuse: all rights reserved. The 10 original DVLP film looks are, from v1.4.1, (c) Elad Kaufman, all rights reserved (releases up to v1.4.0 remain available under CC BY-SA 4.0). The RawTherapee-based looks stay under CC BY-SA 4.0. Version numbering restarted at 0.1.0 after v1.4.4; all 0.x releases are covered too.
 
 The same information is shown in the app under "רישיונות וקרדיטים" (home screen footer and the roll settings). Full licence texts, as published, are in [`web/licenses/`](web/licenses/) and are shipped in the APK/AAB, the PWA and the claude.ai artifact.
 Privacy policy: https://eladkaufman105.github.io/DVLP/privacy.html
