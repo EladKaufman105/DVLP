@@ -103,7 +103,7 @@ def test_no_overflow(browser, server, vp):
         assert pg.evaluate("()=>[...document.querySelectorAll('.dial[data-k=aspect] .seg button')].every(b=>{const r=b.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth})")
         assert pg.evaluate("()=>document.querySelectorAll('.dial[data-k=aspect] .seg button').length") == 8
         pg.evaluate("()=>window.__filmLab.dockSel('print')")
-        assert pg.evaluate("()=>[...document.querySelectorAll('.dial[data-k=frame] .seg button')].map(b=>b.textContent)") == ["ללא", "35 מ״מ", "פולארויד", "אינסטקס", "שוליים"]
+        assert pg.evaluate("()=>[...document.querySelectorAll('.dial[data-k=frame] .seg button')].map(b=>b.textContent)") == ["ללא", "35 מ״מ", "מיידי", "מיני", "שוליים"]
         # one reset per group, none per slider
         assert pg.evaluate("()=>document.querySelectorAll('.dreset').length") == 0
     finally:
@@ -116,7 +116,7 @@ def test_instant_frame_chip(browser, server):
         pick(pg, "polaroid-669")
         pg.wait_for_selector("#sugg:not([hidden])", timeout=3000)
         assert pg.evaluate("()=>window.__filmLab.S.fx.frame") == "none"
-        assert "פולארויד" in pg.locator("#sugg").inner_text()
+        assert "מיידית" in pg.locator("#sugg").inner_text()
         # chip is outside the photo
         assert pg.evaluate("()=>document.getElementById('sugg').getBoundingClientRect().top>=document.getElementById('stage').getBoundingClientRect().bottom")
         pg.locator("#sugg").click()

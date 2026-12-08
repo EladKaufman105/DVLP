@@ -5,15 +5,15 @@ FL.LOOKS=[
  {id:'b-summer',he:'קיץ 98',film:'fuji-superia-400',grain:40,leak:35,seed:7,date:true},
  {id:'b-night',he:'לילה בעיר',film:'cinestill-800t-style',grain:45,hal:45},
  {id:'b-dispo',he:'דיספוזבל',film:'kodak-gold-200-style',grain:55,leak:55,dust:25,seed:12,date:true},
- {id:'b-polaroid',he:'פולארויד',film:'polaroid-px-70',grain:30,frame:'polaroid'},
- {id:'b-kodachrome',he:'קודאכרום',film:'kodak-kodachrome-64',grain:30,frame:'neg35'},
+ {id:'b-polaroid',he:'רגע מיידי',film:'polaroid-px-70',grain:30,frame:'polaroid'},
+ {id:'b-kodachrome',he:'שקופית קלאסית',film:'kodak-kodachrome-64',grain:30,frame:'neg35'},
  {id:'b-street',he:'רחוב',film:'kodak-tri-x-400',grain:65,dust:15},
  {id:'b-portrait',he:'פורטרט',film:'kodak-portra-400',grain:20,strength:85},
  {id:'b-slide',he:'שקופית',film:'fuji-velvia-50',grain:15},
  {id:'b-cinema',he:'סינמה',film:'kodak-portra-800',grain:40,strength:90,hal:20},
  {id:'b-soft',he:'אפור עדין',film:'ilford-hp5-plus-400',grain:30,strength:85},
  {id:'b-blue',he:'שעה כחולה',film:'kodak-vision3-500t-style',grain:38,strength:90},
- {id:'b-instax',he:'אינסטקס',film:'fujifilm-instax-mini-style',grain:18,frame:'instax'},
+ {id:'b-instax',he:'כרטיס מיני',film:'fujifilm-instax-mini-style',grain:18,frame:'instax'},
  {id:'b-daily',he:'יום יום',film:'kodak-ultramax-400-style',grain:30,strength:90},
  {id:'b-xp2',he:'שחור-לבן רך',film:'ilford-xp2-super',grain:28,strength:90}
 ];

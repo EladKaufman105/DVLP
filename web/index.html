@@ -749,7 +749,7 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.4);background:var(-
         <div class="seg sm" role="radiogroup" aria-label="יחס השקופיות" id="carSeg"><button type="button" role="radio" aria-checked="true" data-c="45" dir="ltr">4:5</button><button type="button" role="radio" aria-checked="false" data-c="11" dir="ltr">1:1</button></div>
       </div>
       <div class="srow opts" id="clOpts">
-        <div class="seg" role="radiogroup" aria-label="תבנית הקולאז'" id="clSeg"><button type="button" role="radio" aria-checked="true" data-t="contact" aria-label="דף מגע">דף מגע</button><button type="button" role="radio" aria-checked="false" data-t="polaroid" aria-label="פולארוידים על השולחן">פולארוידים</button><button type="button" role="radio" aria-checked="false" data-t="prints" aria-label="הדפסים עם שוליים">הדפסים</button><button type="button" role="radio" aria-checked="false" data-t="postcard" aria-label="גלויה">גלויה</button></div>
+        <div class="seg" role="radiogroup" aria-label="תבנית הקולאז'" id="clSeg"><button type="button" role="radio" aria-checked="true" data-t="contact" aria-label="דף מגע">דף מגע</button><button type="button" role="radio" aria-checked="false" data-t="polaroid" aria-label="תמונות מיידיות על השולחן">מיידיות</button><button type="button" role="radio" aria-checked="false" data-t="prints" aria-label="הדפסים עם שוליים">הדפסים</button><button type="button" role="radio" aria-checked="false" data-t="postcard" aria-label="גלויה">גלויה</button></div>
       </div>
       <div class="srow opts" id="clOpts2">
         <div class="seg" role="radiogroup" aria-label="רקע" id="bgSeg"><button type="button" role="radio" aria-checked="true" data-b="dark" aria-label="רקע שולחן כהה">שולחן</button><button type="button" role="radio" aria-checked="false" data-b="paper" aria-label="רקע נייר">נייר</button><button type="button" role="radio" aria-checked="false" data-b="light" aria-label="רקע שולחן אור">אור</button></div>
@@ -1735,7 +1735,7 @@ function hideSuggest(){ clearTimeout(SUG.t); clearTimeout(SUG.t5); SUG.f=null; c
 function suggestFrame(i,delay){
   hideSuggest();
   if(S.mode!=='edit'||!S.img) return;
-  const f=FILMS[i],lbl={polaroid:'פולארויד',instax:'אינסטקס'};
+  const f=FILMS[i],lbl={polaroid:'מיידית',instax:'מיני'};
   if(f.type!=='instant'||!lbl[f.frame]||S.fx.frame===f.frame) return;
   SUG.t=setTimeout(()=>{
     if(curFilm()!==i||S.mode!=='edit'||S.fx.frame!=='none') return;
@@ -1795,8 +1795,8 @@ function stepFilm(d){ if(S.mode==='strip'&&!ST.test) return; selectFilm(curFilm(
 
 /* ---------- controls: the dock (4 groups + "more"; one short list at a time on phones) / the whole list inline on desktop ---------- */
 const sg=n=>(n>0?'+':n<0?'−':'')+Math.abs(n);
-const frameLbl={none:'ללא',neg35:'<span class="n">35</span> מ״מ',polaroid:'פולארויד',instax:'אינסטקס',print:'שוליים'};
-const frameAria={none:'ללא מסגרת',neg35:'סרט 35 מ״מ',polaroid:'פולארויד',instax:'אינסטקס מיני',print:'שוליים לבנים'};
+const frameLbl={none:'ללא',neg35:'<span class="n">35</span> מ״מ',polaroid:'מיידי',instax:'מיני',print:'שוליים'};
+const frameAria={none:'ללא מסגרת',neg35:'סרט 35 מ״מ',polaroid:'מסגרת מיידית רחבה',instax:'מסגרת מיידית מיני',print:'שוליים לבנים'};
 const dfmtLbl={il:'05.12.26',classic:"'26 12 05",us:"12 05 '26"};
 const dfmtAria={il:'יום נקודה חודש נקודה שנה',classic:'שנה חודש יום, בסגנון מצלמה חד-פעמית',us:'חודש יום שנה'};
 const scanLbl={none:'ניטרלי',frontier:'Frontier',noritsu:'Noritsu'};
