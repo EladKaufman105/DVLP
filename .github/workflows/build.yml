@@ -105,7 +105,9 @@ jobs:
         run: |
           set -e
           AS="$(find "$ANDROID_HOME/build-tools" -name apksigner | sort | tail -1)"
-          "$AS" verify --verbose --print-certs DVLP.apk | tee sig.txt
+          # --min-sdk-version 21: otherwise apksigner skips (and reports false for) v1 because minSdk >= 24
+          "$AS" verify --verbose --print-certs --min-sdk-version 21 DVLP.apk | tee sig.txt
+          unzip -Z1 DVLP.apk | grep -E '^META-INF/[^/]+\.(SF|RSA|EC|DSA)$' || { echo "::error::no v1 signature files in META-INF"; exit 1; }
           grep -q 'Verified using v1 scheme (JAR signing): true' sig.txt || { echo "::error::APK has no v1 signature"; exit 1; }
           grep -q 'Verified using v2 scheme (APK Signature Scheme v2): true' sig.txt || { echo "::error::APK has no v2 signature"; exit 1; }
           if grep -q 'CN=Android Debug' sig.txt; then echo "::error::APK is signed with the debug key"; exit 1; fi
