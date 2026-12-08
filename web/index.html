@@ -21,13 +21,16 @@ LAYOUT: home first (open / strip / sample); phone = picture, readout, tabs and 3
   --gx:max(4vw,16px,env(safe-area-inset-left,0px));
   --gxr:max(4vw,16px,env(safe-area-inset-right,0px));
   --ease:cubic-bezier(.2,.85,.25,1);
+  --dur-1:120ms; --dur-2:200ms; --dur-3:280ms; --ease-out:cubic-bezier(.2,.8,.2,1); --ease-in:cubic-bezier(.4,0,1,1);
   --ro-h:104px; --strip-h:130px; --zone-h:calc(var(--ro-h) + 44px + var(--strip-h));
 }
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--ground);color:var(--ink);font:400 14px/1.5 var(--he);overflow-x:clip;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
-button{font:inherit;color:inherit;cursor:pointer;transition:transform .12s var(--ease),background-color .2s,border-color .2s,opacity .2s}
-button:active:not(:disabled){transform:scale(.96)}
+button{font:inherit;color:inherit;cursor:pointer;transition:transform var(--dur-1) var(--ease-out),filter var(--dur-1) var(--ease-out),background-color var(--dur-2),border-color var(--dur-2),color var(--dur-2),opacity var(--dur-2)}
+/* one press state for every pressable: a quick shrink and a slight darken */
+:is(button,[role=button],summary,.pressable):active:not(:disabled){transform:scale(.97);filter:brightness(.88)}
+.fb:active:not(:disabled),.tab:active,.fxc:active{filter:none}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 [hidden]{display:none!important}
 .n{font-family:var(--mono)}
@@ -115,16 +118,21 @@ button:active:not(:disabled){transform:scale(.96)}
 .nav{display:none;gap:4px}
 @media (pointer:fine){.nav{display:flex}}
 .tabrow{display:flex;align-items:center;height:44px;border-bottom:1px solid #1d1814;overflow:hidden}
-.fxline{flex:1;display:flex;justify-content:flex-end;gap:0;overflow:hidden;margin:0}
-.fxc{flex:none;min-height:44px;padding:0 2px;border:0;background:none}
+.fxline{flex:1;min-width:0;display:flex;gap:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;margin:0;overscroll-behavior-x:contain}
+.fxline::-webkit-scrollbar{display:none}
+.fxline>:first-child{margin-inline-start:auto}
+.fxline.fade{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%)}
+.fxc{flex:none;min-height:44px;padding:0 2px;border:0;background:none;animation:fadein var(--dur-2) var(--ease-out)}
 .fxc span{display:block;padding:3px 8px;border-radius:13px;border:1px solid rgba(255,90,46,.45);color:var(--accent);font-size:12px;line-height:1.3;white-space:nowrap}
 .tabrow.sg .fxline{display:none}
-.sugg{flex:none;margin-inline-start:auto;min-height:36px;padding:0 14px;border-radius:18px;border:1px solid var(--accent);background:#2a1d16;color:var(--accent);font:500 13px/1 var(--he);white-space:nowrap;animation:chipin .2s var(--ease)}
-@keyframes chipin{from{opacity:0}to{opacity:1}}
-.tabs{display:flex;flex:none;gap:0;margin:0 0 0}
+.sugg{flex:none;margin-inline-start:auto;min-height:36px;padding:0 14px;border-radius:18px;border:1px solid var(--accent);background:#2a1d16;color:var(--accent);font:500 13px/1 var(--he);white-space:nowrap;animation:fadein var(--dur-2) var(--ease-out)}
+.tabs{position:relative;display:flex;flex:none;gap:0;margin:0 0 0}
 .tab{position:relative;min-height:44px;padding:0 15px;border:0;background:none;color:var(--mute);font-weight:500;font-size:14px}
 .tab[aria-selected=true]{color:var(--ink)}
-.tab[aria-selected=true]::after{content:"";position:absolute;left:12px;right:12px;bottom:3px;height:2px;border-radius:1px;background:var(--accent)}
+.tabind{position:absolute;left:0;bottom:3px;width:var(--w,0px);height:2px;border-radius:1px;background:var(--accent);transform:translateX(var(--x,0px));pointer-events:none;opacity:0}
+.tabind.on{opacity:1;transition:transform var(--dur-2) var(--ease-out),width var(--dur-2) var(--ease-out)}
+.rbox.xin{animation:fadein var(--dur-2) var(--ease-out)}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
 
 /* film strip: a real 35mm strip, frames 3:2 */
 .rbox{position:relative;margin:0 calc(-1*var(--gxr)) 0 calc(-1*var(--gx));flex:none}
@@ -139,7 +147,7 @@ button:active:not(:disabled){transform:scale(.96)}
 .reel::before,.reel::after{content:"";position:absolute;left:0;right:0;height:9px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='9'%3E%3Crect x='4' width='8' height='9' rx='2' fill='%23080604'/%3E%3C/svg%3E") 0 0/16px 9px repeat-x}
 .reel::before{top:3px}.reel::after{bottom:3px}
 .dsm{font-size:13px;font-weight:400}
-.frame{position:relative;flex:none;width:112px;display:flex;flex-direction:column;align-items:center;scroll-snap-align:center;contain:layout paint;opacity:.6;transition:opacity .15s;padding-bottom:3px}
+.frame{position:relative;flex:none;width:112px;display:flex;flex-direction:column;align-items:center;scroll-snap-align:center;contain:layout paint;opacity:.6;transition:opacity var(--dur-1);padding-bottom:3px}
 .frame.cur{opacity:1}
 .fb{width:100%;padding:0;border:0;background:none;display:flex;flex-direction:column;align-items:center}
 .ep{display:block;width:100%;height:13px;padding:0 3px;overflow:hidden;white-space:nowrap;direction:ltr;text-align:center;font:500 11px/13px var(--cond);color:var(--edge)}
@@ -152,11 +160,10 @@ button:active:not(:disabled){transform:scale(.96)}
 .th canvas{display:block;width:96px;height:64px;opacity:0;transition:opacity .45s}
 .th.on canvas{opacity:1}
 @media (hover:hover){.frame:hover{opacity:.85}}
+.ep{transition:color var(--dur-2) var(--ease-out)}
 .frame.cur .ep{color:var(--accent);font-weight:600}
 .frame.cur .ep.gp{font-weight:500}
 .frame.bad .th::before{content:"!";position:absolute;inset:0;z-index:1;display:grid;place-items:center;font-size:22px;color:var(--mute)}
-.lx{position:absolute;top:10px;inset-inline-end:2px;z-index:2;width:44px;height:44px;padding:0;border:0;background:none;display:grid;place-items:center}
-.lx span{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:rgba(13,11,10,.85);font-size:15px;line-height:1}
 
 /* dock (phones, landscape): chip row + one control. Desktop turns it into the inline list. */
 .sheet{display:none;margin:0 calc(-1*var(--gxr)) 0 calc(-1*var(--gx));padding:6px var(--gxr) 4px var(--gx);background:#171210;overflow:hidden;border-top:1px solid rgba(255,255,255,.07);box-shadow:0 -18px 40px rgba(0,0,0,.55);position:relative}
@@ -311,12 +318,25 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.4);background:var(-
 .shw .stat:empty{display:none}
 .shw .stat{min-height:22px;font:500 14px/1.5 var(--he);color:var(--accent)}
 .shw .pill.danger{color:#e8806c}
-.lktools{display:flex;flex:none;margin-inline-start:auto;gap:2px}
-.lktools[hidden]{display:none}
-.lktools button{min-height:44px;padding:0 9px;border:0;background:none;color:var(--accent);font:500 13px var(--he);white-space:nowrap}
-.tabrow.sg .lktools{display:none}
-.lm{position:absolute;top:10px;inset-inline-start:2px;z-index:2;width:44px;height:44px;padding:0;border:0;background:none;display:grid;place-items:center}
-.lm span{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:rgba(13,11,10,.85);font-size:14px;line-height:1;letter-spacing:1px}
+/* looks reel: the "+" card at the start, and the one small "more" mark on the selected card's label row */
+.addf{position:relative;flex:none;width:112px;display:flex;flex-direction:column;align-items:center;padding-bottom:3px;opacity:.85}
+.addf .fb{align-items:center}
+.addf .th{display:grid;place-items:center;border:1.5px dashed #6a5a49;background:transparent;color:var(--edge);transition:border-color var(--dur-2),color var(--dur-2)}
+.addf .th svg{width:24px;height:24px}
+.addf .ep.he{color:var(--edge)}
+@media (hover:hover){.addf .fb:hover .th{border-color:var(--accent);color:var(--accent)}}
+.reel.lk{padding-inline-start:max(0px,calc(50% - 56px - 112px))}
+.frame.lp .fb{transform:scale(.95)}
+.frame .fb{transition:transform var(--dur-2) var(--ease-out)}
+.frame.sel .ep.he{padding-inline-end:24px}
+.lm{position:absolute;top:0;inset-inline-end:0;z-index:2;width:30px;height:30px;padding:0;border:0;background:none;display:grid;place-items:start center;color:var(--accent);animation:fadein var(--dur-2) var(--ease-out)}
+.lm svg{width:16px;height:13px;margin-top:0}
+.bigopt{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%;min-height:76px;padding:14px 16px;border-radius:16px;border:1px solid var(--ctl);background:#16120f;text-align:start}
+.bigopt b{font:500 17px/1.3 var(--he);color:var(--ink)}
+.bigopt small{font:400 13px/1.4 var(--he);color:var(--mute)}
+.bigopt:hover{border-color:var(--ink)}
+.bigopt.go{border-color:var(--accent)}
+.bigopt.go b{color:var(--accent)}
 .mact.m2 button{flex:1 1 44%;white-space:normal;line-height:1.15;padding:4px 10px}
 .bpg{position:relative;height:6px;border-radius:3px;background:#2a2420;overflow:hidden}
 .bpg i{position:absolute;inset:0;background:var(--accent);transform-origin:left center;transform:scaleX(0);transition:transform .25s var(--ease)}
@@ -338,8 +358,8 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.4);background:var(-
 .txt.go{color:var(--accent)}
 
 /* toast: one component, pinned to the bottom of the picture, never over the film strip */
-.toast{position:fixed;left:50%;bottom:calc(var(--zh,150px) + 10px);z-index:35;width:max-content;max-width:calc(100% - 2*var(--gx));display:flex;align-items:center;gap:4px;padding:3px 4px 3px 16px;border-radius:26px;background:rgba(31,26,23,.97);border:1px solid #3a322b;box-shadow:0 8px 24px rgba(0,0,0,.5);font:500 14px/1.35 var(--he);opacity:0;transform:translate(-50%,8px);pointer-events:none;transition:opacity .2s,transform .25s var(--ease)}
-.toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.toast{position:fixed;left:50%;bottom:calc(var(--zh,150px) + 10px);z-index:35;width:max-content;max-width:calc(100% - 2*var(--gx));display:flex;align-items:center;gap:4px;padding:3px 4px 3px 16px;border-radius:26px;background:rgba(31,26,23,.97);border:1px solid #3a322b;box-shadow:0 8px 24px rgba(0,0,0,.5);font:500 14px/1.35 var(--he);opacity:0;transform:translate(-50%,14px);pointer-events:none;transition:opacity var(--dur-2) var(--ease-in),transform var(--dur-2) var(--ease-in)}
+.toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto;transition:opacity var(--dur-2) var(--ease-out),transform var(--dur-3) var(--ease-out)}
 .toast .ti{width:16px;height:16px;color:var(--accent);flex:none;margin-inline-end:6px}
 .toast .ti[hidden]{display:none}
 .toast button{min-height:44px;padding:0 12px;border:0;background:none;color:var(--accent);font:500 14px var(--he)}
@@ -418,7 +438,7 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.4);background:var(-
 .rempty svg{width:22px;height:22px;flex:none;color:var(--edge)}
 .roll[data-empty="0"] .rempty{display:none}
 .rnote{margin:0;min-height:56px;align-items:center;padding:0 16px;border:1px dashed #3a2f26;border-radius:var(--hc,16px);font:400 13px/1.5 var(--he);color:var(--mute);text-align:start}
-#rollOv{justify-content:flex-start;align-items:stretch;gap:0;padding:0 0 max(24px,env(safe-area-inset-bottom,0px));background:#0b0908}
+#rollOv{--ovbg:#0b0908;justify-content:flex-start;align-items:stretch;gap:0;padding:0 0 max(24px,env(safe-area-inset-bottom,0px))}
 .rw2{width:100%;max-width:960px;margin:0 auto;padding:0 var(--gx)}
 .rhd{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:2px;min-height:60px;padding:max(8px,env(safe-area-inset-top,0px)) var(--gx) 8px;background:rgba(11,9,8,.96);border-bottom:1px solid #1d1814}
 .rhd h2{margin:0;flex:1;font:500 22px/1.2 var(--he)}
@@ -436,16 +456,34 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.4);background:var(-
 .rselbar b{flex:1;font:500 15px var(--he)}
 .rselbar .pill.del{border-color:#b3412a;color:#ff8d6e}
 #rollOv.rolling-sel .rw2{padding-bottom:84px}
-#rollAct{justify-content:flex-end;align-items:center;background:rgba(6,5,4,.92);z-index:42}
-.rsh{display:flex;flex-direction:column;gap:12px;width:min(94vw,440px);padding:14px 0 4px}
-.rsh .rpv{display:block;width:100%;max-height:34svh;object-fit:contain;border-radius:6px;background:#120d09;margin:0}
-.rsh h2{margin:0;font:500 19px/1.3 var(--he);text-align:start}
-.rsh .rmeta{margin:0;font:400 13px/1.55 var(--he);color:var(--mute);text-align:start}
-.rsh .rmeta bdi{color:#cfc6b9;display:inline-block}
-.rsh .pill{width:100%}
-.rsh .pill.del{border-color:#6a2c20;color:#ff8d6e}
-.rsh .pill:disabled{opacity:.4;cursor:default}
-.rsh .rwhy{margin:-6px 0 0;font:400 13px/1.5 var(--he);color:var(--mute);text-align:start}
+#rollAct{--ovbg:#060504;justify-content:center;align-items:center;z-index:42;transition:background-color var(--dur-3) var(--ease-in),visibility 0s linear var(--dur-3)}
+#rollAct.show{transition:background-color var(--dur-3) var(--ease-out),visibility 0s}
+.rsh{display:flex;flex-direction:column;gap:10px;width:min(94vw,440px);padding:0}
+#rollAct>.rsh{opacity:1;transform:none;transition:none}
+.rsh .rtop2{display:flex;align-items:center;justify-content:space-between;min-height:44px}
+.rsh .rtop2 .rb{margin-inline-start:-10px}
+.rsh .rpv{display:block;width:100%;max-height:58svh;object-fit:contain;border-radius:6px;background:#120d09;margin:0;transform-origin:0 0;will-change:transform}
+.rsh .rmeta1{margin:0;font:500 15px/1.4 var(--he);color:var(--ink);text-align:start;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rsh .rmeta1 bdi{display:inline-block}
+.rsh .rmeta1 i{font-style:normal;color:var(--mute);margin:0 .4em}
+.racts{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
+.racts .main{order:-1;flex:1 1 100%;min-height:52px;font-size:16px}
+.racts .ract{flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;padding:6px 4px;border:1px solid var(--ctl);border-radius:14px;background:transparent;font:500 13px/1.2 var(--he);color:var(--ink)}
+.racts .ract svg{width:20px;height:20px;flex:none}
+.racts .ract.del{border-color:#6a2c20;color:#ff8d6e}
+.racts .ract.main{order:-1;flex:1 1 100%;flex-direction:row;gap:0;border-radius:26px;background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-size:16px}
+.racts .ract.main svg{display:none}
+.rsh .racts,.rsh .rmeta1,.rsh .rdet{opacity:0;transform:translateY(10px);transition:opacity var(--dur-1) var(--ease-in),transform var(--dur-1) var(--ease-in)}
+#rollAct.show .racts,#rollAct.show .rmeta1,#rollAct.show .rdet{opacity:1;transform:none;transition:opacity var(--dur-2) var(--ease-out) 150ms,transform var(--dur-3) var(--ease-out) 150ms}
+.rdet{border-top:1px solid #241e1a;padding-top:2px}
+.rdet>summary{display:flex;align-items:center;justify-content:space-between;min-height:44px;font:500 14px var(--he);color:var(--mute);cursor:pointer;list-style:none}
+.rdet>summary::-webkit-details-marker{display:none}
+.rdet>summary::after{content:"";width:8px;height:8px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform var(--dur-2) var(--ease-out)}
+.rdet[open]>summary::after{transform:rotate(-135deg)}
+.rdet dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font:400 13px/1.5 var(--he)}
+.rdet dt{color:var(--mute)}.rdet dd{margin:0;color:#cfc6b9;overflow-wrap:anywhere}
+.rdet dd bdi{display:inline-block}
+.rsh .rwhy{margin:8px 0 0;font:400 13px/1.5 var(--he);color:var(--mute);text-align:start}
 .app[data-mode=home]{height:auto;min-height:100dvh}
 #rsList button{padding-top:8px;padding-bottom:8px}
 .rmeter{height:6px;border-radius:3px;background:#241d18;overflow:hidden}
@@ -490,8 +528,11 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.4);background:var(-
 .pr.h .slotln{right:auto;width:2px;height:auto;bottom:0}
 
 /* overlays: crop, and the long-press-to-save fallback */
-.ov{position:fixed;inset:0;z-index:40;display:none;flex-direction:column;align-items:center;gap:14px;padding:max(16px,env(safe-area-inset-top,0px)) var(--gxr) max(16px,env(safe-area-inset-bottom,0px)) var(--gx);background:#080706;overflow:auto}
-.ov.show{display:flex}
+/* every overlay and sheet: the backdrop fades, the content rises 20px and fades in; closing runs it backwards and the element only turns invisible (and inert) once that has played - pure CSS, so nothing can stay stuck */
+.ov{--ovbg:#080706;position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;gap:14px;padding:max(16px,env(safe-area-inset-top,0px)) var(--gxr) max(16px,env(safe-area-inset-bottom,0px)) var(--gx);background-color:transparent;overflow:auto;visibility:hidden;pointer-events:none;transition:background-color var(--dur-2) var(--ease-in),visibility 0s linear var(--dur-2)}
+.ov.show{visibility:visible;pointer-events:auto;background-color:var(--ovbg);transition:background-color var(--dur-2) var(--ease-out),visibility 0s}
+.ov>*{opacity:0;transform:translateY(20px);transition:opacity var(--dur-1) var(--ease-in),transform var(--dur-2) var(--ease-in)}
+.ov.show>*{opacity:1;transform:none;transition:opacity var(--dur-2) var(--ease-out),transform var(--dur-3) var(--ease-out)}
 .ov img{max-width:100%;max-height:68svh;object-fit:contain;-webkit-touch-callout:default;user-select:auto;margin:auto 0 0}
 .ov p{margin:0;font:500 15px/1.5 var(--he);color:var(--mute);text-align:center}
 #ov .pill{margin-top:auto}
@@ -532,8 +573,8 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.4);background:var(-
 .home{--hb:56px;--hr:28px;--hc:16px;position:relative;z-index:1;flex:1;min-height:0;width:100%;align-items:stretch;justify-content:center;overscroll-behavior:none;
   padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
 .hgrid{width:100%;max-width:440px;min-height:0;display:flex;flex-direction:column;gap:8px;text-align:start;margin:0 auto}
-.hgrid>*{animation:rise .6s var(--ease) both}
-.hgrid>.hact{animation-delay:.1s}.hgrid>.roll{animation-delay:.16s}
+.app.intro .hgrid>*{animation:rise var(--dur-3) var(--ease-out) both}
+.app.intro .hgrid>:nth-child(2){animation-delay:40ms}.app.intro .hgrid>:nth-child(3){animation-delay:80ms}.app.intro .hgrid>:nth-child(n+4){animation-delay:120ms}
 @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .hhead{flex:none;display:flex;flex-direction:row;align-items:baseline;gap:12px;min-height:32px}
 .hmark{display:flex;align-items:center;gap:10px;margin:0;font:600 32px/1 var(--cond);direction:ltr;letter-spacing:-.005em}
@@ -728,14 +769,28 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.4);background:var(-
   .pr.in .veil{animation-duration:.25s;animation-delay:.05s}
   .pr.in .tint{animation-duration:.25s;animation-delay:.05s}
   .pdone{transition-duration:.01s}
-  .hgrid>*{animation:none}.app[data-mode=home] .safe{animation:none;opacity:.3}
+  .app.intro .hgrid>*{animation:none}.app[data-mode=home] .safe{animation:none;opacity:.3}
   .pr.h.in .paper{animation:none;transform:none}
   .swt::after{transition-duration:.01s}
   .toast{transition-duration:.01s}
 }
+@media (prefers-reduced-motion:reduce){
+  /* instant, or opacity only: nothing moves */
+  .ov,.ov.show{transition-duration:.01s,0s;transition-delay:0s}
+  .ov>*,.ov.show>*{transform:none;transition:opacity .01s}
+  #rollAct{transition-duration:.01s,0s}
+  .rsh .racts,.rsh .rmeta1,.rsh .rdet,#rollAct.show .racts,#rollAct.show .rmeta1,#rollAct.show .rdet{transform:none;transition:opacity .01s;transition-delay:0s}
+  .toast,.toast.show{transform:translate(-50%,0);transition:opacity .01s}
+  .tabind.on{transition:none}
+  .rbox.xin,.fxc,.lm,.sugg{animation:none}
+  .app.intro .hgrid>*{animation:none}
+  button,:is(button,[role=button],summary,.pressable):active:not(:disabled){transition:none}
+  :is(button,[role=button],summary,.pressable):active:not(:disabled){transform:none}
+  .frame .fb,.frame.lp .fb{transition:none;transform:none}
+}
 </style>
 
-<div class="app" id="app" dir="rtl" lang="he" data-mode="home">
+<div class="app intro" id="app" dir="rtl" lang="he" data-mode="home">
   <div class="safe" aria-hidden="true"></div><div class="safe hotl" aria-hidden="true"></div>
   <main class="home" id="home" aria-label="מסך הבית">
     <div class="hgrid">
@@ -834,9 +889,9 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.4);background:var(-
           <span class="nav"><button type="button" id="prevBtn" aria-label="הפילם הקודם"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" id="nextBtn" aria-label="הפילם הבא"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:scaleX(-1)"><path d="M9 5l7 7-7 7"/></svg></button></span>
         </div>
       </section>
-      <div class="tabrow" id="tabrow"><div class="tabs" role="tablist" aria-label="פילמים או לוקים"><button type="button" class="tab" role="tab" id="tabF" aria-selected="true" aria-controls="strip">פילמים</button><button type="button" class="tab" role="tab" id="tabL" aria-selected="false" aria-controls="lookStrip">לוקים</button></div><div class="fxline" id="fxline" hidden aria-label="אפקטים פעילים"></div><button type="button" class="sugg" id="sugg" hidden></button><div class="lktools" id="lkTools"><button type="button" id="lkAdd" aria-label="שמירת הלוק הנוכחי">+ שמירת לוק</button><button type="button" id="lkPaste" aria-label="הדבקת קוד לוק">הדבקת קוד</button></div></div>
+      <div class="tabrow" id="tabrow"><div class="tabs" role="tablist" aria-label="פילמים או לוקים"><button type="button" class="tab" role="tab" id="tabF" aria-selected="true" aria-controls="strip">פילמים</button><button type="button" class="tab" role="tab" id="tabL" aria-selected="false" aria-controls="lookStrip">לוקים</button><i class="tabind" id="tabind" aria-hidden="true"></i></div><div class="fxline" id="fxline" hidden aria-label="אפקטים פעילים"></div><button type="button" class="sugg" id="sugg" hidden></button></div>
       <div class="rbox" id="stripBox"><div class="strip" id="strip" role="group" aria-label="פילמים. חצים במקלדת מחליפים פילם"><div class="reel" id="reel"></div></div><div class="selr" aria-hidden="true"><i class="ar"></i><i class="ar up"></i></div></div>
-      <div class="rbox" id="lookBox" hidden><div class="strip" id="lookStrip" role="group" aria-label="לוקים. חצים במקלדת מחליפים לוק"><div class="reel" id="lreel"></div></div><div class="selr" aria-hidden="true"><i class="ar"></i><i class="ar up"></i></div></div>
+      <div class="rbox" id="lookBox" hidden><div class="strip" id="lookStrip" role="group" aria-label="לוקים. חצים במקלדת מחליפים לוק"><div class="reel lk" id="lreel"></div></div><div class="selr" aria-hidden="true"><i class="ar"></i><i class="ar up"></i></div></div>
     </div>
 
     <section class="sheet" id="sheet" aria-label="כיוונון">
@@ -875,17 +930,18 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.4);background:var(-
     <div class="rselbar"><b id="rselTxt"></b><button type="button" class="pill del" id="rselDel">מחיקה</button><button type="button" class="pill" id="rselCancel">ביטול</button></div>
   </div>
 
-  <div class="ov" id="rollAct" role="dialog" aria-modal="true" aria-labelledby="raTitle">
+  <div class="ov" id="rollAct" role="dialog" aria-modal="true" aria-labelledby="raMeta">
     <div class="rsh">
+      <div class="rtop2"><button type="button" class="rb" id="raClose" aria-label="סגירה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
       <img class="rpv" id="raImg" alt="">
-      <h2 id="raTitle"></h2>
-      <p class="rmeta" id="raMeta"></p>
-      <button type="button" class="pill go" id="raEdit">עריכה מחדש</button>
-      <p class="rwhy" id="raWhy" hidden></p>
-      <button type="button" class="pill" id="raApply">החלת העריכה על תמונה חדשה</button>
-      <button type="button" class="pill" id="raCode">העתקת קוד לוק</button>
-      <button type="button" class="pill del" id="raDel">מחיקה</button>
-      <button type="button" class="pill" id="raClose">סגירה</button>
+      <p class="rmeta1" id="raMeta"></p>
+      <div class="racts">
+        <button type="button" class="pill go main" id="raEdit">עריכה</button>
+        <button type="button" class="ract" id="raApply" aria-label="החלת העריכה על תמונה חדשה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M12 9v6M9 12h6"/></svg><span id="raApplyT">תמונה חדשה</span></button>
+        <button type="button" class="ract" id="raCode" aria-label="העתקת קוד לוק"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg><span>קוד לוק</span></button>
+        <button type="button" class="ract del" id="raDel" aria-label="מחיקה מהגליל"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12"/></svg><span>מחיקה</span></button>
+      </div>
+      <details class="rdet" id="raDet"><summary>פרטים</summary><dl id="raDl"></dl><p class="rwhy" id="raWhy" hidden></p></details>
     </div>
   </div>
 
@@ -968,6 +1024,15 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.4);background:var(-
       </div>
       <div class="stat" id="shStat" role="status" aria-live="polite"></div>
       <button type="button" class="pill" id="shClose">סגירה</button>
+    </div>
+  </div>
+
+  <div class="ov" id="addOv" role="dialog" aria-modal="true" aria-labelledby="addTitle" style="justify-content:center">
+    <div class="shw">
+      <h2 id="addTitle">לוק חדש</h2>
+      <button type="button" class="bigopt go" id="addSave"><b>שמירת הלוק הנוכחי</b><small>נותנים שם ללוק של התמונה הפתוחה</small></button>
+      <button type="button" class="bigopt" id="addPaste"><b>הדבקת קוד לוק</b><small>קיבלתם קוד, קישור או הודעה מחבר</small></button>
+      <button type="button" class="pill" id="addClose">סגירה</button>
     </div>
   </div>
 
@@ -1611,30 +1676,57 @@ function buildFilmReel(){
   RF.rebuilt(); syncReel();
 }
 const allLooks=()=>S.saved.concat(FL.LOOKS);
-/* a long press on a look frame opens its sheet (rename, share, delete); the tap that ends the press must not also pick the look */
+/* a long press on a look frame opens its sheet (rename, share, delete); the tap that ends the press must not also pick the look. A soft shrink shows the press is registering; a tick marks the moment it fires. */
 function longPress(b,fn){
-  let t=0,x0=0,y0=0,fired=false; const stop=()=>clearTimeout(t);
-  b.addEventListener('pointerdown',e=>{ fired=false; x0=e.clientX; y0=e.clientY; stop(); t=setTimeout(()=>{ fired=true; haptic('click'); fn(); },520); });
+  let t=0,t2=0,x0=0,y0=0,fired=false; const root=b.parentNode;
+  const stop=()=>{ clearTimeout(t); clearTimeout(t2); root.classList.remove('lp'); };
+  b.addEventListener('pointerdown',e=>{ fired=false; x0=e.clientX; y0=e.clientY; stop(); t2=setTimeout(()=>root.classList.add('lp'),140); t=setTimeout(()=>{ fired=true; root.classList.remove('lp'); haptic('tick'); fn(); },520); });
   b.addEventListener('pointermove',e=>{ if(Math.abs(e.clientX-x0)>8||Math.abs(e.clientY-y0)>8) stop(); });
   ['pointerup','pointercancel','pointerleave'].forEach(ev=>b.addEventListener(ev,stop));
   b.addEventListener('click',e=>{ if(fired){ fired=false; e.stopImmediatePropagation(); e.preventDefault(); } },true);
   b.addEventListener('contextmenu',e=>e.preventDefault());
 }
+const PLUS_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+const MORE_SVG='<svg viewBox="0 0 16 13" fill="currentColor" aria-hidden="true"><circle cx="3" cy="6.5" r="1.6"/><circle cx="8" cy="6.5" r="1.6"/><circle cx="13" cy="6.5" r="1.6"/></svg>';
+/* the "+" card is NOT a .frame: the reel's centring, snapping and selection only ever see looks */
+function mkAddCard(){
+  const d=document.createElement('div'); d.className='addf';
+  const b=document.createElement('button'); b.type='button'; b.className='fb'; b.id='lkNew'; b.setAttribute('aria-label','לוק חדש: שמירת הלוק הנוכחי או הדבקת קוד');
+  const t=document.createElement('span'); t.className='ep he'; t.setAttribute('aria-hidden','true'); t.textContent='לוק חדש';
+  const th=document.createElement('span'); th.className='th'; th.innerHTML=PLUS_SVG;
+  const bt=document.createElement('span'); bt.className='ep nmx'; bt.setAttribute('aria-hidden','true');
+  b.append(t,th,bt); b.addEventListener('click',openAddSheet); d.appendChild(b); return d;
+}
+/* the one "more" mark: it lives on the selected look's label row only (a single element, moved) */
+const lkMore=(()=>{ const b=document.createElement('button'); b.type='button'; b.className='lm'; b.id='lkMore'; b.innerHTML=MORE_SVG;
+  b.addEventListener('click',e=>{ e.stopPropagation(); if(S.look) openLookSheet(S.look.id); }); return b; })();
+function placeMore(){
+  const o=S.look&&S.mode==='edit'?fr.looks[S.look.id]:null;
+  el.lreel.querySelectorAll('.frame.sel').forEach(n=>{ if(!o||n!==o.root) n.classList.remove('sel'); });
+  if(!o){ lkMore.remove(); return; }
+  const L=allLooks().find(l=>l.id===S.look.id);
+  lkMore.setAttribute('aria-label','אפשרויות הלוק '+(L?L.he:''));
+  if(lkMore.parentNode!==o.root){ o.root.appendChild(lkMore); o.root.classList.add('sel'); }
+}
 function buildLookReel(){
   el.lreel.textContent=''; fr.looks={};
+  el.lreel.appendChild(mkAddCard());
   const sets=[]; if(S.saved.length) sets.push({n:'שמורים',a:S.saved,saved:1}); sets.push({n:'לוקים',a:FL.LOOKS});
   for(const st of sets){
     for(const L of st.a){
       const fi=filmIdx(L.film); if(fi<0) continue;
-      const o=mkFrame(L.he,true,shortLbl(FILMS[fi]),'לוק '+L.he+', '+FILMS[fi].name,()=>applyLook(L,true,o.root));
+      const o=mkFrame(L.he,true,shortLbl(FILMS[fi]),'לוק '+L.he+', '+FILMS[fi].name,()=>lookTap(L,o));
       o.root.dataset.id=L.id; fr.looks[L.id]=o; el.lreel.appendChild(o.root);
-      if(st.saved){ const x=document.createElement('button'); x.type='button'; x.className='lx'; x.setAttribute('aria-label','מחיקת הלוק '+L.he); x.innerHTML='<span aria-hidden="true">×</span>'; x.addEventListener('click',e=>{e.stopPropagation();deleteLook(L.id);}); o.root.appendChild(x); }
-      const mb=document.createElement('button'); mb.type='button'; mb.className='lm'; mb.setAttribute('aria-label','אפשרויות הלוק '+L.he); mb.innerHTML='<span aria-hidden="true">⋯</span>'; mb.addEventListener('click',e=>{e.stopPropagation();openLookSheet(L.id);}); o.root.appendChild(mb);
       longPress(o.fb,()=>openLookSheet(L.id));
       if(lCache[L.id]) blit(o,lCache[L.id]);
     }
   }
   RL.rebuilt(); syncReel();
+}
+/* first tap selects (and centres) a look; a tap on the one already selected and centred opens its sheet */
+function lookTap(L,o){
+  if(S.look&&S.look.id===L.id&&S.mode==='edit'&&o.root.classList.contains('cur')&&!RL.moving){ openLookSheet(L.id); return; }
+  applyLook(L,true,o.root);
 }
 function blit(o,c){ o.ctx.drawImage(c,0,0); o.th.classList.add('on'); }
 function syncReel(){
@@ -1643,6 +1735,7 @@ function syncReel(){
   let lk=false;
   for(const id in fr.looks){ const on=!!(S.look&&S.look.id===id&&S.mode==='edit'); fr.looks[id].fb.setAttribute('aria-pressed',on?'true':'false'); if(on&&!lk){ lk=true; fr.looks[id].fb.tabIndex=0; } else fr.looks[id].fb.tabIndex=-1; }
   if(!lk){ const f=Object.values(fr.looks)[0]; if(f) f.fb.tabIndex=0; }
+  placeMore();
   // the film / look under the fixed selector must be the selected one
   const sm=reelSmooth, tn=reelNode; reelSmooth=false; reelNode=null;
   const fa=fr.films[cf]; if(fa&&fa.length&&!(RF.cur&&+RF.cur.dataset.i===cf)) RF.go((tn&&fa.some(o=>o.root===tn))?tn:fa[0].root,sm);
@@ -1778,7 +1871,7 @@ function Reel(strip,box,reel,pick,commit){
   return R;
 }
 const RF=Reel(el.strip,el.sbox,el.reel,node=>liveFilm(+node.dataset.i),()=>commitFilm());
-const RL=Reel(el.lstrip,el.lbox,el.lreel,node=>{ const L=allLooks().find(l=>l.id===node.dataset.id); if(L&&!(S.look&&S.look.id===L.id)) applyLook(L,false,null,true); },()=>commitLook());
+const RL=Reel(el.lstrip,el.lbox,el.lreel,node=>{ const L=allLooks().find(l=>l.id===node.dataset.id); if(L&&!(S.look&&S.look.id===L.id)) applyLook(L,false,null,true); placeMore(); },()=>commitLook());
 /* live (while the reel moves): swap the picture at once; nothing is saved and no dock / list is rebuilt until the scroll ends */
 function liveFilm(i){
   if(S.mode==='home'||i===curFilm()||i<0||i>=FILMS.length) return;
@@ -1881,9 +1974,20 @@ function setTab(t,remember){
   S.tab=t; const f=t==='films';
   if(remember) lsSet(TABKEY,t);
   el.tabF.setAttribute('aria-selected',f?'true':'false'); el.tabL.setAttribute('aria-selected',f?'false':'true');
-  el.sbox.hidden=!f; el.lbox.hidden=f; $('lkTools').hidden=f;
+  const was=el.sbox.hidden?'l':'f', nb=f?el.sbox:el.lbox;
+  el.sbox.hidden=!f; el.lbox.hidden=f;
+  if(was!==(f?'f':'l')&&!RM()){ nb.classList.remove('xin'); void nb.offsetWidth; nb.classList.add('xin'); }
+  syncTabInd();
   requestAnimationFrame(()=>{ if(f) centerFilm(); else centerLook(); });
 }
+/* the underline slides to the selected tab; it is measured, so it follows any font or width */
+function syncTabInd(){
+  const ti=$('tabind'),t=S.tab==='films'?el.tabF:el.tabL; if(!ti||!t||!t.offsetWidth) return;
+  const w=Math.max(0,t.offsetWidth-24); ti.style.setProperty('--w',w+'px'); ti.style.setProperty('--x',(t.offsetLeft+12)+'px');
+  if(!ti.classList.contains('on')) requestAnimationFrame(()=>requestAnimationFrame(()=>ti.classList.add('on')));
+}
+if(window.ResizeObserver) new ResizeObserver(()=>syncTabInd()).observe($('tabrow')); else window.addEventListener('resize',syncTabInd);
+if(document.fonts&&document.fonts.ready) document.fonts.ready.then(syncTabInd);
 function centerFilm(){ requestAnimationFrame(()=>{ const a=fr.films[curFilm()]; if(a&&a[0]) RF.go(RF.cur&&+RF.cur.dataset.i===curFilm()?RF.cur:a[0].root,false); }); }
 function centerLook(){ requestAnimationFrame(()=>{ const o=S.look&&fr.looks[S.look.id]; if(o) RL.go(o.root,false); else { const f=el.lreel.querySelector('.frame'); if(f) RL.go(f,false); } }); }
 function stepFilm(d){ if(S.mode==='strip'&&!ST.test) return; selectFilm(curFilm()+d,true,true); }
@@ -2192,9 +2296,13 @@ function syncFxLine(){
   if(S.fx.frame!=='none') add('frame','מסגרת'); if(S.fx.date) add('date','תאריך');
   const sig=items.map(a=>a[0]).join();
   if(el.fxline.dataset.sig===sig) return; el.fxline.dataset.sig=sig;
-  el.fxline.textContent=''; el.fxline.hidden=!items.length||S.mode!=='edit';
+  el.fxline.textContent=''; el.fxline.hidden=!items.length||S.mode!=='edit'; el.fxline.classList.remove('fade');
   for(const [k,t] of items){ const b=document.createElement('button'); b.type='button'; b.className='fxc'; b.setAttribute('aria-label',t+'. פתיחת הבקרה'); b.innerHTML='<span></span>'; b.firstChild.textContent=t; b.addEventListener('click',()=>openDock(k)); el.fxline.appendChild(b); }
+  fxFade();
 }
+/* the chips never clip: when they do not all fit they scroll, with a soft fade on the cut edges */
+function fxFade(){ const f=el.fxline; if(!f||f.hidden) return; f.classList.toggle('fade',f.scrollWidth>f.clientWidth+1); }
+if(window.ResizeObserver) new ResizeObserver(()=>fxFade()).observe(el.fxline); else window.addEventListener('resize',fxFade);
 function syncHint(){
   el.hint.hidden=S.seenHold||S.fx.frame!=='none'||S.fx.date||S.mode!=='edit'||!S.img||S.loading||S.errShown;
 }
@@ -3520,7 +3628,6 @@ $('shIn').addEventListener('keydown',e=>{ if(e.key==='Enter'&&!e.shiftKey){ e.pr
 for(const id of ['shName','shIn','lkIn']) $(id).addEventListener('focus',e=>setTimeout(()=>{ try{ e.target.scrollIntoView({block:'center',behavior:'smooth'}); }catch(_){} },300));
 $('shClose').addEventListener('click',()=>closeLayerUI('share'));
 $('hImport').addEventListener('click',()=>layerThen('rollSet',()=>openShare({tab:'import'})));
-$('lkPaste').addEventListener('click',()=>openShare({tab:'import'}));
 
 /* save / rename / share / delete one look: mode save (the look in the editor), rename (a saved look), builtin (share only) */
 const LK={mode:'save',id:null};
@@ -3547,7 +3654,7 @@ function renameLook(id,name){
   name=FL.look.cleanName(name); if(!name) return false;
   const L=S.saved.find(l=>l.id===id); if(!L) return false;
   L.he=name; FL.saveLooks(S.saved);
-  const o=fr.looks[id]; if(o){ const t=o.root.querySelector('.ep.he'); if(t) t.textContent=name; o.fb.setAttribute('aria-label','לוק '+name+', '+FILMS[filmIdx(L.film)].name); const x=o.root.querySelector('.lx'); if(x) x.setAttribute('aria-label','מחיקת הלוק '+name); const mm=o.root.querySelector('.lm'); if(mm) mm.setAttribute('aria-label','אפשרויות הלוק '+name); }
+  const o=fr.looks[id]; if(o){ const t=o.root.querySelector('.ep.he'); if(t) t.textContent=name; o.fb.setAttribute('aria-label','לוק '+name+', '+FILMS[filmIdx(L.film)].name); placeMore(); }
   syncAll(); return true;
 }
 $('lkSave').addEventListener('click',()=>{
@@ -3559,7 +3666,17 @@ $('lkIn').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(
 $('lkShare').addEventListener('click',()=>{ const L=allLooks().find(l=>l.id===LK.id); if(L) layerThen('look',()=>openShare({look:L})); });
 $('lkDel').addEventListener('click',()=>{ const id=LK.id; layerThen('look',()=>deleteLook(id)); });
 $('lkClose').addEventListener('click',()=>closeLayerUI('look'));
-$('lkAdd').addEventListener('click',()=>openLookSheet());
+/* the "+" card: a small sheet with two big options */
+function openAddSheet(){
+  if(dockOpen()){ dockThen(openAddSheet); return; }
+  if($('addOv').classList.contains('show')) return;
+  $('addSave').disabled=!(S.mode==='edit'&&S.img);
+  $('addOv').classList.add('show'); openLayer('add',()=>$('addOv').classList.remove('show'));
+  $('addSave').focus({preventScroll:true});
+}
+$('addSave').addEventListener('click',()=>layerThen('add',()=>openLookSheet()));
+$('addPaste').addEventListener('click',()=>layerThen('add',()=>openShare({tab:'import'})));
+$('addClose').addEventListener('click',()=>closeLayerUI('add'));
 /* opening https://…/DVLP/#look=<code> imports the look */
 function checkHashLook(){
   try{
@@ -3644,7 +3761,7 @@ function renderRollHome(){
   $('rollAll').hidden=!es.length; $('rollCnt').textContent=ROLL.entries.length?String(ROLL.entries.length):'';
   if(es.length) for(const e of es) row.appendChild(mkRollFrame(e,ROLL.homeUrls,rollTap));
 }
-function rollTap(e){ openRollEntry(e); }
+function rollTap(e,b){ openRollEntry(e,b); }
 /* the full roll: contact-sheet rows grouped by day */
 const rollCols=()=>innerWidth>=1100?6:innerWidth>=700?5:3;
 function renderRollAll(){
@@ -3657,7 +3774,7 @@ function renderRollAll(){
   const cols=rollCols(); let day='',grp=null;
   const tap=(e,b)=>{
     if(ROLL.sel){ if(ROLL.sel.has(e.id)) ROLL.sel.delete(e.id); else ROLL.sel.add(e.id); b.setAttribute('aria-pressed',ROLL.sel.has(e.id)?'true':'false'); $('rselTxt').textContent=ROLL.sel.size?'נבחרו '+ROLL.sel.size:'בחרו תמונות'; $('rselDel').disabled=!ROLL.sel.size; }
-    else openRollEntry(e);
+    else openRollEntry(e,b);
   };
   let cur=[];
   const flush=()=>{ if(!cur.length) return; const r=document.createElement('div'); r.className='rcs'; r.setAttribute('role','list'); r.style.setProperty('--cols',cols); cur.forEach(f=>r.appendChild(f)); grp.appendChild(r); cur=[]; };
@@ -3680,21 +3797,49 @@ async function rollCloseLayers(){
     if(NAV.ents.some(e=>e.kind==='layer'&&e.name===n)){ closeLayerUI(n); for(let i=0;i<40&&NAV.ents.some(e=>e.name===n);i++) await sleep(20); }
   }
 }
-function openRollEntry(e){
-  ROLL.cur=e;
-  const img=$('raImg'); if(img.dataset.url) URL.revokeObjectURL(img.dataset.url); const u=URL.createObjectURL(e.thumb); img.dataset.url=u; img.src=u;
-  $('raTitle').textContent=(KIND_FULL[e.kind]||'הדפסה')+' '+e.seq+(e.n>1&&e.kind==='carousel'?' · '+e.n+' שקופיות':'');
+/* the roll viewer: the picture large, one line of meta, ONE primary action, three small ones, the rest behind "פרטים".
+   The picture flies from the tapped thumbnail to its place (FLIP) and back; no thumbnail on screen = a plain scale + fade. */
+const RA={src:null,anim:null};
+const fmtShort=t=>{ const d=new Date(t); let h=''; try{ h=d.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'}); }catch(e){} return fmtDay(t)+(h?' '+h:''); };
+function raFlip(opening){
+  const img=$('raImg'); if(RA.anim){ try{ RA.anim.cancel(); }catch(e){} RA.anim=null; }
+  if(RM()||!img.animate) return;
+  const f=img.getBoundingClientRect(); if(!f.width||!f.height) return;
+  let t=RA.src&&RA.src.isConnected?RA.src.getBoundingClientRect():null;
+  if(t&&(t.width<4||t.bottom<0||t.top>innerHeight||t.right<0||t.left>innerWidth)) t=null;
+  let from;
+  if(t){ const s=Math.min(t.width/f.width,t.height/f.height)||1; from='translate('+(t.left+t.width/2-f.left-f.width*s/2)+'px,'+(t.top+t.height/2-f.top-f.height*s/2)+'px) scale('+s+')'; }
+  else from='scale(.94)';
+  const fr=opening?[{transform:from,opacity:t?1:0},{transform:'none',opacity:1}]:[{transform:'none',opacity:1},{transform:from,opacity:t?1:0}];
+  RA.anim=img.animate(fr,{duration:opening?260:220,easing:opening?'cubic-bezier(.2,.8,.2,1)':'cubic-bezier(.4,0,1,1)',fill:opening?'none':'forwards'});
+  RA.anim.onfinish=()=>{ if(opening) RA.anim=null; };
+}
+function openRollEntry(e,srcEl){
+  ROLL.cur=e; const thumb=srcEl&&srcEl.querySelector?srcEl.querySelector('.rth img'):null; RA.src=thumb||null;
+  const img=$('raImg'); if(RA.anim){ try{ RA.anim.cancel(); }catch(_){} RA.anim=null; }
+  if(img.dataset.url) URL.revokeObjectURL(img.dataset.url); const u=URL.createObjectURL(e.thumb); img.dataset.url=u; img.src=u;
+  const can=!!(e.hasSrc||e.demo), single=e.kind==='single';
+  // one line: film · look · day
   const m=$('raMeta'); m.textContent='';
-  const add=(t,bdi)=>{ if(m.firstChild) m.append(' · '); if(bdi){ const b=document.createElement('bdi'); b.textContent=t; m.appendChild(b); } else m.append(t); };
-  add(e.filmName,true); if(e.look) add('לוק '+e.look); add(fmtWhen(e.t)); if(e.name) add(e.name,true);
-  const can=!!(e.hasSrc||e.demo), single=e.kind==='single', why=$('raWhy');
-  $('raEdit').hidden=!single; $('raEdit').disabled=!can;
-  why.hidden=can&&single||(!single&&e.kind==='batch');
-  why.textContent=single?'המקור לא נשמר (הוסר, או שההגדרות לא אפשרו לשמור אותו). אפשר להחיל את אותה עריכה על תמונה חדשה.':e.kind==='batch'?'':'הפריט הזה נוצר מכמה תמונות, לכן אין מקור לעריכה מחדש. אפשר להחיל את הפילם וההגדרות על תמונה חדשה.';
-  if(!why.textContent) why.hidden=true;
-  $('raApply').textContent=e.kind==='single'||e.kind==='batch'?'החלת העריכה על תמונה חדשה':'החלת הפילם וההגדרות על תמונה חדשה';
-  $('rollAct').classList.add('show'); openLayer('rollAct',()=>{ $('rollAct').classList.remove('show'); ROLL.cur=null; });
-  (can&&single?$('raEdit'):$('raApply')).focus({preventScroll:true});
+  const add=(t,bdi)=>{ if(m.firstChild){ const i=document.createElement('i'); i.textContent='·'; i.setAttribute('aria-hidden','true'); m.appendChild(i); } if(bdi){ const b=document.createElement('bdi'); b.textContent=t; m.appendChild(b); } else m.append(t); };
+  add(e.filmName,true); if(e.look) add(e.look); add(fmtDay(e.t));
+  // the details: everything else
+  const dl=$('raDl'); dl.textContent='';
+  const row=(k,v,bdi)=>{ if(!v) return; const dt=document.createElement('dt'),dd=document.createElement('dd'); dt.textContent=k; if(bdi){ const b=document.createElement('bdi'); b.textContent=v; dd.appendChild(b); } else dd.textContent=v; dl.append(dt,dd); };
+  row(KIND_FULL[e.kind]||'הדפסה',String(e.seq)+(e.n>1&&e.kind==='carousel'?' · '+e.n+' שקופיות':''),true);
+  row('פילם',e.filmName,true); row('לוק',e.look); row('נוצר',fmtWhen(e.t)); row('שם',e.name,true);
+  const why=$('raWhy');
+  why.textContent=single&&!can?'המקור לא נשמר (הוסר, או שההגדרות לא אפשרו לשמור אותו), לכן אין עריכה מחדש. אפשר להחיל את אותה עריכה על תמונה חדשה.':(!single&&e.kind!=='batch')?'הפריט הזה נוצר מכמה תמונות, לכן אין מקור לעריכה מחדש. אפשר להחיל את הפילם וההגדרות על תמונה חדשה.':'';
+  why.hidden=!why.textContent;
+  $('raDet').open=false;
+  // one primary: edit again when there is a source, else apply to a new photo
+  const edit=can&&single; $('raEdit').hidden=!edit; $('raEdit').disabled=!edit;
+  const ap=$('raApply'); ap.classList.toggle('main',!edit); ap.classList.toggle('go',!edit);
+  $('raApplyT').textContent=edit?'תמונה חדשה':'החלה על תמונה חדשה';
+  ap.setAttribute('aria-label',e.kind==='single'||e.kind==='batch'?'החלת העריכה על תמונה חדשה':'החלת הפילם וההגדרות על תמונה חדשה');
+  $('rollAct').classList.add('show'); openLayer('rollAct',()=>{ raFlip(false); $('rollAct').classList.remove('show'); ROLL.cur=null; });
+  const go=()=>raFlip(true); if(img.complete&&img.naturalWidth) go(); else { img.decode?img.decode().then(go,go):(img.onload=go); }
+  (edit?$('raEdit'):ap).focus({preventScroll:true});
 }
 async function rollDelete(ids){
   if(!ids.length) return;
@@ -3871,6 +4016,8 @@ window.DVLP_openFiles=function(files){
   return true;
 };
 window.DVLP_ready=true;
+/* the home entrance plays once per launch */
+setTimeout(()=>{ try{ el.app.classList.remove('intro'); }catch(e){} },700);
 /* ---------- install as an app (only in the browser-hosted PWA build, which sets window.DVLP_PWA) ---------- */
 (function(){
   if(!window.DVLP_PWA) return;
@@ -3969,7 +4116,7 @@ try{
   checkHashLook();
   loadAllLuts();
   rollInit();
-  window.__filmLab={S,ST,DEV,NAV,FILMS,FL,CTL,grainer,backupObj,restoreBackup,renderHome,nextHomeLook,suggestFrame,hasLut:i=>engine.hasLut(i),glTest:a=>engine.ctxTest?engine.ctxTest(a):false,dockSel,openDock,syncDock,toneArr,grainFor,frameCrop,photoDims,effGrain,effHal,showDone,hideDone,renderFull,selectFilm,applyLook,RF,RL,swapAnim,skipDevelop,goHome,enterMode,startTestStrip,saveLook,toggleFav,fr,rawGain,rawWB,engineKind:()=>engine.kind,drawStrip,renderStripBlob,renderStripBlobs,carPlan,carCanvas,storyCanvas,collageCanvas,applyRecipe,recipeNow,CATS_ALL,ROLL,rollRefresh,rollReedit,rollDelete,rollRecord,openRollAll,openRollEntry,restoreRoll,rollExport,maybeBanner,pickForRecipe,doExport,xmpSegFor,openRollSet,beginBatch,batchRun,importLook,lookCodeNow,curLook,openShare,openLookSheet,renameLook,readClip,copyText,beginStrip,addPhotos,stripUsed,syncStripUI,paintStrip,
+  window.__filmLab={S,ST,DEV,NAV,FILMS,FL,CTL,grainer,backupObj,restoreBackup,renderHome,nextHomeLook,suggestFrame,hasLut:i=>engine.hasLut(i),glTest:a=>engine.ctxTest?engine.ctxTest(a):false,dockSel,openDock,syncDock,toneArr,grainFor,frameCrop,photoDims,effGrain,effHal,showDone,hideDone,renderFull,selectFilm,applyLook,RF,RL,swapAnim,skipDevelop,goHome,enterMode,startTestStrip,saveLook,toggleFav,fr,rawGain,rawWB,engineKind:()=>engine.kind,drawStrip,renderStripBlob,renderStripBlobs,carPlan,carCanvas,storyCanvas,collageCanvas,applyRecipe,recipeNow,CATS_ALL,ROLL,rollRefresh,rollReedit,rollDelete,rollRecord,openRollAll,openRollEntry,restoreRoll,rollExport,maybeBanner,pickForRecipe,doExport,xmpSegFor,openRollSet,beginBatch,batchRun,importLook,lookCodeNow,curLook,openShare,openLookSheet,renameLook,readClip,copyText,beginStrip,addPhotos,stripUsed,syncStripUI,paintStrip,afterChange,syncAll,setTab,openAddSheet,
     rawPNG(i,p){ engine.render(i,S.img.w,S.img.h,Object.assign({strength:1,grain:0,hal:0,dev:1},p||{})); const c=document.createElement('canvas');c.width=S.img.w;c.height=S.img.h;c.getContext('2d').drawImage(engine.out,0,0);return c.toDataURL('image/png'); }};
 }catch(e){ console.error(e); showErr('אירעה שגיאה בטעינת היישום. נסו לרענן.'); }
 }

@@ -19,7 +19,7 @@ def read(p):
 
 
 def test_version():
-    assert read(os.path.join(ROOT, "VERSION")).strip() == "1.4.3"
+    assert read(os.path.join(ROOT, "VERSION")).strip() == "1.4.4"
 
 
 # ---------------------------------------------------------------- licences

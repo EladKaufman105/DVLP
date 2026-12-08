@@ -220,7 +220,8 @@ def test_rename_persists_and_code_follows(page, server, synth_png):
     page.evaluate("()=>{ window.__filmLab.S.strength=44; window.__filmLab.saveLook('שם ישן'); }")
     lid = page.evaluate("window.__filmLab.S.saved[0].id")
     page.click("#tabL")
-    page.click(".frame[data-id='%s'] .lm" % lid)
+    page.wait_for_selector(".frame[data-id='%s'] #lkMore" % lid)      # the one more-mark sits on the selected look
+    page.click("#lkMore")
     page.wait_for_selector("#lkOv.show")
     assert page.input_value("#lkIn") == "שם ישן"
     assert page.is_visible("#lkShare") and page.is_visible("#lkDel")
@@ -267,8 +268,11 @@ def test_delete_from_sheet_has_undo(page, server, synth_png):
 def test_save_current_from_looks_tab(page, server, synth_png):
     open_image(page, server, synth_png)
     page.click("#tabL")
-    assert page.is_visible("#lkAdd") and page.is_visible("#lkPaste")
-    page.click("#lkAdd")
+    page.wait_for_timeout(500)
+    assert page.is_visible("#lkNew")                          # the "+" card, first in the looks reel
+    page.click("#lkNew")
+    page.wait_for_selector("#addOv.show")
+    page.click("#addSave")
     page.wait_for_selector("#lkOv.show")
     page.click("#lkSave")                                   # no name yet
     assert "שם" in page.inner_text("#lkStat")
@@ -277,7 +281,7 @@ def test_save_current_from_looks_tab(page, server, synth_png):
     page.wait_for_function("window.__filmLab.S.saved.length===1")
     assert page.evaluate("window.__filmLab.S.saved[0].he") == "הלוק שלי"
     page.click("#tabF")
-    assert not page.is_visible("#lkAdd")
+    assert not page.is_visible("#lkNew")
 
 
 def test_import_without_open_photo(page, server):
