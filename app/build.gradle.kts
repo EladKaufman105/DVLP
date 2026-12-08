@@ -37,6 +37,10 @@ android {
                 storePassword = dvlpKeyPass
                 keyAlias = "dvlp"
                 keyPassword = dvlpKeyPass
+                // v1 (JAR) + v2 + v3: some phone installers (e.g. vivo) reject an APK without the v1 certificate in META-INF
+                enableV1Signing = true
+                enableV2Signing = true
+                enableV3Signing = true
             }
         }
     }

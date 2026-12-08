@@ -1,4 +1,5 @@
 """1.4.2: home fits one screen without scrolling (flexible hero, no footer text); links live in the settings sheet behind the roll header's button."""
+import os
 import pytest
 
 from conftest import ROOT
@@ -75,11 +76,11 @@ def test_settings_sheet_links(browser, server):
         for i in ["#hImport", "#hBackup", "#hLic"]:
             assert pg.is_visible("#rollSetOv " + i), i
         assert pg.is_hidden("#hInstall")  # PWA install prompt not available here
-        assert pg.inner_text("#rollSetOv #hVer").startswith("DVLP 1.4.2")
+        assert pg.inner_text("#rollSetOv #hVer").startswith("DVLP "+open(os.path.join(ROOT,"VERSION")).read().strip())
         # licences -> credits screen with the version; Back closes it
         pg.click("#hLic"); pg.wait_for_selector("#licOv.show")
         assert not pg.evaluate("()=>document.getElementById('rollSetOv').classList.contains('show')")
-        assert pg.inner_text("#licVer").startswith("DVLP 1.4.2")
+        assert pg.inner_text("#licVer").startswith("DVLP "+open(os.path.join(ROOT,"VERSION")).read().strip())
         pg.go_back(); pg.wait_for_function("!document.getElementById('licOv').classList.contains('show')")
         # paste code -> import tab
         pg.click("#rollSetBtn"); pg.wait_for_selector("#rollSetOv.show")

@@ -90,6 +90,15 @@ jobs:
           cp app/build/outputs/bundle/release/app-release.aab DVLP.aab
           ls -la DVLP.apk DVLP.aab
 
+      - name: Verify APK signature (v1 + v2 + v3)
+        run: |
+          set -e
+          AS="$(find "$ANDROID_HOME/build-tools" -name apksigner | sort | tail -1)"
+          "$AS" verify --verbose --print-certs DVLP.apk | tee sig.txt
+          grep -q 'Verified using v1 scheme (JAR signing): true' sig.txt || { echo "::error::APK has no v1 signature"; exit 1; }
+          grep -q 'Verified using v2 scheme (APK Signature Scheme v2): true' sig.txt || { echo "::error::APK has no v2 signature"; exit 1; }
+          if grep -q 'CN=Android Debug' sig.txt; then echo "::error::APK is signed with the debug key"; exit 1; fi
+
       - name: Play checks (merged manifest, permissions, APK contents)
         run: |
           set -e
