@@ -1,7 +1,10 @@
 package com.eladkaufman.dvlp
 
 import android.annotation.SuppressLint
+import android.content.ClipData
+import android.content.ClipboardManager
 import android.content.ContentValues
+import android.content.Context
 import android.content.Intent
 import android.graphics.Color
 import android.media.MediaScannerConnection
@@ -49,6 +52,10 @@ import java.io.FileOutputStream
 import java.io.InputStream
 import java.io.OutputStream
 import java.util.UUID
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicBoolean
+import java.util.concurrent.atomic.AtomicReference
 
 class MainActivity : ComponentActivity() {
 
@@ -410,6 +417,53 @@ class MainActivity : ComponentActivity() {
         @JavascriptInterface
         fun haptic(kind: String) {
             try { doHaptic(kind) } catch (e: Exception) { Log.w(TAG, "haptic", e) }
+        }
+
+        /* ---- clipboard (the WebView's own clipboard API is often refused) and plain-text share, for look codes ---- */
+        @JavascriptInterface
+        fun copyText(text: String): Boolean {
+            return try {
+                val done = CountDownLatch(1)
+                val ok = AtomicBoolean(false)
+                runOnUiThread {
+                    try {
+                        val cm = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+                        cm.setPrimaryClip(ClipData.newPlainText("DVLP", text))
+                        ok.set(true)
+                    } catch (e: Exception) { Log.w(TAG, "copyText", e) }
+                    finally { done.countDown() }
+                }
+                done.await(2, TimeUnit.SECONDS) && ok.get()
+            } catch (e: Exception) { Log.w(TAG, "copyText", e); false }
+        }
+
+        @JavascriptInterface
+        fun readClipboard(): String {
+            return try {
+                val done = CountDownLatch(1)
+                val res = AtomicReference("")
+                runOnUiThread {
+                    try {
+                        val cm = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+                        val clip = cm.primaryClip
+                        if (clip != null && clip.itemCount > 0) {
+                            res.set(clip.getItemAt(0).coerceToText(this@MainActivity)?.toString() ?: "")
+                        }
+                    } catch (e: Exception) { Log.w(TAG, "readClipboard", e) }
+                    finally { done.countDown() }
+                }
+                done.await(2, TimeUnit.SECONDS)
+                res.get() ?: ""
+            } catch (e: Exception) { Log.w(TAG, "readClipboard", e); "" }
+        }
+
+        @JavascriptInterface
+        fun shareText(text: String): Boolean {
+            return try {
+                val i = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text)
+                runOnUiThread { try { startActivity(Intent.createChooser(i, null).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } catch (e: Exception) { Log.e(TAG, "shareText", e) } }
+                true
+            } catch (e: Exception) { Log.e(TAG, "shareText", e); false }
         }
 
         @JavascriptInterface

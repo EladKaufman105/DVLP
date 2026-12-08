@@ -297,6 +297,27 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.4);background:var(-
 .shw .brow .pill{flex:1 1 40%;margin-top:0}
 .shw input[type=text]{min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--ctl);background:#16120f;color:var(--ink);font:400 16px var(--mono);width:100%;direction:ltr}
 .shw .sep{height:1px;background:#28231f;margin:2px 0}
+.shw .tabs2{display:flex;gap:4px;padding:3px;border-radius:24px;background:#16120f;border:1px solid var(--ctl)}
+.shw .tabs2 button{flex:1;min-height:40px;border:0;border-radius:20px;background:transparent;color:var(--mute);font:500 14px var(--he)}
+.shw .tabs2 button[aria-selected=true]{background:var(--accent);color:var(--accent-ink)}
+.shw .pane{display:flex;flex-direction:column;gap:12px}
+.shw [hidden]{display:none!important}
+.shw .fl{font:500 13px/1.3 var(--he);color:var(--mute);margin-bottom:-6px}
+.shw input[type=text].nmi{font:400 16px var(--he);direction:rtl}
+.shw textarea{min-height:76px;padding:10px 12px;border-radius:10px;border:1px solid var(--ctl);background:#16120f;color:var(--ink);font:400 16px/1.4 var(--he);width:100%;resize:none}
+.shw .codebox{font:400 15px/1.5 var(--mono);padding:12px;text-align:left;letter-spacing:.02em}
+.shw .qrbox{padding:8px}
+.shw .qrbox canvas{width:min(40vw,150px)}
+.shw .stat:empty{display:none}
+.shw .stat{min-height:22px;font:500 14px/1.5 var(--he);color:var(--accent)}
+.shw .pill.danger{color:#e8806c}
+.lktools{display:flex;flex:none;margin-inline-start:auto;gap:2px}
+.lktools[hidden]{display:none}
+.lktools button{min-height:44px;padding:0 9px;border:0;background:none;color:var(--accent);font:500 13px var(--he);white-space:nowrap}
+.tabrow.sg .lktools{display:none}
+.lm{position:absolute;top:10px;inset-inline-start:2px;z-index:2;width:44px;height:44px;padding:0;border:0;background:none;display:grid;place-items:center}
+.lm span{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:rgba(13,11,10,.85);font-size:14px;line-height:1;letter-spacing:1px}
+.mact.m2 button{flex:1 1 44%;white-space:normal;line-height:1.15;padding:4px 10px}
 .bpg{position:relative;height:6px;border-radius:3px;background:#2a2420;overflow:hidden}
 .bpg i{position:absolute;inset:0;background:var(--accent);transform-origin:left center;transform:scaleX(0);transition:transform .25s var(--ease)}
 .bcnt{font:600 40px/1 var(--cond);direction:ltr;text-align:center}
@@ -732,6 +753,7 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.4);background:var(-
       <nav class="hlinks" aria-label="מידע וכלים">
         <span class="hver" id="hVer" dir="ltr" hidden></span>
         <button type="button" class="hfl" id="hLic">רישיונות וקרדיטים</button>
+        <button type="button" class="hfl" id="hImport">הדבקת קוד לוק</button>
         <button type="button" class="hfl" id="hBackup">גיבוי ושחזור</button>
         <button type="button" class="hfl" id="hInstall" hidden>התקנה כאפליקציה</button>
       </nav>
@@ -808,7 +830,7 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.4);background:var(-
           <span class="nav"><button type="button" id="prevBtn" aria-label="הפילם הקודם"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" id="nextBtn" aria-label="הפילם הבא"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:scaleX(-1)"><path d="M9 5l7 7-7 7"/></svg></button></span>
         </div>
       </section>
-      <div class="tabrow" id="tabrow"><div class="tabs" role="tablist" aria-label="פילמים או לוקים"><button type="button" class="tab" role="tab" id="tabF" aria-selected="true" aria-controls="strip">פילמים</button><button type="button" class="tab" role="tab" id="tabL" aria-selected="false" aria-controls="lookStrip">לוקים</button></div><div class="fxline" id="fxline" hidden aria-label="אפקטים פעילים"></div><button type="button" class="sugg" id="sugg" hidden></button></div>
+      <div class="tabrow" id="tabrow"><div class="tabs" role="tablist" aria-label="פילמים או לוקים"><button type="button" class="tab" role="tab" id="tabF" aria-selected="true" aria-controls="strip">פילמים</button><button type="button" class="tab" role="tab" id="tabL" aria-selected="false" aria-controls="lookStrip">לוקים</button></div><div class="fxline" id="fxline" hidden aria-label="אפקטים פעילים"></div><button type="button" class="sugg" id="sugg" hidden></button><div class="lktools" id="lkTools"><button type="button" id="lkAdd" aria-label="שמירת הלוק הנוכחי">+ שמירת לוק</button><button type="button" id="lkPaste" aria-label="הדבקת קוד לוק">הדבקת קוד</button></div></div>
       <div class="rbox" id="stripBox"><div class="strip" id="strip" role="group" aria-label="פילמים. חצים במקלדת מחליפים פילם"><div class="reel" id="reel"></div></div><div class="selr" aria-hidden="true"><i class="ar"></i><i class="ar up"></i></div></div>
       <div class="rbox" id="lookBox" hidden><div class="strip" id="lookStrip" role="group" aria-label="לוקים. חצים במקלדת מחליפים לוק"><div class="reel" id="lreel"></div></div><div class="selr" aria-hidden="true"><i class="ar"></i><i class="ar up"></i></div></div>
     </div>
@@ -915,16 +937,37 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.4);background:var(-
   <div class="ov" id="shareOv" role="dialog" aria-modal="true" aria-labelledby="shTitle" style="justify-content:center">
     <div class="shw">
       <h2 id="shTitle">שיתוף לוק</h2>
-      <p class="note" id="shNote" style="margin:0"></p>
-      <div class="qrbox"><canvas id="shQr" width="10" height="10" role="img" aria-label="קוד QR של הלוק"></canvas></div>
-      <div class="codebox" id="shCode" dir="ltr" tabindex="0" aria-label="קוד הלוק"></div>
-      <div class="brow"><button type="button" class="pill go" id="shCopyUrl">העתקת קישור</button><button type="button" class="pill" id="shCopyCode">העתקת קוד</button><button type="button" class="pill" id="shSend">שליחה</button><button type="button" class="pill" id="shSaveQr">שמירת QR</button></div>
-      <div class="sep"></div>
-      <p class="note" style="margin:0">קיבלתם קוד או קישור? הדביקו כאן:</p>
-      <input type="text" id="shIn" placeholder="קוד או קישור" aria-label="קוד או קישור של לוק" autocomplete="off" autocapitalize="off" spellcheck="false">
-      <div class="bks" id="shStat" role="status" style="min-height:22px;font:500 14px/1.5 var(--he);color:var(--accent)"></div>
-      <button type="button" class="pill go" id="shImport">ייבוא לוק</button>
+      <div class="tabs2" id="shTabs" role="tablist" aria-label="שיתוף או קבלה"><button type="button" role="tab" id="shTabS" aria-selected="true">שיתוף</button><button type="button" role="tab" id="shTabI" aria-selected="false">קיבלתי קוד</button></div>
+      <div class="pane" id="shPaneS">
+        <label class="fl" for="shName">שם הלוק</label>
+        <input type="text" id="shName" class="nmi" maxlength="24" placeholder="לוק משותף" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <div class="codebox" id="shCode" dir="ltr" tabindex="0" aria-label="קוד הלוק"></div>
+        <button type="button" class="pill go" id="shCopyCode">העתקת קוד</button>
+        <div class="brow"><button type="button" class="pill" id="shSend">שליחה</button><button type="button" class="pill" id="shSaveQr">שמירת QR</button></div>
+        <div class="qrbox"><canvas id="shQr" width="10" height="10" role="img" aria-label="קוד QR של הלוק"></canvas></div>
+      </div>
+      <div class="pane" id="shPaneI" hidden>
+        <p class="note" style="margin:0">קיבלתם קוד, קישור או הודעה עם לוק? העתיקו אותה ואז לחצו כאן.</p>
+        <button type="button" class="pill go" id="shPaste">הדבקה מהלוח</button>
+        <label class="fl" for="shIn">או הדביקו כאן</label>
+        <textarea id="shIn" dir="auto" inputmode="text" rows="3" placeholder="קוד, קישור או הודעה" aria-label="קוד לוק, קישור או הודעה" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+        <button type="button" class="pill" id="shImport">ייבוא</button>
+      </div>
+      <div class="stat" id="shStat" role="status" aria-live="polite"></div>
       <button type="button" class="pill" id="shClose">סגירה</button>
+    </div>
+  </div>
+
+  <div class="ov" id="lkOv" role="dialog" aria-modal="true" aria-labelledby="lkTitle" style="justify-content:center">
+    <div class="shw">
+      <h2 id="lkTitle">שמירת לוק</h2>
+      <p class="note" id="lkNote" style="margin:0" hidden></p>
+      <label class="fl" for="lkIn" id="lkLbl">שם הלוק</label>
+      <input type="text" id="lkIn" class="nmi" maxlength="24" placeholder="שם ללוק" autocomplete="off" spellcheck="false">
+      <button type="button" class="pill go" id="lkSave">שמירה</button>
+      <div class="brow"><button type="button" class="pill" id="lkShare">שיתוף</button><button type="button" class="pill danger" id="lkDel">מחיקה</button></div>
+      <div class="stat" id="lkStat" role="status" aria-live="polite"></div>
+      <button type="button" class="pill" id="lkClose">סגירה</button>
     </div>
   </div>
 
@@ -1555,6 +1598,15 @@ function buildFilmReel(){
   RF.rebuilt(); syncReel();
 }
 const allLooks=()=>S.saved.concat(FL.LOOKS);
+/* a long press on a look frame opens its sheet (rename, share, delete); the tap that ends the press must not also pick the look */
+function longPress(b,fn){
+  let t=0,x0=0,y0=0,fired=false; const stop=()=>clearTimeout(t);
+  b.addEventListener('pointerdown',e=>{ fired=false; x0=e.clientX; y0=e.clientY; stop(); t=setTimeout(()=>{ fired=true; haptic('click'); fn(); },520); });
+  b.addEventListener('pointermove',e=>{ if(Math.abs(e.clientX-x0)>8||Math.abs(e.clientY-y0)>8) stop(); });
+  ['pointerup','pointercancel','pointerleave'].forEach(ev=>b.addEventListener(ev,stop));
+  b.addEventListener('click',e=>{ if(fired){ fired=false; e.stopImmediatePropagation(); e.preventDefault(); } },true);
+  b.addEventListener('contextmenu',e=>e.preventDefault());
+}
 function buildLookReel(){
   el.lreel.textContent=''; fr.looks={};
   const sets=[]; if(S.saved.length) sets.push({n:'שמורים',a:S.saved,saved:1}); sets.push({n:'לוקים',a:FL.LOOKS});
@@ -1564,6 +1616,8 @@ function buildLookReel(){
       const o=mkFrame(L.he,true,shortLbl(FILMS[fi]),'לוק '+L.he+', '+FILMS[fi].name,()=>applyLook(L,true,o.root));
       o.root.dataset.id=L.id; fr.looks[L.id]=o; el.lreel.appendChild(o.root);
       if(st.saved){ const x=document.createElement('button'); x.type='button'; x.className='lx'; x.setAttribute('aria-label','מחיקת הלוק '+L.he); x.innerHTML='<span aria-hidden="true">×</span>'; x.addEventListener('click',e=>{e.stopPropagation();deleteLook(L.id);}); o.root.appendChild(x); }
+      const mb=document.createElement('button'); mb.type='button'; mb.className='lm'; mb.setAttribute('aria-label','אפשרויות הלוק '+L.he); mb.innerHTML='<span aria-hidden="true">⋯</span>'; mb.addEventListener('click',e=>{e.stopPropagation();openLookSheet(L.id);}); o.root.appendChild(mb);
+      longPress(o.fb,()=>openLookSheet(L.id));
       if(lCache[L.id]) blit(o,lCache[L.id]);
     }
   }
@@ -1814,7 +1868,7 @@ function setTab(t,remember){
   S.tab=t; const f=t==='films';
   if(remember) lsSet(TABKEY,t);
   el.tabF.setAttribute('aria-selected',f?'true':'false'); el.tabL.setAttribute('aria-selected',f?'false':'true');
-  el.sbox.hidden=!f; el.lbox.hidden=f;
+  el.sbox.hidden=!f; el.lbox.hidden=f; $('lkTools').hidden=f;
   requestAnimationFrame(()=>{ if(f) centerFilm(); else centerLook(); });
 }
 function centerFilm(){ requestAnimationFrame(()=>{ const a=fr.films[curFilm()]; if(a&&a[0]) RF.go(RF.cur&&+RF.cur.dataset.i===curFilm()?RF.cur:a[0].root,false); }); }
@@ -1943,11 +1997,12 @@ function buildDock(){
   const sd=document.createElement('div'); sd.className='dial'; sd.dataset.k='save'; D.dials.save=sd; mg.appendChild(sd);
   sd.innerHTML='<input type="text" class="svnm" id="lookName" maxlength="24" placeholder="שם ללוק" aria-label="שם הלוק" autocomplete="off"><button type="button" class="btn go" id="lookSave">שמירת לוק</button>';
   const ma=document.createElement('div'); ma.className='mact'; ma.innerHTML='<button type="button" id="mTest">סטריפ ניסוי</button><button type="button" id="mReset">איפוס הכול</button><button type="button" id="mBackup">גיבוי ושחזור</button>'; mg.appendChild(ma);
-  const mb=document.createElement('div'); mb.className='mact m2'; mb.innerHTML='<button type="button" id="mCopy">העתקת הגדרות</button><button type="button" id="mPaste">הדבקת הגדרות</button><button type="button" id="mShare">שיתוף לוק</button>'; mg.insertBefore(mb,ma);
+  const mb=document.createElement('div'); mb.className='mact m2'; mb.innerHTML='<button type="button" id="mCopy">העתקת הגדרות לתמונה אחרת</button><button type="button" id="mPaste" title="קודם צריך להעתיק הגדרות מתמונה">הדבקת הגדרות מתמונה אחרת</button><button type="button" id="mShare">שיתוף לוק (קוד)</button><button type="button" id="mImport">הדבקת קוד לוק</button>'; mg.insertBefore(mb,ma);
   D.mCopy=mb.querySelector('#mCopy'); D.mPaste=mb.querySelector('#mPaste'); D.mShare=mb.querySelector('#mShare'); D.mb=mb;
+  mb.querySelector('#mImport').addEventListener('click',()=>openShare({tab:'import'}));
   mb.querySelector('#mCopy').addEventListener('click',()=>openClip('copy'));
   mb.querySelector('#mPaste').addEventListener('click',()=>openClip('paste'));
-  mb.querySelector('#mShare').addEventListener('click',openShare);
+  mb.querySelector('#mShare').addEventListener('click',()=>openShare());
   D.mTest=ma.querySelector('#mTest');
   ma.querySelector('#mTest').addEventListener('click',startTestStrip);
   ma.querySelector('#mReset').addEventListener('click',resetAll);
@@ -3349,53 +3404,157 @@ function curLook(name){
   if(!FL.detIsDef(S.det)) L.det=Object.assign({},S.det);
   return L;
 }
-const lookCodeNow=()=>{ const cur=S.look&&allLooks().find(l=>l.id===S.look.id); const L=curLook(cur?cur.he:'לוק משותף'); return FL.look.encode(L,FILMS.map(f=>f.slug)); };
+const SHARE_DEF='לוק משותף';
+const lookCodeNow=()=>{ const cur=S.look&&allLooks().find(l=>l.id===S.look.id); const L=curLook(cur?cur.he:SHARE_DEF); return FL.look.encode(L); };
+const slugsNow=()=>FILMS.map(f=>f.slug);
+/* same settings = same code once the name is left out (key order and rounding do not matter) */
+const lookSig=o=>FL.look.encode(Object.assign({},o,{he:''}));
+/* text (a code, a link, a whole chat message) -> saved look. {ok,L} | {ok:false,why:'bad'|'ver'|'film'|'full'|'dup',L?} (dup: L is the look that already has these settings) */
 function importLook(text){
-  const L=FL.look.parse(text,FILMS.map(f=>f.slug)); if(!L) return {ok:false,why:'bad'};
-  const sig=o=>JSON.stringify(Object.assign({},o,{id:0,he:0}));
-  if(S.saved.some(x=>sig(x)===sig(L))) return {ok:false,why:'dup',L};
-  if(S.saved.length>=FL.LOOKS_MAX) return {ok:false,why:'full'};
+  const pr=FL.look.parseEx(text,slugsNow()); if(!pr.L) return {ok:false,why:pr.err};
+  const L=pr.L, k=lookSig(L), ex=S.saved.find(x=>lookSig(x)===k)||FL.LOOKS.find(x=>lookSig(x)===k);
+  if(ex) return {ok:false,why:'dup',L:ex};
+  if(S.saved.length>=FL.LOOKS_MAX) return {ok:false,why:'full',L};
   L.id='u'+Date.now().toString(36)+Math.floor(Math.random()*36).toString(36);
   S.saved.unshift(L); const stored=FL.saveLooks(S.saved);
   buildLookReel(); if(S.img) queueLookThumb(L); syncAll();
   return {ok:true,L,stored};
 }
-function toastImported(L){ toast('הלוק "'+L.he+'" נשמר ב"שמורים"',S.mode==='edit'&&S.img?{ms:6000,btn:'החלה',fn:()=>{ setTab('looks',true); applyLook(L,true,fr.looks[L.id]&&fr.looks[L.id].root); }}:{ms:4200}); }
-function openShare(onlyImport){
-  const canShare=S.mode==='edit'&&S.img&&onlyImport!==true;
-  if(dockOpen()){ dockThen(()=>openShare(onlyImport)); return; }
-  const code=canShare?lookCodeNow():'',url=canShare?FL.look.link(code):'';
-  document.querySelector('#shareOv .qrbox').hidden=!canShare; $('shCode').hidden=!canShare; $('shCopyUrl').parentNode.hidden=!canShare;
-  $('shSend').hidden=!(canShare&&navigator.share); $('shNote').textContent=canShare?'סרקו את הקוד או שלחו את הקישור. הלוק נפתח ונשמר בדפדפן ובאפליקציה של מי שמקבל אותו.':'קיבלתם קוד או קישור של לוק? הדביקו אותו כאן.';
-  $('shTitle').textContent=canShare?'שיתוף לוק':'ייבוא לוק'; $('shStat').textContent=''; $('shIn').value='';
-  if(canShare){
-    $('shCode').textContent=code; $('shareOv').dataset.url=url; $('shareOv').dataset.code=code;
-    try{ FL.look.qr(url,$('shQr')); }catch(e){ console.warn('qr',e); document.querySelector('#shareOv .qrbox').hidden=true; }
-  }
-  $('shareOv').classList.add('show'); openLayer('share',()=>$('shareOv').classList.remove('show')); (canShare?$('shCopyUrl'):$('shIn')).focus({preventScroll:true});
+const IMP_ERR={bad:'זה לא קוד לוק של DVLP',ver:'הקוד נוצר בגרסה חדשה יותר של DVLP',film:'בקוד יש פילם שאין בגרסה הזו',full:'אפשר לשמור עד '+FL.LOOKS_MAX+' לוקים. מחקו לוק ונסו שוב'};
+/* after a good import (or a duplicate): go to the looks tab, apply the look if a photo is open, say what happened */
+function finishImport(r){
+  const L=r.L, can=S.mode==='edit'&&S.img, dup=!r.ok;
+  setTab('looks',true);
+  if(can) applyLook(L,true,fr.looks[L.id]&&fr.looks[L.id].root);
+  toast(dup?'הלוק כבר שמור בשם "'+L.he+'"'+(can?' והוחל':''):'הלוק נשמר: "'+L.he+'"',{icon:false,ms:4200});
+}
+function openShare(o){
+  if(o===true) o={tab:'import'};
+  if(!o||o.type||o.target) o={};
+  if(dockOpen()){ dockThen(()=>openShare(o)); return; }
+  let base=null,name='';
+  if(o.look){ base=Object.assign({},o.look); name=o.look.he; }
+  else if(S.mode==='edit'&&S.img){ const cur=S.look&&allLooks().find(l=>l.id===S.look.id); name=cur?cur.he:''; base=curLook(name||SHARE_DEF); }
+  SH.base=base; SH.name=name;
+  $('shTabs').hidden=!base; $('shName').value=name||SHARE_DEF; $('shIn').value='';
+  $('shSend').hidden=!(NAT()&&typeof NAT().shareText==='function'||navigator.share);
+  shTab(base&&o.tab!=='import'?'share':'import');
+  $('shareOv').classList.add('show'); openLayer('share',()=>$('shareOv').classList.remove('show'));
+  (SH.tab==='share'?$('shCopyCode'):$('shPaste')).focus({preventScroll:true});
+}
+const SH={base:null,name:'',tab:'share',code:'',url:''};
+function shTab(t){
+  SH.tab=t; const s=t==='share';
+  $('shPaneS').hidden=!s; $('shPaneI').hidden=s; $('shTabS').setAttribute('aria-selected',s?'true':'false'); $('shTabI').setAttribute('aria-selected',s?'false':'true');
+  $('shTitle').textContent=s?'שיתוף לוק':'הדבקת קוד לוק'; $('shStat').textContent='';
+  if(s) shRefresh();
+}
+function shName(){ return FL.look.cleanName($('shName').value,48)||SHARE_DEF; }
+function shRefresh(){
+  if(!SH.base) return;
+  SH.code=FL.look.encode(Object.assign({},SH.base,{he:shName()})); SH.url=FL.look.link(SH.code);
+  $('shCode').textContent=SH.code;
+  const qb=document.querySelector('#shareOv .qrbox'); qb.hidden=false;
+  try{ FL.look.qr(SH.url,$('shQr')); }catch(e){ console.warn('qr',e); qb.hidden=true; }
+}
+const shStat=t=>{ $('shStat').textContent=t; };
+function selectNode(n){ try{ const r=document.createRange(); r.selectNodeContents(n); const g=getSelection(); g.removeAllRanges(); g.addRange(r); n.focus({preventScroll:true}); }catch(e){} }
+/* copy: the APK's own clipboard first (a WebView often refuses the web one), then the web clipboard, then execCommand. The execCommand try runs before any await so it still counts as part of the tap. */
+function execCopy(t){
+  const a=document.createElement('textarea'); a.value=t; a.setAttribute('readonly',''); a.style.cssText='position:fixed;opacity:0;left:0;top:0;width:1px;height:1px';
+  const prev=document.activeElement; document.body.appendChild(a);
+  try{ a.focus({preventScroll:true}); a.select(); a.setSelectionRange(0,t.length); return !!document.execCommand('copy'); }catch(e){ return false; }
+  finally{ a.remove(); try{ prev&&prev.focus&&prev.focus({preventScroll:true}); }catch(e){} }
 }
 async function copyText(t){
-  try{ if(navigator.clipboard&&navigator.clipboard.writeText){ await navigator.clipboard.writeText(t); return true; } }catch(e){}
-  try{ const a=document.createElement('textarea'); a.value=t; a.style.cssText='position:fixed;opacity:0;left:0;top:0'; document.body.appendChild(a); a.select(); const ok=document.execCommand('copy'); a.remove(); return ok; }catch(e){ return false; }
+  const n=NAT(); try{ if(n&&typeof n.copyText==='function'&&n.copyText(t)) return true; }catch(e){}
+  let p=null; try{ if(navigator.clipboard&&navigator.clipboard.writeText) p=navigator.clipboard.writeText(t).then(()=>true,()=>false); }catch(e){}
+  const ok=execCopy(t);
+  return ok||(p?await p:false);
 }
-$('shCopyUrl').addEventListener('click',async()=>{ $('shStat').textContent=(await copyText($('shareOv').dataset.url))?'הקישור הועתק':'ההעתקה לא הצליחה. סמנו את הקוד ידנית'; });
-$('shCopyCode').addEventListener('click',async()=>{ $('shStat').textContent=(await copyText($('shareOv').dataset.code))?'הקוד הועתק':'ההעתקה לא הצליחה. סמנו את הקוד ידנית'; });
-$('shSend').addEventListener('click',()=>{ try{ navigator.share({title:'DVLP · לוק',text:'לוק ל-DVLP',url:$('shareOv').dataset.url}).catch(()=>{}); }catch(e){} });
-$('shSaveQr').addEventListener('click',()=>{ $('shQr').toBlob(async b=>{ if(!b) return; const r=await saveBlob('dvlp-look-qr.png',b); $('shStat').textContent=r.status==='saved'?'הקוד נשמר':'השמירה לא הצליחה'; },'image/png'); });
-$('shImport').addEventListener('click',()=>{
-  const r=importLook($('shIn').value);
-  if(r.ok){ $('shStat').textContent='הלוק "'+r.L.he+'" נשמר ב"שמורים"'; $('shIn').value=''; toastImported(r.L); }
-  else $('shStat').textContent=r.why==='dup'?'הלוק כבר שמור אצלכם':r.why==='full'?'אפשר לשמור עד '+FL.LOOKS_MAX+' לוקים':'זה לא קוד לוק של DVLP';
+/* the clipboard text, or null when this page cannot read it (the artifact; a browser that says no) */
+async function readClip(){
+  const n=NAT(); try{ if(n&&typeof n.readClipboard==='function'){ const v=n.readClipboard(); return v==null?'':String(v); } }catch(e){}
+  try{ if(navigator.clipboard&&navigator.clipboard.readText) return String(await navigator.clipboard.readText()); }catch(e){}
+  return null;
+}
+$('shName').addEventListener('input',shRefresh);
+$('shTabS').addEventListener('click',()=>shTab('share'));
+$('shTabI').addEventListener('click',()=>shTab('import'));
+$('shCopyCode').addEventListener('click',async()=>{
+  const ok=await copyText(SH.code);
+  if(ok) shStat('הקוד הועתק'); else { shStat('לא הצלחנו להעתיק. סמנו את הקוד והעתיקו ידנית'); selectNode($('shCode')); }
 });
-$('shIn').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); $('shImport').click(); } });
+$('shSend').addEventListener('click',()=>{
+  const txt='לוק ל-DVLP: '+shName()+'\n\nקוד (באפליקציה: הדבקת קוד לוק):\n'+SH.code+'\n\nקישור:\n'+SH.url;
+  const n=NAT(); try{ if(n&&typeof n.shareText==='function'&&n.shareText(txt)) return; }catch(e){}
+  try{ navigator.share({title:'DVLP',text:txt}).catch(()=>{}); }catch(e){}
+});
+$('shSaveQr').addEventListener('click',()=>{ $('shQr').toBlob(async b=>{ if(!b) return; const r=await saveBlob('dvlp-look-qr.png',b); shStat(r.status==='saved'?'הקוד נשמר':'השמירה לא הצליחה'); },'image/png'); });
+function runImport(text){
+  if(!String(text||'').trim()){ shStat('אין כאן קוד. הדביקו קוד, קישור או הודעה'); return; }
+  const r=importLook(text);
+  if(r.ok||r.why==='dup'){ closeLayerUI('share'); finishImport(r); }
+  else shStat(IMP_ERR[r.why]||IMP_ERR.bad);
+}
+$('shPaste').addEventListener('click',async()=>{
+  const t=await readClip();
+  if(t==null){ shStat('ההדבקה האוטומטית לא זמינה כאן. הדביקו בשדה שמתחת'); $('shIn').focus(); return; }
+  if(!t.trim()){ shStat('הלוח ריק. העתיקו קוד לוק ונסו שוב'); return; }
+  runImport(t);
+});
+$('shImport').addEventListener('click',()=>runImport($('shIn').value));
+$('shIn').addEventListener('keydown',e=>{ if(e.key==='Enter'&&!e.shiftKey){ e.preventDefault(); $('shImport').click(); } });
+for(const id of ['shName','shIn','lkIn']) $(id).addEventListener('focus',e=>setTimeout(()=>{ try{ e.target.scrollIntoView({block:'center',behavior:'smooth'}); }catch(_){} },300));
 $('shClose').addEventListener('click',()=>closeLayerUI('share'));
+$('hImport').addEventListener('click',()=>openShare({tab:'import'}));
+$('lkPaste').addEventListener('click',()=>openShare({tab:'import'}));
+
+/* save / rename / share / delete one look: mode save (the look in the editor), rename (a saved look), builtin (share only) */
+const LK={mode:'save',id:null};
+async function layerThen(name,fn){ closeLayerUI(name); for(let i=0;i<40&&NAV.ents.some(e=>e.name===name);i++) await sleep(20); fn(); }
+function openLookSheet(id){
+  if(dockOpen()){ dockThen(()=>openLookSheet(id)); return; }
+  if($('lkOv').classList.contains('show')) return;
+  const sv=id?S.saved.find(l=>l.id===id):null, bi=id&&!sv?FL.LOOKS.find(l=>l.id===id):null;
+  if(id&&!sv&&!bi) return;
+  if(!id&&!(S.mode==='edit'&&S.img)) return;
+  LK.mode=sv?'rename':bi?'builtin':'save'; LK.id=id||null;
+  const m=LK.mode;
+  $('lkTitle').textContent=m==='save'?'שמירת הלוק הנוכחי':m==='rename'?'עריכת הלוק':bi.he;
+  $('lkNote').hidden=m!=='builtin'; $('lkNote').textContent='לוק מובנה. אפשר לשתף אותו, אי אפשר לשנות לו שם או למחוק.';
+  $('lkLbl').hidden=$('lkIn').hidden=$('lkSave').hidden=m==='builtin';
+  $('lkIn').value=sv?sv.he:''; $('lkSave').textContent='שמירה';
+  $('lkShare').hidden=m==='save'; $('lkDel').hidden=m!=='rename'; $('lkShare').parentNode.hidden=m==='save';
+  $('lkStat').textContent='';
+  $('lkOv').classList.add('show'); openLayer('look',()=>$('lkOv').classList.remove('show'));
+  if(m==='builtin') $('lkShare').focus({preventScroll:true}); else $('lkIn').focus({preventScroll:true});
+  if(sv) $('lkIn').select();
+}
+function renameLook(id,name){
+  name=FL.look.cleanName(name); if(!name) return false;
+  const L=S.saved.find(l=>l.id===id); if(!L) return false;
+  L.he=name; FL.saveLooks(S.saved);
+  const o=fr.looks[id]; if(o){ const t=o.root.querySelector('.ep.he'); if(t) t.textContent=name; o.fb.setAttribute('aria-label','לוק '+name+', '+FILMS[filmIdx(L.film)].name); const x=o.root.querySelector('.lx'); if(x) x.setAttribute('aria-label','מחיקת הלוק '+name); const mm=o.root.querySelector('.lm'); if(mm) mm.setAttribute('aria-label','אפשרויות הלוק '+name); }
+  syncAll(); return true;
+}
+$('lkSave').addEventListener('click',()=>{
+  if(LK.mode==='save'){ if(!FL.look.cleanName($('lkIn').value)){ $('lkStat').textContent='כתבו שם ללוק'; return; } if(saveLook($('lkIn').value)){ setTab('looks',true); closeLayerUI('look'); } }
+  else if(renameLook(LK.id,$('lkIn').value)){ closeLayerUI('look'); toast('השם עודכן',{icon:false,ms:2400}); }
+  else $('lkStat').textContent='כתבו שם ללוק';
+});
+$('lkIn').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); $('lkSave').click(); } });
+$('lkShare').addEventListener('click',()=>{ const L=allLooks().find(l=>l.id===LK.id); if(L) layerThen('look',()=>openShare({look:L})); });
+$('lkDel').addEventListener('click',()=>{ const id=LK.id; layerThen('look',()=>deleteLook(id)); });
+$('lkClose').addEventListener('click',()=>closeLayerUI('look'));
+$('lkAdd').addEventListener('click',()=>openLookSheet());
 /* opening https://…/DVLP/#look=<code> imports the look */
 function checkHashLook(){
   try{
     const h=location.hash||''; if(!/[#&]look=/.test(h)) return;
     history.replaceState(null,'',location.pathname+location.search);
     const r=importLook(h);
-    if(r.ok) toastImported(r.L); else toast(r.why==='dup'?'הלוק כבר שמור אצלכם':r.why==='full'?'אי אפשר לשמור עוד לוקים':'קוד הלוק בקישור אינו תקין',{icon:false,ms:4200});
+    if(r.ok||r.why==='dup') finishImport(r); else toast(r.why==='bad'?'קוד הלוק בקישור אינו תקין':(IMP_ERR[r.why]||IMP_ERR.bad),{icon:false,ms:4200});
   }catch(e){ console.warn('hash look',e); }
 }
 
@@ -3801,7 +3960,7 @@ try{
   checkHashLook();
   loadAllLuts();
   rollInit();
-  window.__filmLab={S,ST,DEV,NAV,FILMS,FL,CTL,grainer,backupObj,restoreBackup,renderHome,nextHomeLook,suggestFrame,hasLut:i=>engine.hasLut(i),glTest:a=>engine.ctxTest?engine.ctxTest(a):false,dockSel,openDock,syncDock,toneArr,grainFor,frameCrop,photoDims,effGrain,effHal,showDone,hideDone,renderFull,selectFilm,applyLook,RF,RL,swapAnim,skipDevelop,goHome,enterMode,startTestStrip,saveLook,toggleFav,fr,rawGain,rawWB,engineKind:()=>engine.kind,drawStrip,renderStripBlob,renderStripBlobs,carPlan,carCanvas,storyCanvas,collageCanvas,applyRecipe,recipeNow,CATS_ALL,ROLL,rollRefresh,rollReedit,rollDelete,rollRecord,openRollAll,openRollEntry,restoreRoll,rollExport,maybeBanner,pickForRecipe,doExport,xmpSegFor,openRollSet,beginBatch,batchRun,importLook,lookCodeNow,curLook,beginStrip,addPhotos,stripUsed,syncStripUI,paintStrip,
+  window.__filmLab={S,ST,DEV,NAV,FILMS,FL,CTL,grainer,backupObj,restoreBackup,renderHome,nextHomeLook,suggestFrame,hasLut:i=>engine.hasLut(i),glTest:a=>engine.ctxTest?engine.ctxTest(a):false,dockSel,openDock,syncDock,toneArr,grainFor,frameCrop,photoDims,effGrain,effHal,showDone,hideDone,renderFull,selectFilm,applyLook,RF,RL,swapAnim,skipDevelop,goHome,enterMode,startTestStrip,saveLook,toggleFav,fr,rawGain,rawWB,engineKind:()=>engine.kind,drawStrip,renderStripBlob,renderStripBlobs,carPlan,carCanvas,storyCanvas,collageCanvas,applyRecipe,recipeNow,CATS_ALL,ROLL,rollRefresh,rollReedit,rollDelete,rollRecord,openRollAll,openRollEntry,restoreRoll,rollExport,maybeBanner,pickForRecipe,doExport,xmpSegFor,openRollSet,beginBatch,batchRun,importLook,lookCodeNow,curLook,openShare,openLookSheet,renameLook,readClip,copyText,beginStrip,addPhotos,stripUsed,syncStripUI,paintStrip,
     rawPNG(i,p){ engine.render(i,S.img.w,S.img.h,Object.assign({strength:1,grain:0,hal:0,dev:1},p||{})); const c=document.createElement('canvas');c.width=S.img.w;c.height=S.img.h;c.getContext('2d').drawImage(engine.out,0,0);return c.toDataURL('image/png'); }};
 }catch(e){ console.error(e); showErr('אירעה שגיאה בטעינת היישום. נסו לרענן.'); }
 }
