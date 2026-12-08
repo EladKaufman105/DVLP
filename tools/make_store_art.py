@@ -18,7 +18,7 @@ Pipeline
 Name hints: hero = cat|hero|portrait|person ; sunset = sunset|sea|beach ; land = mountain|land|valley|turbine ; sky = tree|sky|desert ;
 mono = statue|still|mono|bw|street. Roles without a file fall back to the procedural scene; with --photos, extra pictures are ignored.
 Photos are re-encoded without EXIF/GPS before they enter the app. The photos themselves are never copied into the repo."""
-import argparse, base64, functools, http.server, io, json, os, re, shutil, sys, tempfile, threading
+import argparse, base64, glob, functools, http.server, io, json, os, re, shutil, sys, tempfile, threading
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -96,7 +96,7 @@ JS_NO_BRANDS = """()=>{const L=window.__filmLab, esc=s=>s.replace(/[.*+?^${}()|[
 class Cap:
     def __init__(self, p, base):
         self.b = p.chromium.launch(args=ARGS)
-        ctx = self.b.new_context(viewport={"width": VW, "height": VH}, device_scale_factor=3, is_mobile=True, has_touch=True, accept_downloads=True)
+        ctx = self.b.new_context(viewport={"width": VW, "height": VH}, device_scale_factor=3, is_mobile=True, has_touch=True, accept_downloads=True, reduced_motion="reduce")
         self.pg = ctx.new_page()
         self.pg.goto(base)
         self.pg.wait_for_function("window.DVLP_ready===true && window.__filmLab", timeout=60000)
@@ -204,6 +204,13 @@ def capture_all(photos, work):
         c.open(land); c.look("יום יום"); c.dock("light"); c.shot(P("s3.png"))
         # 4 grain / halation / light leak
         c.open(sky); c.look("דיספוזבל"); c.dock("film"); c.slider("הילה", 60); c.slider("גרעין", 65); c.shot(P("s4.png"), 1500)
+        # 6 share a look as a text code (sheet with the name field, the code and the copy button)
+        c.open(sunset); c.look("סינמה")
+        for lang, nm in (("he", "קיץ בים"), ("en", "Golden hour")):
+            c.pg.locator("#lkMore").click(); c.pg.wait_for_timeout(900)
+            c.pg.locator("#lkShare").click(); c.pg.wait_for_timeout(1200)
+            c.pg.fill("#shName", nm); c.pg.wait_for_timeout(1500); c.shot(P("s6_%s.png" % lang), 500)
+            c.pg.locator("#shClose").click(); c.pg.wait_for_timeout(900)
         # looks of one picture for the feature graphic
         for i, he in enumerate(["קיץ 98", "שעה כחולה", "לילה בעיר", "שחור-לבן רך", "שקופית"]):
             c.open(sunset, 1500); c.look(he, 1800)
@@ -224,8 +231,6 @@ def capture_all(photos, work):
         pt = lambda r, fx, fy: crop_ar(photos[r], 0.78, fx, fy)   # prints are portrait
         c.open(pt("hero", .6, .5)); c.look("רגע מיידי"); c.set_fx(date=True)
         c.render().save(P("frame_instant.jpg"), quality=93)
-        c.open(pt("sunset", .5, .5)); c.look("כרטיס מיני"); c.set_fx(date=True)
-        c.render().save(P("frame_mini.jpg"), quality=93)
         c.open(pt("sky", .5, .55)); c.look("דיספוזבל")
         c.render().save(P("frame_dispo.jpg"), quality=93)
         # 7 the roll: save a dozen prints, then open the full roll
@@ -245,9 +250,9 @@ HE_TXT = [
     ("חדר חושך *בכיס*", "מראות פילם, פיתוח RAW והדפסה. הכול בטלפון"),
     ("*37* מראות פילם", "גללו על גליל הפילם ובחרו את האווירה"),
     ("פיתוח *RAW* אמיתי", "חשיפה, ניגודיות, אורות וצללים בשליטה מלאה"),
-    ("גרעין, *הילה* ודליפות אור", "הפגמים היפים של הפילם, בהתאמה אישית"),
+    ("גרעין, *הילה* ומסגרות", "דליפות אור, חותמת תאריך ועוד, הכול ניתן לכוונון"),
     ("סטריפים *וקולאז'ים*", "פס פילם 35 מ״מ ודף מגע מוכנים לשיתוף"),
-    ("מסגרות ו*תאריך*", "מסגרת מיידית וחותמת תאריך כתומה"),
+    ("שתפו לוק *בקוד*", "מעתיקים ושולחים לחברים, והם מדביקים באפליקציה"),
     ("הגליל *שלך*", "כל הדפסה נשמרת בגליל, ואפשר לחזור ולערוך"),
     ("בלי חשבון. בלי פרסומות.|*הכול במכשיר.*", "התמונות שלכם לא עוזבות את הטלפון"),
 ]
@@ -255,9 +260,9 @@ EN_TXT = [
     ("A darkroom|in your *pocket*", "Film looks, RAW and prints. All on your phone"),
     ("*37* film-inspired|looks", "Scroll the film reel and pick your mood"),
     ("Real *RAW*|development", "Exposure, contrast, highlights and shadows"),
-    ("Grain, *halation*|& light leaks", "The lovely flaws of film, fully adjustable"),
+    ("Grain, *halation*|& frames", "Light leaks, date stamps and more, all adjustable"),
     ("Strips &|*collages*", "35 mm strips and contact sheets to share"),
-    ("Frames &|*date stamps*", "Instant-style frames and an orange date stamp"),
+    ("Share looks|as a *code*", "Copy it, send it, and your friends paste it in"),
     ("Your *roll*", "Every print is saved to your roll"),
     ("No account. No ads.|*All on device.*", "Your photos never leave your phone"),
 ]
@@ -267,7 +272,7 @@ CARDS = {
     "en": [("user", "No account", "No sign-up, no login"), ("ad", "No ads", "No ads, no tracking, no analytics"),
            ("phone", "All on device", "Everything runs on your phone, even in airplane mode")],
 }
-NAMES = ["darkroom", "looks", "raw", "grain", "strips", "frames", "roll", "private"]
+NAMES = ["darkroom", "looks", "raw", "effects", "strips", "share", "roll", "private"]
 LAB = {"he": ("לפני", "אחרי"), "en": ("Before", "After")}
 TAGLINE = {"he": "חדר חושך בכיס", "en": "A darkroom in your pocket"}
 GLOWS = [(50, 66, .34), (30, 62, .30), (70, 64, .30), (50, 70, .36), (45, 62, .30), (55, 60, .30), (40, 66, .30), (50, 58, .30)]
@@ -340,8 +345,8 @@ def frame_html(lang, i, body, work, table=False):
 <div class="grain"></div></div><script>for(const [q,m] of [["h1",900],[".sub",920]]){const e=document.querySelector(q),w=e.getBoundingClientRect().width;if(w>m)e.style.fontSize=(parseFloat(getComputedStyle(e).fontSize)*m/w)+"px";}</script></body></html>""" % (lang, dirn, css(lang), lang, bg, gx, gy, ga, "two" if "|" in title else "", hl(title), sub, body)
 
 
-def phone_html(img, extra=""):
-    return '<div class="phone"><div class="cam"></div><div class="scr"><img src="file://%s">%s</div></div>' % (img, extra)
+def phone_html(img, extra="", style=""):
+    return '<div class="phone" style="%s"><div class="cam"></div><div class="scr"><img src="file://%s">%s</div></div>' % (style, img, extra)
 
 
 def build_bodies(lang, work):
@@ -356,16 +361,18 @@ def build_bodies(lang, work):
              '<div style="position:absolute;left:50%;top:330px;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;background:#f1e8dc;box-shadow:0 6px 24px rgba(0,0,0,.6);display:grid;place-items:center">'
              '<svg width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="#0d0b0a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 12L7 22l9 10M28 12l9 10-9 10"/></svg></div>')
     bodies.append(phone_html(pimg("s1.png"), lab(aft, "left") + lab(bef, "right") + split))
-    bodies += [phone_html(pimg("s2.png")), phone_html(pimg("s3.png")), phone_html(pimg("s4.png"))]
+    bodies += [phone_html(pimg("s2.png")), phone_html(pimg("s3.png"))]
+    # 4: film effects: the film panel next to two prints (frame + date stamp, light leak)
+    bodies.append(
+        phone_html(pimg("s4.png"), style="left:36px;top:480px;width:600px;border-radius:84px;padding:12px")
+        + '<div class="print" style="left:662px;top:520px;width:356px;transform:rotate(5deg)"><img src="%s"></div>'
+        '<div class="print" style="left:668px;top:1070px;width:356px;transform:rotate(-4deg)"><img src="%s"></div>' % (P("frame_instant.jpg"), P("frame_dispo.jpg")))
     # 5: contact sheet + 35 mm strip as prints on the table
     bodies.append(
         '<div class="print" style="left:62px;top:545px;width:950px;transform:rotate(-3deg)"><img src="%s"></div>'
         '<div class="print" style="left:-60px;top:1440px;width:1220px;transform:rotate(2.4deg)"><img src="%s"></div>' % (P("contact_crop.jpg"), P("strip.jpg")))
-    # 6: instant prints (the big one on top so its date stamp stays visible)
-    bodies.append(
-        '<div class="print" style="left:566px;top:560px;width:450px;transform:rotate(6deg)"><img src="%s"></div>'
-        '<div class="print" style="left:300px;top:1290px;width:500px;transform:rotate(-2deg)"><img src="%s"></div>'
-        '<div class="print" style="left:70px;top:450px;width:540px;transform:rotate(-6deg)"><img src="%s"></div>' % (P("frame_mini.jpg"), P("frame_dispo.jpg"), P("frame_instant.jpg")))
+    # 6: share a look as a code
+    bodies.append(phone_html(pimg("s6_%s.png" % lang)))
     bodies.append(phone_html(pimg("s7.png")))
     # 8: privacy cards
     cards = ""
@@ -453,9 +460,11 @@ def compose_all(work, langs, outdir):
         b = p.chromium.launch(args=ARGS)
         for lang in langs:
             os.makedirs(os.path.join(outdir, lang), exist_ok=True)
+            for old in glob.glob(os.path.join(outdir, lang, "*.jpg")):
+                os.remove(old)
             bodies = build_bodies(lang, work)
             for i, body in enumerate(bodies):
-                html = frame_html(lang, i, body, work, table=i in (4, 5))
+                html = frame_html(lang, i, body, work, table=i == 4)
                 png = os.path.join(work, "out_%s_%d.png" % (lang, i + 1))
                 shoot(b, html, png, (1080, 1920), work, "slide_%s_%d" % (lang, i + 1))
                 finish(png, os.path.join(outdir, lang, "%02d-%s.jpg" % (i + 1, NAMES[i])))

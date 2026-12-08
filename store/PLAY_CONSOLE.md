@@ -1,79 +1,196 @@
-# DVLP – מדריך מילוי Google Play Console
+# DVLP 0.1.0 – רשימת מילוי ל-Google Play Console
 
-הכול כאן כבר מוכן בריפו. עוברים על הסעיפים לפי הסדר ומעתיקים. כתובת איש הקשר לכל השדות: **eladkaufman105@gmail.com**.
+מדריך צעד אחר צעד, אפשר לעבוד איתו מהטלפון או מהמחשב (בטלפון עדיף לפתוח את Play Console בדפדפן במצב "אתר למחשב"). עוברים על הסעיפים לפי הסדר. ליד כל שדה כתוב מה למלא, ובדרך כלל אפשר פשוט להעתיק.
 
-## איפה כל דבר בריפו
+**ייתכן שהניסוח במסכים של Google שונה במעט** ממה שכתוב כאן, כי הממשק מתעדכן. המשמעות של כל שאלה נשארת אותה משמעות. אם משהו לא נראה כמו שכתוב, חפשו את השדה הדומה ביותר, ובסעיף "מה לא אומת" בסוף יש רשימה של הדברים שלא הצלחנו לוודא.
 
-| מה | איפה |
+**כתובת האימייל לכל השדות: `eladkaufman105@gmail.com`**
+
+## 0. מה יש בחבילה
+
+| מה | איפה (בתיקיית החבילה, או בריפו תחת `store/`) |
 |---|---|
-| קובץ ההעלאה (AAB) | `DVLP.aab` ב-GitHub: Releases (אחרי שחרור) או Actions > Build DVLP APK > Artifacts > `DVLP-apk-aab` |
-| שם האפליקציה (עברית / אנגלית) | `store/metadata/android/he-IL/title.txt`, `store/metadata/android/en-US/title.txt` |
-| תיאור קצר (80 תווים) | `short_description.txt` באותן תיקיות |
-| תיאור מלא (4000 תווים) | `full_description.txt` באותן תיקיות |
-| מה חדש בגרסה | `changelogs/default.txt` באותן תיקיות |
-| אייקון 512×512 | `store/graphics/icon-512.png` |
-| גרפיקה ראשית 1024×500 | `store/graphics/feature-graphic-1024x500.png` |
-| צילומי מסך, עברית he-IL (8, 1080×1920) | `store/graphics/he/01-darkroom.jpg` עד `08-private.jpg` |
-| צילומי מסך, אנגלית en-US (8, 1080×1920) | `store/graphics/en/01-darkroom.jpg` עד `08-private.jpg` (הממשק באפליקציה נשאר בעברית) |
-| מדיניות פרטיות | https://eladkaufman105.github.io/DVLP/privacy.html (מקור: `web/privacy.html`) |
+| אייקון 512×512 | `icon-512.png` |
+| גרפיקה ראשית 1024×500 | `feature-graphic-1024x500.png` |
+| תמונות לטלפון, עברית (8, לפי הסדר 01 עד 08) | `he/` |
+| תמונות לטלפון, אנגלית (8, לפי הסדר 01 עד 08) | `en/` (הממשק בתוך התמונות נשאר בעברית, כי באפליקציה אין עדיין ממשק באנגלית) |
+| טקסטים: שם, תיאור קצר, תיאור מלא, מה חדש | `metadata/he-IL/` ו-`metadata/en-US/` |
+| קובץ ההעלאה | `DVLP.aab` מדף ה-Release של גרסה **v0.1.0** ב-GitHub (ראו סעיף 7) |
+
+הטקסטים הקצרים, להעתקה ישירה:
+
+- **שם (עברית):** `DVLP – מעבדת פילם`
+- **שם (אנגלית):** `DVLP – Film Lab`
+- **תיאור קצר (עברית):** `לוקים בסגנון פילם ופיתוח RAW. הכול על המכשיר, בלי חשבון ובלי פרסומות`
+- **תיאור קצר (אנגלית):** `Film-inspired looks and RAW development. All on your device, no account, no ads`
+- **מה חדש (עברית):** `גרסה 0.1.0: מסך בית שנכנס במסך אחד, שיתוף לוקים בקוד טקסט להעתקה והדבקה, שינוי שם ללוקים שמורים, ממשק נקי יותר ואנימציות.`
+- **מה חדש (אנגלית):** `Version 0.1.0: a one-screen home, share looks as a text code to copy and paste, rename saved looks, a cleaner interface and smoother motion.`
+- את **התיאור המלא** מעתיקים כולו מהקובץ `full_description.txt` (אותה תיקייה). אסור לשנות בו שמות של מותגי פילם.
 
 ## 1. יצירת האפליקציה
-1. Play Console > **Create app**.
-2. שם: `DVLP – מעבדת פילם`. שפת ברירת מחדל: עברית (he-IL). **App** (לא משחק). **Free** (חינם). מסמנים את ההצהרות (Developer Program Policies, US export laws).
-3. אחרי היצירה, ב-**Dashboard** יש רשימת משימות. ממלאים אותן לפי הסעיפים כאן.
 
-## 2. פרטי האפליקציה (Store settings / Main store listing)
-- **Category**: Photography (צילום). Tags: Photo editor.
-- **Contact details**: Email `eladkaufman105@gmail.com`. Website (לא חובה): https://github.com/EladKaufman105/DVLP . טלפון לא חובה.
-- **Main store listing** (עברית): שם, תיאור קצר ותיאור מלא מהקבצים שבטבלה. מוסיפים תרגום באנגלית (en-US) מהקבצים המקבילים (לא חובה).
-- **Graphics**: אייקון, גרפיקה ראשית, 8 תמונות לטלפון (מעלים לפי הסדר 1 עד 8: מהתיקייה `he/` לרישום he-IL, מהתיקייה `en/` לתרגום en-US). טאבלט: לא חובה.
-- בטקסטים של החנות אין שמות מותגי פילם, לכן אין בעיית סימן מסחר בכרטיס. הצילומים מציגים באופן קטן שמות של סוגי פילם כפי שהם מופיעים באפליקציה, לצד ההצהרה שבתיאור שאין קשר ליצרנים. אם Google תבקש, אפשר להחליף את התמונות: `python3 tools/make_store_art.py --photos <תיקיית תמונות>` (אחרי `tools/build.sh pwa`).
+1. נכנסים ל-https://play.google.com/console ומתחברים עם חשבון המפתח.
+2. **Create app** (יצירת אפליקציה).
+3. **App name**: `DVLP – מעבדת פילם`.
+4. **Default language**: עברית – `he-IL`.
+5. **App or game**: **App** (אפליקציה).
+6. **Free or paid**: **Free** (חינם).
+7. **Declarations**: מסמנים את שתי ההצהרות (עמידה ב-Developer Program Policies ובחוקי הייצוא של ארה"ב).
+8. **Create app**. מגיעים ללוח הבקרה (Dashboard) עם רשימת משימות. ממלאים אותן לפי הסעיפים הבאים.
 
-## 3. הצהרות (App content)
-| סעיף | מה לסמן |
+## 2. הצהרות על האפליקציה (App content)
+
+הנתיב: **Policy and programs > App content** (בתפריט הצד, אחרי היצירה). לכל שורה לוחצים **Start** או **Manage**.
+
+| סעיף | מה למלא |
 |---|---|
 | **Privacy policy** | `https://eladkaufman105.github.io/DVLP/privacy.html` |
-| **Ads** | **No**, האפליקציה אינה מכילה פרסומות |
-| **App access** | כל הפונקציות זמינות בלי התחברות (**All functionality is available without special access**) |
-| **Content ratings** | ראו סעיף 4 |
-| **Target audience** | **13 ומעלה** (13–15, 16–17, 18+). לא מסמנים גילאי 12 ומטה. האפליקציה אינה פונה לילדים, ולכן אין צורך בתוכנית Families |
-| **News app** | No |
-| **Government app** | No |
-| **Financial features** | None (אין תשלומים, הלוואות, קריפטו וכו') |
-| **Health** | None / אין תכונות בריאות. לא COVID-19 |
-| **Advertising ID** | **No**, האפליקציה לא משתמשת במזהה פרסום (אין הרשאת AD_ID) |
-| **Data safety** | ראו סעיף 5 |
-| **Photo and video permissions** | לא רלוונטי: האפליקציה לא מבקשת READ_MEDIA_*; התמונות נבחרות דרך בורר הקבצים של המערכת |
-| **Government/other declarations** (Health apps, Foreground services וכו') | לא רלוונטי / None |
+| **Ads** | **No, my app does not contain ads** |
+| **App access** | **All functionality is available without special access** (אין התחברות ואין חשבון) |
+| **Content rating** | סעיף 3 |
+| **Target audience and content** | סעיף 4 |
+| **Data safety** | סעיף 5 |
+| **Government apps** | **No** (לא אפליקציית ממשלה) |
+| **Financial features** | **My app doesn't provide any financial features** (אין תשלומים, הלוואות, קריפטו) |
+| **Health** | **My app doesn't have any health features** (בכל השאלות על בריאות ו-COVID: לא) |
+| **News apps** | **No** (לא אפליקציית חדשות) |
+| **Advertising ID** | **No**, האפליקציה לא משתמשת במזהה פרסום |
+| **Photo and video permissions** | לא רלוונטי. האפליקציה לא מבקשת גישה לגלריה, התמונות נבחרות דרך בורר הקבצים של המערכת. אם המסך מוצג בכל זאת: לבחור שהאפליקציה לא משתמשת בהרשאות האלה |
+| שאר ההצהרות (Foreground services, VPN, SMS ועוד) | לא רלוונטי / **No** |
 
-## 4. Content rating (IARC)
-1. Start questionnaire. כתובת איש קשר: `eladkaufman105@gmail.com`. קטגוריה: **Utility, Productivity, Communication, or Other** (עורך תמונות).
-2. כל השאלות על אלימות, דם, מיניות, עירום, שפה גסה, סמים, אלכוהול, טבק, הימורים, פחד: **No**.
-3. "האם משתמשים יכולים לתקשר או להחליף תוכן עם משתמשים אחרים בתוך האפליקציה?": **No** (שיתוף דרך חלון השיתוף של המערכת אינו תקשורת בתוך האפליקציה; אין תוכן גולשים).
-4. "האם האפליקציה משתפת מיקום?": **No**. "רכישות דיגיטליות?": **No**. "גישה בלתי מוגבלת לאינטרנט / דפדפן?": **No**.
-5. התוצאה הצפויה: דירוג נמוך (3+/Everyone). שומרים ומחילים.
+## 3. דירוג תוכן (Content rating, IARC)
 
-## 5. Data safety (בטיחות נתונים), לפי השאלות בטופס
+הנתיב: **App content > Content rating > Start questionnaire**.
+
+1. אימייל: `eladkaufman105@gmail.com`.
+2. קטגוריה: **Utility, Productivity, Communication or Other** (שירות/פרודוקטיביות/אחר). זה עורך תמונות, לא משחק ולא רשת חברתית. ייתכן שהניסוח של הקטגוריה שונה.
+3. התשובות לשאלות:
+   - אלימות, דם, אכזריות: **No**
+   - תוכן מיני או עירום: **No**
+   - שפה גסה: **No**
+   - סמים, אלכוהול, טבק: **No**
+   - הימורים (אמיתיים או מדומים): **No**
+   - תוכן מפחיד: **No**
+   - האם משתמשים יכולים לתקשר זה עם זה או לשתף תוכן בתוך האפליקציה (תוכן גולשים)? **No**. אין באפליקציה צ'אט, פרופילים או פיד. שיתוף תמונה או קוד לוק נעשה דרך חלון השיתוף של אנדרואיד לאפליקציות אחרות
+   - שיתוף מיקום: **No**
+   - רכישות דיגיטליות: **No**
+   - גישה חופשית לאינטרנט או דפדפן: **No** (אין הרשאת אינטרנט)
+4. **Save**, בודקים את הסיכום (Summary) ולוחצים **Submit**. הדירוג הצפוי נמוך (לכל הגילאים / 3+).
+
+## 4. קהל יעד (Target audience and content)
+
+1. **Target age groups**: מסמנים **13–15**, **16–17**, **18 ומעלה**. **לא** מסמנים גילאי 12 ומטה.
+   - ההחלטה: 13+ ולא פחות, כדי לא להיכנס למגבלות של אפליקציות לילדים ולשמור פתוחה האפשרות להוסיף פרסומות בעתיד.
+2. **Store presence**: האפליקציה לא מושכת ילדים בטעות (אין דמויות, צבעים או משחקים לילדים). עונים **No** ל"האם האפליקציה מושכת ילדים".
+3. אם נשאלים על תוכנית Families: לא רלוונטי.
+
+## 5. בטיחות נתונים (Data safety)
+
+הנתיב: **App content > Data safety > Start**.
+
 1. **Does your app collect or share any of the required user data types?** → **No**.
-   - כל עיבוד התמונות וההגדרות מתבצע על המכשיר בלבד ולא עוזב אותו, ולכן לפי ההגדרה של Google זה אינו "איסוף" ואינו "שיתוף".
-2. מכיוון שנבחר No, שאלות ההצפנה בזמן מעבר ("Is all of the user data collected encrypted in transit?") ושאלת בקשת מחיקת נתונים **אינן מוצגות**. אם הטופס מציג אותן בכל זאת: אין נתונים שעוברים ברשת (לאפליקציה אין הרשאת אינטרנט), ונתוני המכשיר נמחקים בהסרת האפליקציה.
-3. בסוף הטופס: מאשרים שהמידע מדויק ושולחים. (מקור האמת: `web/privacy.html`.)
+   - הסיבה: כל עיבוד התמונות וההגדרות נעשה במכשיר ולא יוצא ממנו, ולכן אין "איסוף" ואין "שיתוף" במובן של Google. לאפליקציה אין הרשאת אינטרנט ואין שרת.
+2. אם נשאלים: **Is all of the user data collected encrypted in transit?** ו-**Do you provide a way for users to request that their data is deleted?** – כשבוחרים No באיסוף השאלות האלה בדרך כלל לא מוצגות. אם הן מוצגות: אין נתונים שעוברים ברשת, והנתונים במכשיר נמחקים כשמסירים את האפליקציה.
+3. מזינים את כתובת מדיניות הפרטיות (אותה כתובת מסעיף 2) אם מבקשים.
+4. **Save > Submit**. בסוף Google מציגה בכרטיס האפליקציה: "No data collected / No data shared".
 
-## 6. הגדרת שחרור וחתימה
-1. **Release > Setup > App signing**: בהעלאה הראשונה בוחרים **Use Play App Signing** (ברירת מחדל). המפתח הקיים של DVLP (`keystore/dvlp-release.jks.enc`) משמש כ-**מפתח העלאה (upload key)**. Google יחתום מחדש בפני המשתמשים במפתח משלה.
-2. חשוב: מי שהתקין את ה-APK מ-GitHub חתום במפתח העלאה, וגרסת Play חתומה במפתח של Google, ולכן אי אפשר לעדכן מעל. מי שעובר יצטרך להסיר ולהתקין מחדש (כדאי לשמור קודם גיבוי מתוך האפליקציה: "גיבוי ושחזור").
-3. ה-AAB מכוון ל-Android 16 (API 36), כנדרש מ-31 באוגוסט 2026. `versionCode` הוא מספר ה-commits ולכן עולה בכל גרסה (נדרש על ידי Play).
+## 6. כרטיס האפליקציה (Main store listing)
 
-## 7. בדיקה סגורה (Closed testing) לחשבון אישי חדש
-חשבון מפתח אישי חדש חייב לפני פרסום ב-Production: **לפחות 12 בודקים שמצטרפים ונשארים רשומים 14 ימים רצופים**.
-1. **Testing > Closed testing > Create track** (שם: `closed`).
-2. **Testers**: יוצרים רשימת אימיילים (או קבוצת Google) עם 12 בודקים לפחות (עדיף 15–20 למקרה שמישהו יוצא). מעתיקים את קישור ההצטרפות (opt-in) ושולחים אותו לבודקים. כל בודק צריך ללחוץ על הקישור ולהתקין מ-Play.
-3. **Create new release**: מעלים `DVLP.aab`, בשדה Release notes מדביקים את `changelogs/default.txt`. Save > Review > **Start rollout to Closed testing**. ממתינים לאישור הגרסה.
-4. מחכים 14 ימים רצופים עם 12 בודקים לפחות. מומלץ שהבודקים יפתחו את האפליקציה מדי פעם ויתנו משוב.
-5. אחרי 14 ימים: **Dashboard > Apply for production** ועונים על השאלות (איך גייסתם בודקים, משוב וכו'). אחרי אישור, יוצרים Production release עם אותו AAB (או חדש).
+הנתיב: **Grow users > Store presence > Main store listing** (או **Store settings** לקטגוריה ולפרטי קשר).
 
-## 8. רשימת בדיקה אחרונה לפני שליחה לבדיקה
-- [ ] כל סעיפי App content מסומנים כ-Complete.
-- [ ] כתובת המדיניות נפתחת (בדפדפן) ומציגה עברית ואנגלית.
-- [ ] ה-AAB הועלה, גרסה 1.4.0, ללא אזהרות על הרשאות (יש רק VIBRATE, ו-WRITE_EXTERNAL_STORAGE עד API 28).
-- [ ] נבדק ב-Pre-launch report (אחרי העלאה) שאין קריסות.
+**הגדרות (Store settings):**
+- **App category**: **Photography** (צילום). **Tags** (אם מבקשים): Photo editor.
+- **Contact details**: Email `eladkaufman105@gmail.com`. אתר (לא חובה): `https://github.com/EladKaufman105/DVLP`. טלפון: לא חובה.
+
+**כרטיס בעברית (he-IL, שפת ברירת המחדל):**
+- שם, תיאור קצר, תיאור מלא: מהסעיף 0.
+- **App icon**: `icon-512.png`
+- **Feature graphic**: `feature-graphic-1024x500.png`
+- **Phone screenshots**: מעלים את שמונת הקבצים מהתיקייה `he/` **לפי הסדר**: `01-darkroom`, `02-looks`, `03-raw`, `04-effects`, `05-strips`, `06-share`, `07-roll`, `08-private`.
+- **Tablet / Chromebook / Wear / TV**: לא חובה, מדלגים.
+
+**תרגום לאנגלית (en-US) – לא חובה אבל מומלץ:**
+1. באותו מסך: **Manage translations** (או **Add language**) > **English (United States) – en-US**.
+2. מדביקים את השם, התיאור הקצר והתיאור המלא באנגלית.
+3. **Phone screenshots**: שמונת הקבצים מ-`en/` לפי אותו סדר. אייקון וגרפיקה ראשית אפשר להשתמש באותם קבצים.
+
+**דרישות הקבצים (כבר מתקיימות בחבילה):** אייקון 512×512 PNG עד 1MB; גרפיקה ראשית 1024×500, JPEG או PNG בלי שקיפות; תמונות טלפון: 2 עד 8, כל צלע בין 320 ל-3840 פיקסלים, יחס עד 2.3:1 (אצלנו 1080×1920, יחס 9:16), JPEG או PNG בלי שקיפות, עד 8MB לתמונה.
+
+**Save**.
+
+## 7. הגרסה: יצירת ה-AAB והעלאה
+
+1. **להשיג את הקובץ `DVLP.aab`**: ב-GitHub נכנסים ל-`https://github.com/EladKaufman105/DVLP/releases`, פותחים את **v0.1.0**, ובחלק **Assets** מורידים את `DVLP.aab` (לא את ה-APK).
+   - אם עוד אין Release בשם v0.1.0: ב-GitHub נכנסים ל-**Actions > Build DVLP APK > Run workflow**, מסמנים `release` ומריצים. אחרי כמה דקות ה-Release מופיע עם `DVLP.aab` ו-`DVLP.apk`.
+2. **חתימה (App signing):** בהעלאה הראשונה Play מציעה **Play App Signing** (ברירת מחדל) – ממשיכים איתה. המפתח של DVLP (`keystore/dvlp-release.jks.enc` שנוצר ב-GitHub) משמש כ-**upload key** (מפתח העלאה), ו-Google חותמת מחדש בפני המשתמשים.
+   - חשוב: אפליקציה שהותקנה מ-APK של GitHub חתומה במפתח אחר מזה שבגרסת Play, ולכן אי אפשר לעדכן אחת מעל השנייה. מי שעובר מ-GitHub ל-Play יצטרך להסיר ולהתקין מחדש (קודם לגבות מתוך האפליקציה: "גיבוי ושחזור").
+3. חשבון מפתח **אישי חדש** חייב קודם **בדיקה סגורה**, ורק אחריה אפשר ל-Production (סעיפים 8 ו-9).
+
+## 8. בדיקה סגורה (Closed testing)
+
+הכלל לחשבון אישי חדש (שנפתח אחרי 13.11.2023): בדיקה סגורה עם **לפחות 12 בודקים שנשארים רשומים ברצף לפחות 14 ימים**. כל עוד זה לא הושלם, Production נעול.
+
+**א. יצירת הבדיקה**
+1. **Test and release > Testing > Closed testing** (בתפריט הצד). יש מסלול ברירת מחדל בשם Closed testing; אפשר ליצור חדש עם **Create track**.
+2. בלשונית **Testers**: **Create email list** (שם לרשימה, למשל `DVLP testers`), ומדביקים כתובות Gmail של הבודקים מופרדות בפסיקים (או מעלים קובץ CSV). **לחלופין**: מזינים כתובת של **Google Group** (אפשר ליצור קבוצה חינם ב-groups.google.com ולהוסיף אליה אנשים, וכך קל להוסיף בודקים אחר כך).
+3. **Feedback URL or email address**: `eladkaufman105@gmail.com`.
+4. **Save**.
+
+**ב. העלאת הגרסה**
+1. בלשונית **Releases**: **Create new release**.
+2. **App bundles**: מעלים `DVLP.aab`.
+3. **Release name**: `0.1.0`.
+4. **Release notes**: מדביקים (הפורמט עם התגיות הוא של Play, ייתכן שהמסך מציע שדה נפרד לכל שפה):
+```
+<he-IL>
+גרסה 0.1.0: מסך בית שנכנס במסך אחד, שיתוף לוקים בקוד טקסט להעתקה והדבקה, שינוי שם ללוקים שמורים, ממשק נקי יותר ואנימציות.
+</he-IL>
+<en-US>
+Version 0.1.0: a one-screen home, share looks as a text code to copy and paste, rename saved looks, a cleaner interface and smoother motion.
+</en-US>
+```
+5. **Next > Save > Go to publishing overview > Send changes for review**, ואז **Start rollout to Closed testing** (השמות המדויקים של הכפתורים עשויים להשתנות). ממתינים לאישור של Google (מהשעות עד כמה ימים).
+
+**ג. הזמנת הבודקים**
+1. אחרי שהגרסה אושרה, בלשונית **Testers** מעתיקים את קישור ההצטרפות (**Join on the web** / **Copy link**).
+2. שולחים אותו ל-12 בודקים לפחות. **עדיף 15 עד 20**, למקרה שמישהו יעזוב. כל בודק צריך:
+   - לפתוח את הקישור **עם אותו חשבון Google שהוזן ברשימה**,
+   - ללחוץ **Become a tester** (להפוך לבודק),
+   - להתקין את האפליקציה מ-Play (הקישור שבדף).
+3. חשוב שכל בודק יישאר רשום 14 ימים ברצף, ללא יציאה. מי שיצא וחזר, הספירה שלו מתחילה מחדש. כדאי לבקש מהם לפתוח את האפליקציה מדי פעם ולשלוח משוב.
+4. את מספר הבודקים הפעילים רואים בלוח הבקרה (Dashboard). ייתכן שהמונה מתעדכן באיחור.
+
+## 9. מעבר ל-Production
+
+1. אחרי 14 ימים עם 12 בודקים לפחות: **Dashboard > Apply for production**.
+2. עונים על השאלות (על הבדיקה הסגורה, על האפליקציה ועל מוכנות לפרסום). אפשר לכתוב בקצרה: האפליקציה בדוקה על ידי 12+ בודקים, כל הפונקציות עובדות על המכשיר, אין איסוף נתונים.
+3. ממתינים לאישור. לפי Google הבדיקה לוקחת בדרך כלל עד שבעה ימים, ולפעמים יותר.
+4. אחרי האישור: **Test and release > Production > Create new release**, מעלים את אותו `DVLP.aab` (או חדש עם מספר גרסה גבוה יותר), מדביקים את הערות הגרסה, **Countries/regions**: בוחרים את המדינות (לפחות ישראל), ואז **Send for review** ו-**Start rollout to production**.
+5. אחרי הפרסום: מומלץ לבדוק ב-**Pre-launch report** (בבדיקות הסגורות) שאין קריסות.
+
+## 10. רשימת בדיקה לפני כל שליחה
+
+- [ ] כל סעיפי **App content** מסומנים Complete.
+- [ ] כתובת מדיניות הפרטיות נפתחת בדפדפן ומציגה עברית ואנגלית.
+- [ ] ה-`DVLP.aab` הוא מגרסה v0.1.0, ובדף ההרשאות רק רטט (VIBRATE), ו-WRITE_EXTERNAL_STORAGE עד אנדרואיד 9. אין הרשאת אינטרנט.
+- [ ] בטקסטים ובתמונות אין שמות של מותגי פילם. התיאור המלא כולל את ההצהרה שאין קשר ליצרני פילם או מצלמות.
+- [ ] 8 תמונות לטלפון בכל שפה, בסדר הנכון.
+
+## מה לא אומת
+
+אלה פרטים שנכתבו מהידע על Play Console ולא נבדקו מול המסכים העדכניים, ולכן ייתכן שהניסוח או המיקום שונים:
+- שמות הכפתורים והתפריטים המדויקים (Test and release, Policy and programs ועוד) ומסלול ה-Send changes for review.
+- רשימת הקטגוריות ושאלות המדויקות בשאלון דירוג התוכן, והדירוג הסופי שיתקבל.
+- שאלות המשך בטופס Data safety (הצפנה ומחיקה) – מוצגות רק במקרים מסוימים.
+- הפורמט של הערות הגרסה עם תגיות השפה.
+- סוג החשבון הנדרש לבדיקה הסגורה: הכלל חל על חשבונות **אישיים** שנפתחו אחרי 13.11.2023. אם החשבון של Elad ישן יותר או ארגוני, ייתכן שלא נדרשים 12 בודקים.
+- הסעיף על Play App Signing, ועל כך שה-upload key הוא מפתח ה-keystore של הפרויקט, נלקח מהתיעוד של הפרויקט ולא נבדק מול Play.
+- מכיוון שמספר הגרסה אופס ל-0.1.0, יש לוודא שה-`versionCode` ב-AAB (מספר ה-commits) גבוה מכל מה שכבר הועלה ל-Play. זה לא נבדק כאן.
+
+## מקורות
+
+- דרישות בדיקה לחשבונות אישיים חדשים (12 בודקים, 14 ימים ברצף, Apply for production, זמן בדיקה עד כשבעה ימים): https://support.google.com/googleplay/android-developer/answer/14151465
+- דרישות תמונות: אייקון 512×512 32-bit PNG עד 1024KB, גרפיקה ראשית 1024×500, תמונות טלפון 2–8, 320–3840 פיקסלים, עד 8MB: https://support.google.com/googleplay/android-developer/answer/9866151
+- טופס Data safety (חובה גם בלי איסוף נתונים; עיבוד במכשיר בלבד אינו נחשב איסוף; חובה מדיניות פרטיות): https://support.google.com/googleplay/android-developer/answer/10787469
+- שאלון דירוג התוכן (App content > Content rating, אימייל ל-IARC): https://support.google.com/googleplay/android-developer/answer/9859655
+- מדיניות הפרטיות של DVLP (מקור: `web/privacy.html`): https://eladkaufman105.github.io/DVLP/privacy.html

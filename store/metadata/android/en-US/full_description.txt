@@ -8,7 +8,8 @@ What you can do
 • Crop and straighten, adjust light, contrast, shadows and detail, and check the histogram.
 • Apply one look to many photos at once (batch edit).
 • Make a 35 mm film strip, contact sheet, collage, story or carousel for social media.
-• Save your own looks, copy and paste settings between photos, and share a look as a code or QR.
+• Save your own looks and rename them, and copy and paste settings between photos.
+• Share a look as a plain text code (or QR): copy it, send it to friends, and they paste it into DVLP. No link, no account.
 • "The roll": a history of your prints on the home screen, with the option to re-edit them.
 • Back up and restore your favourites, looks and settings as a single file.
 • Share a photo to DVLP from any app; results are saved to Pictures/DVLP.

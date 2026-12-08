@@ -203,8 +203,9 @@ def test_store_graphics():
     assert icon.size == (512, 512) and icon.mode == "RGBA" and os.path.getsize(os.path.join(g, "icon-512.png")) < 1024 * 1024
     assert Image.open(os.path.join(g, "feature-graphic-1024x500.png")).size == (1024, 500)
     for lang in ("he", "en"):
-        shots = sorted(glob.glob(os.path.join(g, lang, "0[1-8]-*.jpg")))
-        assert len(shots) == 8, lang
+        names = ["darkroom", "looks", "raw", "effects", "strips", "share", "roll", "private"]
+        shots = sorted(glob.glob(os.path.join(g, lang, "*.jpg")))
+        assert [os.path.basename(x) for x in shots] == ["%02d-%s.jpg" % (i + 1, n) for i, n in enumerate(names)], lang
         for s in shots:
             im = Image.open(s)
             w, h = im.size
