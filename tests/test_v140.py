@@ -19,7 +19,7 @@ def read(p):
 
 
 def test_version():
-    assert read(os.path.join(ROOT, "VERSION")).strip() == "1.4.1"
+    assert read(os.path.join(ROOT, "VERSION")).strip() == "1.4.2"
 
 
 # ---------------------------------------------------------------- licences
@@ -75,7 +75,7 @@ def test_licence_text_files_identical_to_sources():
 @pytest.mark.parametrize("root", [ANDROID, PWA, ARTIFACT], ids=["android", "pwa", "artifact"])
 def test_build_has_licences(root):
     idx = read(os.path.join(root, "index.html"))
-    assert 'id="licOv"' in idx and "רישיונות וקרדיטים" in idx and 'id="hLic"' in idx and 'id="rsLic"' in idx
+    assert 'id="licOv"' in idx and "רישיונות וקרדיטים" in idx and 'id="hLic"' in idx
     assert "js/credits.js" in idx
     assert os.path.isfile(os.path.join(root, "js/credits.js"))
     for f in os.listdir(os.path.join(ROOT, "web/licenses")):
@@ -88,7 +88,7 @@ def test_build_has_licences(root):
 def test_licences_screen(page, server):
     page.goto(server, wait_until="load")
     page.wait_for_function("window.DVLP_ready===true && window.__filmLab", timeout=30000)
-    page.click("#hLic")
+    page.click("#rollSetBtn"); page.click("#hLic")
     page.wait_for_selector("#licOv.show")
     assert page.locator(".lic-c").count() == len(page.evaluate("FL.credits.COMPONENTS"))
     body = page.inner_text("#licBody")

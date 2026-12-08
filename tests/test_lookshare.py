@@ -283,7 +283,7 @@ def test_save_current_from_looks_tab(page, server, synth_png):
 def test_import_without_open_photo(page, server):
     boot(page, server)
     other = make_code(page, "בלי תמונה")
-    page.click("#hImport")
+    page.click("#rollSetBtn"); page.click("#hImport")
     page.wait_for_selector("#shareOv.show")
     assert not page.is_visible("#shTabs")                   # nothing to share yet: only the import side
     page.fill("#shIn", "קיבלתי: " + other)

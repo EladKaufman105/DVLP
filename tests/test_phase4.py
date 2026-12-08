@@ -341,7 +341,7 @@ def test_no_indexeddb_degrades(browser, server):
     pg.goto(server, wait_until="load")
     pg.wait_for_function("window.DVLP_ready===true && window.__filmLab", timeout=30000)
     pg.wait_for_function("!document.getElementById('rollNote').hidden", timeout=10000)
-    assert pg.is_hidden("#roll") and "אחסון מקומי" in pg.inner_text("#rollNote")
+    assert pg.is_visible("#rollSetBtn") and pg.is_hidden("#rollStrip") and "אחסון מקומי" in pg.inner_text("#rollNote")
     assert pg.evaluate("window.__filmLab.ROLL.on") is False
     # the editor and printing still work, the recipe still goes into the file
     pg.evaluate(SAVE_HOOK)

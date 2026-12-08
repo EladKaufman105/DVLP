@@ -1,4 +1,4 @@
-"""1.4.1: the home screen is one grid (single edge set, one button family, 4:5 before/after), pluggable hero images, licence split (originals: all rights reserved)."""
+"""1.4.1: the home screen is one grid (single edge set, one button family, before/after), pluggable hero images, licence split (originals: all rights reserved)."""
 import json, os
 
 import pytest
@@ -31,12 +31,12 @@ def test_home_no_overflow_one_edge_set(browser, server, w, h, fill):
     try:
         assert pg.evaluate("()=>document.documentElement.scrollWidth<=innerWidth+1")
         r = pg.evaluate("""()=>{const q=s=>{const b=document.querySelector(s).getBoundingClientRect();return [Math.round(b.left*2)/2,Math.round(b.right*2)/2];};
-          return {hhead:q('.hhead'),hba:q('#hba'),hcap:q('.hcap'),hOpen:q('#hOpen'),hseg:q('.hseg'),roll:q('#roll'),rstrip:q('#rollStrip'),hfoot:q('.hfoot')};}""")
+          return {hhead:q('.hhead'),hba:q('#hba'),hcap:q('.hcap'),hOpen:q('#hOpen'),hseg:q('.hseg'),roll:q('#roll')};}""")
         if w < 900:
             edges = {tuple(v) for k, v in r.items()}
             assert len(edges) == 1, r
         else:
-            right = {tuple(r[k]) for k in ["hhead", "hOpen", "hseg", "roll", "rstrip", "hfoot"]}
+            right = {tuple(r[k]) for k in ["hhead", "hOpen", "hseg", "roll"]}
             assert len(right) == 1, r
             assert r["hba"][1] < r["hOpen"][0]  # picture left, actions right
     finally:
@@ -53,8 +53,8 @@ def test_home_first_viewport_412(browser, server):
         assert len(cells) == 3 and max(abs(c[0] - cells[0][0]) for c in cells) <= 1 and len({c[1] for c in cells}) == 1, cells
         hp = pg.evaluate("()=>[document.getElementById('hOpen').getBoundingClientRect().height,document.querySelector('.hseg').getBoundingClientRect().height]")
         assert hp[0] == hp[1]
-        ar = pg.evaluate("()=>{const r=document.getElementById('hba').getBoundingClientRect();return r.width/r.height}")
-        assert abs(ar - 0.8) < 0.01
+        hh = pg.evaluate("()=>document.getElementById('hba').getBoundingClientRect().height")
+        assert hh >= 140, hh  # flexible hero, no longer locked to 4:5
         # demo link directly under the primary, start aligned (right in RTL)
         d = pg.evaluate("()=>{const a=document.getElementById('hOpen').getBoundingClientRect(),b=document.getElementById('hDemo').getBoundingClientRect();return [b.top-a.bottom,a.right-b.right]}")
         assert d[0] <= 2 and abs(d[1]) <= 1, d
@@ -109,7 +109,7 @@ def test_hero_images_pluggable():
 def test_credits_split(browser, server):
     ctx, pg = home(browser, server, 412, 915)
     try:
-        pg.click("#hLic"); pg.wait_for_selector("#licOv.show")
+        pg.click("#rollSetBtn"); pg.click("#hLic"); pg.wait_for_selector("#licOv.show")
         own = pg.locator(".lic-c", has_text="DVLP original looks").locator("summary").first.inner_text()
         rt = pg.locator(".lic-c", has_text="RawTherapee Film Simulation Collection").locator("summary").first.inner_text()
         assert "All rights reserved" in own and "CC BY-SA 4.0" not in own and "CC BY-SA 4.0" in rt
