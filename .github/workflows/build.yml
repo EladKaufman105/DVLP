@@ -90,6 +90,17 @@ jobs:
           cp app/build/outputs/bundle/release/app-release.aab DVLP.aab
           ls -la DVLP.apk DVLP.aab
 
+      - name: Re-sign the APK with v1 (JAR) + v2 + v3
+        # AGP drops the v1 signature when minSdk >= 24, but some phone installers (vivo) still require it.
+        run: |
+          set -e
+          AS="$(find "$ANDROID_HOME/build-tools" -name apksigner | sort | tail -1)"
+          "$AS" sign --ks "$RUNNER_TEMP/dvlp.jks" --ks-key-alias dvlp \
+            --ks-pass env:DVLP_STORE_PASS --key-pass env:DVLP_STORE_PASS \
+            --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true \
+            --out DVLP-signed.apk DVLP.apk
+          mv DVLP-signed.apk DVLP.apk
+
       - name: Verify APK signature (v1 + v2 + v3)
         run: |
           set -e
