@@ -84,6 +84,15 @@ JS_BLOB = """async(args)=>{const L=window.__filmLab;const b=await (args.kind==='
   return await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result.split(',')[1]);f.readAsDataURL(b);});}"""
 
 
+# film names are drawn into the exported strips / contact sheets as edge print: print "DVLP" instead (capture-time patch, web/ is untouched)
+JS_NO_BRANDS = """()=>{const L=window.__filmLab, esc=s=>s.replace(/[.*+?^${}()|[\\]\\\\]/g,'\\\\$&');
+  const names=L.FILMS.map(f=>f.name.replace(/ Style$/i,'')).sort((a,b)=>b.length-a.length);
+  const re=new RegExp(names.map(esc).join('|'),'ig'), clean=t=>String(t).replace(re,'DVLP');
+  const e=FL.edgeText; FL.edgeText=function(c,t,...r){return e.call(this,c,clean(t),...r);};
+  if(FL.collage&&FL.collage._text){const q=FL.collage._text; FL.collage._text=function(c,t,...r){return q.call(this,c,clean(t),...r);};}
+  return names.length;}"""
+
+
 class Cap:
     def __init__(self, p, base):
         self.b = p.chromium.launch(args=ARGS)
@@ -92,6 +101,7 @@ class Cap:
         self.pg.goto(base)
         self.pg.wait_for_function("window.DVLP_ready===true && window.__filmLab", timeout=60000)
         self.pg.add_style_tag(content=CSS_CLEAN)
+        self.pg.evaluate(JS_NO_BRANDS)
         self.pg.wait_for_timeout(1200)
 
     def close(self):
