@@ -267,10 +267,13 @@ def test_storage_settings_panel(page, server):
     page.click("#rollSetBtn")
     page.wait_for_selector("#rollSetOv.show")
     page.wait_for_function("document.getElementById('rsCount').textContent==='1'")
-    assert "MB" in page.inner_text("#rsUsed") or "KB" in page.inner_text("#rsUsed")
-    page.click("#rsList button[data-k=src]")
+    assert "מ״ב" in page.inner_text("#rsUsed") or "ק״ב" in page.inner_text("#rsUsed")
+    page.click("#rollSetOv .srow[data-k=src]")
     assert page.evaluate("FL.roll.cfg().src") is False
-    page.click("#rsClearSrc")
+    page.click("#rsClearSrc")   # one tap only opens the inline confirmation
+    page.wait_for_selector("#cfSrc.open")
+    assert page.evaluate("window.__filmLab.ROLL.entries[0].hasSrc") is True
+    page.click("#rsSrcYes")
     page.wait_for_function("window.__filmLab.ROLL.entries.length===1 && !window.__filmLab.ROLL.entries[0].hasSrc")
     assert page.evaluate("FL.roll.stats().then(s=>s.srcCount)") == 0
     assert not page.errors, page.errors

@@ -243,7 +243,7 @@ def test_replay_from_settings(browser, server):
         pg.click("#rollSetBtn")
         pg.wait_for_function("document.getElementById('rollSetOv').classList.contains('show')")
         row = pg.locator("#hTour")
-        assert row.inner_text().strip() == "סיור היכרות"
+        assert row.locator(".sl").inner_text().strip() == "סיור היכרות"
         assert pg.evaluate(RECT, "#hTour")[5] >= 44
         row.click()
         pg.wait_for_function(SHOWN, timeout=5000)

@@ -63,5 +63,5 @@ def test_smoke_flow(page, server, synth_png, tmp_path):
     page.wait_for_function("window.__filmLab.S.mode==='home'", timeout=10000)
     page.click("#rollSetBtn"); page.wait_for_selector("#rollSetOv.show")
     ver = page.locator("#hVer")
-    assert ver.is_visible() and ver.inner_text().startswith("DVLP ")
+    assert ver.is_visible() and ver.inner_text().startswith("גרסה ")
     assert not page.errors, page.errors

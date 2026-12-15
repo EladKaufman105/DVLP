@@ -76,7 +76,7 @@ def test_settings_sheet_links(browser, server):
         for i in ["#hImport", "#hBackup", "#hLic"]:
             assert pg.is_visible("#rollSetOv " + i), i
         assert pg.is_hidden("#hInstall")  # PWA install prompt not available here
-        assert pg.inner_text("#rollSetOv #hVer").startswith("DVLP "+open(os.path.join(ROOT,"VERSION")).read().strip())
+        assert pg.inner_text("#rollSetOv #hVer").startswith("גרסה "+open(os.path.join(ROOT,"VERSION")).read().strip())
         # licences -> credits screen with the version; Back closes it
         pg.click("#hLic"); pg.wait_for_selector("#licOv.show")
         assert not pg.evaluate("()=>document.getElementById('rollSetOv').classList.contains('show')")

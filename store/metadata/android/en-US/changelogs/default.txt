@@ -1,1 +1,1 @@
-Version 0.1.3: a short first-launch tour explains opening, choosing a film, tuning the look and printing (replay it any time from Settings). The sample-photo button is gone, so the home screen has more room.
+Version 0.1.4: Settings are now a clear, grouped screen: looks, the roll, the app, backup, info and a separate danger zone. Every row explains what it does, the close button is always in view, and deleting asks for confirmation right in place. A privacy policy link was added.

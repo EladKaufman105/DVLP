@@ -1,4 +1,4 @@
-<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0d0b0a"><script>window.DVLP_VERSION="0.1.3";</script><style>@font-face{font-family:'Barlow Condensed';font-weight:500;font-style:normal;font-display:swap;src:url(fonts/BarlowCondensed-Medium.ttf) format('truetype')}@font-face{font-family:'Barlow Condensed';font-weight:600;font-style:normal;font-display:swap;src:url(fonts/BarlowCondensed-SemiBold.ttf) format('truetype')}@font-face{font-family:'Cousine';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/Cousine-Regular.ttf) format('truetype')}@font-face{font-family:'Cousine';font-weight:700;font-style:normal;font-display:swap;src:url(fonts/Cousine-Bold.ttf) format('truetype')}@font-face{font-family:'IBM Plex Sans Hebrew';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/IBMPlexSansHebrew-Regular.ttf) format('truetype')}@font-face{font-family:'IBM Plex Sans Hebrew';font-weight:500;font-style:normal;font-display:swap;src:url(fonts/IBMPlexSansHebrew-Medium.ttf) format('truetype')}html,body{margin:0;padding:0;background:#0d0b0a}img{max-width:100%}[hidden]{display:none!important}</style><title>DVLP</title>
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0d0b0a"><script>window.DVLP_VERSION="0.1.4";</script><style>@font-face{font-family:'Barlow Condensed';font-weight:500;font-style:normal;font-display:swap;src:url(fonts/BarlowCondensed-Medium.ttf) format('truetype')}@font-face{font-family:'Barlow Condensed';font-weight:600;font-style:normal;font-display:swap;src:url(fonts/BarlowCondensed-SemiBold.ttf) format('truetype')}@font-face{font-family:'Cousine';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/Cousine-Regular.ttf) format('truetype')}@font-face{font-family:'Cousine';font-weight:700;font-style:normal;font-display:swap;src:url(fonts/Cousine-Bold.ttf) format('truetype')}@font-face{font-family:'IBM Plex Sans Hebrew';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/IBMPlexSansHebrew-Regular.ttf) format('truetype')}@font-face{font-family:'IBM Plex Sans Hebrew';font-weight:500;font-style:normal;font-display:swap;src:url(fonts/IBMPlexSansHebrew-Medium.ttf) format('truetype')}html,body{margin:0;padding:0;background:#0d0b0a}img{max-width:100%}[hidden]{display:none!important}</style><title>DVLP</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 /*
@@ -390,9 +390,6 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.4);background:var(-
 .done .dx{width:44px;min-height:44px;padding:0;border:0;background:none;color:var(--mute);font-size:20px}
 
 /* settings: haptics */
-.hsel{display:flex;flex-direction:column;gap:8px}
-.hsel .hl{font:500 15px/1.3 var(--he)}
-.hsel .seg button{font-family:var(--he);font-weight:500}
 
 /* backup + restore */
 #bkOv{justify-content:center}
@@ -662,17 +659,55 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.4);background:var(-
 .tc.on .paper{animation:tpaper 700ms var(--ease-out) both}
 @keyframes tpaper{from{transform:translateY(-70px)}to{transform:none}}
 @media (max-height:700px){.ttx{padding-top:14px;gap:8px}.ttx h2{font-size:26px}}
-/* the settings sheet behind the roll header's button */
-#rsRoll{display:flex;flex-direction:column;gap:14px}
-#rsRoll[hidden]{display:none}
-.mlist{display:flex;flex-direction:column;gap:6px;margin:0}
-.mrow{display:flex;align-items:center;gap:12px;min-height:52px;padding:0 16px;border-radius:14px;border:1px solid var(--ctl);background:transparent;color:var(--ink);text-align:start;font:500 15px/1.3 var(--he)}
-.mrow span{flex:1}
-.mrow svg{width:18px;height:18px;flex:none;color:var(--mute)}
-.mrow:hover{background:rgba(255,255,255,.05)}
-.mrow[hidden]{display:none}
+/* settings: a full-height sheet (centred panel on desktop): sticky header, grouped rows, danger zone with inline confirm */
+#rollSetOv{padding:0;gap:0;justify-content:center;overflow:hidden}
+.setp{display:flex;flex-direction:column;width:100%;max-width:520px;height:100%;background:var(--ground)}
+.seth{flex:none;display:flex;align-items:center;gap:4px;min-height:60px;padding:max(8px,max(env(safe-area-inset-top,0px),var(--dv-sa-top,0px))) var(--gx) 8px;border-bottom:1px solid #1d1814;background:var(--ground)}
+.seth h2{margin:0;flex:1;font:500 22px/1.2 var(--he)}
+.seth .rb{min-width:44px;min-height:44px;margin-inline-start:-10px}
+.setb{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:22px;padding:18px var(--gxr) max(28px,max(env(safe-area-inset-bottom,0px),var(--dv-sa-bottom,0px))) var(--gx)}
+.sg[hidden]{display:none}
+.sgh{margin:0 6px 8px;font:500 13px/1.3 var(--he);color:var(--mute)}
+.sgc{border:1px solid var(--line);border-radius:16px;background:#16120f;overflow:hidden}
+.srow{display:flex;align-items:center;gap:14px;width:100%;min-height:56px;padding:10px 16px;border:0;border-radius:0;background:transparent;color:var(--ink);text-align:start;text-decoration:none;font:inherit}
+.srow~.srow{border-top:1px solid #241e1a}
+.srow[hidden]{display:none}
+@media (hover:hover){button.srow:hover,a.srow:hover{background:rgba(255,255,255,.04)}}
+.srow .si{flex:none;width:22px;height:22px;color:var(--mute)}
+.srow .sc{flex:none;width:18px;height:18px;color:var(--mute)}
+.srow .st{flex:1;display:flex;flex-direction:column;gap:2px}
+.srow .sl{font:500 16px/1.35 var(--he)}
+.srow .sd{font:400 13px/1.45 var(--he);color:var(--mute)}
+.srow.static{min-height:56px}
+.srow.static .sl{font:400 14px/1.4 var(--he);color:var(--mute)}
+.srow.stor .st{gap:8px}
+.srow.stor b{font:500 15px var(--mono)}
+.srow.stor .rmeter{display:block}
+.srow.stor #rsUsed,.srow.stor #rsCap,.srow.stor #rsSrc{unicode-bidi:isolate}
+.stg{flex:none;position:relative;width:48px;height:28px;border-radius:14px;background:#4d443d;border:1px solid #6f665d;transition:background-color var(--dur-1) var(--ease-out),border-color var(--dur-1) var(--ease-out)}
+.stg::after{content:"";position:absolute;top:2px;left:2px;width:22px;height:22px;border-radius:50%;background:var(--ink);transition:transform var(--dur-1) var(--ease-out),background-color var(--dur-1) var(--ease-out)}
+[aria-checked=true]>.stg{background:var(--accent);border-color:var(--accent)}
+[aria-checked=true]>.stg::after{transform:translateX(20px);background:var(--accent-ink)}
+.srow.sx{display:grid;grid-template-columns:22px minmax(0,1fr);column-gap:14px;row-gap:10px;padding-bottom:14px}
+.srow.sx .seg{grid-column:1 / -1;flex:none}
+.srow.dng .sl,.srow.dng .si{color:#ff8d6e}
+#sgDanger .sgc{border-color:#4a2a22}
+.sconf{display:grid;grid-template-rows:0fr;visibility:hidden;background:#1a1411;transition:grid-template-rows var(--dur-2) var(--ease-out),visibility 0s linear var(--dur-2)}
+.sconf.open{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows var(--dur-2) var(--ease-out),visibility 0s}
+.scw{min-height:0;overflow:hidden}
+.sci{display:flex;flex-direction:column;gap:12px;padding:14px 16px 16px;border-top:1px solid #241e1a}
+.scq{margin:0;font:500 15px/1.5 var(--he);color:var(--ink);text-align:start}
+.scb{display:flex;gap:10px}
+.scb .pill{flex:1;padding:0 12px}
+.pill.dng{background:#b3412a;border-color:#b3412a;color:#fff;font-weight:500}
+.sst{margin:-8px 6px 0;min-height:0;font:500 14px/1.5 var(--he);color:var(--accent);text-align:start}
+.sst:empty{display:none}
 .hver{display:block;margin:0;font:400 12px/1.4 var(--mono,'Cousine',monospace);letter-spacing:.04em;color:var(--mute);opacity:.7;text-align:center}
 .hver[hidden]{display:none}
+@media (min-width:700px){
+  #rollSetOv{align-items:center;padding:24px}
+  .setp{height:min(100%,860px);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+}
 @media (max-height:599px) and (max-width:899px){
   .app[data-mode=home]{height:auto;min-height:100%;overflow:visible}
   .ptile{flex:none;max-height:none}
@@ -811,6 +846,8 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.4);background:var(-
   .tc.on .paper{animation:none}.tdots i{transition:none}
   .pr.h.in .paper{animation:none;transform:none}
   .swt::after{transition-duration:.01s}
+  .stg,.stg::after{transition-duration:.01s}
+  .sconf,.sconf.open{transition:none}
   .toast{transition-duration:.01s}
 }
 @media (prefers-reduced-motion:reduce){
@@ -846,7 +883,7 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.4);background:var(-
     <section class="roll" id="roll" aria-label="הגליל" data-empty="1">
       <div class="rtop"><h2>הגליל</h2><span class="rcnt" id="rollCnt"></span>
         <button type="button" class="rb go" id="rollAll" hidden>הכול</button>
-        <button type="button" class="rb" id="rollSetBtn" aria-label="הגדרות ועוד"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button></div>
+        <button type="button" class="rb" id="rollSetBtn" aria-label="הגדרות"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button></div>
       <div class="rstrip" id="rollStrip" role="list" aria-label="ההדפסות האחרונות"></div>
       <p class="rempty" id="rollEmpty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="1.5"/><path d="M9 6v12M15 6v12M3 9h2M3 15h2M19 9h2M19 15h2"/></svg><span>הגליל ריק עדיין — כל הדפסה תופיע כאן</span></p>
       <p class="rnote" id="rollNote" hidden>הגליל לא זמין כאן: אין אחסון מקומי בסביבה הזאת.</p>
@@ -960,7 +997,7 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.4);background:var(-
   </div>
 
   <div class="ov" id="rollOv" role="dialog" aria-modal="true" aria-labelledby="rollTitle">
-    <div class="rhd"><button type="button" class="rb" id="rollClose" aria-label="סגירה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2 id="rollTitle">הגליל</h2><button type="button" class="rb" id="rollSel">בחירה</button><button type="button" class="rb" id="rollSet2" aria-label="אחסון והגדרות הגליל"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button></div>
+    <div class="rhd"><button type="button" class="rb" id="rollClose" aria-label="סגירה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2 id="rollTitle">הגליל</h2><button type="button" class="rb" id="rollSel">בחירה</button><button type="button" class="rb" id="rollSet2" aria-label="הגדרות"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button></div>
     <div class="rw2" id="rollBody"></div>
     <div class="rselbar"><b id="rselTxt"></b><button type="button" class="pill del" id="rselDel">מחיקה</button><button type="button" class="pill" id="rselCancel">ביטול</button></div>
   </div>
@@ -981,28 +1018,17 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.4);background:var(-
   </div>
 
   <div class="ov" id="rollSetOv" role="dialog" aria-modal="true" aria-labelledby="rsTitle">
-    <div class="bkw">
-      <h2 id="rsTitle">הגדרות ועוד</h2>
-      <nav class="mlist" aria-label="כלים ומידע">
-        <button type="button" class="mrow" id="hTour"><span>סיור היכרות</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-        <button type="button" class="mrow" id="hImport"><span>הדבקת קוד לוק</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-        <button type="button" class="mrow" id="hBackup"><span>גיבוי ושחזור</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-        <button type="button" class="mrow" id="hLic"><span>רישיונות וקרדיטים</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-        <button type="button" class="mrow" id="hInstall" hidden><span>התקנה כאפליקציה</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-      </nav>
-      <div id="rsRoll">
-      <div class="rmeter" aria-hidden="true"><i id="rsBar"></i></div>
-      <div class="rkv"><span>בשימוש</span><b id="rsUsed">–</b></div>
-      <div class="rkv"><span>ההדפסות בגליל</span><b id="rsCount">–</b></div>
-      <div class="rkv"><span>מקורות שמורים</span><b id="rsSrc">–</b></div>
+    <div class="setp">
+      <header class="seth"><button type="button" class="rb" id="rsClose" aria-label="סגירה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2 id="rsTitle">הגדרות</h2></header>
+      <div class="setb" id="setBody">
+        <section class="sg" id="sgLooks" aria-labelledby="sgLooks-h"><h3 class="sgh" id="sgLooks-h">לוקים</h3><div class="sgc"><button type="button" class="srow" id="hImport"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="5" width="12" height="16" rx="2"/><path d="M9 5V4h6v1M9 11h6M9 15h4"/></svg><span class="st"><span class="sl">הדבקת קוד לוק</span><span class="sd">קיבלתם קוד מחבר? הדביקו אותו כאן</span></span><svg class="sc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button></div></section>
+        <section class="sg" id="sgRoll" aria-labelledby="sgRoll-h"><h3 class="sgh" id="sgRoll-h">הגליל</h3><div class="sgc"><div class="srow stor" id="rsStor"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg><span class="st"><span class="sl" id="rsSum"><b id="rsCount">–</b> הדפסות · <b id="rsUsed">–</b></span><span class="rmeter" aria-hidden="true"><i id="rsBar"></i></span><span class="sd" id="rsCapT">מתוך <span id="rsCap">–</span> · מקורות שמורים: <span id="rsSrc">–</span></span></span></div><button type="button" class="srow" role="switch" aria-checked="false" data-k="src"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M4 17l5-4 4 3 3-2 4 3"/></svg><span class="st"><span class="sl">שמירת התמונה המקורית</span><span class="sd">אפשר לחזור ולערוך אותה אחר כך. תמונות עד 12 מ״ב, והן תופסות מקום</span></span><span class="stg" aria-hidden="true"></span></button><button type="button" class="srow" role="switch" aria-checked="false" data-k="raw"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l8 4-8 4-8-4 8-4zM4 12l8 4 8-4M4 16l8 4 8-4"/></svg><span class="st"><span class="sl">שמירת קובצי RAW</span><span class="sd">קובצי RAW גדולים ותופסים הרבה מקום. כבוי כברירת מחדל</span></span><span class="stg" aria-hidden="true"></span></button><button type="button" class="srow" role="switch" aria-checked="false" data-k="xmp"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h7l9 9-7 7-9-9V4z"/><circle cx="8.5" cy="8.5" r="1.3"/></svg><span class="st"><span class="sl">הטמעת העריכה בקובץ</span><span class="sd">כך אפשר לשחזר את העריכה מהתמונה שנשמרה. בלי מיקום ובלי פרטי מכשיר</span></span><span class="stg" aria-hidden="true"></span></button></div></section>
+        <section class="sg" id="sgApp" aria-labelledby="sgApp-h"><h3 class="sgh" id="sgApp-h">האפליקציה</h3><div class="sgc"><div class="srow sx" id="hapRow"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="3" width="8" height="18" rx="2"/><path d="M4 8v8M20 8v8"/></svg><span class="st"><span class="sl" id="hapLbl">רטט</span><span class="sd">תגובה במגע בלחיצות ובגלילה</span></span><div class="seg" role="radiogroup" aria-labelledby="hapLbl" id="hapSeg"><button type="button" role="radio" aria-checked="false" data-h="off" data-nohap="1">כבוי</button><button type="button" role="radio" aria-checked="false" data-h="soft" data-nohap="1">עדין</button><button type="button" role="radio" aria-checked="false" data-h="med" data-nohap="1">בינוני</button></div></div><button type="button" class="srow" role="switch" aria-checked="false" id="devSwapSet"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M3 15h18M8 5v14M16 5v14"/></svg><span class="st"><span class="sl">אנימציית פיתוח בהחלפת פילם</span><span class="sd">כבוי: הפילם מתחלף מיד, וקל להשוות. מופעל: כל החלפה מפתחת את התמונה מחדש בקצרה</span></span><span class="stg" aria-hidden="true"></span></button><button type="button" class="srow" id="hTour"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M9.7 9.6a2.4 2.4 0 1 1 3.4 2.2c-.7.4-1.1.9-1.1 1.7M12 16.8v.01"/></svg><span class="st"><span class="sl">סיור היכרות</span><span class="sd">ארבעה כרטיסים על מה אפשר לעשות כאן</span></span><svg class="sc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="srow" id="hInstall" hidden><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10M8 10l4 4 4-4M5 19h14"/></svg><span class="st"><span class="sl">התקנה כאפליקציה</span><span class="sd">הוספת DVLP למסך הבית</span></span><svg class="sc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button></div></section>
+        <section class="sg" id="sgBackup" aria-labelledby="sgBackup-h"><h3 class="sgh" id="sgBackup-h">גיבוי</h3><div class="sgc"><button type="button" class="srow" id="hBackup"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V5M8 9l4-4 4 4M5 14v4a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-4"/></svg><span class="st"><span class="sl">גיבוי ושחזור</span><span class="sd">שמירת הלוקים והגליל לקובץ, ושחזור ממנו</span></span><svg class="sc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button></div></section>
+        <section class="sg" id="sgInfo" aria-labelledby="sgInfo-h"><h3 class="sgh" id="sgInfo-h">מידע</h3><div class="sgc"><button type="button" class="srow" id="hLic"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4M10 12h6M10 16h6"/></svg><span class="st"><span class="sl">רישיונות וקרדיטים</span></span><svg class="sc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><a class="srow pressable" id="hPriv" href="https://eladkaufman105.github.io/DVLP/privacy.html" target="_blank" rel="noopener noreferrer"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg><span class="st"><span class="sl">מדיניות פרטיות</span><span class="sd">נפתחת בדפדפן</span></span><svg class="sc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 16L16 8M9 8h7v7"/></svg></a><div class="srow static" id="hVerRow" hidden><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 11v5M12 8v.01"/></svg><span class="st"><span class="sl" id="hVer"></span></span></div></div></section>
+        <section class="sg" id="sgDanger" aria-labelledby="sgDanger-h"><h3 class="sgh" id="sgDanger-h">אזור מסוכן</h3><div class="sgc"><button type="button" class="srow dng" id="rsClearSrc" aria-expanded="false" aria-controls="cfSrc"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 4l16 16"/></svg><span class="st"><span class="sl">מחיקת המקורות בלבד</span><span class="sd">ההדפסות וההגדרות נשארות, רק התמונות המקוריות נמחקות</span></span></button><div class="sconf" id="cfSrc" inert><div class="scw"><div class="sci"><p class="scq">למחוק את כל המקורות השמורים? ההדפסות וההגדרות נשארות. פעולה זו לא ניתנת לביטול</p><div class="scb"><button type="button" class="pill dng" id="rsSrcYes">מחיקה</button><button type="button" class="pill" id="rsSrcNo">ביטול</button></div></div></div></div><button type="button" class="srow dng" id="rsClearAll" aria-expanded="false" aria-controls="cfAll"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12"/></svg><span class="st"><span class="sl">ריקון הגליל</span><span class="sd">מחיקת כל ההדפסות והמקורות מהגליל. תמונות שנשמרו בגלריה לא נמחקות</span></span></button><div class="sconf" id="cfAll" inert><div class="scw"><div class="sci"><p class="scq">למחוק את כל הגליל? פעולה זו לא ניתנת לביטול</p><div class="scb"><button type="button" class="pill dng" id="rsAllYes">מחיקה</button><button type="button" class="pill" id="rsAllNo">ביטול</button></div></div></div></div></div></section>
+        <p class="sst" id="rsStat" role="status"></p>
       </div>
-      <div class="ckl" id="rsList" role="group" aria-label="הגדרות"></div>
-      <div class="hsel" id="hapRow"><span class="hl" id="hapLbl">רטט</span><div class="seg" role="radiogroup" aria-labelledby="hapLbl" id="hapSeg"><button type="button" role="radio" aria-checked="false" data-h="off" data-nohap="1">כבוי</button><button type="button" role="radio" aria-checked="false" data-h="soft" data-nohap="1">עדין</button><button type="button" role="radio" aria-checked="false" data-h="med" data-nohap="1">בינוני</button></div></div>
-      <div class="bks" id="rsStat" role="status"></div>
-      <button type="button" class="pill" id="rsClearSrc">מחיקת המקורות בלבד</button>
-      <button type="button" class="pill" id="rsClearAll">ריקון הגליל</button>
-      <button type="button" class="pill go" id="rsClose">סגירה</button>
-      <p class="hver" id="hVer" dir="ltr" hidden></p>
     </div>
   </div>
 
@@ -3961,45 +3987,50 @@ $('raApply').addEventListener('click',()=>{ if(ROLL.cur) pickForRecipe(ROLL.cur.
 $('raCode').addEventListener('click',async()=>{ const e=ROLL.cur; if(!e) return; const ok=await copyText(e.code); toast(ok?'קוד הלוק הועתק':'ההעתקה לא הצליחה',{icon:ok,ms:2600}); });
 $('raDel').addEventListener('click',async()=>{ const e=ROLL.cur; if(!e) return; closeLayerUI('rollAct'); await sleep(60); rollDelete([e.id]); });
 /* storage + settings */
-const fmtMB=b=>b>=1048576?(b/1048576).toFixed(b>=1.07e8?0:1)+' MB':Math.max(1,Math.round(b/1024))+' KB';
+const fmtMB=b=>b>=1048576?(b/1048576).toFixed(b>=1.07e8?0:1)+' מ״ב':Math.max(1,Math.round(b/1024))+' ק״ב';
+const setSw=(b,on)=>b.setAttribute('aria-checked',on?'true':'false');
 async function renderRollSet(){
-  const cfg=FL.roll.cfg(),L=$('rsList'); L.textContent='';
-  const rows=[['src','שמירת המקור לעריכה חוזרת','תמונות (לא RAW) עד 12 מגה-בייט. המקורות נמחקים ראשונים כשנגמר המקום'],['raw','שמירה גם של קובצי RAW','תופס הרבה מקום. כבוי כברירת מחדל'],['xmp','שמירת ההגדרות בתוך הקובץ','כך אפשר לשחזר עריכה מקובץ תמונה. בלי מיקום ובלי פרטי מכשיר']];
-  for(const [k,t,d] of (ROLL.on?rows:[])){
-    const b=document.createElement('button'); b.type='button'; b.setAttribute('role','checkbox'); b.dataset.k=k; b.setAttribute('aria-checked',cfg[k]?'true':'false');
-    b.innerHTML='<i aria-hidden="true">✓</i><span><span class="cn"></span><small></small></span>'; b.querySelector('.cn').textContent=t; b.querySelector('small').textContent=d;
-    b.addEventListener('click',()=>{ const on=b.getAttribute('aria-checked')!=='true'; FL.roll.setCfg(k,on); b.setAttribute('aria-checked',on?'true':'false'); });
-    L.appendChild(b);
-  }
-  { // not a roll setting: the film swap is instant unless this is on
-    const b=document.createElement('button'); b.type='button'; b.setAttribute('role','checkbox'); b.id='devSwapSet'; b.setAttribute('aria-checked',S.devAnim?'true':'false');
-    b.innerHTML='<i aria-hidden="true">✓</i><span><span class="cn"></span><small></small></span>'; b.querySelector('.cn').textContent='אנימציית פיתוח בהחלפת פילם'; b.querySelector('small').textContent='כבוי כברירת מחדל: הפילם מתחלף מיד, כדי שאפשר יהיה להשוות. כשמופעל, כל החלפה מפתחת את התמונה מחדש בקצרה';
-    b.addEventListener('click',()=>{ S.devAnim=!S.devAnim; lsSet(DEVKEY,S.devAnim?'1':'0'); b.setAttribute('aria-checked',S.devAnim?'true':'false'); });
-    L.appendChild(b);
-  }
+  const cfg=FL.roll.cfg();
+  $('sgRoll').querySelectorAll('.srow[data-k]').forEach(b=>setSw(b,cfg[b.dataset.k]));
+  setSw($('devSwapSet'),S.devAnim);
   try{
     const st=await FL.roll.stats(),cap=await FL.roll.capBytes();
-    $('rsUsed').textContent=fmtMB(st.total)+' / '+fmtMB(cap); $('rsCount').textContent=String(st.count); $('rsSrc').textContent=st.srcCount+' · '+fmtMB(st.srcBytes);
+    $('rsCount').textContent=String(st.count); $('rsUsed').textContent=fmtMB(st.total); $('rsCap').textContent=fmtMB(cap);
+    $('rsSrc').textContent=String(st.srcCount);
     $('rsBar').style.transform='scaleX('+Math.min(1,st.total/cap)+')';
   }catch(e){ $('rsUsed').textContent='–'; }
 }
+$('sgRoll').addEventListener('click',e=>{ const b=e.target.closest('.srow[data-k]'); if(!b) return; const on=b.getAttribute('aria-checked')!=='true'; FL.roll.setCfg(b.dataset.k,on); setSw(b,on); });
+$('devSwapSet').addEventListener('click',()=>{ S.devAnim=!S.devAnim; lsSet(DEVKEY,S.devAnim?'1':'0'); setSw($('devSwapSet'),S.devAnim); });
 function syncHapSeg(){ $('hapSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-checked',b.dataset.h===HAP.lvl?'true':'false')); }
 $('hapSeg').addEventListener('click',e=>{ const b=e.target.closest('button[data-h]'); if(!b) return; setHapLvl(b.dataset.h); savePrefs(); syncHapSeg(); haptic('click'); });
+/* the danger zone: one tap opens an inline confirmation under the row, only "מחיקה" deletes */
+function dangerClose(){ for(const [r,c] of [['rsClearSrc','cfSrc'],['rsClearAll','cfAll']]){ $(r).setAttribute('aria-expanded','false'); $(c).classList.remove('open'); $(c).inert=true; } }
+function dangerToggle(row,conf){
+  const open=!$(conf).classList.contains('open'); dangerClose(); $('rsStat').textContent='';
+  if(open){ $(row).setAttribute('aria-expanded','true'); $(conf).classList.add('open'); $(conf).inert=false; setTimeout(()=>{ try{ $(conf).scrollIntoView({block:'nearest',behavior:RMq.matches?'auto':'smooth'}); }catch(e){} },RMq.matches?30:230); }
+}
+async function dangerDo(sourcesOnly){
+  dangerClose();
+  try{ await FL.roll.clear(sourcesOnly); await rollRefresh(); await renderRollSet(); $('rsStat').textContent=sourcesOnly?'המקורות נמחקו. ההדפסות וההגדרות נשארו':'הגליל התרוקן'; }
+  catch(e){ $('rsStat').textContent='המחיקה לא הצליחה'; }
+}
+$('rsClearSrc').addEventListener('click',()=>dangerToggle('rsClearSrc','cfSrc'));
+$('rsClearAll').addEventListener('click',()=>dangerToggle('rsClearAll','cfAll'));
+$('rsSrcNo').addEventListener('click',dangerClose);
+$('rsAllNo').addEventListener('click',dangerClose);
+$('rsSrcYes').addEventListener('click',()=>dangerDo(true));
+$('rsAllYes').addEventListener('click',()=>dangerDo(false));
 function openRollSet(){
   if(dockOpen()){ dockThen(openRollSet); return; }
-  $('rsRoll').hidden=!ROLL.on; $('rsClearSrc').hidden=$('rsClearAll').hidden=!ROLL.on;
-  $('rsStat').textContent=''; syncHapSeg(); renderRollSet(); $('rollSetOv').classList.add('show'); openLayer('rollSet',()=>$('rollSetOv').classList.remove('show')); $('rsClose').focus({preventScroll:true});
+  $('sgRoll').hidden=$('sgDanger').hidden=!ROLL.on;
+  dangerClose(); $('rsStat').textContent=''; $('setBody').scrollTop=0; syncHapSeg(); renderRollSet();
+  $('rollSetOv').classList.add('show'); openLayer('rollSet',()=>$('rollSetOv').classList.remove('show')); $('rsClose').focus({preventScroll:true});
 }
 $('rollSetBtn').addEventListener('click',openRollSet);
 $('rollSet2').addEventListener('click',openRollSet);
 $('rsClose').addEventListener('click',()=>closeLayerUI('rollSet'));
-$('rsClearSrc').addEventListener('click',async()=>{ try{ await FL.roll.clear(true); await rollRefresh(); await renderRollSet(); $('rsStat').textContent='המקורות נמחקו. ההדפסות וההגדרות נשארו'; }catch(e){ $('rsStat').textContent='המחיקה לא הצליחה'; } });
-$('rsClearAll').addEventListener('click',async()=>{
-  const b=$('rsClearAll');
-  if(b.dataset.arm!=='1'){ b.dataset.arm='1'; b.textContent='לחצו שוב לאישור: מחיקת כל הגליל'; setTimeout(()=>{ b.dataset.arm=''; b.textContent='ריקון הגליל'; },4000); return; }
-  b.dataset.arm=''; b.textContent='ריקון הגליל';
-  try{ await FL.roll.clear(false); await rollRefresh(); await renderRollSet(); $('rsStat').textContent='הגליל התרוקן'; }catch(e){ $('rsStat').textContent='המחיקה לא הצליחה'; }
-});
+try{ $('hPriv').href=FL.credits.PRIVACY_URL; }catch(e){}
 /* ---------- a JPEG made in DVLP: the recipe is inside it ---------- */
 function hideBanner(){ const b=$('dvb'); if(b&&!b.hidden){ b.hidden=true; } ROLL.bannerRec=null; ROLL.orig=null; }
 async function maybeBanner(file){
@@ -4298,7 +4329,7 @@ if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>invalidat
 /* ---------- start: always the home screen ---------- */
 try{
   loadPrefs(); buildDock(); buildFilmReel(); buildLookReel(); syncStripUI(); syncAll();
-  try{ if(window.DVLP_VERSION){ for(const id of ['hVer','licVer']){ const v=$(id); v.textContent='DVLP '+window.DVLP_VERSION; v.hidden=false; } } }catch(e){}
+  try{ if(window.DVLP_VERSION){ $('hVer').textContent='גרסה '+window.DVLP_VERSION; $('hVerRow').hidden=false; const v=$('licVer'); v.textContent='DVLP '+window.DVLP_VERSION; v.hidden=false; } }catch(e){}
   setTab(S.tab);
   try{ if(lsGet('dvlp.hist')==='1'){ S.hist=true; $('histBtn').setAttribute('aria-pressed','true'); $('hist').classList.add('on'); } }catch(e){}
   checkHashLook();
