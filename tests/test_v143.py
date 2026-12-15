@@ -270,11 +270,12 @@ def test_motion_tokens_and_rapid_toggle(page, server, synth_png):
     assert t == ["120ms", "200ms", "280ms", "cubic-bezier(.2,.8,.2,1)", "cubic-bezier(.4,0,1,1)"], t
     # open, close and open again within a few ms: it must end visible and clickable, never stuck
     page.evaluate("""()=>{ const o=document.getElementById('addOv'); o.classList.add('show'); setTimeout(()=>o.classList.remove('show'),30); setTimeout(()=>o.classList.add('show'),80); }""")
-    page.wait_for_timeout(600)
+    # slow CI runners can still be mid-transition after a fixed sleep: wait (up to 3s) for the settled state
+    page.wait_for_function("()=>{const o=document.getElementById('addOv');return o.classList.contains('show')&&parseFloat(getComputedStyle(o).opacity)===1}", timeout=3000)
     s = page.evaluate(STATE, "addOv")
     assert s["vis"] == "visible" and s["pe"] == "auto" and float(s["op"]) == 1 and s["hit"], s
     page.evaluate("()=>document.getElementById('addOv').classList.remove('show')")
-    page.wait_for_timeout(500)
+    page.wait_for_function("()=>getComputedStyle(document.getElementById('addOv')).visibility==='hidden'", timeout=3000)
     assert page.evaluate(STATE, "addOv")["vis"] == "hidden"
 
 
