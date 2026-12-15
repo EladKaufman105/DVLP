@@ -384,8 +384,8 @@ def build_bodies(lang, work):
                   '<svg width="84" height="84" viewBox="0 0 64 64" fill="none" stroke="#ff5a2e" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">%s</svg></div>'
                   '<div style="min-width:0"><div style="font:500 56px/1.1 %s;letter-spacing:0%s">%s</div><div style="margin-top:12px;font:400 33px/1.3 Plex;color:#bfb3a3">%s</div></div></div>'
                   % (480 + k * 290, ICONS[ic], "Plex" if lang == "he" else "Barlow", "" if lang == "he" else ";text-transform:uppercase;font-size:66px", t, d))
-    icon = "file://" + os.path.join(PWA, "icons", "icon-512.png")
-    cards += ('<div style="position:absolute;left:0;right:0;top:1400px;text-align:center"><img src="%s" style="width:190px;height:190px;border-radius:44px;box-shadow:0 30px 70px rgba(0,0,0,.6),0 0 90px rgba(255,90,46,.25)">'
+    icon = "file://" + os.path.join(ROOT, "tools", "pwa", "icons", "icon-512.png")   # the rounded tile with its own rim (tools/make_icon_v2.py)
+    cards += ('<div style="position:absolute;left:0;right:0;top:1400px;text-align:center"><img src="%s" style="width:190px;height:190px;filter:drop-shadow(0 26px 40px rgba(0,0,0,.6)) drop-shadow(0 0 50px rgba(255,59,47,.25))">'
               '<div style="margin-top:26px;font:600 56px/1 Barlow;letter-spacing:.22em;direction:ltr;padding-left:.22em">DVLP</div>'
               '<div style="margin-top:14px;font:400 32px/1.2 Plex;color:#bfb3a3">%s</div></div>' % (icon, TAGLINE[lang]))
     bodies.append(cards)
@@ -454,21 +454,29 @@ def finish(png, dst):
         im.save(dst, "PNG", optimize=True)
 
 
-def compose_all(work, langs, outdir):
+def compose_all(work, langs, outdir, only=None):
+    """only: set of 1-based slide numbers to redo (needs no captures unless the slide uses them; the feature graphic is skipped)"""
     from playwright.sync_api import sync_playwright
-    prepare_assets(work)
+    if not only:
+        prepare_assets(work)
     with sync_playwright() as p:
         b = p.chromium.launch(args=ARGS)
         for lang in langs:
             os.makedirs(os.path.join(outdir, lang), exist_ok=True)
-            for old in glob.glob(os.path.join(outdir, lang, "*.jpg")):
-                os.remove(old)
+            if not only:
+                for old in glob.glob(os.path.join(outdir, lang, "*.jpg")):
+                    os.remove(old)
             bodies = build_bodies(lang, work)
             for i, body in enumerate(bodies):
+                if only and (i + 1) not in only:
+                    continue
                 html = frame_html(lang, i, body, work, table=i == 4)
                 png = os.path.join(work, "out_%s_%d.png" % (lang, i + 1))
                 shoot(b, html, png, (1080, 1920), work, "slide_%s_%d" % (lang, i + 1))
                 finish(png, os.path.join(outdir, lang, "%02d-%s.jpg" % (i + 1, NAMES[i])))
+        if only:
+            b.close()
+            return
         png = os.path.join(work, "feature.png")
         shoot(b, feature_html(work), png, (1024, 500), work, "feature")
         finish(png, os.path.join(outdir, "feature-graphic-1024x500.png"))
@@ -477,12 +485,13 @@ def compose_all(work, langs, outdir):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--photos"); ap.add_argument("--lang", default="both", choices=["he", "en", "both"]); ap.add_argument("--keep", help="work dir for intermediate captures (kept)"); ap.add_argument("--compose-only", action="store_true", help="reuse captures already in --keep")
+    ap.add_argument("--only", help="comma list of slide numbers to recompose, e.g. 8 (implies --compose-only; no captures needed for slide 8)"); ap.add_argument("--photos"); ap.add_argument("--lang", default="both", choices=["he", "en", "both"]); ap.add_argument("--keep", help="work dir for intermediate captures (kept)"); ap.add_argument("--compose-only", action="store_true", help="reuse captures already in --keep")
     a = ap.parse_args()
     work = a.keep or tempfile.mkdtemp(prefix="dvlp-art-")
     os.makedirs(work, exist_ok=True)
-    if not a.compose_only:
+    only = {int(x) for x in a.only.split(",")} if a.only else None
+    if not a.compose_only and not only:
         capture_all(load_photos(a.photos), work)
         print("captured into", work)
-    compose_all(work, ["he", "en"] if a.lang == "both" else [a.lang], OUT)
+    compose_all(work, ["he", "en"] if a.lang == "both" else [a.lang], OUT, only)
     print("wrote", OUT)

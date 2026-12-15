@@ -1,1 +1,1 @@
-Version 0.1.5: a new interface font (Allo Hebrew), settings organised into clear groups, a first-launch tour and a home screen with big buttons.
+Version 0.1.6: a new app icon, plus the new interface font (Allo Hebrew), clearer settings groups, a first-launch tour and a big-button home screen.
