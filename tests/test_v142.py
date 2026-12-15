@@ -19,7 +19,7 @@ def test_home_fits_one_screen(browser, server, w, h, fill):
         assert m["hs"] <= m["hc"] + 1, m
         assert m["sw"] <= m["iw"] + 1, m
         assert m["hh"] >= 140, m
-        sels = ["#hOpen", "#hDemo", ".hsec", "#roll .rtop", "#rollSetBtn"] + (["#rollStrip .rf[data-id]"] if fill else ["#rollEmpty"])
+        sels = ["#hOpen", ".hsec", "#roll .rtop", "#rollSetBtn"] + (["#rollStrip .rf[data-id]"] if fill else ["#rollEmpty"])
         for s in sels:
             b = pg.evaluate(INSIDE, s)
             assert b and b[0] >= 0 and b[1] <= h and b[2] >= 0 and b[3] <= w, (s, b)

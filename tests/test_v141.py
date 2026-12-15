@@ -31,12 +31,12 @@ def test_home_no_overflow_one_edge_set(browser, server, w, h, fill):
     try:
         assert pg.evaluate("()=>document.documentElement.scrollWidth<=innerWidth+1")
         r = pg.evaluate("""()=>{const q=s=>{const b=document.querySelector(s).getBoundingClientRect();return [Math.round(b.left*2)/2,Math.round(b.right*2)/2];};
-          return {hhead:q('.hhead'),hOpen:q('#hOpen'),hsec:q('.hsec'),hDemo:q('#hDemo'),roll:q('#roll')};}""")
+          return {hhead:q('.hhead'),hOpen:q('#hOpen'),hsec:q('.hsec'),roll:q('#roll')};}""")
         if w < 900:
             edges = {tuple(v) for k, v in r.items()}
             assert len(edges) == 1, r
         else:
-            right = {tuple(r[k]) for k in ["hhead", "hOpen", "hsec", "hDemo"]}
+            right = {tuple(r[k]) for k in ["hhead", "hOpen", "hsec"]}
             assert len(right) == 1, r
             assert r["roll"][1] < r["hOpen"][0]  # roll left, actions right
     finally:

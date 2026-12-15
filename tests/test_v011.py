@@ -1,11 +1,11 @@
-"""0.1.1: the home screen is the buttons: a big film-frame primary tile, three secondary tiles, a sample pill and the roll. No before/after demo any more."""
+"""0.1.1: the home screen is the buttons: a big film-frame primary tile, three secondary tiles, and the roll. No before/after demo any more (the sample-photo pill was removed in 0.1.3)."""
 import pytest
 
 from test_v141 import home
 
 SIZES = [(360, 780), (390, 844), (412, 915)]
 RECT = """s=>{const e=document.querySelector(s); if(!e) return null; const r=e.getBoundingClientRect(); return [r.top,r.bottom,r.left,r.right,r.width,r.height];}"""
-TILES = ["#hOpen", "#hStrip", "#hCollage", "#hBatch", "#hDemo"]
+TILES = ["#hOpen", "#hStrip", "#hCollage", "#hBatch"]
 
 
 @pytest.mark.parametrize("w,h", SIZES)
@@ -29,7 +29,6 @@ def test_sizes(browser, server):
         for s in ["#hStrip", "#hCollage", "#hBatch"]:
             b = pg.evaluate(RECT, s)
             assert b[5] >= 96 and b[4] >= 48, (s, b)
-        assert pg.evaluate(RECT, "#hDemo")[5] >= 48
         for s in ["#rollSetBtn"]:
             b = pg.evaluate(RECT, s); assert b[4] >= 44 and b[5] >= 44
     finally:
@@ -66,9 +65,6 @@ def test_tiles_open_their_features(browser, server):
         pg.evaluate("()=>__filmLab.goHome()")
         pg.click("#hCollage")
         assert pg.evaluate("()=>window.__clicks.at(-1)") == "fileMulti" and pg.evaluate("()=>__filmLab.S.mode+'/'+__filmLab.ST.style") == "strip/collage"
-        pg.evaluate("()=>__filmLab.goHome()")
-        pg.click("#hDemo")
-        pg.wait_for_function("__filmLab.S.mode==='edit' && __filmLab.S.img", timeout=30000)
     finally:
         ctx.close()
 
@@ -76,7 +72,7 @@ def test_tiles_open_their_features(browser, server):
 def test_aria_labels_include_hints(browser, server):
     ctx, pg = home(browser, server, 412, 915)
     try:
-        want = {"hOpen": "JPEG", "hStrip": "2 עד 6", "hCollage": "כמה תמונות", "hBatch": "לוק אחד", "hDemo": "דוגמה"}
+        want = {"hOpen": "JPEG", "hStrip": "2 עד 6", "hCollage": "כמה תמונות", "hBatch": "לוק אחד"}
         for i, t in want.items():
             assert pg.evaluate("i=>document.getElementById(i).tagName", i) == "BUTTON"
             assert t in pg.evaluate("i=>document.getElementById(i).getAttribute('aria-label')", i), i
@@ -97,7 +93,6 @@ LUM = """(()=>{const lin=c=>{c/=255;return c<=.03928?c/12.92:Math.pow((c+.055)/1
  const pb=bgOf(p); out.p=Math.min(...pb.flatMap(b=>[pl,ps].map(t=>cr(first(getComputedStyle(t).color).c,b))));
  const s=document.getElementById('hStrip'), sl=s.querySelector('b'), sh=s.querySelector('.sh'), sb=bgOf(s);
  out.sl=Math.min(...sb.map(b=>cr(first(getComputedStyle(sl).color).c,b))); out.sh=Math.min(...sb.map(b=>cr(first(getComputedStyle(sh).color).c,b)));
- const d=document.getElementById('hDemo'); out.d=cr(first(getComputedStyle(d).color).c,[13,11,10]);
  return out;})()"""
 
 
@@ -114,7 +109,7 @@ def test_contrast(browser, server):
 def test_press_and_focus_states(browser, server):
     ctx, pg = home(browser, server, 412, 915)
     try:
-        for s in ["#hOpen", "#hStrip", "#hDemo"]:
+        for s in ["#hOpen", "#hStrip"]:
             b = pg.locator(s).bounding_box()
             pg.mouse.move(b["x"] + 20, b["y"] + 20); pg.mouse.down(); pg.wait_for_timeout(250)
             tr = pg.evaluate("s=>getComputedStyle(document.querySelector(s)).transform", s)

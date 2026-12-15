@@ -94,6 +94,17 @@ def browser():
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
         b = p.chromium.launch(args=CHROMIUM_ARGS)
+        # Fresh storage means a first launch, which shows the tour over the home screen. Every context gets window.DVLP_NO_TOUR=true by default
+        # (the app honours it); the tour tests ask for the real first launch with new_context(..., tour=True).
+        raw_new_context = b.new_context
+
+        def new_context(*a, tour=False, **k):
+            ctx = raw_new_context(*a, **k)
+            if not tour:
+                ctx.add_init_script("window.DVLP_NO_TOUR=true")
+            return ctx
+
+        b.new_context = new_context
         yield b
         b.close()
 

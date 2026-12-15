@@ -97,6 +97,7 @@ class Cap:
     def __init__(self, p, base):
         self.b = p.chromium.launch(args=ARGS)
         ctx = self.b.new_context(viewport={"width": VW, "height": VH}, device_scale_factor=3, is_mobile=True, has_touch=True, accept_downloads=True, reduced_motion="reduce")
+        ctx.add_init_script("window.DVLP_NO_TOUR=true")  # fresh storage would otherwise show the first-launch tour over every capture
         self.pg = ctx.new_page()
         self.pg.goto(base)
         self.pg.wait_for_function("window.DVLP_ready===true && window.__filmLab", timeout=60000)
