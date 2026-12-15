@@ -5,7 +5,7 @@ window.FL=window.FL||{};
 FL.look={
   VER:1,
   BASE:'https://eladkaufman105.github.io/DVLP/',
-  SCANS:['none','frontier','noritsu'], PUSHES:[-1,0,1,2], FRAMES:['none','neg35','polaroid','instax','print'],
+  SCANS:['none','frontier','noritsu'], PUSHES:[-1,0,1,2], FRAMES:['none','neg35','polaroid','instax','print','pan'],
   hash16(s){ let h=0x811c9dc5; for(let i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619)>>>0; } return (h^(h>>>16))&0xffff; },
   b64(u8){ let s=''; for(let i=0;i<u8.length;i++) s+=String.fromCharCode(u8[i]); return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); },
   unb64(t){ t=t.replace(/-/g,'+').replace(/_/g,'/'); while(t.length%4) t+='='; const s=atob(t),u=new Uint8Array(s.length); for(let i=0;i<s.length;i++) u[i]=s.charCodeAt(i); return u; },
@@ -52,7 +52,7 @@ FL.look={
       const cl=(v,a,b)=>Math.max(a,Math.min(b,v)), i8=v=>v>127?v-256:v;
       const fl=u[5],sp=u[6]; let p=12;
       const L={film,strength:cl(u[3],0,100),grain:cl(u[4],0,100),leak:cl(u[7],0,100),dust:cl(u[8],0,100),seed:Math.max(1,(u[9]<<16)|(u[10]<<8)|u[11]),
-        frame:F.FRAMES[Math.min(4,sp>>4)]||'none',date:!!(fl&2)};
+        frame:F.FRAMES[Math.min(F.FRAMES.length-1,sp>>4)]||'none',date:!!(fl&2)};
       const sc=F.SCANS[sp&3]; if(sc&&sc!=='none') L.scan=sc;
       const pv=F.PUSHES[(sp>>2)&3]; if(pv) L.push=pv;
       if(L.date){ const d=(fl>>5)&3; if(d>0&&FL.DATE_FMTS[d]) L.dfmt=FL.DATE_FMTS[d]; }

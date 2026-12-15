@@ -11,6 +11,21 @@ FL.social={
     const s0=.58*sh/35,N=Math.max(2,Math.min(10,Math.round(L*s0/sw)));
     return {N,sw,sh,W:N*sw,H:sh,L,long:N*sw,kind};
   },
+  /* one wide PHOTO (already with its frame) cut into 4:5 slides: N = round(aspect / 0.8) clamped to 2..10, one canvas N slides wide; ok = wide enough (aspect >= 1.5).
+     fit = where the picture lands on that canvas (contain, centred); scale 1 = 1080 x 1350 per slide */
+  WIDE_MIN:1.5,
+  widePlan(ar,scale){
+    const k=scale||1,sd=FL.social.SLIDE['45'],sw=Math.round(sd[0]*k),sh=Math.round(sd[1]*k);
+    ar=Number(ar)||0;
+    const N=Math.max(2,Math.min(10,Math.round(ar/(sd[0]/sd[1])))),W=N*sw,H=sh,s=Math.min(W/Math.max(ar,1e-6),H),pw=Math.round(Math.min(W,s*ar)),ph=Math.round(Math.min(H,s));
+    return {ok:ar>=FL.social.WIDE_MIN,N,sw,sh,W,H,ar,fit:{x:Math.round((W-pw)/2),y:Math.round((H-ph)/2),w:pw,h:ph}};
+  },
+  /* the wide canvas: dark background + the picture contained and centred */
+  wideCompose(img,plan){
+    const cv=document.createElement('canvas'); cv.width=plan.W; cv.height=plan.H; const c=cv.getContext('2d'),f=plan.fit;
+    FL.social.bg(c,plan.W,plan.H,f.h); c.imageSmoothingQuality='high'; c.drawImage(img,f.x,f.y,f.w,f.h);
+    return cv;
+  },
   /* one wide canvas: lightbox-ish dark background (depends on y only, so it is seamless) + the strip across the full width, vertically centred */
   carouselCompose(strip,plan){
     const cv=document.createElement('canvas'); cv.width=plan.W; cv.height=plan.H; const c=cv.getContext('2d');

@@ -1,11 +1,11 @@
 /* DVLP - crop + straighten geometry (pure maths, no DOM). Non-destructive: the edit state holds the numbers, the GPU samples the source through one 2x2 matrix.
-   State c = {a:'orig'|'1:1'|'4:5'|'3:4'|'9:16'|'16:9'|'3:2', sw:swap orientation, q:quarter turns clockwise (0-3), fl:mirror, ang:straighten in degrees (+ = clockwise),
+   State c = {a:'orig'|'1:1'|'4:5'|'3:4'|'9:16'|'16:9'|'3:2'|'65:24'|'2.39', sw:swap orientation, q:quarter turns clockwise (0-3), fl:mirror, ang:straighten in degrees (+ = clockwise),
               px,py:0..1 position of the window inside the room that is left (0.5 = centred), z:zoom >= 1, safe:show the 9:16 safe zone}.
    Order of operations: source -> mirror -> quarter turns -> straighten + window. The window is the largest rectangle of the chosen aspect that fits inside the rotated picture
    (no empty corners), divided by the zoom. Result: output size in source pixels and the matrix {m,c} so that   uv = M * (v - 0.5) + C   (v = output coords 0..1, y up, same as the shader). */
 window.FL=window.FL||{};
-FL.CROP_AR={'1:1':1,'4:5':4/5,'3:4':3/4,'9:16':9/16,'16:9':16/9,'3:2':3/2};
-FL.CROP_LIST=['orig','1:1','4:5','3:4','9:16','16:9','3:2'];
+FL.CROP_AR={'1:1':1,'4:5':4/5,'3:4':3/4,'9:16':9/16,'16:9':16/9,'3:2':3/2,'65:24':65/24,'2.39':2.39};   // 65:24 = the panoramic 35 mm negative (24 x 65 mm), 2.39 = cinema scope
+FL.CROP_LIST=['orig','1:1','4:5','3:4','9:16','16:9','3:2','65:24','2.39'];   // new presets are appended: old codes keep their meaning
 FL.CROP_ANG=15;
 FL.cropDef=function(){ return {a:'orig',sw:false,q:0,fl:false,ang:0,px:.5,py:.5,z:1,safe:false}; };
 FL.cropIsId=function(c){ return !c||(c.a==='orig'&&!c.ar&&!c.q&&!c.fl&&!c.ang&&(c.z||1)<=1.0001); };

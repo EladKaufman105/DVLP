@@ -1,1 +1,1 @@
-Version 0.1.1: a new home screen with big, clear buttons for opening a photo, strips, collages and batch edits.
+Version 0.1.2: new Panorama (65:24) and Cinema (2.39) crops, a panoramic 35 mm film frame, and a wide photo can be exported as a swipeable 4:5 carousel for Instagram. The web version also offers to add DVLP to the home screen.

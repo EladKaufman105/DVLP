@@ -55,7 +55,7 @@ FL.frameGeom=function(type,pw,ph){
     const land=pw>ph,u=(land?pw/62:pw/46);
     return land?{W:Math.round(86*u),H:Math.round(54*u),x:Math.round(5*u),y:Math.round(4*u),w:pw,h:ph,u,land}:{W:Math.round(54*u),H:Math.round(86*u),x:Math.round(4*u),y:Math.round(5*u),w:pw,h:ph,u,land};
   }
-  if(type==='neg35'){
+  if(type==='neg35'||type==='pan'){   // pan = a 65:24 picture on 35 mm film: same geometry, the picture is just longer
     const land=pw>=ph,lp=Math.max(pw,ph),sh=Math.min(pw,ph),u=sh/24,band=Math.round(5.5*u),sp=Math.round(1.7*u);
     return land?{W:lp+2*sp,H:sh+2*band,x:sp,y:band,w:pw,h:ph,u,band,sp,land}:{W:sh+2*band,H:lp+2*sp,x:band,y:sp,w:pw,h:ph,u,band,sp,land};
   }
@@ -104,7 +104,7 @@ FL.drawFrame=function(c,type,g,o){
     c.strokeStyle='rgba(120,110,90,.18)'; c.lineWidth=lw; c.strokeRect(lw*.5,lw*.5,g.W-lw,g.H-lw);
     return;
   }
-  if(type==='neg35'){
+  if(type==='neg35'||type==='pan'){
     c.save();
     if(!g.land){ c.translate(g.W,0); c.rotate(Math.PI/2); }
     const lw=g.land?g.W:g.H,lh=g.land?g.H:g.W,u=g.u;
@@ -112,13 +112,14 @@ FL.drawFrame=function(c,type,g,o){
     const orange=!o.base||o.base==='orange';
     c.fillStyle='#0b0908'; c.fillRect(0,0,lw,lh);
     FL.drawSprockets(c,lw,lh,u,{off:g.sp+.4*u,hole:orange?'#e6dfd0':'#dcdcd8'});
-    const nm=(o.name||'').toUpperCase(),col=orange?'#f08a30':'#d6d6d2',px=1.55*u,top=4.45*u,bot=lh-4.45*u;
+    const pan=type==='pan',nm=pan?'DVLP PAN 400':(o.name||'').toUpperCase(),col=orange?'#f08a30':'#d6d6d2',px=1.55*u,top=4.45*u,bot=lh-4.45*u;
     const gl=orange;
     FL.edgeText(c,'\u25B8 '+(o.num||7),g.sp+.8*u,top,px,col,'left',gl);
     FL.edgeText(c,nm,lw/2,top,px,col,'center',gl);
     FL.edgeText(c,(o.num||7)+'A',g.sp+.8*u,bot,px,col,'left',gl);
     FL.edgeText(c,nm,lw/2,bot,px,col,'center',gl);
     FL.edgeText(c,'\u25B8 '+(o.num||7)+'A',lw-g.sp-.8*u,bot,px,col,'right',gl);
+    if(pan) FL.edgeText(c,(o.num||7)+1+'',lw-g.sp-.8*u,top,px,col,'right',gl);   // a long frame: one more number on the top edge
     c.restore();
     return;
   }

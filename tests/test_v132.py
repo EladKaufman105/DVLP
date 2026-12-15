@@ -98,12 +98,12 @@ def test_no_overflow(browser, server, vp):
         assert len(w) == 5 and max(w) - min(w) <= 1, w
         assert pg.evaluate("()=>document.getElementById('sheetDone').getAttribute('aria-label')") == "סיום"
         assert pg.evaluate("()=>[...document.querySelectorAll('#dchips .dchip')].map(b=>b.textContent)")[:5] == ["חיתוך", "אור", "פילם", "אפקטים", "מסגרת"]
-        # crop ratios: all 7 + swap visible; frame options: 5 buttons
+        # crop ratios: all 9 + swap visible; frame options: 6 buttons
         pg.evaluate("()=>window.__filmLab.dockSel('crop')")
         assert pg.evaluate("()=>[...document.querySelectorAll('.dial[data-k=aspect] .seg button')].every(b=>{const r=b.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth})")
-        assert pg.evaluate("()=>document.querySelectorAll('.dial[data-k=aspect] .seg button').length") == 8
+        assert pg.evaluate("()=>document.querySelectorAll('.dial[data-k=aspect] .seg button').length") == 10
         pg.evaluate("()=>window.__filmLab.dockSel('print')")
-        assert pg.evaluate("()=>[...document.querySelectorAll('.dial[data-k=frame] .seg button')].map(b=>b.textContent)") == ["ללא", "35 מ״מ", "מיידי", "מיני", "שוליים"]
+        assert pg.evaluate("()=>[...document.querySelectorAll('.dial[data-k=frame] .seg button')].map(b=>b.textContent)") == ["ללא", "35 מ״מ", "מיידי", "מיני", "שוליים", "פנורמה"]
         # one reset per group, none per slider
         assert pg.evaluate("()=>document.querySelectorAll('.dreset').length") == 0
     finally:

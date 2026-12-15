@@ -1,4 +1,4 @@
-<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0d0b0a"><script>window.DVLP_VERSION="0.1.1";</script><style>@font-face{font-family:'Barlow Condensed';font-weight:500;font-style:normal;font-display:swap;src:url(fonts/BarlowCondensed-Medium.ttf) format('truetype')}@font-face{font-family:'Barlow Condensed';font-weight:600;font-style:normal;font-display:swap;src:url(fonts/BarlowCondensed-SemiBold.ttf) format('truetype')}@font-face{font-family:'Cousine';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/Cousine-Regular.ttf) format('truetype')}@font-face{font-family:'Cousine';font-weight:700;font-style:normal;font-display:swap;src:url(fonts/Cousine-Bold.ttf) format('truetype')}@font-face{font-family:'IBM Plex Sans Hebrew';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/IBMPlexSansHebrew-Regular.ttf) format('truetype')}@font-face{font-family:'IBM Plex Sans Hebrew';font-weight:500;font-style:normal;font-display:swap;src:url(fonts/IBMPlexSansHebrew-Medium.ttf) format('truetype')}html,body{margin:0;padding:0;background:#0d0b0a}img{max-width:100%}[hidden]{display:none!important}</style><title>DVLP</title>
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0d0b0a"><script>window.DVLP_VERSION="0.1.2";</script><style>@font-face{font-family:'Barlow Condensed';font-weight:500;font-style:normal;font-display:swap;src:url(fonts/BarlowCondensed-Medium.ttf) format('truetype')}@font-face{font-family:'Barlow Condensed';font-weight:600;font-style:normal;font-display:swap;src:url(fonts/BarlowCondensed-SemiBold.ttf) format('truetype')}@font-face{font-family:'Cousine';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/Cousine-Regular.ttf) format('truetype')}@font-face{font-family:'Cousine';font-weight:700;font-style:normal;font-display:swap;src:url(fonts/Cousine-Bold.ttf) format('truetype')}@font-face{font-family:'IBM Plex Sans Hebrew';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/IBMPlexSansHebrew-Regular.ttf) format('truetype')}@font-face{font-family:'IBM Plex Sans Hebrew';font-weight:500;font-style:normal;font-display:swap;src:url(fonts/IBMPlexSansHebrew-Medium.ttf) format('truetype')}html,body{margin:0;padding:0;background:#0d0b0a}img{max-width:100%}[hidden]{display:none!important}</style><title>DVLP</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 /*
@@ -214,13 +214,17 @@ button{font:inherit;color:inherit;cursor:pointer;transition:transform var(--dur-
 .cyc.on{border-color:var(--accent)}
 .cyc.on b{color:var(--accent)}
 .dial[data-k=frame] .seg,.dial[data-k=aspect] .seg{display:grid;gap:4px;padding:0;border:0;background:none;border-radius:0}
-.dial[data-k=frame] .seg{grid-template-columns:repeat(5,minmax(0,1fr))}
-.dial[data-k=aspect] .seg{grid-template-columns:repeat(4,minmax(0,1fr))}
+.dial[data-k=frame] .seg{grid-template-columns:repeat(6,minmax(0,1fr))}
+.dial[data-k=aspect] .seg{grid-template-columns:repeat(5,minmax(0,1fr))}
 .dial[data-k=frame] .seg button,.dial[data-k=aspect] .seg button{min-height:44px;padding:0 2px;border:1px solid var(--ctl);border-radius:22px;font:500 12.5px var(--he);letter-spacing:0;overflow:hidden;color:var(--ink)}
 .dial[data-k=frame] .seg button[aria-checked=true],.dial[data-k=aspect] .seg button[aria-checked=true]{border-color:var(--accent);color:var(--accent);background:#2a1d16;box-shadow:none}
 .dial[data-k=aspect] .seg button.act{color:var(--mute)}
 .dial[data-k=aspect] .seg button:disabled{opacity:.35}
 .dial[data-k=aspect] .seg svg{width:18px;height:18px;vertical-align:middle}
+.dial[data-k=aspect] .seg button.k2{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.1;white-space:nowrap}
+.dial[data-k=aspect] .seg .as{display:flex;align-items:center;gap:3px;font:400 10px/1 var(--mono);color:var(--mute)}
+.dial[data-k=aspect] .seg .as svg{width:14px;height:8px}
+.dial[data-k=aspect] .seg button[aria-checked=true] .as{color:inherit}
 .dchip.more{padding:0 12px}
 .mact{display:flex;gap:6px;flex-wrap:wrap;padding:6px 0 2px}
 .mact button{flex:1 1 30%;min-height:44px;padding:0 6px;border-radius:22px;border:1px solid var(--ctl);background:transparent;font:500 13px var(--he);white-space:nowrap;overflow:hidden}
@@ -260,6 +264,17 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.4);background:var(-
 .cbtns button[hidden]{display:none}
 .cbtns button.on{border-color:var(--accent);color:var(--accent);background:#2a1d16}
 .cbtns button:disabled{opacity:.35;cursor:default}
+.a2hs .a2hd{display:flex;align-items:center;gap:14px}
+.a2hs .a2hd img{width:56px;height:56px;max-width:none;max-height:none;margin:0;border-radius:14px;flex:none;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+.a2hs h2{font-size:20px;line-height:1.3}
+.a2hs p{text-align:start}
+.a2steps{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:s}
+.a2steps li{counter-increment:s;display:flex;align-items:center;gap:12px;min-height:48px;padding:8px 12px;border:1px solid var(--ctl);border-radius:14px;background:#16120f;font:500 14.5px/1.4 var(--he);color:var(--ink)}
+.a2steps li::before{content:counter(s);flex:none;width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font:600 13px var(--he)}
+.a2steps li span{flex:1}
+.a2steps li svg{width:22px;height:22px;flex:none;color:var(--accent)}
+.cdv1{position:absolute;z-index:1;pointer-events:none}
+.cdv1[hidden]{display:none}
 .safez{position:absolute;z-index:1;pointer-events:none;display:none}
 .safez.on{display:block}
 .safez i{position:absolute;left:0;right:0;background:rgba(8,6,5,.55);border-color:rgba(255,255,255,.55);border-style:dashed;border-width:0}
@@ -830,6 +845,7 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.4);background:var(-
     <canvas id="view" width="2" height="2"></canvas>
     <div class="sw" id="sw"><div class="swi" id="swi"><canvas id="stCv" width="2" height="2" role="img" aria-label="הסטריפ. הקישו על תמונה כדי לחתוך"></canvas><i class="selbox" id="selBox" hidden></i><div id="cdvs" hidden style="position:absolute;inset:0;pointer-events:none"></div></div></div>
     <button type="button" class="ibtn zoom" id="zoomBtn" aria-label="הגדלה" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    <div class="cdv1" id="carG" hidden aria-hidden="true"></div>
     <div class="safez" id="safeZ" aria-hidden="true"><i class="t"><span>אזור כיסוי עליון</span></i><i class="b"><span>אזור כיסוי תחתון</span></i></div>
     <div class="hist" id="hist" aria-hidden="true"><canvas id="histCv" width="240" height="104"></canvas><div class="hc2"><i class="lo" id="histLo"></i><i class="hi" id="histHi"></i></div></div>
     <button type="button" class="histbtn" id="histBtn" aria-pressed="false" aria-label="היסטוגרמה"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V13M9 20V6M14 20V10M19 20V15"/></svg></span></button>
@@ -1033,6 +1049,15 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.4);background:var(-
     </div>
   </div>
 
+  <div class="ov" id="a2hsOv" role="dialog" aria-modal="true" aria-labelledby="a2hsTitle" style="justify-content:center">
+    <div class="shw a2hs">
+      <div class="a2hd"><img id="a2hsImg" alt="" width="56" height="56"><h2 id="a2hsTitle">הוסיפו את DVLP למסך הבית</h2></div>
+      <p id="a2hsDesc">נפתח מהר כמו אפליקציה, ועובד גם בלי אינטרנט.</p>
+      <ol class="a2steps" id="a2hsSteps" hidden></ol>
+      <button type="button" class="pill go" id="a2hsGo">הוספה</button>
+      <button type="button" class="pill" id="a2hsLater">לא עכשיו</button>
+    </div>
+  </div>
   <div class="ov" id="lkOv" role="dialog" aria-modal="true" aria-labelledby="lkTitle" style="justify-content:center">
     <div class="shw">
       <h2 id="lkTitle">שמירת לוק</h2>
@@ -1106,7 +1131,7 @@ const FILMS=FILMS_DATA.map(f=>{
 const edgeName=f=>f.name.replace(/ Style$/i,'');
 const DEF={strength:100,grain:25,hal:0};
 const FXDEF={leak:0,dust:0,seed:1,frame:'none',date:false,dfmt:'il'};
-const FRAMES=['none','neg35','polaroid','instax','print'];
+const FRAMES=['none','neg35','polaroid','instax','print','pan'];
 const SCANS=['none','frontier','noritsu'], PUSHES=[-1,0,1,2];
 const STORE='dvlp.v1', FAVKEY='dvlp.fav.v1', SEEN_HOLD='dvlp.seen.hold', SEEN_REEL='dvlp.seen.reel', TABKEY='dvlp.tab';
 const SRC_MAX=1800;      // strip maker: longest side of each stored photo
@@ -1548,7 +1573,7 @@ function setHot(on){ el.app.classList.toggle('hot',!!on); }
    Everything after it (frame, date stamp, grain) works on this window, so borders and stamps follow the crop. */
 const userCrop=()=>editCtx()?S.crop:null;
 const viewGeom=(W,H,ar2)=>FL.cropXf(W,H,userCrop(),ar2);
-function frameAr(W,H){ if(S.fx.frame!=='instax') return null; const g=FL.cropGeom(W,H,userCrop()); return g.w>g.h?62/46:46/62; }
+function frameAr(W,H){ const f=S.fx.frame; if(f!=='instax'&&f!=='pan') return null; const g=FL.cropGeom(W,H,userCrop()); return f==='pan'?(g.w>=g.h?65/24:24/65):(g.w>g.h?62/46:46/62); }   // instax and the panoramic film force their own window (65:24, or 24:65 on a portrait photo)
 function frameCrop(W,H){ if(!S.img) return null; W=W||S.img.w; H=H||S.img.h; return viewGeom(W,H,frameAr(W,H)).xf; }
 function photoDims(W,H){ W=W||S.img.w; H=H||S.img.h; const v=viewGeom(W,H,frameAr(W,H)); return {w:v.w,h:v.h}; }
 
@@ -1990,14 +2015,15 @@ function stepFilm(d){ if(S.mode==='strip'&&!ST.test) return; selectFilm(curFilm(
 
 /* ---------- controls: the dock (4 groups + "more"; one short list at a time on phones) / the whole list inline on desktop ---------- */
 const sg=n=>(n>0?'+':n<0?'−':'')+Math.abs(n);
-const frameLbl={none:'ללא',neg35:'<span class="n">35</span> מ״מ',polaroid:'מיידי',instax:'מיני',print:'שוליים'};
-const frameAria={none:'ללא מסגרת',neg35:'סרט 35 מ״מ',polaroid:'מסגרת מיידית רחבה',instax:'מסגרת מיידית מיני',print:'שוליים לבנים'};
+const frameLbl={none:'ללא',neg35:'<span class="n">35</span> מ״מ',polaroid:'מיידי',instax:'מיני',print:'שוליים',pan:'פנורמה'};
+const frameAria={none:'ללא מסגרת',neg35:'סרט 35 מ״מ',polaroid:'מסגרת מיידית רחבה',instax:'מסגרת מיידית מיני',print:'שוליים לבנים',pan:'סרט פנורמי, 35 מ״מ'};
 const dfmtLbl={il:'05.12.26',classic:"'26 12 05",us:"12 05 '26"};
 const dfmtAria={il:'יום נקודה חודש נקודה שנה',classic:'שנה חודש יום, בסגנון מצלמה חד-פעמית',us:'חודש יום שנה'};
 const scanLbl={none:'ניטרלי',frontier:'Frontier',noritsu:'Noritsu'};
 const pushLbl=n=>n>0?'+'+n:n<0?'−'+Math.abs(n):'0';
 const UIG=[{id:'crop',l:'חיתוך',h:'חיתוך ויישור'},{id:'light',l:'אור',h:'אור ופרטים'},{id:'film',l:'פילם',h:'פילם'},{id:'fx',l:'אפקטים',h:'אפקטים'},{id:'print',l:'מסגרת',h:'מסגרת ותאריך'}];
-const cropLbl={orig:'מקורי'};
+const cropLbl={orig:'מקורי','65:24':'פנורמה','2.39':'סינמה'};
+const cropIco={'65:24':'<rect x="1.5" y="8.3" width="21" height="7.4" rx="1"/>','2.39':'<rect x="1.5" y="7.7" width="21" height="8.6" rx="1"/>'};
 const sgt=v=>(v>0?'+':v<0?'−':'')+(Math.abs(v)/10).toFixed(1)+'°';
 /* a light control: S.lt[k]. In a RAW photo exposure / temperature / tint / highlight recovery go through the RAW develop pass (see syncRawP), the rest is applied in the shader */
 const ltCtl=(k,l,o)=>Object.assign({k,l,edit:1,grp:'light',min:-100,max:100,step:1,def:()=>0,get:()=>S.lt[k],set:v=>{S.lt[k]=v;},fmt:sg,vt:v=>l+' '+sg(v),after:()=>ltAfter(k)},o||{});
@@ -2069,15 +2095,16 @@ function buildDock(){
       d.className='dsh'; d.innerHTML='<b>'+c.l+'</b>'; return;
     }else if(c.type==='aspect'){
       d.classList.add('wide');
-      d.innerHTML='<span class="dl" id="asLbl">'+c.l+'</span><div class="seg" role="radiogroup" aria-labelledby="asLbl">'+FL.CROP_LIST.map(a=>'<button type="button" role="radio" aria-checked="false" data-a="'+a+'" aria-label="'+(a==='orig'?'יחס מקורי':'יחס '+a)+'" dir="ltr">'+(a==='orig'?cropLbl[a]:'<span class="n">'+a+'</span>')+'</button>').join('')+'<button type="button" class="act" id="cSwap" aria-label="החלפת כיוון: לאורך או לרוחב"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9h13l-3-3M19 15H6l3 3"/></svg></button></div>';
+      d.innerHTML='<span class="dl" id="asLbl">'+c.l+'</span><div class="seg" role="radiogroup" aria-labelledby="asLbl">'+FL.CROP_LIST.map(a=>cropIco[a]?'<button type="button" role="radio" aria-checked="false" data-a="'+a+'" class="k2" aria-label="יחס '+cropLbl[a]+' '+a+'" dir="ltr"><span>'+cropLbl[a]+'</span><span class="as"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">'+cropIco[a]+'</svg><span class="n">'+a+'</span></span></button>':'<button type="button" role="radio" aria-checked="false" data-a="'+a+'" aria-label="'+(a==='orig'?'יחס מקורי':'יחס '+a)+'" dir="ltr">'+(a==='orig'?cropLbl[a]:'<span class="n">'+a+'</span>')+'</button>').join('')+'<button type="button" class="act" id="cSwap" aria-label="החלפת כיוון: לאורך או לרוחב"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9h13l-3-3M19 15H6l3 3"/></svg></button></div>';
       d.querySelectorAll('.seg button[data-a]').forEach(b=>b.addEventListener('click',()=>{ const k=S.crop; k.a=b.dataset.a; k.sw=false; k.px=k.py=.5; k.z=1; if(k.a!=='9:16') k.safe=false; cropChanged(); }));
     }else if(c.type==='cropbtn'){
       d.classList.add('wide');
-      d.innerHTML='<span class="dl">'+c.l+'</span><div class="cbtns"><button type="button" id="cRot" aria-label="סיבוב ב-90 מעלות">סיבוב 90°</button><button type="button" id="cFlip" aria-pressed="false" aria-label="היפוך אופקי">היפוך</button><button type="button" id="cSafe" aria-pressed="false" aria-label="אזור בטוח לסטורי">אזור בטוח</button></div>'+rst;
+      d.innerHTML='<span class="dl">'+c.l+'</span><div class="cbtns"><button type="button" id="cRot" aria-label="סיבוב ב-90 מעלות">סיבוב 90°</button><button type="button" id="cFlip" aria-pressed="false" aria-label="היפוך אופקי">היפוך</button><button type="button" id="cSafe" aria-pressed="false" aria-label="אזור בטוח לסטורי">אזור בטוח</button><button type="button" class="chip" id="cCar" aria-pressed="false" aria-label="פיצול התמונה לשקופיות לקרוסלה" hidden>פיצול לקרוסלה</button></div>'+rst;
       $('cSwap').addEventListener('click',()=>{ const k=S.crop; if(k.a==='orig'||FL.CROP_AR[k.a]===1) return; k.sw=!k.sw; k.px=k.py=.5; cropChanged(); });
       d.querySelector('#cRot').addEventListener('click',()=>{ const k=S.crop; k.q=(k.q+1)%4; k.px=k.py=.5; cropChanged(); });
       d.querySelector('#cFlip').addEventListener('click',()=>{ const k=S.crop; k.fl=!k.fl; cropChanged(); });
       d.querySelector('#cSafe').addEventListener('click',()=>{ S.crop.safe=!S.crop.safe; cropChanged(); });
+      d.querySelector('#cCar').addEventListener('click',()=>{ S.car1=!S.car1; hideDone(); syncDock(); placeOverlays(); });
     }else if(c.type==='frame'){
       d.classList.add('wide');
       d.innerHTML='<span class="dl" id="frLbl">'+c.l+'</span><div class="seg" role="radiogroup" aria-labelledby="frLbl">'+FRAMES.map(f=>'<button type="button" role="radio" aria-checked="false" data-f="'+f+'" aria-label="'+frameAria[f]+'">'+frameLbl[f]+'</button>').join('')+'</div>'+rst;
@@ -2161,6 +2188,7 @@ function syncDock(){
     }else if(c.type==='cropbtn'){
       const k=S.crop,sq=k.a==='orig'||FL.CROP_AR[k.a]===1;
       $('cSwap').disabled=sq; $('cFlip').setAttribute('aria-pressed',k.fl?'true':'false'); $('cFlip').classList.toggle('on',k.fl);
+      const wide=carWide(); $('cCar').hidden=!wide; $('cCar').setAttribute('aria-pressed',wide&&S.car1?'true':'false'); $('cCar').classList.toggle('on',!!(wide&&S.car1));
       const nine=cropIs916(); $('cSafe').hidden=!nine; $('cSafe').setAttribute('aria-pressed',k.safe?'true':'false'); $('cSafe').classList.toggle('on',k.safe);
     }else if(c.type==='frame'){
       d.querySelectorAll('.seg button[data-f]').forEach(b=>b.setAttribute('aria-checked',b.dataset.f===S.fx.frame?'true':'false'));
@@ -2599,7 +2627,7 @@ function showOverlay(blob){
 }
 function closeOverlay(){ el.ov.classList.remove('show'); }
 el.ovClose.addEventListener('click',()=>closeLayerUI('overlay'));
-function renderFull(type,q,src){
+function renderFull(type,q,src,fin){
   // full working resolution of the cropped window; toBlob is called in the same task as the draw so the buffer is still valid.
   // src = another photo (batch): {W,H,hd,date,raw}; default = the photo in the editor
   src=src||{W:S.img.w,H:S.img.h,hd:null,date:S.fx.dateStr,raw:!!S.raw};
@@ -2610,6 +2638,7 @@ function renderFull(type,q,src){
       let out=FL.compose(engine.out,S.fx.frame,frameOpts(src.date));   // frame, borders and date stamp first ...
       const gp=grainFor(S.film); if(gp) out=grainer.apply(out,gp);   // ... then the grain goes over all of it, exactly like the preview
       lastDims=[out.width,out.height];
+      if(fin) return fin(out);   // draw it somewhere else right now (the carousel), the buffer is only valid in this task
       return new Promise((res,rej)=>out.toBlob(b=>b?res(b):rej(new Error('blob')),type,q));
     }catch(e){ if(tries===3||String(e.message)==='lut') throw e; w=Math.round(w*.7);h=Math.round(h*.7); }
   }
@@ -2628,6 +2657,21 @@ async function printOff(){
   el.pr.classList.remove('show','ok'); setHot(DEV.on);
 }
 const fontsReady=()=>Promise.race([Promise.all(['500 20px "Barlow Condensed"','400 20px Cousine','700 20px Cousine'].map(f=>document.fonts?document.fonts.load(f):0)).catch(()=>0),sleep(1500)]);
+/* a wide single photo as a carousel: the picture (with its frame) contained on N 4:5 slides, cut into one JPEG per slide; falls back to smaller sizes on memory errors */
+async function renderWideBlobs(){
+  const slug=FILMS[S.film].slug,base=(S.img.name||'photo'),toBlob=(cv,q)=>new Promise((res,rej)=>cv.toBlob(b=>b?res(b):rej(new Error('blob')),'image/jpeg',q||.92));
+  for(let k=0,sc=1;k<3;k++,sc*=.65){
+    try{
+      let plan=null;
+      const cv=await renderFull('image/jpeg',.93,null,out=>{ plan=FL.social.widePlan(out.width/out.height,sc); lastDims=[plan.sw,plan.sh]; return FL.social.wideCompose(out,plan); });
+      const sl=FL.social.slices(cv,plan),out=[];
+      for(let i=0;i<sl.length;i++){ out.push({blob:await toBlob(sl[i]),name:'dvlp-carousel-'+base+'-'+slug+'-'+String(i+1).padStart(2,'0')+'.jpg'}); sl[i].width=sl[i].height=1; }
+      const t=document.createElement('canvas'); t.width=Math.min(640,plan.W); t.height=Math.round(plan.H*t.width/plan.W); t.getContext('2d').drawImage(cv,0,0,t.width,t.height);
+      out.thumb=await toBlob(t,.8); cv.width=cv.height=1;
+      return out;
+    }catch(e){ if(k===2||String(e.message)==='lut') throw e; }
+  }
+}
 async function doExport(){
   const strip=S.mode==='strip';
   if(S.exporting||S.loading||S.errShown||(strip?ST.photos.length<2:!S.img)) return;
@@ -2635,7 +2679,7 @@ async function doExport(){
   const films=strip?stripUsed().map(photoFilm):[S.film];
   if(films.some(i=>!engine.hasLut(i))){ toast('הפילם עדיין נטען, נסו שוב בעוד רגע',{icon:false}); return; }
   S.exporting=true; hideToast(); hideDone(); updateEnable();
-  const rec=recipeNow(), srcInfo=strip?null:S.src, demoImg=!strip&&!!(S.img&&S.img.demo), rkind=strip?rollKind():'single', rstrip=strip?rollStripInfo():null;
+  const rec=recipeNow(), srcInfo=strip?null:S.src, demoImg=!strip&&!!(S.img&&S.img.demo), rkind=strip?rollKind():'single', wide=!strip&&carOn(), rstrip=strip?rollStripInfo():null;
   el.save.setAttribute('aria-busy','true'); el.saveTxt.textContent='מדפיסים…'; el.save.insertAdjacentHTML('afterbegin','<span class="spin" id="saveSpin"></span>');
   if(dockOpen()) closeLayerUI('dock');
   const fast=S.printN>=1; S.printN++; el.pr.classList.toggle('fast',fast);
@@ -2646,7 +2690,7 @@ async function doExport(){
   const enc=(async()=>{
     await sleep(RM()?0:90); await nextFrame();
     await fontsReady();
-    if(strip) files=await renderStripBlobs(); else files=[{blob:await renderFull('image/jpeg',0.93),name:(S.img.name||'photo')+'-'+FILMS[S.film].slug+'.jpg'}];
+    if(strip) files=await renderStripBlobs(); else if(wide) files=await renderWideBlobs(); else files=[{blob:await renderFull('image/jpeg',0.93),name:(S.img.name||'photo')+'-'+FILMS[S.film].slug+'.jpg'}];
     const first=strip?ST.photos[0]:S.img;
     const dt=(first&&first.dt)||FL.dtFrom(new Date());
     const sw='DVLP · '+(strip?(ST.test?'Test strip':ST.style==='collage'?'collage':FILMS[S.film].name):FILMS[S.film].name);
@@ -2668,7 +2712,7 @@ async function doExport(){
     }catch(e){ status='declined'; console.info('save declined/failed',e); }
   }
   S.lastPrintMs=Math.round(performance.now()-t0);
-  if(blob&&!failed_&&status!=='declined') rollRecord({kind:rkind,n:files.length,name:filename,thumbSrc:files[0].blob,recipe:rec,src:srcInfo,demo:demoImg,strip:rstrip}).catch(e=>console.info('roll',e));
+  if(blob&&!failed_&&status!=='declined') rollRecord({kind:rkind,n:files.length,name:filename,thumbSrc:files.thumb||files[0].blob,recipe:rec,src:srcInfo,demo:demoImg,strip:rstrip}).catch(e=>console.info('roll',e));
   await printOff();
   invalidate();
   const dims=lastDims?'⁦'+lastDims[0]+'×'+lastDims[1]+'⁩':'';
@@ -3196,6 +3240,10 @@ $('bkFile').addEventListener('change',async()=>{
 /* ---------- stage gestures: hold = original; in the crop panel (or after a drag, when the crop leaves room) the picture pans, two fingers zoom ---------- */
 const PT=new Map(); let GS=null;
 const cropEditing=()=>S.mode==='edit'&&dockOpen()&&S.dk==='crop';
+/* a wide single photo can be cut into 4:5 carousel slides: the aspect is that of the final picture (crop + frame) */
+const outAr=()=>{ if(!S.img) return 0; const D=photoDims(),g=FL.frameGeom(S.fx.frame,D.w,D.h); return g.W/g.H; };
+const carWide=()=>S.mode==='edit'&&!!S.img&&!S.batch&&FL.social.widePlan(outAr()).ok;
+const carOn=()=>!!S.car1&&carWide();
 const cropIs916=()=>{ if(!S.img) return false; const D=photoDims(); return Math.abs(D.w/D.h-9/16)<.012; };
 function cropRoom(){ if(!S.img) return false; const g=FL.cropGeom(S.img.w,S.img.h,S.crop); return g.dxm>.5||g.dym>.5; }
 function panScale(){ const z=S.zv; if(!z||!S.img) return 1; const r=el.view.getBoundingClientRect(); return photoDims().w/Math.max(1,r.width*z.g.w/z.g.W); }
@@ -3238,6 +3286,17 @@ function placeOverlays(){
   sz.classList.toggle('on',show);
   if(show){ const st=sz.style; st.left=(el.view.offsetLeft+z.g.x*f)+'px'; st.top=(el.view.offsetTop+z.g.y*f)+'px'; st.width=(z.g.w*f)+'px'; st.height=(z.g.h*f)+'px'; }
   el.stage.classList.toggle('cropedit',cropEditing());
+  // carousel guides: where the slides of a wide photo will be cut (DOM only, the canvas stays clean)
+  const cg=$('carG'),on=carOn()&&!S.held;
+  cg.hidden=!on; cg.textContent='';
+  if(on){
+    const pl=FL.social.widePlan(outAr()),st=cg.style; st.left=el.view.offsetLeft+'px'; st.top=el.view.offsetTop+'px'; st.width=z.cw+'px'; st.height=z.ch+'px';
+    for(let i=0;i<pl.N;i++){
+      const x=(i*pl.sw-pl.fit.x)/pl.fit.w; if(x>=1) break;
+      const b=document.createElement('i'); b.className='cdv'; b.style.left=(Math.max(0,x)*100)+'%'; if(x<=0) b.style.borderLeft='0';
+      const t=document.createElement('b'); t.textContent=String(i+1); b.appendChild(t); cg.appendChild(b);
+    }
+  }
 }
 /* histogram: luma + RGB of the picture as it is on screen, with clipping warnings at both ends */
 let histT=0,histWork=null;
@@ -3746,7 +3805,7 @@ function openRollEntry(e,srcEl){
   // the details: everything else
   const dl=$('raDl'); dl.textContent='';
   const row=(k,v,bdi)=>{ if(!v) return; const dt=document.createElement('dt'),dd=document.createElement('dd'); dt.textContent=k; if(bdi){ const b=document.createElement('bdi'); b.textContent=v; dd.appendChild(b); } else dd.textContent=v; dl.append(dt,dd); };
-  row(KIND_FULL[e.kind]||'הדפסה',String(e.seq)+(e.n>1&&e.kind==='carousel'?' · '+e.n+' שקופיות':''),true);
+  row(KIND_FULL[e.kind]||'הדפסה',String(e.seq)+(e.n>1&&(e.kind==='carousel'||e.kind==='single')?' · '+e.n+' שקופיות':''),true);
   row('פילם',e.filmName,true); row('לוק',e.look); row('נוצר',fmtWhen(e.t)); row('שם',e.name,true);
   const why=$('raWhy');
   why.textContent=single&&!can?'המקור לא נשמר (הוסר, או שההגדרות לא אפשרו לשמור אותו), לכן אין עריכה מחדש. אפשר להחיל את אותה עריכה על תמונה חדשה.':(!single&&e.kind!=='batch')?'הפריט הזה נוצר מכמה תמונות, לכן אין מקור לעריכה מחדש. אפשר להחיל את הפילם וההגדרות על תמונה חדשה.':'';
@@ -3953,6 +4012,64 @@ setTimeout(()=>{ try{ el.app.classList.remove('intro'); }catch(e){} },700);
     try{ ev.prompt(); await ev.userChoice; }catch(e){}
   });
   sync();
+})();
+/* ---------- add to home screen: a one-time popup in a phone's browser tab (never installed, desktop, in-app browsers, the APK or the artifact; PWA build only) ---------- */
+(function(){
+  if(!window.DVLP_PWA||window.DVLPNative) return;
+  const SNOOZE='dvlp.a2hs.snooze',DONE='dvlp.a2hs.done',DAYS14=14*864e5;
+  const rd=k=>{ try{ return localStorage.getItem(k); }catch(e){ return null; } }, wr=(k,v)=>{ try{ localStorage.setItem(k,v); }catch(e){} };
+  const ua=navigator.userAgent||'', mq=q=>{ try{ return matchMedia(q).matches; }catch(e){ return false; } };
+  const standalone=['standalone','fullscreen','minimal-ui'].some(m=>mq('(display-mode: '+m+')'))||navigator.standalone===true;
+  const inApp=/FBAN|FBAV|FB_IAB|Instagram|TikTok|musical_ly|Bytedance|WhatsApp|Snapchat|Line\/|MicroMessenger|GSA\/|; wv\)/i.test(ua);
+  const ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  const android=/Android/i.test(ua), chromium=android&&/Chrome|SamsungBrowser|EdgA|OPR/.test(ua)&&!/Firefox/.test(ua);
+  let framed=false; try{ framed=window.top!==window; }catch(e){ framed=true; }
+  if(standalone||!mq('(pointer: coarse)')||inApp||framed||rd(DONE)||+rd(SNOOZE)>Date.now()) return;
+  const ov=$('a2hsOv'),go=$('a2hsGo'),later=$('a2hsLater'),steps=$('a2hsSteps');
+  const SHARE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M8.5 7.5 12 4l3.5 3.5M6 11v8h12v-8"/></svg>';
+  const ADD='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8.5v7M8.5 12h7"/></svg>';
+  const DOTS='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5.5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="18.5" r="1.8"/></svg>';
+  let shown=false,mode=null,prev=null,accepted=false,tries=0;
+  const idle=()=>S.mode==='home'&&!S.loading&&!S.exporting&&!S.batch&&!NAV.ents.some(e=>e.kind==='layer')&&!document.querySelector('.ov.show');
+  function onKey(e){
+    if(e.key!=='Tab') return;
+    const f=[go,later].filter(b=>!b.hidden),i=f.indexOf(document.activeElement);
+    e.preventDefault(); (f[(i+(e.shiftKey?f.length-1:1))%f.length]||f[0]).focus();
+  }
+  function hide(){
+    if(!shown) return; shown=false; ov.classList.remove('show'); document.removeEventListener('keydown',onKey,true);
+    if(!accepted) wr(SNOOZE,String(Date.now()+DAYS14));
+    try{ prev&&prev.focus&&prev.focus({preventScroll:true}); }catch(e){}
+  }
+  function present(){
+    if(shown||!mode||rd(DONE)) return;
+    if(!idle()){ if(++tries<12) setTimeout(present,2500); return; }
+    shown=true; accepted=false; prev=document.activeElement;
+    $('a2hsImg').src='icons/icon-192.png';
+    steps.hidden=mode==='native';
+    if(mode==='ios') steps.innerHTML='<li><span>לחצו על כפתור השיתוף</span>'+SHARE+'</li><li><span>בחרו ״הוספה למסך הבית״</span>'+ADD+'</li>';
+    else if(mode==='menu') steps.innerHTML='<li><span>פתחו את תפריט הדפדפן</span>'+DOTS+'</li><li><span>בחרו ״הוספה למסך הבית״</span>'+ADD+'</li>';
+    go.textContent=mode==='native'?'הוספה':'הבנתי'; later.hidden=mode!=='native';
+    ov.classList.add('show'); openLayer('a2hs',hide); document.addEventListener('keydown',onKey,true);
+    requestAnimationFrame(()=>go.focus({preventScroll:true}));
+  }
+  go.addEventListener('click',()=>{
+    if(mode!=='native'){ closeLayerUI('a2hs'); return; }
+    const ev=window.__dvlpInstallEvt; accepted=true; closeLayerUI('a2hs'); if(!ev) return;
+    window.__dvlpInstallEvt=null;
+    try{ ev.prompt(); Promise.resolve(ev.userChoice).then(c=>{ if(!c||c.outcome!=='accepted') wr(SNOOZE,String(Date.now()+DAYS14)); }).catch(()=>{}); }catch(e){}
+  });
+  later.addEventListener('click',()=>closeLayerUI('a2hs'));
+  ov.addEventListener('click',e=>{ if(e.target===ov) closeLayerUI('a2hs'); });
+  window.addEventListener('appinstalled',()=>{ wr(DONE,'1'); accepted=true; closeLayerUI('a2hs'); });
+  const later1500=()=>setTimeout(present,Math.max(0,1500-performance.now()));
+  if(ios){ mode='ios'; later1500(); }
+  else if(chromium){
+    // needs the browser's own install event (pwa-boot.js keeps it); without it (already installed, unsupported) show nothing
+    const arm=()=>{ if(window.__dvlpInstallEvt&&!mode){ mode='native'; later1500(); } };
+    arm(); window.addEventListener('dvlp-install-ready',arm,{once:true});
+  }
+  else if(android||/Mobile/i.test(ua)){ mode='menu'; later1500(); }
 })();
 $('errClose').addEventListener('click',clearErr);
 el.hErrBtn.addEventListener('click',()=>{ clearErr(); el.file.click(); });
