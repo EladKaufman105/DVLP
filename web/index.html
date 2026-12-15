@@ -17,6 +17,7 @@ LAYOUT: home first (open / strip / collage / batch); phone = picture, readout, t
   --ground:#0d0b0a; --ink:#efe8de; --mute:#968d81; --line:#28231f; --ctl:#6f665d; --base:#15100c;
   --accent:#ff5a2e; --accent-ink:#1a0a05; --edge:#d9792f; --pill:rgba(13,11,10,.82);
   --mono:Cousine,"Courier New",ui-monospace,monospace;
+  --accent-grad:linear-gradient(135deg,#e8452b 0%,#ff5a2e 48%,#ff8b47 100%); /* the icon's red-to-orange, softened so dark text stays readable */
   --he:"Allo Hebrew","IBM Plex Sans Hebrew",system-ui,sans-serif;
   --cond:"Barlow Condensed","Arial Narrow",sans-serif;
   --gx:max(4vw,16px,env(safe-area-inset-left,0px));
@@ -51,7 +52,7 @@ button{font:inherit;color:inherit;cursor:pointer;transition:transform var(--dur-
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding-top:env(safe-area-inset-top,0px)}
 .mark{display:flex;align-items:center;gap:9px;min-height:44px;padding:0 6px;margin:0 -6px;border:0;background:none;font:600 21px/1 var(--cond);direction:ltr;color:var(--ink)}
 .mark b{font-weight:600}
-.dot{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:pulse 4.5s ease-in-out infinite;flex:none}
+.dot{width:7px;height:7px;border-radius:50%;background:linear-gradient(135deg,#d42a2a,#ff8b47);animation:pulse 4.5s ease-in-out infinite;flex:none}
 @keyframes pulse{50%{opacity:.3}}
 .ibtn{width:44px;height:44px;padding:0;border-radius:50%;border:1px solid transparent;background:rgba(255,255,255,.05);display:grid;place-items:center}
 .ibtn:hover{background:rgba(255,255,255,.09)}
@@ -130,7 +131,7 @@ button{font:inherit;color:inherit;cursor:pointer;transition:transform var(--dur-
 .tabs{position:relative;display:flex;flex:none;gap:0;margin:0 0 0}
 .tab{position:relative;min-height:44px;padding:0 15px;border:0;background:none;color:var(--mute);font-weight:500;font-size:14px}
 .tab[aria-selected=true]{color:var(--ink)}
-.tabind{position:absolute;left:0;bottom:3px;width:var(--w,0px);height:2px;border-radius:1px;background:var(--accent);transform:translateX(var(--x,0px));pointer-events:none;opacity:0}
+.tabind{position:absolute;left:0;bottom:3px;width:var(--w,0px);height:2px;border-radius:1px;background:linear-gradient(90deg,#e8452b,#ff8b47);transform:translateX(var(--x,0px));pointer-events:none;opacity:0}
 .tabind.on{opacity:1;transition:transform var(--dur-2) var(--ease-out),width var(--dur-2) var(--ease-out)}
 .rbox.xin{animation:fadein var(--dur-2) var(--ease-out)}
 @keyframes fadein{from{opacity:0}to{opacity:1}}
@@ -139,7 +140,7 @@ button{font:inherit;color:inherit;cursor:pointer;transition:transform var(--dur-
 .rbox{position:relative;margin:0 calc(-1*var(--gxr)) 0 calc(-1*var(--gx));flex:none}
 .strip{height:var(--strip-h);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;background:linear-gradient(#1b140e,#120d09);border-top:1px solid #2a2118;-webkit-overflow-scrolling:touch}
 /* the fixed selector: it never moves, the film under it is the selected one */
-.selr{position:absolute;z-index:2;top:13px;left:50%;width:118px;height:104px;margin-left:-59px;border:2px solid var(--accent);border-radius:6px;box-shadow:0 0 18px rgba(255,90,46,.28);pointer-events:none}
+.selr{position:absolute;z-index:2;top:13px;left:50%;width:118px;height:104px;margin-left:-59px;border:2px solid var(--accent);border-radius:6px;box-shadow:0 0 0 1px rgba(232,69,43,.35),0 6px 18px -6px rgba(232,69,43,.55);pointer-events:none}
 .selr .ar{position:absolute;left:50%;width:0;height:0;margin-left:-6px;border-left:6px solid transparent;border-right:6px solid transparent}
 .selr .ar:not(.up){top:-9px;border-top:8px solid var(--accent)}
 .selr .ar.up{bottom:-9px;border-bottom:8px solid var(--accent);transform:scale(.7);transform-origin:50% 100%}
@@ -365,7 +366,7 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.4);background:var(-
 .adj svg{width:20px;height:20px;flex:none}
 .adj[aria-expanded=true]{color:var(--accent)}
 .adj.mod::after{content:"";position:absolute;top:8px;inset-inline-start:2px;width:7px;height:7px;border-radius:50%;background:var(--accent)}
-.save{flex:1;min-height:52px;border:0;border-radius:26px;background:var(--accent);color:var(--accent-ink);font-size:17px;font-weight:500;display:flex;align-items:center;justify-content:center;gap:10px}
+.save{flex:1;min-height:52px;border:0;border-radius:26px;background:var(--accent-grad);color:var(--accent-ink);font-size:17px;font-weight:500;display:flex;align-items:center;justify-content:center;gap:10px}
 .save svg{width:20px;height:20px;flex:none}
 .save:disabled{background:#2a2420;color:#7d7468;cursor:default}
 .save[aria-busy=true]{background:#3a1c10;color:var(--ink);opacity:1}
@@ -608,7 +609,7 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.4);background:var(-
 .ptile{--sp:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='10'%3E%3Crect x='6' y='1' width='8' height='7' rx='2' fill='%231a0a05' fill-opacity='.8'/%3E%3C/svg%3E");
   position:relative;flex:1 1 150px;min-height:150px;max-height:clamp(150px,52svh,500px);display:flex;align-items:center;gap:18px;width:100%;padding:26px 20px;overflow:hidden;
   border:1px solid #ff8a63;border-radius:var(--tr);color:var(--accent-ink);text-align:start;
-  background:radial-gradient(120% 90% at 100% 0%,#ff7347 0%,#ff5a2e 48%,#f04a1f 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 10px 28px rgba(255,90,46,.18)}
+  background:var(--accent-grad);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 10px 28px rgba(255,90,46,.18)}
 .ptile::before,.ptile::after{content:"";position:absolute;left:0;right:0;height:10px;background:var(--sp) 0 0/20px 10px repeat-x;pointer-events:none}
 .ptile::before{top:7px}.ptile::after{bottom:7px}
 .pico{flex:none;display:grid;place-items:center;width:76px;height:76px;border-radius:50%;background:var(--accent-ink);color:var(--accent)}
