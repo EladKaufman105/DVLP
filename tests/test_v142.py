@@ -1,4 +1,4 @@
-"""1.4.2: home fits one screen without scrolling (flexible hero, no footer text); links live in the settings sheet behind the roll header's button."""
+"""1.4.2: home fits one screen without scrolling (big action tiles, no footer text); links live in the settings sheet behind the roll header's button."""
 import os
 import pytest
 
@@ -14,12 +14,12 @@ INSIDE = """s=>{const e=document.querySelector(s); if(!e) return null; const r=e
 def test_home_fits_one_screen(browser, server, w, h, fill):
     ctx, pg = home(browser, server, w, h, fill)
     try:
-        m = pg.evaluate("()=>({sh:document.documentElement.scrollHeight,bh:document.body.scrollHeight,ih:innerHeight,sw:document.documentElement.scrollWidth,iw:innerWidth,hh:document.getElementById('hba').getBoundingClientRect().height,hs:document.getElementById('home').scrollHeight,hc:document.getElementById('home').clientHeight})")
+        m = pg.evaluate("()=>({sh:document.documentElement.scrollHeight,bh:document.body.scrollHeight,ih:innerHeight,sw:document.documentElement.scrollWidth,iw:innerWidth,hh:document.getElementById('hOpen').getBoundingClientRect().height,hs:document.getElementById('home').scrollHeight,hc:document.getElementById('home').clientHeight})")
         assert m["sh"] <= m["ih"] and m["bh"] <= m["ih"], m
         assert m["hs"] <= m["hc"] + 1, m
         assert m["sw"] <= m["iw"] + 1, m
         assert m["hh"] >= 140, m
-        sels = ["#hOpen", "#hDemo", ".hseg", "#roll .rtop", "#rollSetBtn"] + (["#rollStrip .rf[data-id]"] if fill else ["#rollEmpty"])
+        sels = ["#hOpen", "#hDemo", ".hsec", "#roll .rtop", "#rollSetBtn"] + (["#rollStrip .rf[data-id]"] if fill else ["#rollEmpty"])
         for s in sels:
             b = pg.evaluate(INSIDE, s)
             assert b and b[0] >= 0 and b[1] <= h and b[2] >= 0 and b[3] <= w, (s, b)

@@ -298,7 +298,7 @@ def test_home_entrance_once(browser, server):
         pg.wait_for_function("window.DVLP_ready===true && window.__filmLab")
         assert pg.evaluate("()=>document.getElementById('app').classList.contains('intro')") in (True, False)
         pg.wait_for_function("!document.getElementById('app').classList.contains('intro')", timeout=3000)
-        assert pg.evaluate("()=>getComputedStyle(document.querySelector('.hgrid>.hact')).animationName") == "none"
+        assert pg.evaluate("()=>getComputedStyle(document.querySelector('.ptile')).animationName") == "none"
         assert pg.evaluate("()=>document.getElementById('home').getBoundingClientRect().height>300")
     finally:
         ctx.close()

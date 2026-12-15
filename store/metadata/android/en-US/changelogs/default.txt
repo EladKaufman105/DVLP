@@ -1,1 +1,1 @@
-Version 0.1.0: a one-screen home, share looks as a text code to copy and paste, rename saved looks, a cleaner interface and smoother motion.
+Version 0.1.1: a new home screen with big, clear buttons for opening a photo, strips, collages and batch edits.

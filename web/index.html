@@ -566,55 +566,58 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.4);background:var(-
 .fzh .nmx{font:600 18px/1 var(--cond);text-transform:uppercase;direction:ltr;color:var(--ink);flex:1;text-align:start;padding:0 10px}
 .app[data-mode=strip].fs-open .rbox{margin:0}
 
-/* home: ONE screen, no scroll. One column (440px, 16/24px gutters), ONE alignment (start = right in RTL), an 8px spacing scale, ONE button family
-   (56px tall, pills, 1px borders) and 16px cards. Everything is fixed-size except the before/after hero, which takes the height that is left
-   (cover-fitted, min 140px). Below ~600px of height the page may scroll instead. >=900px: actions + roll on the right, the picture on the left. */
+/* home: ONE screen, no scroll. The buttons ARE the home screen: wordmark, one big film-frame primary tile, three secondary tiles (strip / collage /
+   batch), a sample-photo pill and the roll. One column (440px, 16/24px gutters), ONE alignment (start = right in RTL), one tile radius (--tr).
+   The primary tile takes the free height (min 150px); the roll keeps its own height. Below ~600px of height the page may scroll instead.
+   >=900px: the actions on the right, the roll on the left. */
 .app[data-mode=home]{padding-left:0;padding-right:0;height:100%;height:100svh;min-height:0;overflow:hidden;overscroll-behavior:none}
-.home{--hb:56px;--hr:28px;--hc:16px;position:relative;z-index:1;flex:1;min-height:0;width:100%;align-items:stretch;justify-content:center;overscroll-behavior:none;
+.home{--hb:56px;--hr:28px;--hc:16px;--tr:18px;position:relative;z-index:1;flex:1;min-height:0;width:100%;align-items:stretch;justify-content:center;overscroll-behavior:none;
   padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
-.hgrid{width:100%;max-width:440px;min-height:0;display:flex;flex-direction:column;gap:8px;text-align:start;margin:0 auto}
-.app.intro .hgrid>*{animation:rise var(--dur-3) var(--ease-out) both}
-.app.intro .hgrid>:nth-child(2){animation-delay:40ms}.app.intro .hgrid>:nth-child(3){animation-delay:80ms}.app.intro .hgrid>:nth-child(n+4){animation-delay:120ms}
+.hgrid{width:100%;max-width:440px;min-height:0;display:flex;flex-direction:column;justify-content:space-between;gap:12px;text-align:start;margin:0 auto}
+.app.intro :is(.hhead,.ptile,.stile,.hdemo,.hgrid>.roll){animation:rise var(--dur-3) var(--ease-out) both}
+.app.intro .ptile{animation-delay:40ms}.app.intro .stile:nth-child(1){animation-delay:80ms}.app.intro .stile:nth-child(2){animation-delay:100ms}.app.intro .stile:nth-child(3){animation-delay:120ms}
+.app.intro .hdemo,.app.intro .hgrid>.roll{animation-delay:120ms}
 @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.hhead{flex:none;display:flex;flex-direction:row;align-items:baseline;gap:12px;min-height:32px}
-.hmark{display:flex;align-items:center;gap:10px;margin:0;font:600 32px/1 var(--cond);direction:ltr;letter-spacing:-.005em}
-.hmark .dot{width:9px;height:9px}
+.hhead{flex:none;display:flex;flex-direction:row;align-items:baseline;gap:12px;min-height:44px}
+.hmark{display:flex;align-items:center;gap:10px;margin:0;font:600 40px/1 var(--cond);direction:ltr;letter-spacing:-.005em}
+.hmark .dot{width:10px;height:10px}
 .htag{margin:0;font-size:14px;color:var(--mute)}
-.hhero{flex:1 1 0;min-height:184px;display:flex;flex-direction:column;gap:0}
-.hba{position:relative;display:block;flex:1 1 0;min-height:140px;width:100%;padding:0;border:1px solid #2c241e;border-radius:var(--hc);overflow:hidden;background:#120d09;direction:ltr;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none}
-.hba canvas{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
-.hba .hl{position:absolute;top:12px;padding:2px 10px;border-radius:12px;background:rgba(13,11,10,.72);font:500 12px/1.5 var(--he);color:var(--ink);pointer-events:none;direction:rtl}
-.hba .hl.b{right:12px}.hba .hl.a{left:12px;color:var(--accent)}
-.hdiv{position:absolute;left:0;top:0;bottom:0;width:0;pointer-events:none;will-change:transform}
-.hdiv::before{content:"";position:absolute;left:-1px;top:0;bottom:0;width:2px;background:rgba(239,232,222,.88);box-shadow:0 0 0 1px rgba(13,11,10,.25)}
-.hdiv b{position:absolute;left:-16px;top:50%;margin-top:-16px;width:32px;height:32px;border-radius:50%;background:rgba(13,11,10,.78);border:1px solid rgba(239,232,222,.88);display:grid;place-items:center}
-.hdiv svg{width:16px;height:16px;color:var(--ink)}
-.hba:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.hcap{flex:none;display:flex;align-items:center;gap:8px;min-height:40px;direction:rtl}
-.hbc{flex:1;margin:0;font:400 13px/1.5 var(--he);color:var(--mute)}
-.hbc bdi{font:500 17px/1.2 var(--cond);letter-spacing:.03em;text-transform:uppercase;color:var(--ink);direction:ltr}
-.hfl{display:inline-flex;align-items:center;min-height:40px;padding:0;border:0;background:none;color:var(--mute);font:400 13px/1.2 var(--he);text-decoration:underline;text-underline-offset:4px}
-.hfl:hover{color:var(--ink)}
-.hact{flex:none;display:flex;flex-direction:column;align-items:stretch;gap:0}
-.resume{width:100%;display:flex;align-items:center;gap:16px;height:var(--hb);min-height:var(--hb);margin:0 0 8px;padding:0 8px 0 16px;border-radius:var(--hr);border:1px solid var(--ctl);background:rgba(255,255,255,.04);text-align:start}
+.hact{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:14px}
+.resume{width:100%;flex:none;display:flex;align-items:center;gap:16px;height:var(--hb);min-height:var(--hb);margin:0;padding:0 8px 0 16px;border-radius:var(--hr);border:1px solid var(--ctl);background:rgba(255,255,255,.04);text-align:start}
 .resume canvas{width:40px;height:40px;border-radius:50%;flex:none;background:#1d150f}
 .resume .rt{flex:1;display:flex;flex-direction:column;gap:0;min-width:0}
 .resume b{font-size:15px;font-weight:500;line-height:1.3}
 .resume .rs{font-size:12px;line-height:1.3;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:ltr;text-align:start}
 .resume svg{width:20px;height:20px;flex:none;color:var(--mute)}
-.hbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:var(--hb);padding:0 16px;border:1px solid var(--accent);border-radius:var(--hr);background:var(--accent);color:var(--accent-ink);font:500 18px/1 var(--he)}
-.hbtn svg{width:22px;height:22px;flex:none}
-.hbtn:disabled{opacity:.5;cursor:default}
-.hact .hfl{align-self:flex-start;min-height:36px}
-.hseg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;height:var(--hb);border:1px solid var(--ctl);border-radius:var(--hr);overflow:hidden;background:rgba(255,255,255,.035)}
-.hcell{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:100%;padding:0 4px;border:0;border-radius:0;background:none;color:var(--ink);font:500 13px/16px var(--he)}
-.hcell+.hcell{border-inline-start:1px solid var(--ctl)}
-.hcell svg{width:22px;height:22px;color:var(--edge)}
-.hcell span{white-space:nowrap}
-.hcell:hover{background:rgba(255,255,255,.06)}
-.hcell:active:not(:disabled){transform:none;background:rgba(255,255,255,.1)}
-.hcell:focus-visible{outline-offset:-4px;border-radius:var(--hr)}
-.hstat{display:flex;flex-direction:column;align-items:flex-start;gap:8px;width:100%;margin:8px 0 0;padding:16px;border-radius:var(--hc);border:1px solid #3a322b;background:rgba(31,26,23,.9);font:400 15px/1.55 var(--he)}
+/* primary: one frame of film in safelight orange - sprocket holes top and bottom, edge print in the corner */
+.ptile{--sp:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='10'%3E%3Crect x='6' y='1' width='8' height='7' rx='2' fill='%231a0a05' fill-opacity='.8'/%3E%3C/svg%3E");
+  position:relative;flex:1 1 150px;min-height:150px;max-height:clamp(150px,38svh,360px);display:flex;align-items:center;gap:18px;width:100%;padding:26px 20px;overflow:hidden;
+  border:1px solid #ff8a63;border-radius:var(--tr);color:var(--accent-ink);text-align:start;
+  background:radial-gradient(120% 90% at 100% 0%,#ff7347 0%,#ff5a2e 48%,#f04a1f 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 10px 28px rgba(255,90,46,.18)}
+.ptile::before,.ptile::after{content:"";position:absolute;left:0;right:0;height:10px;background:var(--sp) 0 0/20px 10px repeat-x;pointer-events:none}
+.ptile::before{top:7px}.ptile::after{bottom:7px}
+.pico{flex:none;display:grid;place-items:center;width:76px;height:76px;border-radius:50%;background:var(--accent-ink);color:var(--accent)}
+.pico svg{width:38px;height:38px}
+.ptx{display:flex;flex-direction:column;gap:6px;min-width:0}
+.ptx b{font:600 30px/1.1 var(--he)}
+.ptx span{font:500 14px/1.3 var(--he)}
+.ptx span bdi{font-family:var(--mono);font-size:13px;letter-spacing:.02em;font-weight:700}
+.pep{position:absolute;bottom:20px;inset-inline-end:16px;font:700 11px/1 var(--mono);letter-spacing:.08em;direction:ltr;color:rgba(26,10,5,.78);pointer-events:none}
+/* secondary: three raised frames, one row */
+.hsec{flex:1 1 112px;min-height:112px;max-height:168px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stile{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:3px;min-height:112px;height:100%;padding:12px 12px 12px;
+  border:1px solid #4a3d33;border-radius:var(--tr);color:var(--ink);text-align:start;background:linear-gradient(180deg,#221a14 0%,#17110c 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.stile:hover{border-color:var(--edge)}
+.sfr{display:flex;align-items:center;justify-content:space-between;width:100%;margin-bottom:auto;padding-bottom:6px}
+.sfr svg{width:30px;height:30px;color:var(--edge)}
+.sfr i{font:700 11px/1 var(--mono);font-style:normal;letter-spacing:.08em;color:var(--edge);direction:ltr;opacity:.9}
+.stile b{font:600 16px/1.25 var(--he)}
+.stile span.sh{text-wrap:balance;font:400 12.5px/1.35 var(--he);color:#b0a79a}
+.hdemo{flex:none;margin-top:0;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;padding:0 20px;border:1px solid var(--ctl);border-radius:26px;background:rgba(255,255,255,.03);color:var(--ink);font:500 16px/1.2 var(--he)}
+.hdemo svg{width:22px;height:22px;flex:none;color:var(--edge)}
+.hdemo:hover{border-color:var(--edge)}
+.hstat{display:flex;flex-direction:column;align-items:flex-start;gap:8px;width:100%;margin:0;padding:16px;border-radius:var(--hc);border:1px solid #3a322b;background:rgba(31,26,23,.9);font:400 15px/1.55 var(--he)}
+.hstat[hidden]{display:none}
 .hstat p{margin:0}
 .hstat .sub{font-size:14px;color:var(--mute)}
 .hstat.err{border-color:rgba(255,90,46,.45)}
@@ -636,19 +639,18 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.4);background:var(-
 .hver[hidden]{display:none}
 @media (max-height:599px) and (max-width:899px){
   .app[data-mode=home]{height:auto;min-height:100%;overflow:visible}
-  .hgrid>.hhero{flex:none}.hba{flex:none;height:min(220px,56vw)}
+  .ptile{flex:none;max-height:none}
 }
-@media (max-height:700px) and (max-width:899px){ .home{--hb:52px;--hr:26px} .hcap{min-height:36px} .hact .hfl{min-height:32px} }
+@media (max-height:700px) and (max-width:899px){ .home{--hb:52px} .hgrid{gap:10px}.hact{gap:10px}.ptile{padding:22px 16px}.pico{width:64px;height:64px}.pico svg{width:32px;height:32px}.ptx b{font-size:26px}.stile{min-height:104px;padding:10px}.hhead{min-height:36px}.hmark{font-size:34px} }
 .app[data-mode=home]:has(.hstat:not([hidden])),.app[data-mode=home]:has(.resume:not([hidden])){height:auto;min-height:100%;overflow:visible}
 @media (min-width:600px){.home{padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}.hgrid{max-width:480px}}
 @media (min-width:900px){
-  .home{align-items:center;--hb:60px;--hr:30px}
-  .hgrid{display:grid;max-width:1040px;width:auto;margin:0;grid-template-columns:minmax(320px,440px) minmax(0,clamp(240px,calc((100svh - 128px)*.8),520px));grid-template-areas:"head hero" "act hero" "roll hero";grid-template-rows:auto auto 1fr;row-gap:24px;column-gap:clamp(32px,5vw,64px);align-content:center}
-  .hhead{grid-area:head;flex-direction:column;align-items:flex-start;gap:8px}.hhero{grid-area:hero;align-self:center;min-height:0;flex:none}.hact{grid-area:act}.roll{grid-area:roll;align-self:start}
-  .hba{flex:none;aspect-ratio:4/5;min-height:0;height:auto}
+  .home{align-items:center;--hb:60px}
+  .hgrid{display:grid;max-width:1040px;width:auto;margin:0;grid-template-columns:minmax(360px,460px) minmax(0,460px);grid-template-areas:"head roll" "act roll";grid-template-rows:auto auto;row-gap:20px;column-gap:clamp(40px,6vw,88px);align-content:center;align-items:start}
+  .hhead{grid-area:head;flex-direction:column;align-items:flex-start;gap:8px}.hact{grid-area:act}.roll{grid-area:roll;align-self:end}
   .hmark{font-size:64px;line-height:.9}.hmark .dot{width:11px;height:11px}
   .htag{font-size:15px}
-  .hcap{min-height:44px}.hfl{min-height:44px}.hact .hfl{min-height:44px}
+  .hsec{flex:none;max-height:none}.ptile{flex:none;height:clamp(170px,26svh,230px);min-height:0}
 }
 .app.drag .home{outline:1px dashed var(--accent);outline-offset:-10px}
 
@@ -769,7 +771,7 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.4);background:var(-
   .pr.in .veil{animation-duration:.25s;animation-delay:.05s}
   .pr.in .tint{animation-duration:.25s;animation-delay:.05s}
   .pdone{transition-duration:.01s}
-  .app.intro .hgrid>*{animation:none}.app[data-mode=home] .safe{animation:none;opacity:.3}
+  .app.intro :is(.hhead,.ptile,.stile,.hdemo,.hgrid>.roll){animation:none}.app[data-mode=home] .safe{animation:none;opacity:.3}
   .pr.h.in .paper{animation:none;transform:none}
   .swt::after{transition-duration:.01s}
   .toast{transition-duration:.01s}
@@ -783,7 +785,7 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.4);background:var(-
   .toast,.toast.show{transform:translate(-50%,0);transition:opacity .01s}
   .tabind.on{transition:none}
   .rbox.xin,.fxc,.lm,.sugg{animation:none}
-  .app.intro .hgrid>*{animation:none}
+  .app.intro :is(.hhead,.ptile,.stile,.hdemo,.hgrid>.roll){animation:none}
   button,:is(button,[role=button],summary,.pressable):active:not(:disabled){transition:none}
   :is(button,[role=button],summary,.pressable):active:not(:disabled){transform:none}
   .frame .fb,.frame.lp .fb{transition:none;transform:none}
@@ -798,15 +800,11 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.4);background:var(-
       <h1 class="hmark"><i class="dot"></i><span>DVLP</span></h1>
       <p class="htag">חדר חושך בכיס</p>
     </header>
-    <section class="hhero" aria-label="לפני ואחרי">
-      <div class="hba" id="hba" role="slider" tabindex="0" aria-label="לפני ואחרי: תמונת הדוגמה דרך הפילם הנבחר. גררו להשוואה, הקישו להחלפת לוק" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><canvas id="hbaCv" width="720" height="900" aria-hidden="true"></canvas><span class="hl b">לפני</span><span class="hl a">אחרי</span><i class="hdiv" id="hdiv" aria-hidden="true"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7l-4 5 4 5M15 7l4 5-4 5"/></svg></b></i></div>
-      <div class="hcap"><p class="hbc" id="hbaCap" aria-live="polite"></p><button type="button" class="hfl" id="hbaNext">לוק הבא</button></div>
-    </section>
     <div class="hact">
       <button type="button" class="resume" id="resume" hidden><canvas id="resCv" width="112" height="112" aria-hidden="true"></canvas><span class="rt"><b>המשך עריכה</b><span class="rs" id="resSub"></span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <button type="button" class="hbtn" id="hOpen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-9 8.5"/></svg><span>פתיחת תמונה</span></button>
-      <button type="button" class="hfl" id="hDemo">נסו עם תמונת דוגמה</button>
-      <div class="hseg" role="group" aria-label="עוד דרכים להתחיל"><button type="button" class="hcell" id="hStrip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="1.5"/><path d="M9 6v12M15 6v12M3 9h2M3 15h2M19 9h2M19 15h2"/></svg><span>סטריפ</span></button><button type="button" class="hcell" id="hCollage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="8" height="10" rx="1"/><rect x="13.5" y="6.5" width="7" height="7" rx="1"/><rect x="5.5" y="15.5" width="7" height="5" rx="1"/><rect x="14.5" y="15.5" width="6" height="5" rx="1"/></svg><span>קולאז'</span></button><button type="button" class="hcell" id="hBatch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3.5" width="13" height="13" rx="1.5"/><path d="M4 7v12.5h12.5M11 14l2.5-3 2 2 2-2.5 2 2.5"/></svg><span>עריכה מרובה</span></button></div>
+      <button type="button" class="ptile" id="hOpen" aria-label="פתיחת תמונה, JPEG ו-RAW מהגלריה"><span class="pico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-9 8.5"/></svg></span><span class="ptx"><b>פתיחת תמונה</b><span>מהגלריה · <bdi dir="ltr">JPEG · RAW</bdi></span></span><i class="pep" aria-hidden="true">DVLP 400 ▸ 1</i></button>
+      <div class="hsec" role="group" aria-label="עוד דרכים להתחיל"><button type="button" class="stile" id="hStrip" aria-label="סטריפ, 2 עד 6 תמונות ברצועה"><span class="sfr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="1.5"/><path d="M9 6v12M15 6v12M3 9h2M3 15h2M19 9h2M19 15h2"/></svg><i>01</i></span><b>סטריפ</b><span class="sh">2–6 תמונות ברצועה</span></button><button type="button" class="stile" id="hCollage" aria-label="קולאז', כמה תמונות בעיצוב אחד"><span class="sfr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="8" height="10" rx="1"/><rect x="13.5" y="6.5" width="7" height="7" rx="1"/><rect x="5.5" y="15.5" width="7" height="5" rx="1"/><rect x="14.5" y="15.5" width="6" height="5" rx="1"/></svg><i>02</i></span><b>קולאז'</b><span class="sh">כמה תמונות בעיצוב אחד</span></button><button type="button" class="stile" id="hBatch" aria-label="עריכה מרובה, לוק אחד להרבה תמונות"><span class="sfr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3.5" width="13" height="13" rx="1.5"/><path d="M4 7v12.5h12.5M11 14l2.5-3 2 2 2-2.5 2 2.5"/></svg><i>03</i></span><b>עריכה מרובה</b><span class="sh">לוק אחד להרבה תמונות</span></button></div>
+      <button type="button" class="hdemo" id="hDemo" aria-label="נסו עם תמונת דוגמה, בלי לבחור קובץ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5v5l4.5-2.5z"/></svg><span>נסו עם תמונת דוגמה</span></button>
       <div class="hstat" id="hStat" hidden role="status"><div class="spin" id="hSpin"></div><p id="hTxt"></p><p class="sub" id="hSub"></p><div class="brow"><button type="button" class="pill" id="hCancel">ביטול</button><button type="button" class="pill" id="hErrBtn" hidden>בחירת קובץ אחר</button></div></div>
     </div>
     <section class="roll" id="roll" aria-label="הגליל" data-empty="1">
@@ -1498,11 +1496,11 @@ function onGLRestored(){
   clearTimeout(lostT);
   try{
     loaded.forEach((im,i)=>{ if(im) engine.setLut(i,im); });
-    ST.photos.forEach(p=>{ p.hd=null; }); ST.shared=null; homeSrc=null;
+    ST.photos.forEach(p=>{ p.hd=null; }); ST.shared=null; 
     if(S.raw&&!S.raw.js){ const f=S.raw.file,keep=Object.assign({},S.rawP); S.raw=null; openRawFile(f,keep); }   // the 16-bit RAW texture is gone: develop the file again, keep the sliders
     else if(S.raw&&S.raw.js) engine.setSource(rawJS());
     else if(S.img&&S.img.canvas) engine.setSource(S.img.canvas);
-    buildThumbQueue(); invalidate(); renderHome();
+    buildThumbQueue(); invalidate();
   }catch(e){ console.warn('GL restore failed',e); fallbackToCPU(); }
 }
 hookEngine(engine);
@@ -1511,10 +1509,10 @@ function fallbackToCPU(){
   clearTimeout(lostT);
   engine=FL.makeCPU(FILMS.length); S.engine=engine; syncEngineUI(); DEV.on=false; DEV.t=1; setHot(false);
   loaded.forEach((im,i)=>{ if(im) try{engine.setLut(i,im);}catch(e){} });
-  ST.photos.forEach(p=>{ p.hd=null; }); ST.shared=null; homeSrc=null;
+  ST.photos.forEach(p=>{ p.hd=null; }); ST.shared=null; 
   if(S.raw){ const f=S.raw.file,keep=Object.assign({},S.rawP); S.raw=null; openFile(f,keep); return; }   // RAW: develop again on the compatibility path
   if(S.img&&S.img.canvas) engine.setSource(S.img.canvas);
-  buildThumbQueue(); invalidate(); renderHome();
+  buildThumbQueue(); invalidate();
 }
 function syncEngineUI(){ syncDock(); }
 
@@ -1797,7 +1795,6 @@ function loadLut(i){
       if(S.img&&engine.hasLut(i)){ queueFilm(i);
         if(i===S.film) invalidate(); }
       if(S.mode==='strip') invalidate();
-      if(S.mode==='home'&&i===S.film) renderHome();
       res(); };
     im.onerror=()=>{ failed[i]=true; fr.films[i].forEach(o=>o.root.classList.add('bad')); res(); };
     im.src='luts/'+FILMS[i].slug+'.png';
@@ -3109,7 +3106,7 @@ function applyMode(m){
   el.err.classList.remove('show'); S.errShown=false; el.busy.classList.remove('show'); el.stEmpty.classList.remove('show'); el.hStat.hidden=true;
   window.scrollTo(0,0);
   if(m==='home'){
-    DEV.on=false; DEV.t=1; setHot(false); showResume(); updateEnable(); homeLook=-1; renderHome();
+    DEV.on=false; DEV.t=1; setHot(false); showResume(); updateEnable();
     return;
   }
   if(m==='edit'){
@@ -3142,82 +3139,6 @@ function setFilmSheet(on,silent){
 }
 async function openDemo(){ startEdit(); const c=FL.makeDemo(); setPhoto(c,c.width,c.height,'dvlp-demo',true,{date:null,dt:null}); }
 
-/* ---------- home: one 4:5 before | after picture through the current film / look. The picture is a photo from demo/*.webp when the build found any
-   (HERO_IMGS, one picked per launch), else the procedural scene. The divider sweeps by itself (4 s loop, only while idle, paused by touch);
-   drag = compare, tap / "לוק הבא" = next built-in look. prefers-reduced-motion: static 50/50. ---------- */
-const HERO_IMGS=/*HERO_LIST*/[];
-let homeSrc=null,homeScene=null,homeLook=-1,homeLoading=false;
-const HB={W:720,H:900,p:.5,ph:0,last:0,drag:null,idle:0,raf:0,grad:null,reduced:false};
-try{ HB.reduced=matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
-function homeCover(img,fx){   // any image / canvas -> the 4:5 scene canvas (cover; fx = horizontal focus 0..1)
-  const c=document.createElement('canvas'); c.width=HB.W; c.height=HB.H;
-  const sw=img.naturalWidth||img.width,sh=img.naturalHeight||img.height,k=Math.max(HB.W/sw,HB.H/sh),cw=HB.W/k,ch=HB.H/k;
-  c.getContext('2d').drawImage(img,(sw-cw)*fx,(sh-ch)*.5,cw,ch,0,0,HB.W,HB.H); return c;
-}
-function loadHomeScene(){
-  if(homeScene||homeLoading) return;
-  if(!HERO_IMGS.length){ homeScene=homeCover(FL.makeDemo(),.62); return; }
-  homeLoading=true;
-  const f=HERO_IMGS[Math.floor(Math.random()*HERO_IMGS.length)],im=new Image();
-  im.onload=()=>{ homeScene=homeCover(im,.5); homeLoading=false; renderHome(); };
-  im.onerror=()=>{ console.info('hero image failed',f); HERO_IMGS.length=0; homeLoading=false; renderHome(); };
-  im.src='demo/'+f;
-}
-function hbaDraw(){
-  const cv=$('hbaCv'); if(!cv||!homeScene) return;
-  const x=cv.getContext('2d'),W=HB.W,H=HB.H,px=Math.round(HB.p*W);
-  x.drawImage(HB.grad||homeScene,0,0);
-  if(HB.grad){ x.save(); x.beginPath(); x.rect(px,0,W-px,H); x.clip(); x.drawImage(homeScene,0,0); x.restore(); }
-  const d=$('hdiv'); d.style.transform='translateX('+(HB.p*cv.clientWidth).toFixed(1)+'px)';
-  $('hba').setAttribute('aria-valuenow',String(Math.round(HB.p*100)));
-}
-function hbaLoop(ts){
-  HB.raf=0; if(S.mode!=='home'||document.hidden||!HB.grad) return;
-  if(!HB.reduced&&!HB.drag&&ts>=HB.idle){ const dt=Math.min(64,ts-(HB.last||ts)); HB.ph+=dt/4000*Math.PI*2; HB.p=.5+.3*Math.sin(HB.ph); hbaDraw(); }
-  HB.last=ts; HB.raf=requestAnimationFrame(hbaLoop);
-}
-function hbaKick(){ if(HB.reduced||HB.raf||S.mode!=='home'||document.hidden) return; HB.last=0; HB.raf=requestAnimationFrame(hbaLoop); }
-function hbaSettle(ms){ HB.ph=Math.asin(Math.max(-1,Math.min(1,(HB.p-.5)/.3))); HB.idle=performance.now()+ms; HB.last=0; }
-function renderHome(){
-  if(S.mode!=='home') return;
-  const cv=$('hbaCv'),cap=$('hbaCap'); if(!cv) return;
-  let fi=S.film,P={strength:S.strength/100,hal:effHal()/100,leak:S.fx.leak/100,dust:S.fx.dust/100,seed:S.fx.seed,tone:toneArr()},label=FILMS[S.film].name,lk='';
-  const L=homeLook>=0?FL.LOOKS[homeLook]:(S.look?allLooks().find(l=>l.id===S.look.id):null);
-  if(L){ const lp=lookParams(L); fi=lp.fi; P={strength:lp.strength/100,hal:lp.hal/100,leak:lp.leak/100,dust:lp.dust/100,seed:lp.seed,tone:null}; label=FILMS[fi].name; lk=L.he; }
-  if(!engine.fx){ P.leak=0; P.dust=0; }
-  if(fi<0||!engine.hasLut(fi)) return;
-  try{
-    loadHomeScene(); if(!homeScene) return;
-    if(!homeSrc) homeSrc=engine.makeSource(homeScene);
-    if(!homeSrc) return;
-    if(!engine.render(fi,HB.W,HB.H,Object.assign(P,{dev:1}),[1,1,0,0],homeSrc)) return;
-    if(!HB.grad){ HB.grad=document.createElement('canvas'); HB.grad.width=HB.W; HB.grad.height=HB.H; }
-    const g=HB.grad.getContext('2d'); g.setTransform(1,0,0,1,0,0); g.drawImage(engine.out,0,0,HB.W,HB.H);
-    if(HB.reduced) HB.p=.5;
-    hbaDraw(); hbaKick();
-    cap.textContent=''; if(lk) cap.append(document.createTextNode('לוק '+lk+' · ')); const b=document.createElement('bdi'); b.textContent=label; cap.appendChild(b);
-  }catch(e){ console.warn('home preview',e); }
-}
-function nextHomeLook(){
-  for(let k=0;k<FL.LOOKS.length;k++){ homeLook=(homeLook+1)%FL.LOOKS.length; const fi=filmIdx(FL.LOOKS[homeLook].film); if(fi>=0&&engine.hasLut(fi)) break; }
-  renderHome();
-}
-(function(){
-  const hb=$('hba'); if(!hb) return;
-  const at=e=>{ const r=hb.getBoundingClientRect(); return Math.max(.04,Math.min(.96,(e.clientX-r.left)/r.width)); };
-  hb.addEventListener('pointerdown',e=>{ if(e.button>0) return; HB.drag={x:e.clientX,moved:false}; try{ hb.setPointerCapture(e.pointerId); }catch(_){} });
-  hb.addEventListener('pointermove',e=>{ const d=HB.drag; if(!d) return; if(!d.moved&&Math.abs(e.clientX-d.x)<8) return; d.moved=true; HB.p=at(e); hbaDraw(); });
-  hb.addEventListener('pointerup',e=>{ const d=HB.drag; HB.drag=null; if(!d) return; if(d.moved){ hbaSettle(5000); } else { hbaSettle(2500); nextHomeLook(); } });
-  hb.addEventListener('pointercancel',()=>{ HB.drag=null; hbaSettle(2500); });
-  hb.addEventListener('keydown',e=>{
-    if(e.key==='ArrowLeft'||e.key==='ArrowRight'){ HB.p=Math.max(.04,Math.min(.96,HB.p+(e.key==='ArrowLeft'?-.05:.05))); hbaDraw(); hbaSettle(5000); e.preventDefault(); }
-    else if(e.key==='Enter'||e.key===' '){ nextHomeLook(); e.preventDefault(); }
-  });
-  $('hbaNext').addEventListener('click',nextHomeLook);
-  document.addEventListener('visibilitychange',()=>{ if(!document.hidden) hbaKick(); });
-  window.addEventListener('resize',()=>{ if(S.mode==='home') hbaDraw(); });
-})();
-
 /* ---------- backup + restore: favourites, saved looks and settings in one small JSON file ---------- */
 function backupObj(){ return {app:'DVLP',v:1,created:new Date().toISOString(),version:String(window.DVLP_VERSION||''),favs:S.favs.slice(),looks:S.saved.slice(),prefs:prefsObj(),tab:S.tab}; }
 function restoreBackup(text){
@@ -3231,7 +3152,7 @@ function restoreBackup(text){
   if(o.prefs&&typeof o.prefs==='object') applyPrefs(o.prefs);
   savePrefs();
   if(o.tab==='films'||o.tab==='looks'){ lsSet(TABKEY,o.tab); }
-  S.look=null; buildFilmReel(); buildLookReel(); buildThumbQueue(); syncAll(); invalidate(); renderHome();
+  S.look=null; buildFilmReel(); buildLookReel(); buildThumbQueue(); syncAll(); invalidate();
   return {looks:looks.length,favs:favs.length};
 }
 async function saveBackup(){
@@ -4116,7 +4037,7 @@ try{
   checkHashLook();
   loadAllLuts();
   rollInit();
-  window.__filmLab={S,ST,DEV,NAV,FILMS,FL,CTL,grainer,backupObj,restoreBackup,renderHome,nextHomeLook,suggestFrame,hasLut:i=>engine.hasLut(i),glTest:a=>engine.ctxTest?engine.ctxTest(a):false,dockSel,openDock,syncDock,toneArr,grainFor,frameCrop,photoDims,effGrain,effHal,showDone,hideDone,renderFull,selectFilm,applyLook,RF,RL,swapAnim,skipDevelop,goHome,enterMode,startTestStrip,saveLook,toggleFav,fr,rawGain,rawWB,engineKind:()=>engine.kind,drawStrip,renderStripBlob,renderStripBlobs,carPlan,carCanvas,storyCanvas,collageCanvas,applyRecipe,recipeNow,CATS_ALL,ROLL,rollRefresh,rollReedit,rollDelete,rollRecord,openRollAll,openRollEntry,restoreRoll,rollExport,maybeBanner,pickForRecipe,doExport,xmpSegFor,openRollSet,beginBatch,batchRun,importLook,lookCodeNow,curLook,openShare,openLookSheet,renameLook,readClip,copyText,beginStrip,addPhotos,stripUsed,syncStripUI,paintStrip,afterChange,syncAll,setTab,openAddSheet,
+  window.__filmLab={S,ST,DEV,NAV,FILMS,FL,CTL,grainer,backupObj,restoreBackup,suggestFrame,hasLut:i=>engine.hasLut(i),glTest:a=>engine.ctxTest?engine.ctxTest(a):false,dockSel,openDock,syncDock,toneArr,grainFor,frameCrop,photoDims,effGrain,effHal,showDone,hideDone,renderFull,selectFilm,applyLook,RF,RL,swapAnim,skipDevelop,goHome,enterMode,startTestStrip,saveLook,toggleFav,fr,rawGain,rawWB,engineKind:()=>engine.kind,drawStrip,renderStripBlob,renderStripBlobs,carPlan,carCanvas,storyCanvas,collageCanvas,applyRecipe,recipeNow,CATS_ALL,ROLL,rollRefresh,rollReedit,rollDelete,rollRecord,openRollAll,openRollEntry,restoreRoll,rollExport,maybeBanner,pickForRecipe,doExport,xmpSegFor,openRollSet,beginBatch,batchRun,importLook,lookCodeNow,curLook,openShare,openLookSheet,renameLook,readClip,copyText,beginStrip,addPhotos,stripUsed,syncStripUI,paintStrip,afterChange,syncAll,setTab,openAddSheet,
     rawPNG(i,p){ engine.render(i,S.img.w,S.img.h,Object.assign({strength:1,grain:0,hal:0,dev:1},p||{})); const c=document.createElement('canvas');c.width=S.img.w;c.height=S.img.h;c.getContext('2d').drawImage(engine.out,0,0);return c.toDataURL('image/png'); }};
 }catch(e){ console.error(e); showErr('אירעה שגיאה בטעינת היישום. נסו לרענן.'); }
 }
