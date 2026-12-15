@@ -1,1 +1,1 @@
-Version 0.1.4: Settings are now a clear, grouped screen: looks, the roll, the app, backup, info and a separate danger zone. Every row explains what it does, the close button is always in view, and deleting asks for confirmation right in place. A privacy policy link was added.
+Version 0.1.5: a new interface font (Allo Hebrew), settings organised into clear groups, a first-launch tour and a home screen with big buttons.

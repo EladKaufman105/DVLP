@@ -19,13 +19,13 @@ def read(p):
 
 
 def test_version():
-    assert read(os.path.join(ROOT, "VERSION")).strip() == "0.1.4"
+    assert read(os.path.join(ROOT, "VERSION")).strip() == "0.1.5"
 
 
 # ---------------------------------------------------------------- licences
 
 COMPONENT_NAMES = ["RawTherapee Film Simulation Collection", "DVLP original looks", "LibRaw", "libraw-wasm", "Little CMS", "libjpeg",
-                   "Emscripten", "libc++", "qrcode-generator", "Barlow Condensed", "Cousine", "IBM Plex Sans Hebrew"]
+                   "Emscripten", "libc++", "qrcode-generator", "Barlow Condensed", "Cousine", "IBM Plex Sans Hebrew", "Allo Hebrew"]
 
 
 def test_components_cover_everything_bundled():
@@ -93,7 +93,7 @@ def test_licences_screen(page, server):
     assert page.locator(".lic-c").count() == len(page.evaluate("FL.credits.COMPONENTS"))
     body = page.inner_text("#licBody")
     for n in ["Pat David", "Pavlov Dmitry", "Michael Ezra", "CC BY-SA 4.0", "מכויל", "© Elad Kaufman. All rights reserved.", "LibRaw", "libraw-wasm", "Little CMS", "qrcode-generator",
-              "Barlow Condensed", "Cousine", "IBM Plex Sans Hebrew", "not affiliated with or endorsed by", "אינה קשורה", "privacy"]:
+              "Barlow Condensed", "Cousine", "IBM Plex Sans Hebrew", "Allo Hebrew", "not affiliated with or endorsed by", "אינה קשורה", "privacy"]:
         assert n.lower() in body.lower(), n
     assert page.locator("#licRt").inner_text().count("·") == 26 and page.locator("#licOwn").inner_text().count("·") == 9
     assert "All rights reserved" in page.locator("#licOwnLic").inner_text() and "CC BY-SA 4.0" not in page.locator("#licOwnLic").inner_text()

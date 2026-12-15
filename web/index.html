@@ -3,12 +3,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Cousine:wght@400;700&family=IBM+Plex+Sans+Hebrew:wght@400;500&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:'Allo Hebrew';src:url(type/AlloHebrew.woff2) format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
 /*
 VOICE: a quiet darkroom - few words, Hebrew for actions, short labels in a monospace lab face; film names stay in their own condensed Latin like canister print.
 IDEA: a developing tray - every choice makes the photo develop again under a breathing safelight, and saving prints it on paper, or feeds a whole strip out of the slot.
 PICTURE: always the user's own photo edge to edge, or the contact strip they are building; the film strip underneath is a real 35mm strip whose frames are that photo in each stock.
 COLOUR: warm near-black ground, film-base brown strip, orange edge-print, ONE safelight red-amber accent for the selected frame, active control, primary action and the glow; effects (leak, date) tint only inside the picture.
-TYPE: IBM Plex Sans Hebrew for every Hebrew word (tabs, chips, buttons, labels, sentences); Cousine only for numbers, Latin codes and values (ISO 400, 4:5, 100%, EI 3200); Barlow Condensed for film names and edge codes; no tracking on Hebrew; text 13px+, inputs 16px, edge print 11px.
+TYPE: Allo Hebrew (IBM Plex Sans Hebrew as fallback) for every Hebrew word (tabs, chips, buttons, labels, sentences); Cousine only for numbers, Latin codes and values (ISO 400, 4:5, 100%, EI 3200); Barlow Condensed for film names and edge codes; no tracking on Hebrew; text 13px+, inputs 16px, edge print 11px.
 LAYOUT: home first (open / strip / collage / batch); phone = picture, readout, tabs and 35mm reel, save bar - and one control at a time in a slim dock; landscape and 900px+ = big picture beside a slim column, sliders inline on desktop.
 */
 :root{
@@ -16,7 +17,7 @@ LAYOUT: home first (open / strip / collage / batch); phone = picture, readout, t
   --ground:#0d0b0a; --ink:#efe8de; --mute:#968d81; --line:#28231f; --ctl:#6f665d; --base:#15100c;
   --accent:#ff5a2e; --accent-ink:#1a0a05; --edge:#d9792f; --pill:rgba(13,11,10,.82);
   --mono:Cousine,"Courier New",ui-monospace,monospace;
-  --he:"IBM Plex Sans Hebrew",system-ui,sans-serif;
+  --he:"Allo Hebrew","IBM Plex Sans Hebrew",system-ui,sans-serif;
   --cond:"Barlow Condensed","Arial Narrow",sans-serif;
   --gx:max(4vw,16px,env(safe-area-inset-left,0px));
   --gxr:max(4vw,16px,env(safe-area-inset-right,0px));

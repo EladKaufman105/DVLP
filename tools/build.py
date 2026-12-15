@@ -14,7 +14,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 WEB = os.path.join(ROOT, "web")
 ANDROID = os.path.join(ROOT, "app/src/main/assets/web")
 DIST = os.path.join(ROOT, "dist")
-SUBDIRS = ("js", "luts", "raw", "licenses")
+SUBDIRS = ("js", "luts", "raw", "licenses", "type")
 
 
 def read(p):

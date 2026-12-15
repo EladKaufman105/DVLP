@@ -197,7 +197,7 @@ def test_fonts(browser, server):
               while(w.nextNode()){const n=w.currentNode,t=n.textContent.trim(); if(!t) continue; const p=n.parentElement; if(!p||p.closest('script,style,svg,.hmark,.mark')) continue;
                 const cs=getComputedStyle(p); if(cs.display==='none'||p.closest('[hidden]')) continue; if(p.getBoundingClientRect().width===0) continue;
                 const f=cs.fontFamily.split(',')[0].replace(/["']/g,'').trim();
-                if(he.test(t)&&f!=='IBM Plex Sans Hebrew') bad.push('he:'+t.slice(0,20)+' '+f);
+                if(he.test(t)&&f!=='Allo Hebrew') bad.push('he:'+t.slice(0,20)+' '+f);
                 else if(!he.test(t)&&num.test(t)&&/\\d/.test(t)&&f!=='Cousine'&&!p.closest('.nm,.ep,.fn,.bcnt,.tt')) bad.push('num:'+t+' '+f);}
               return bad;}""")
             assert bad == [], (g, bad)

@@ -36,6 +36,7 @@ Earlier looks converted from Stuart Sowerby's X-Trans III HaldCLUTs had no state
 | qrcode-generator (`web/js/qrcode.js`) | 1.4.4 | (c) 2009 Kazuhiko Arase | MIT |
 | Barlow Condensed | | 2017 The Barlow Project Authors | SIL OFL 1.1 |
 | Cousine | | 2026 The Cousine Project Authors | SIL OFL 1.1 |
+| Allo Hebrew | 1.006 | (c) 2026 Josh Puckett; portions (c) 2016 The Inter Project Authors | SIL OFL 1.1 |
 | IBM Plex Sans Hebrew | | (c) 2017 IBM Corp., Reserved Font Name "Plex" | SIL OFL 1.1 |
 
 ## Trademarks
