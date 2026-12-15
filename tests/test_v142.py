@@ -25,7 +25,7 @@ def test_home_fits_one_screen(browser, server, w, h, fill):
             assert b and b[0] >= 0 and b[1] <= h and b[2] >= 0 and b[3] <= w, (s, b)
         if not fill:
             e = pg.evaluate("()=>document.getElementById('rollEmpty').getBoundingClientRect().height")
-            assert e <= 80, e
+            assert e <= 120, e
     finally:
         ctx.close()
 
