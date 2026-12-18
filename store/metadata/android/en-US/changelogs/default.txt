@@ -1,1 +1,1 @@
-Version 0.1.6: a new app icon, plus the new interface font (Allo Hebrew), clearer settings groups, a first-launch tour and a big-button home screen.
+Version 0.1.7: a new app icon, a new interface font, tidier settings, a first-launch tour, and RAW loading without text spilling out of the buttons.

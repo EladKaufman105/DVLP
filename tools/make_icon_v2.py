@@ -45,6 +45,8 @@ def outline():
 OUT = outline()
 CX = 255.0                      # compromise between bbox centre (273) and enclosing-circle centre (236.5)
 CY = 256.0
+ADAPT = 25 / 108                # D radius in the 108dp adaptive canvas (was 33/108: too big next to the other apps)
+TILE = 0.335                    # D radius in the 512 tile (store, PWA, legacy): about 55% of the tile tall
 RAD = float(np.hypot(OUT[:, 0] - CX, OUT[:, 1] - CY).max())   # radius of the circle (round CX,CY) that holds the whole D
 
 
@@ -94,7 +96,7 @@ def rrect_path(x, y, w, h, r):
 
 
 def mono_xml():
-    s, tx, ty = fit(108, 33 / 108)
+    s, tx, ty = fit(108, ADAPT)
     path = "M150,92H262A164,164 0 0 1 262,420H150a30,30 0 0 1 -30,-30V122a30,30 0 0 1 30,-30Z" + "".join(rrect_path(*h) for h in HOLES)
     return ('<?xml version="1.0" encoding="utf-8"?>\n<vector xmlns:android="http://schemas.android.com/apk/res/android"\n'
             '    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">\n'
@@ -111,13 +113,13 @@ def main():
     place = lambda dg_, canvas, rf: '<g transform="translate(%.3f %.3f) scale(%.5f)">%s</g>' % (fit(canvas, rf)[1], fit(canvas, rf)[2], fit(canvas, rf)[0], dg_)
     with sync_playwright() as p:
         r = R(p)
-        tile = dark                                            # rounded tile + rim, transparent corners
-        full = wrap(bleed(bg) + dg, defs=defs)                 # full-bleed, no rim
-        full_l = wrap(bleed(lbg) + ldg, defs=ldefs)
+        tile = wrap(bg + place(dg, 512, TILE) + rim, defs=defs)   # rounded tile + rim, transparent corners
+        full = wrap(bleed(bg) + place(dg, 512, TILE), defs=defs)  # full-bleed, no rim
+        full_l = wrap(bleed(lbg) + place(ldg, 512, TILE), defs=ldefs)
         # ---- Android adaptive
         os.makedirs(RES, exist_ok=True)
         for d, px in (("mdpi", 108), ("hdpi", 162), ("xhdpi", 216), ("xxhdpi", 324), ("xxxhdpi", 432)):
-            fg = wrap(place(dg, 108, 33 / 108), vb=108, defs=defs)
+            fg = wrap(place(dg, 108, ADAPT), vb=108, defs=defs)
             save(r.png(fg, px), os.path.join(RES, "drawable-%s/ic_launcher_foreground.png" % d))
         # the background layer is the tile background only, scaled to the 108dp canvas
         bgsvg = wrap(bleed(bg), vb=512, defs=defs)
@@ -142,10 +144,10 @@ def main():
         # ---- PWA
         for n in (192, 512):
             save(r.png(tile, n), os.path.join(PWA, "icon-%d.png" % n))
-            mk = wrap(bleed(bg) + place(dg, 512, 0.37), defs=defs)
+            mk = wrap(bleed(bg) + place(dg, 512, 0.31), defs=defs)
             save(r.png(mk, n, transparent=False), os.path.join(PWA, "maskable-%d.png" % n), flatten=True)
         mono = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><g transform="translate(%.3f %.3f) scale(%.5f)"><path fill="#fff" fill-rule="evenodd" d="%s%s"/></g></svg>' % (
-            fit(512, 33 / 108)[1], fit(512, 33 / 108)[2], fit(512, 33 / 108)[0], DPATH, "".join(rrect_path(*h) for h in HOLES))
+            fit(512, ADAPT)[1], fit(512, ADAPT)[2], fit(512, ADAPT)[0], DPATH, "".join(rrect_path(*h) for h in HOLES))
         save(r.png(mono, 512), os.path.join(PWA, "monochrome-512.png"))
         save(r.png(tile, 48), os.path.join(PWA, "favicon-48.png"))
         save(r.png(full, 180, transparent=False), os.path.join(PWA, "apple-touch-icon.png"), flatten=True)

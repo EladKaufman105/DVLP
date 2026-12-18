@@ -14,7 +14,8 @@ def size(p):
 
 
 def test_version():
-    assert open(os.path.join(ROOT, "VERSION")).read().strip() == "0.1.6"
+    v = open(os.path.join(ROOT, "VERSION")).read().strip()
+    assert tuple(map(int, v.split("."))) >= (0, 1, 6)
 
 
 def test_sources_and_old_pipeline_gone():
@@ -128,4 +129,4 @@ def test_store_icons():
 def test_changelogs():
     for loc, word in (("en-US", "icon"), ("he-IL", "סמל חדש")):
         t = open(os.path.join(ROOT, "store/metadata/android", loc, "changelogs/default.txt"), encoding="utf-8").read()
-        assert len(t) <= 500 and word in t and "0.1.6" in t
+        assert len(t) <= 500 and word in t and open(os.path.join(ROOT, "VERSION")).read().strip() in t
