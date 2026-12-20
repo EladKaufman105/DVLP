@@ -11,7 +11,7 @@
 | מה | איפה (בתיקיית החבילה, או בריפו תחת `store/`) |
 |---|---|
 | אייקון 512×512 | `icon-512.png` |
-| גרפיקה ראשית 1024×500 | `feature-graphic-1024x500.png` |
+| גרפיקה ראשית 1024×500 | עברית: `feature-graphic-1024x500.png` · אנגלית (en-US): `feature-graphic-1024x500-en.png` |
 | תמונות לטלפון, עברית (8, לפי הסדר 01 עד 08) | `he/` |
 | תמונות לטלפון, אנגלית (8, לפי הסדר 01 עד 08) | `en/` (הממשק בתוך התמונות באנגלית, כמו באפליקציה 0.1.8) |
 | טקסטים: שם, תיאור קצר, תיאור מלא, מה חדש | `metadata/he-IL/` ו-`metadata/en-US/` |
@@ -105,7 +105,7 @@
 **כרטיס בעברית (he-IL, שפת ברירת המחדל):**
 - שם, תיאור קצר, תיאור מלא: מהסעיף 0.
 - **App icon**: `icon-512.png`
-- **Feature graphic**: `feature-graphic-1024x500.png`
+- **Feature graphic**: `feature-graphic-1024x500-en.png` (באנגלית; לעברית יש את `feature-graphic-1024x500.png`)
 - **Phone screenshots**: מעלים את שמונת הקבצים מהתיקייה `he/` **לפי הסדר**: `01-darkroom`, `02-looks`, `03-raw`, `04-effects`, `05-strips`, `06-share`, `07-roll`, `08-private`.
 - **Tablet / Chromebook / Wear / TV**: לא חובה, מדלגים.
 

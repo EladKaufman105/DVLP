@@ -406,9 +406,16 @@ def build_bodies(lang, work):
     return bodies
 
 
-def feature_html(work, lang_line="Film looks  ·  RAW  ·  100% on your device"):
-    P = lambda n: "file://" + os.path.join(work, "he", n)
-    names = ["קיץ 98", "שעה כחולה", "לילה בעיר", "שחור-לבן רך", "שקופית"]
+FEATURE = {"he": ("חדר חושך בכיס", "לוקים של פילם  ·  פיתוח RAW  ·  הכול בטלפון"),
+           "en": ("A darkroom in your pocket", "Film looks  ·  RAW  ·  100% on your device")}
+
+
+def feature_html(work, lang="he"):
+    """one feature graphic per store language (Play lets each listing language have its own)"""
+    P = lambda n: "file://" + os.path.join(work, lang, n)
+    he_names = ["קיץ 98", "שעה כחולה", "לילה בעיר", "שחור-לבן רך", "שקופית"]
+    names = he_names if lang == "he" else [LOOK_EN.get(n, n) for n in he_names]
+    head, lang_line = FEATURE[lang]
     frames = ""
     for k, n in enumerate(names):
         frames += ('<div class="fr"><span class="ep">%s</span><img src="%s"><span class="ep n">&#9656; %d</span></div>' % (n, P("look%d.jpg" % k), 21 + k))
@@ -427,7 +434,7 @@ def feature_html(work, lang_line="Film looks  ·  RAW  ·  100% on your device")
 .strip.b{left:760px;top:-110px;transform:rotate(9deg)}
 .fr{position:relative;margin:0 32px;text-align:center}
 .fr img{display:block;width:100%%;height:116px;object-fit:cover;border-radius:2px}
-.ep{display:block;font:500 12px/16px 'Plex';color:#f08a30;direction:rtl;letter-spacing:0}.ep.n{font:500 13px/16px 'Barlow';direction:ltr;letter-spacing:.06em}
+.ep{display:block;font:500 12px/16px 'Plex';color:#f08a30;direction:%s;letter-spacing:0}.ep.n{font:500 13px/16px 'Barlow';direction:ltr;letter-spacing:.06em}
 .t{position:absolute;right:560px;top:0;bottom:0;left:60px;display:flex;flex-direction:column;justify-content:center;direction:ltr;align-items:flex-start}
 .w{font:600 168px/.82 'Barlow';letter-spacing:.015em;display:flex;align-items:flex-end;gap:14px}
 .w i{width:26px;height:26px;border-radius:50%%;background:#ff5a2e;margin-bottom:14px;box-shadow:0 0 34px 8px rgba(255,90,46,.7)}
@@ -435,9 +442,9 @@ def feature_html(work, lang_line="Film looks  ·  RAW  ·  100% on your device")
 .u{font:400 21px/1.3 'Plex';color:#c4b8a8;margin-top:10px;letter-spacing:.01em}
 </style><div id="c"><div class="glow"></div>
 <div class="strip">%s</div><div class="strip b">%s</div>
-<div class="t"><div class="w">DVLP<i></i></div><div class="h">חדר חושך בכיס</div><div class="u">%s</div></div></div></html>""" % (
-        f("IBMPlexSansHebrew-Regular.ttf"), f("IBMPlexSansHebrew-Medium.ttf"), f("BarlowCondensed-Medium.ttf"), f("BarlowCondensed-SemiBold.ttf"),
-        frames, "".join('<div class="fr"><span class="ep">%s</span><img src="%s"><span class="ep n">&#9656; %d</span></div>' % (names[(k + 2) % 5], P("look%d.jpg" % ((k + 2) % 5)), 31 + k) for k in range(5)), lang_line)
+<div class="t"><div class="w">DVLP<i></i></div><div class="h" dir="%s" style="%s">%s</div><div class="u" dir="%s">%s</div></div></div></html>""" % (
+        "file://" + os.path.join(ROOT, "web", "type", "AlloHebrew.woff2"), f("IBMPlexSansHebrew-Medium.ttf"), f("BarlowCondensed-Medium.ttf"), f("BarlowCondensed-SemiBold.ttf"), "rtl" if lang == "he" else "ltr",
+        frames, "".join('<div class="fr"><span class="ep">%s</span><img src="%s"><span class="ep n">&#9656; %d</span></div>' % (names[(k + 2) % 5], P("look%d.jpg" % ((k + 2) % 5)), 31 + k) for k in range(5)), "rtl" if lang == "he" else "ltr", "" if lang == "he" else "font-size:35px;white-space:nowrap;text-align:left", head, "rtl" if lang == "he" else "ltr", lang_line)
 
 
 def shoot(pw_browser, html, path, size, work, name):
@@ -493,9 +500,10 @@ def compose_all(work, langs, outdir, only=None):
         if only:
             b.close()
             return
-        png = os.path.join(work, "feature.png")
-        shoot(b, feature_html(work), png, (1024, 500), work, "feature")
-        finish(png, os.path.join(outdir, "feature-graphic-1024x500.png"))
+        for lang in ("he", "en"):
+            png = os.path.join(work, "feature_%s.png" % lang)
+            shoot(b, feature_html(work, lang), png, (1024, 500), work, "feature_" + lang)
+            finish(png, os.path.join(outdir, "feature-graphic-1024x500%s.png" % ("" if lang == "he" else "-en")))
         b.close()
 
 
