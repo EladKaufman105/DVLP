@@ -98,10 +98,15 @@ def browser():
         # (the app honours it); the tour tests ask for the real first launch with new_context(..., tour=True).
         raw_new_context = b.new_context
 
-        def new_context(*a, tour=False, **k):
+        # The UI is Hebrew or English by the device language; the existing tests assume Hebrew, so every context defaults to lang="he"
+        # (window.DVLP_LANG_DEFAULT, honoured while the language setting is "auto"). new_context(lang="en") gives English; lang=None leaves the
+        # real detection (navigator.language, Playwright's locale=) in charge.
+        def new_context(*a, tour=False, lang="he", **k):
             ctx = raw_new_context(*a, **k)
             if not tour:
                 ctx.add_init_script("window.DVLP_NO_TOUR=true")
+            if lang:
+                ctx.add_init_script("window.DVLP_LANG_DEFAULT=%r" % lang)
             return ctx
 
         b.new_context = new_context

@@ -244,7 +244,12 @@ class MainActivity : ComponentActivity() {
         super.onDestroy()
     }
 
-    private val shimSource: String by lazy { assets.open("dvlp-shim.js").bufferedReader(Charsets.UTF_8).use { it.readText() } }
+    /* the page picks its language (Hebrew / English) from this tag; the WebView's navigator.language follows the system too, this just makes it explicit */
+    private val shimSource: String by lazy {
+        val tag = try { resources.configuration.locales[0].toLanguageTag() } catch (e: Exception) { "" }
+        "window.DVLP_SYSTEM_LANG=" + JSONObject.quote(tag) + ";\n" +
+            assets.open("dvlp-shim.js").bufferedReader(Charsets.UTF_8).use { it.readText() }
+    }
 
     // ---------------------------------------------------------------- incoming shares
 

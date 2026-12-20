@@ -3,7 +3,7 @@ import glob, json, os, re
 import xml.etree.ElementTree as ET
 import pytest
 from PIL import Image
-from conftest import ROOT, PWA
+from conftest import ROOT, PWA, WEB
 
 ANDROID = os.path.join(ROOT, "app/src/main/assets/web")
 ARTIFACT = os.path.join(ROOT, "dist/artifact")
@@ -19,7 +19,7 @@ def read(p):
 
 
 def test_version():
-    assert read(os.path.join(ROOT, "VERSION")).strip() == "0.1.7"
+    assert read(os.path.join(ROOT, "VERSION")).strip() == "0.1.8"
 
 
 # ---------------------------------------------------------------- licences
@@ -75,7 +75,8 @@ def test_licence_text_files_identical_to_sources():
 @pytest.mark.parametrize("root", [ANDROID, PWA, ARTIFACT], ids=["android", "pwa", "artifact"])
 def test_build_has_licences(root):
     idx = read(os.path.join(root, "index.html"))
-    assert 'id="licOv"' in idx and "רישיונות וקרדיטים" in idx and 'id="hLic"' in idx
+    assert 'id="licOv"' in idx and 'data-i18n="set.lic"' in idx and 'id="hLic"' in idx
+    assert "רישיונות וקרדיטים" in read(os.path.join(WEB, "js/i18n.js")) and "Licences and credits" in read(os.path.join(WEB, "js/i18n.js"))
     assert "js/credits.js" in idx
     assert os.path.isfile(os.path.join(root, "js/credits.js"))
     for f in os.listdir(os.path.join(ROOT, "web/licenses")):

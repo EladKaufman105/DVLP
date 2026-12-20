@@ -22,8 +22,8 @@ Privacy and transparency
 • Privacy policy: https://eladkaufman105.github.io/DVLP/privacy.html
 
 Open source and licences
-Some looks are based on the RawTherapee Film Simulation Collection (CC BY-SA 4.0), RAW development uses LibRaw, and there are other open-source components. Full details and licence texts are in the app under "Licences and credits" (רישיונות וקרדיטים).
+Some looks are based on the RawTherapee Film Simulation Collection (CC BY-SA 4.0), RAW development uses LibRaw, and there are other open-source components. Full details and licence texts are in the app under "Licences and credits".
 
-The interface is in Hebrew.
+The interface is available in English and Hebrew. It follows your phone language, or you can choose in Settings.
 
 DVLP is not affiliated with or endorsed by any film or camera manufacturer. Film stock names appear in the app only to describe which stock a look approximates. All trademarks belong to their owners.

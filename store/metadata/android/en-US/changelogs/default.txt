@@ -1,1 +1,1 @@
-Version 0.1.7: a new app icon, a new interface font, tidier settings, a first-launch tour, and RAW loading without text spilling out of the buttons.
+Version 0.1.8: DVLP now speaks English. The interface follows your phone language (Hebrew or English), or pick it in Settings. Built-in looks have English names, and everything switches on the spot.

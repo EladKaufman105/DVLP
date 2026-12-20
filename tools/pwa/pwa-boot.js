@@ -28,7 +28,7 @@
   /* ---- service worker + update notice ---- */
   function notice(text, btn, fn) {
     var d = document.createElement('div');
-    d.setAttribute('role', 'status'); d.dir = 'rtl';
+    d.setAttribute('role', 'status'); d.dir = (window.FL && FL.lang === 'en') ? 'ltr' : 'rtl';
     d.style.cssText = 'position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:99999;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border-radius:12px;background:#1a1512;color:#f1e8dc;border:1px solid #3a2f28;font:500 14px/1.4 "IBM Plex Sans Hebrew",system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.5)';
     var s = document.createElement('span'); s.textContent = text; d.appendChild(s);
     var b = document.createElement('button'); b.type = 'button'; b.textContent = btn;
@@ -41,7 +41,8 @@
       // a new version took over: the page in memory is the old one, offer a refresh (never auto-reload mid-edit)
       if (!hadController) { hadController = true; return; }
       if (shown) return; shown = true;
-      notice('גרסה חדשה זמינה', 'רענון', function () { location.reload(); });
+      var T = function (k, d) { return (window.FL && FL.t) ? FL.t(k) : d; };
+      notice(T('pwa.update', 'A new version is available'), T('pwa.reload', 'Refresh'), function () { location.reload(); });
     });
     window.addEventListener('load', function () {
       navigator.serviceWorker.register('sw.js', { scope: './' }).catch(function (e) { console.warn('sw register failed', e); });

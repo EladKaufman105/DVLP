@@ -112,9 +112,9 @@ def build_pwa():
     shutil.copy(os.path.join(WEB, "privacy.html"), os.path.join(out, "privacy.html"))
     manifest = {
         "name": "DVLP", "short_name": "DVLP",
-        "description": "DVLP – חדר חושך בכיס: פילמים, פיתוח RAW וסטריפים, הכל במכשיר ובלי אינטרנט.",
+        "description": "DVLP – a darkroom in your pocket: film looks, RAW development and photo strips, all on your device, no internet needed.",
         "id": "./", "start_url": "./", "scope": "./", "display": "standalone",
-        "background_color": "#0d0b0a", "theme_color": "#0d0b0a", "lang": "he", "dir": "rtl",
+        "background_color": "#0d0b0a", "theme_color": "#0d0b0a",
         "categories": ["photo", "photography"],
         "icons": [
             {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},

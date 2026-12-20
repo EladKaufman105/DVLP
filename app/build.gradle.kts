@@ -61,7 +61,7 @@ android {
 
     // Play: one AAB for the store, one APK for sideloading; no native code, so nothing to align to 16 KB pages.
     bundle {
-        language { enableSplit = false }   // the UI is Hebrew only: do not split by language
+        language { enableSplit = false }   // the UI is Hebrew or English (picked in the web layer): keep every language in the base APK
     }
 
     lint {

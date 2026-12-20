@@ -127,6 +127,6 @@ def test_store_icons():
 
 
 def test_changelogs():
-    for loc, word in (("en-US", "icon"), ("he-IL", "סמל חדש")):
+    for loc, word in (("en-US", "English"), ("he-IL", "באנגלית")):
         t = open(os.path.join(ROOT, "store/metadata/android", loc, "changelogs/default.txt"), encoding="utf-8").read()
         assert len(t) <= 500 and word in t and open(os.path.join(ROOT, "VERSION")).read().strip() in t

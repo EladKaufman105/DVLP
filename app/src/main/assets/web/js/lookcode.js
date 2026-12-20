@@ -59,7 +59,7 @@ FL.look={
       if(fl&1){ L.hal=cl(u[p++],0,100); }
       if(fl&4){ const a=[];for(let i=0;i<7;i++) a.push(i8(u[p++])); L.lt={ev:cl(a[0]*5,-200,200),ct:cl(a[1],-100,100),hi:cl(a[2],-100,100),sh:cl(a[3],-100,100),temp:cl(a[4],-100,100),tint:cl(a[5],-100,100),sat:cl(a[6],-100,100)}; }
       if(fl&8){ L.det={sharp:cl(u[p++],0,100),dn:cl(u[p++],0,100)}; }
-      let name='לוק משותף';
+      let name=FL.t?FL.t('sh.defName'):'Shared look';
       if(fl&16){ const n=u[p++]; if(n>96||p+n>u.length-1) return bad; name=F.cleanName(new TextDecoder().decode(u.slice(p,p+n)))||name; p+=n; }
       if(p!==u.length-1) return bad;
       L.he=name; return {L};

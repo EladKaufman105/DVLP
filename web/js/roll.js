@@ -1,4 +1,4 @@
-/* DVLP - "הגליל" (the roll): every print leaves an entry in IndexedDB - a small thumbnail, the full recipe and, for single photos, optionally the source file.
+/* DVLP - the roll: every print leaves an entry in IndexedDB - a small thumbnail, the full recipe and, for single photos, optionally the source file.
    Two stores: entries (small, kept) and srcs (the source files, keyed by content hash, evicted first, least recently used first).
    Everything is async and guarded: where IndexedDB is missing or refuses (a sandboxed artifact, a private window) available() resolves false and the app hides the roll. */
 window.FL=window.FL||{};
