@@ -44,7 +44,7 @@
 
 | סעיף | מה למלא |
 |---|---|
-| **Privacy policy** | `https://eladkaufman105.github.io/DVLP/privacy.html` |
+| **Privacy policy** | `https://eladkaufman.com/DVLP/privacy.html` |
 | **Ads** | **No, my app does not contain ads** |
 | **App access** | **All functionality is available without special access** (אין התחברות ואין חשבון) |
 | **Content rating** | סעיף 3 |
@@ -193,4 +193,4 @@ Version 0.1.8: DVLP now speaks English. The interface follows your phone languag
 - דרישות תמונות: אייקון 512×512 32-bit PNG עד 1024KB, גרפיקה ראשית 1024×500, תמונות טלפון 2–8, 320–3840 פיקסלים, עד 8MB: https://support.google.com/googleplay/android-developer/answer/9866151
 - טופס Data safety (חובה גם בלי איסוף נתונים; עיבוד במכשיר בלבד אינו נחשב איסוף; חובה מדיניות פרטיות): https://support.google.com/googleplay/android-developer/answer/10787469
 - שאלון דירוג התוכן (App content > Content rating, אימייל ל-IARC): https://support.google.com/googleplay/android-developer/answer/9859655
-- מדיניות הפרטיות של DVLP (מקור: `web/privacy.html`): https://eladkaufman105.github.io/DVLP/privacy.html
+- מדיניות הפרטיות של DVLP (מקור: `web/privacy.html`): https://eladkaufman.com/DVLP/privacy.html
