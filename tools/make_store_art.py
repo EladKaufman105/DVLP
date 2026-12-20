@@ -240,7 +240,9 @@ def capture_all(photos, work):
         crops = {"hero": hero, "sky": sky, "sunset": sunset, "land": land, "mono": mono}
         for role, he in combos:
             c.open(crops[role], 1500); c.look(he, 1200); c.save_to_roll(1500)
-        c.home(); c.shot(P("s7_home.png"), 1500)   # the home screen: open-photo tile, three tiles, the roll
+        c.home()
+        c.pg.mouse.move(2, 2); c.pg.evaluate("document.activeElement&&document.activeElement.blur()")   # no hover/focus ring on a tile
+        c.shot(P("s7_home.png"), 1500)   # the home screen: open-photo tile, three tiles, the roll
         c.pg.evaluate("window.__filmLab.openRollAll()"); c.shot(P("s7.png"), 1800)
         c.close()
     httpd.shutdown()
