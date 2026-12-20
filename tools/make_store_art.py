@@ -11,7 +11,7 @@ Pipeline
   2. capture    the real app (dist/pwa, 360 px wide phone viewport at 3x = 1080 px wide) is driven with playwright; photos go in through
                 window.DVLP_openFiles, so every screen and every print is genuinely rendered by DVLP (looks, RAW light panel, strips, frames, roll).
                 Two cosmetic touches only: the small film-brand caption above the look name and the "hold to see the original" hint are hidden.
-  3. compose    HTML/CSS (IBM Plex Sans Hebrew, Barlow Condensed, Cousine from tools/fonts) rendered by chromium, then saved without metadata.
+  3. compose    HTML/CSS (Allo Hebrew, Barlow Condensed, Cousine from tools/fonts) rendered by chromium, then saved without metadata.
 
 --photos DIR: files are matched to roles by name (first match wins, case-insensitive), or give DIR/roles.json, e.g.
   {"hero": "cat.jpg", "sunset": "sunset.jpg", "land": "mountains.jpg", "sky": "tree.jpg", "mono": "statue.jpg"}
@@ -290,8 +290,8 @@ ICONS = {
 def css(lang):
     f = lambda n: "file://" + os.path.join(FONTS, n)
     return """
-@font-face{font-family:'Plex';font-weight:400;src:url(%s)}
-@font-face{font-family:'Plex';font-weight:500;src:url(%s)}
+@font-face{font-family:'Plex';font-weight:100 900;src:url(%s) format('woff2')}  /* Allo Hebrew, the app's own font (kept under the old family name) */
+@font-face{font-family:'PlexFallback';font-weight:500;src:url(%s)}
 @font-face{font-family:'Barlow';font-weight:500;src:url(%s)}
 @font-face{font-family:'Barlow';font-weight:600;src:url(%s)}
 @font-face{font-family:'Cousine';font-weight:400;src:url(%s)}
@@ -324,7 +324,7 @@ h1.two{font-size:84px;line-height:1.08}.en h1{font:600 118px/.94 'Barlow';text-t
 .cam{position:absolute;top:34px;left:50%%;width:22px;height:22px;margin-left:-11px;border-radius:50%%;background:radial-gradient(circle at 35%% 35%%,#2b3340,#050607 60%%);box-shadow:0 0 0 3px #0b0a09;z-index:3}
 .print{position:absolute;box-shadow:0 30px 60px rgba(0,0,0,.65),0 6px 14px rgba(0,0,0,.5)}
 .print img{display:block;width:100%%}
-""" % (f("IBMPlexSansHebrew-Regular.ttf"), f("IBMPlexSansHebrew-Medium.ttf"), f("BarlowCondensed-Medium.ttf"), f("BarlowCondensed-SemiBold.ttf"), f("Cousine-Regular.ttf"))
+""" % ("file://" + os.path.join(ROOT, "web", "type", "AlloHebrew.woff2"), f("IBMPlexSansHebrew-Medium.ttf"), f("BarlowCondensed-Medium.ttf"), f("BarlowCondensed-SemiBold.ttf"), f("Cousine-Regular.ttf"))
 
 
 def hl(t):
@@ -402,8 +402,8 @@ def feature_html(work, lang_line="Film looks  ·  RAW  ·  100% on your device")
         frames += ('<div class="fr"><span class="ep">%s</span><img src="%s"><span class="ep n">&#9656; %d</span></div>' % (n, P("look%d.jpg" % k), 21 + k))
     f = lambda n: "file://" + os.path.join(FONTS, n)
     return """<!doctype html><html lang="he" dir="rtl"><meta charset="utf-8"><style>
-@font-face{font-family:'Plex';font-weight:400;src:url(%s)}
-@font-face{font-family:'Plex';font-weight:500;src:url(%s)}
+@font-face{font-family:'Plex';font-weight:100 900;src:url(%s) format('woff2')}  /* Allo Hebrew, the app's own font (kept under the old family name) */
+@font-face{font-family:'PlexFallback';font-weight:500;src:url(%s)}
 @font-face{font-family:'Barlow';font-weight:500;src:url(%s)}
 @font-face{font-family:'Barlow';font-weight:600;src:url(%s)}
 *{box-sizing:border-box;margin:0}html,body{width:1024px;height:500px;overflow:hidden;background:#0d0b0a}
