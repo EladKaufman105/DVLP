@@ -93,10 +93,18 @@ JS_NO_BRANDS = """()=>{const L=window.__filmLab, esc=s=>s.replace(/[.*+?^${}()|[
   return names.length;}"""
 
 
+LOOK_EN = {"קיץ 98": "Summer 98", "לילה בעיר": "City night", "דיספוזבל": "Disposable", "רגע מיידי": "Instant moment", "שקופית קלאסית": "Classic slide",
+           "רחוב": "Street", "פורטרט": "Portrait", "שקופית": "Slide", "סינמה": "Cinema", "אפור עדין": "Soft grey", "שעה כחולה": "Blue hour",
+           "כרטיס מיני": "Mini card", "יום יום": "Everyday", "שחור-לבן רך": "Soft B&W"}   # web/js/looks.js
+SLIDER_EN = {"הילה": "Halation", "גרעין": "Grain"}   # web/js/i18n.js
+
+
 class Cap:
-    def __init__(self, p, base):
+    def __init__(self, p, base, lang="he"):
+        self.lang = lang
         self.b = p.chromium.launch(args=ARGS)
         ctx = self.b.new_context(viewport={"width": VW, "height": VH}, device_scale_factor=3, is_mobile=True, has_touch=True, accept_downloads=True, reduced_motion="reduce")
+        ctx.add_init_script("window.DVLP_LANG_DEFAULT=%r" % lang)  # the app picks its interface language from this (Settings stays on auto)
         ctx.add_init_script("window.DVLP_NO_TOUR=true")  # fresh storage would otherwise show the first-launch tour over every capture
         self.pg = ctx.new_page()
         self.pg.goto(base)
@@ -131,10 +139,12 @@ class Cap:
         if self.pg.locator("#sheetDone").is_visible():
             self.undock()
         self.pg.click("#tabL"); self.pg.wait_for_timeout(300)
-        self.pg.locator("#lookStrip .ep.he").filter(has_text=re.compile("^%s$" % re.escape(he))).first.click()
+        name = LOOK_EN[he] if self.lang == "en" else he
+        self.pg.locator("#lookStrip .ep.he").filter(has_text=re.compile("^%s$" % re.escape(name))).first.click()
         self.pg.wait_for_timeout(wait)
 
     def slider(self, label, value):
+        if self.lang == "en": label = SLIDER_EN[label]
         ok = self.pg.evaluate("""([lab,v])=>{for(const d of document.querySelectorAll('#dpanel .dial')){ if(!d.textContent.includes(lab)) continue;
             const i=d.querySelector('input[type=range]'); if(!i) continue; i.value=v; i.dispatchEvent(new Event('input',{bubbles:true})); i.dispatchEvent(new Event('change',{bubbles:true})); return true;} return false;}""", [label, value])
         if not ok: print("  slider not found:", label)
@@ -183,10 +193,11 @@ def serve():
     return httpd, "http://127.0.0.1:%d/" % httpd.server_address[1]
 
 
-def capture_all(photos, work):
+def capture_all(photos, work, lang="he"):
     """Drives the app; writes screens (png) and rendered prints (jpg) into `work`."""
     from playwright.sync_api import sync_playwright
     httpd, base = serve()
+    work = os.path.join(work, lang); os.makedirs(work, exist_ok=True)   # captures of each interface language live in their own folder
     P = lambda n: os.path.join(work, n)
     AR = 1.05   # the editor's picture area is about square on a phone-sized viewport
     hero = crop_ar(photos["hero"], AR, 0.55, 0.5)
@@ -195,7 +206,7 @@ def capture_all(photos, work):
     sky = crop_ar(photos["sky"], AR, 0.5, 0.55)
     mono = crop_ar(photos["mono"], AR, 0.5, 0.45)
     with sync_playwright() as p:
-        c = Cap(p, base)
+        c = Cap(p, base, lang)
         # 1 hero: the same screen with the look and with the original held down
         c.open(hero); c.look("קיץ 98"); c.shot(P("s1_after.png"))
         c.hold(True); c.shot(P("s1_before.png"), 300); c.hold(False)
@@ -207,10 +218,10 @@ def capture_all(photos, work):
         c.open(sky); c.look("דיספוזבל"); c.dock("film"); c.slider("הילה", 60); c.slider("גרעין", 65); c.shot(P("s4.png"), 1500)
         # 6 share a look as a text code (sheet with the name field, the code and the copy button)
         c.open(sunset); c.look("סינמה")
-        for lang, nm in (("he", "קיץ בים"), ("en", "Golden hour")):
+        for nm in ({"he": "קיץ בים", "en": "Golden hour"}[lang],):
             c.pg.locator("#lkMore").click(); c.pg.wait_for_timeout(900)
             c.pg.locator("#lkShare").click(); c.pg.wait_for_timeout(1200)
-            c.pg.fill("#shName", nm); c.pg.wait_for_timeout(1500); c.shot(P("s6_%s.png" % lang), 500)
+            c.pg.fill("#shName", nm); c.pg.wait_for_timeout(1500); c.shot(P("s6.png"), 500)
             c.pg.locator("#shClose").click(); c.pg.wait_for_timeout(900)
         # looks of one picture for the feature graphic
         for i, he in enumerate(["קיץ 98", "שעה כחולה", "לילה בעיר", "שחור-לבן רך", "שקופית"]):
@@ -353,6 +364,7 @@ def phone_html(img, extra="", style=""):
 
 
 def build_bodies(lang, work):
+    work = os.path.join(work, lang)
     P = lambda n: "file://" + os.path.join(work, n)
     pimg = lambda n: os.path.join(work, n)
     bodies = []
@@ -375,7 +387,7 @@ def build_bodies(lang, work):
         '<div class="print" style="left:62px;top:545px;width:950px;transform:rotate(-3deg)"><img src="%s"></div>'
         '<div class="print" style="left:-60px;top:1440px;width:1220px;transform:rotate(2.4deg)"><img src="%s"></div>' % (P("contact_crop.jpg"), P("strip.jpg")))
     # 6: share a look as a code
-    bodies.append(phone_html(pimg("s6_%s.png" % lang)))
+    bodies.append(phone_html(pimg("s6.png")))
     bodies.append(phone_html(pimg("s7_home.png")))   # new home screen: open-photo tile, three tiles, the roll (s7.png = full roll, kept as capture)
     # 8: privacy cards
     cards = ""
@@ -395,7 +407,7 @@ def build_bodies(lang, work):
 
 
 def feature_html(work, lang_line="Film looks  ·  RAW  ·  100% on your device"):
-    P = lambda n: "file://" + os.path.join(work, n)
+    P = lambda n: "file://" + os.path.join(work, "he", n)
     names = ["קיץ 98", "שעה כחולה", "לילה בעיר", "שחור-לבן רך", "שקופית"]
     frames = ""
     for k, n in enumerate(names):
@@ -437,6 +449,7 @@ def shoot(pw_browser, html, path, size, work, name):
 
 
 def prepare_assets(work):
+    work = work  # called once per language folder
     """derived images used by the layouts"""
     a, b = Image.open(os.path.join(work, "s1_after.png")).convert("RGB"), Image.open(os.path.join(work, "s1_before.png")).convert("RGB")
     w = a.width // 2
@@ -460,7 +473,8 @@ def compose_all(work, langs, outdir, only=None):
     """only: set of 1-based slide numbers to redo (needs no captures unless the slide uses them; the feature graphic is skipped)"""
     from playwright.sync_api import sync_playwright
     if not only:
-        prepare_assets(work)
+        for lang in langs:
+            prepare_assets(os.path.join(work, lang))
     with sync_playwright() as p:
         b = p.chromium.launch(args=ARGS)
         for lang in langs:
@@ -493,7 +507,9 @@ if __name__ == "__main__":
     os.makedirs(work, exist_ok=True)
     only = {int(x) for x in a.only.split(",")} if a.only else None
     if not a.compose_only and not only:
-        capture_all(load_photos(a.photos), work)
+        ph = load_photos(a.photos)
+        for lg in (["he", "en"] if a.lang == "both" else [a.lang]):
+            capture_all(ph, work, lg)
         print("captured into", work)
     compose_all(work, ["he", "en"] if a.lang == "both" else [a.lang], OUT, only)
     print("wrote", OUT)
