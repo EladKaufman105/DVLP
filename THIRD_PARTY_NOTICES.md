@@ -16,6 +16,14 @@ Source: https://rawpedia.rawtherapee.com/Film_Emulation (obtained from the mirro
 **Changes:** the original Hald CLUTs were converted to 32x32x32 lookup tables; some were adjusted by DVLP (marked "מכויל" in the app: Kodak Ektar 100, Polaroid PX-70, Fuji Superia 200 XPRO, Kodak Elite 100 XPRO). 27 of the 37 looks are based on the collection; the other 10 are original DVLP approximations (Gold 200 Style, Kodak UltraMax 400 Style, Kodak ColorPlus 200 Style, Kodak Ektachrome E100 Style, Pro Neg Std Style, Pro Neg Hi Style, Classic Chrome Style, CineStill 800T Style, Kodak Vision3 500T Style, Fujifilm Instax Mini Style). Adaptations of the collection are shared under the same licence, CC BY-SA 4.0. The 10 original looks are not part of the collection: from v1.4.1 they are (c) Elad Kaufman, all rights reserved; copies published in earlier releases stay under CC BY-SA 4.0. The DVLP Lightroom pack is no longer distributed.
 Earlier looks converted from Stuart Sowerby's X-Trans III HaldCLUTs had no stated licence and were removed; the GitHub releases v1.0.1 and v1.0.2, which still contained them, were deleted by the owner on 2026-12-08.
 
+## Deep process (web/luts/deep)
+
+| Component | Version | Author | Licence | Texts |
+|---|---|---|---|---|
+| Spectral film profiles and LUTs (5 film strips) | 0.3.4 | Andrea Volpato, https://github.com/andreavolpato/spektrafilm | CC BY-SA 4.0 | `web/luts/deep/LICENSE`, `CHANGELOG.txt`, `SPEKTRAFILM_LICENSE.txt` (also in `web/licenses/Deep-process-*.txt`) |
+
+The five strips (Portra 160/400/800, Ektar 100, Pro 400H) were baked with the author's command-line tool, run as an external program by `tools/bake_deep.py`; none of its code is part of DVLP. **Changes by DVLP:** exposure calibration and black/white normalisation, converted to 1024x32 PNG strips. The strips are shared under the same licence, CC BY-SA 4.0.
+
 ## RAW decoding (web/raw, unmodified)
 
 | Component | Version | Copyright | Licence | Source |

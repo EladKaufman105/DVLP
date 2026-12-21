@@ -1,3 +1,3 @@
 DVLP third-party notices: see THIRD_PARTY_NOTICES.md (full list, versions, sources) and web/licenses/ (licence texts as published).
-Film looks: CC BY-SA 4.0 (LICENSE-LUTS.txt). RAW: LibRaw (CDDL-1.0 or LGPL-2.1) via libraw-wasm (ISC), Little CMS (MIT), IJG libjpeg. Fonts: SIL OFL 1.1.
+Film looks: CC BY-SA 4.0 (LICENSE-LUTS.txt). Deep process strips: CC BY-SA 4.0 (web/luts/deep/LICENSE). RAW: LibRaw (CDDL-1.0 or LGPL-2.1) via libraw-wasm (ISC), Little CMS (MIT), IJG libjpeg. Fonts: SIL OFL 1.1.
 DVLP's own code is not licensed for reuse: all rights reserved.

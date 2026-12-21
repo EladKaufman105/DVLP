@@ -1,0 +1,10 @@
+Deep process LUT strips (web/luts/deep/*.png)
+
+These files are derived from spektrafilm by Andrea Volpato
+https://github.com/andreavolpato/spektrafilm
+Licensed CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)
+Modified by DVLP (Elad Kaufman): exposure calibration and black/white normalisation, converted to 32x32x32 PNG strips. Details: CHANGELOG.txt.
+
+The full licence of the profiles and LUTs, as published by the author, is in SPEKTRAFILM_LICENSE.txt next to this file (unchanged).
+Share-alike: these strips stay under CC BY-SA 4.0. The rest of DVLP is not part of them and keeps its own licence.
+The strips are generated at build time by tools/bake_deep.py, which only runs the author's command-line tool; none of the tool's code is part of DVLP.

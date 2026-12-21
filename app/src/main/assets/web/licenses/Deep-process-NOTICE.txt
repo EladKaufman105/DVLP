@@ -1,0 +1,29 @@
+DVLP: Deep process LUT strips. Notice (web/luts/deep/LICENSE) and changes (web/luts/deep/CHANGELOG.txt)
+
+Deep process LUT strips (web/luts/deep/*.png)
+
+These files are derived from spektrafilm by Andrea Volpato
+https://github.com/andreavolpato/spektrafilm
+Licensed CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)
+Modified by DVLP (Elad Kaufman): exposure calibration and black/white normalisation, converted to 32x32x32 PNG strips. Details: CHANGELOG.txt.
+
+The full licence of the profiles and LUTs, as published by the author, is in SPEKTRAFILM_LICENSE.txt next to this file (unchanged).
+Share-alike: these strips stay under CC BY-SA 4.0. The rest of DVLP is not part of them and keeps its own licence.
+The strips are generated at build time by tools/bake_deep.py, which only runs the author's command-line tool; none of the tool's code is part of DVLP.
+CHANGELOG of the files in this folder (required by the licence in SPEKTRAFILM_LICENSE.txt)
+
+Derived from spektrafilm by Andrea Volpato
+https://github.com/andreavolpato/spektrafilm
+Licensed CC BY-SA 4.0
+Modified by DVLP (Elad Kaufman).
+
+Source data: spektrafilm 0.3.4 (commit 3bb2c2d), film profiles kodak_portra_160, kodak_portra_400, kodak_portra_800, kodak_ektar_100 and
+fujifilm_pro_400h, each with its matching print stock (kodak_portra_endura, or fujifilm_crystal_archive_typeii for Pro 400H), sRGB input and
+sRGB output, baked to 32x32x32 cubes with the tool's own LUT command.
+
+Changes made by DVLP to the baked cubes:
+1. Exposure calibration: the input exposure ("stops above mid grey") is chosen per film so that 18 % grey (sRGB 118) comes out at sRGB 118
+   (about 2.0 stops, see tools/bake_deep.py). The tool's own default brightens mid grey by about 1.5 stops.
+2. Black / white normalisation: per channel, in linear light, the film's black is mapped to sRGB 6 and the paper white to sRGB 255.
+3. Format: converted to DVLP's 1024x32 PNG strip (pixel x = B*32 + R, y = G), 8 bit per channel.
+Nothing else was changed.
