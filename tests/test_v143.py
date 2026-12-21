@@ -167,7 +167,7 @@ def test_plus_card(page, server, synth_png):
 def test_tab_row_and_chips_never_clip(page, server, synth_png, size):
     edit(page, server, synth_png, size)
     page.click("#tabL")
-    page.evaluate("()=>{ const f=window.__filmLab; f.S.fx.date=true; f.S.fx.leak=40; f.afterChange(); }")
+    page.evaluate("()=>{ const f=window.__filmLab; f.S.fx.dateStr='2024-05-17'; f.S.fx.date=true; f.S.fx.leak=40; f.afterChange(); }")
     page.wait_for_selector("#fxline .fxc >> nth=1")
     m = page.evaluate("""()=>{ const row=document.getElementById('tabrow'), rr=row.getBoundingClientRect(), bad=[];
       for(const c of row.children){ if(c.hidden||!c.offsetWidth) continue; const b=c.getBoundingClientRect(); if(b.left<rr.left-1||b.right>rr.right+1||b.top<rr.top-1||b.bottom>rr.bottom+1) bad.push(c.id||c.className); }

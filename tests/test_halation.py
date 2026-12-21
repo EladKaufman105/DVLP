@@ -110,7 +110,7 @@ def test_export_matches_preview(scene):
     full = Image.open(io.BytesIO(base64.b64decode(full.split(",", 1)[1]))).convert("RGB")
     assert full.size == (W, H)
     pw, ph = W // 2, H // 2
-    prev = scene.evaluate("""([w,h])=>{ const L=window.__filmLab; return L.rawPNGat(L.S.film,w,h,{strength:1,hal:L.effHal()/100}); }""", [pw, ph])
+    prev = scene.evaluate("""([w,h])=>{ const L=window.__filmLab; return L.rawPNGat(L.S.film,w,h,{strength:L.S.strength/100,hal:L.effHal()/100}); }""", [pw, ph])
     prev = decode(prev)
     small = np.asarray(full.resize((pw, ph), Image.BOX), np.float32)
     d = np.abs(small - prev)
@@ -160,3 +160,45 @@ def test_real_photo_gpu_and_cpu_agree(page, server):
     cpu = render(page, P160, 60)
     d = np.abs(gpu - cpu)
     assert d.mean() < 3.0 and np.percentile(d.max(axis=2), 99.5) < 60, (d.mean(), np.percentile(d.max(axis=2), 99.5))
+
+
+# ---- 0.1.13: black & white film = neutral glow; colour film keeps the orange-red fringe
+BW_FILMS = ["ilford-hp5-plus-400", "kodak-tri-x-400", "kodak-tmax-3200", "fuji-neopan-1600"]
+
+
+def spread(a):
+    return float((a.max(axis=2) - a.min(axis=2)).max())
+
+
+def test_bw_films_in_films_json_are_all_covered():
+    import json
+    f = json.load(open(os.path.join(os.path.dirname(__file__), "..", "web", "films.json")))
+    bw = [x["slug"] for x in f if x["type"] == "bw"]
+    assert set(BW_FILMS) <= set(bw) and len(bw) == 8
+
+
+@pytest.mark.parametrize("engine", ["gpu", "cpu"])
+def test_bw_halation_is_neutral_colour_halation_is_orange(scene, engine):
+    if engine == "cpu":
+        scene.evaluate("window.__filmLab.toCPU()")
+        scene.wait_for_function("window.__filmLab.engineKind()==='cpu' && window.__filmLab.hasLut(window.__filmLab.S.film)", timeout=30000)
+    for film in BW_FILMS:
+        scene.evaluate("s=>window.__filmLab.selectFilm(window.__filmLab.FILMS.findIndex(f=>f.slug===s))", film)
+        scene.wait_for_function("window.__filmLab.hasLut(window.__filmLab.S.film)", timeout=30000)
+        off, on = render(scene, film, 0), render(scene, film, 60)
+        assert spread(on) <= 3, (film, spread(on))
+        assert (on[OUT[1], OUT[0]] - off[OUT[1], OUT[0]]).max() > 15, "the glow is visible"      # grey/white glow, not nothing
+    on = render(scene, NEUTRAL, 60)
+    o = px(on, *OUT)
+    assert o[0] > o[1] > o[2] and o[0] - o[2] > 40, o                                             # colour film: orange-red fringe
+
+
+def test_bw_leak_dust_and_scanner_tint_stay_monochrome(scene):
+    js = """([slug,p])=>{ const L=window.__filmLab; const i=L.FILMS.findIndex(f=>f.slug===slug); return L.rawPNG(i,Object.assign({strength:1},p)); }"""
+    for film in BW_FILMS[:2]:
+        a = decode(scene.evaluate(js, [film, {"leak": 0.9, "dust": 0.6, "seed": 5}]))
+        assert spread(a) <= 3, (film, spread(a))
+        b = decode(scene.evaluate(js, [film, {"tone": [0.1, 1.0, 0.0, 1.0, 0.95, 0.8]}]))   # a warm scanner
+        assert spread(b) <= 3, (film, spread(b))
+    c = decode(scene.evaluate(js, [NEUTRAL, {"leak": 0.9, "seed": 5}]))
+    assert spread(c) > 30                                                                   # colour film leaks stay colourful

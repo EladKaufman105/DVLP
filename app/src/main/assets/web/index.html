@@ -1,4 +1,4 @@
-<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0d0b0a"><script>window.DVLP_VERSION="0.1.12";</script><style>@font-face{font-family:'Barlow Condensed';font-weight:500;font-style:normal;font-display:swap;src:url(fonts/BarlowCondensed-Medium.ttf) format('truetype')}@font-face{font-family:'Barlow Condensed';font-weight:600;font-style:normal;font-display:swap;src:url(fonts/BarlowCondensed-SemiBold.ttf) format('truetype')}@font-face{font-family:'Cousine';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/Cousine-Regular.ttf) format('truetype')}@font-face{font-family:'Cousine';font-weight:700;font-style:normal;font-display:swap;src:url(fonts/Cousine-Bold.ttf) format('truetype')}@font-face{font-family:'IBM Plex Sans Hebrew';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/IBMPlexSansHebrew-Regular.ttf) format('truetype')}@font-face{font-family:'IBM Plex Sans Hebrew';font-weight:500;font-style:normal;font-display:swap;src:url(fonts/IBMPlexSansHebrew-Medium.ttf) format('truetype')}html,body{margin:0;padding:0;background:#0d0b0a}img{max-width:100%}[hidden]{display:none!important}</style><script src="js/i18n.js"></script>
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0d0b0a"><script>window.DVLP_VERSION="0.1.13";</script><style>@font-face{font-family:'Barlow Condensed';font-weight:500;font-style:normal;font-display:swap;src:url(fonts/BarlowCondensed-Medium.ttf) format('truetype')}@font-face{font-family:'Barlow Condensed';font-weight:600;font-style:normal;font-display:swap;src:url(fonts/BarlowCondensed-SemiBold.ttf) format('truetype')}@font-face{font-family:'Cousine';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/Cousine-Regular.ttf) format('truetype')}@font-face{font-family:'Cousine';font-weight:700;font-style:normal;font-display:swap;src:url(fonts/Cousine-Bold.ttf) format('truetype')}@font-face{font-family:'IBM Plex Sans Hebrew';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/IBMPlexSansHebrew-Regular.ttf) format('truetype')}@font-face{font-family:'IBM Plex Sans Hebrew';font-weight:500;font-style:normal;font-display:swap;src:url(fonts/IBMPlexSansHebrew-Medium.ttf) format('truetype')}html,body{margin:0;padding:0;background:#0d0b0a}img{max-width:100%}[hidden]{display:none!important}</style><script src="js/i18n.js"></script>
 <title>DVLP</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -270,9 +270,7 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.4);background:var(-
 .swt::after{content:"";position:absolute;left:8px;top:15px;width:14px;height:14px;border-radius:50%;background:var(--ink);transition:transform .22s var(--ease)}
 .swt[aria-checked=true]::before{background:var(--accent);border-color:var(--accent)}
 .swt[aria-checked=true]::after{transform:translateX(22px);background:var(--accent-ink)}
-.dfield{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--ctl);background:#16120f;font:400 16px var(--mono);direction:ltr;width:max-content}
-.dfield input{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer}
-.dfield input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+.swt:disabled{opacity:.4}
 .seg{display:flex;flex:1;gap:2px;padding:2px;border:1px solid var(--ctl);border-radius:24px;background:#100d0b}
 .seg button{flex:1;min-height:44px;padding:0 4px;border:0;border-radius:22px;background:transparent;color:var(--mute);font-size:14px;white-space:nowrap}
 .seg button[aria-checked=true]{background:#2a1d16;color:var(--accent);box-shadow:inset 0 0 0 1px rgba(255,90,46,.35)}
@@ -1324,7 +1322,7 @@ const FILMS=FILMS_DATA.map(f=>{
 });
 /* the name as printed on the film edge: never "STYLE" */
 const edgeName=f=>f.name.replace(/ Style$/i,'');
-const DEF={strength:100,grain:25,hal:0};
+const DEF={strength:85,strengthRaw:100,grain:25,hal:0};   // film strength starts at 85 for a regular picture and 100 for a RAW (0.1.13); see defStrength()
 const FXDEF={leak:0,dust:0,seed:1,frame:'none',date:false,dfmt:'il'};
 const FRAMES=['none','neg35','polaroid','instax','print','pan'];
 const SCANS=['none','frontier','noritsu'], PUSHES=[-1,0,1,2];
@@ -1376,7 +1374,7 @@ window.DVLP=window.DVLP||{}; window.DVLP.haptic=haptic; window.DVLP.hapticLevel=
 /* every button / chip / switch gives a click, except the reel frames (ticks) and the print button (shutter) */
 document.addEventListener('click',e=>{ const t=e.target&&e.target.closest?e.target.closest('button,[role=switch],[role=radio],[role=checkbox],[role=tab]'):null; if(!t||t.disabled||t.closest('[data-nohap],.frame')) return; haptic('click'); },true);
 
-const S={mode:'home',film:Math.max(0,FILMS.findIndex(f=>f.slug==='kodak-portra-400')),strength:DEF.strength,grain:DEF.grain,grainT:false,hal:DEF.hal,halT:false,scan:'none',push:0,deep:true,fx:Object.assign({},FXDEF,{dateStr:FL.localDate()}),held:false,exporting:false,pend:false,
+const S={mode:'home',film:Math.max(0,FILMS.findIndex(f=>f.slug==='kodak-portra-400')),strength:DEF.strength,strengthT:false,grain:DEF.grain,grainT:false,hal:DEF.hal,halT:false,scan:'none',push:0,deep:true,fx:Object.assign({},FXDEF,{dateStr:null}),held:false,exporting:false,pend:false,
   img:null /* {canvas,w,h,name,demo,dt} */, engine:null, lastBlob:null, lastName:'',
   raw:null /* RAW photo being developed: {w,h,data,autoEv,baseline,file,js,...} */, rawP:{ev:0,temp:0,tint:0,hi:0},
   lt:Object.assign({},FL.LT_DEF), det:Object.assign({},FL.DET_DEF), crop:FL.cropDef(), hist:false, clip:null, batch:null,
@@ -1386,6 +1384,9 @@ const RAWDEF={ev:0,temp:0,tint:0,hi:0};
 /* the RAW develop pass owns exposure, temperature, tint and highlight recovery; everything else of the light group runs in the shader on top */
 function syncRawP(){ S.rawP={ev:S.lt.ev,temp:S.lt.temp,tint:S.lt.tint,hi:Math.max(0,-S.lt.hi)}; }
 /* a new photo starts neutral (light, details, crop); a batch keeps the recipe it is built on */
+const defStrength=raw=>(raw===undefined?!!S.raw:raw)?DEF.strengthRaw:DEF.strength;
+/* a photo was opened: strength goes to ITS default unless the user (or a look / recipe / code with an explicit strength) set it; a batch keeps a set value for all files and uses each file's default otherwise */
+function autoStrength(){ if(!S.batch) S.strengthT=false; if(!S.strengthT) S.strength=defStrength(); }
 function newPhotoState(){ if(S.batch) return; S.lt=Object.assign({},FL.LT_DEF); S.det=Object.assign({},FL.DET_DEF); S.crop=FL.cropDef(); syncRawP(); }
 const RAW_EXT=/\.(dng|cr2|cr3|crw|nef|nrw|arw|srf|sr2|raf|orf|rw2|pef|srw|raw|rwl|3fr|erf|kdc|mrw|iiq)$/i;
 const RAW_MIME=/(^|[\/-])(dng|raw)|x-(adobe|canon|nikon|sony|fuji|olympus|panasonic|pentax|samsung|leica|hasselblad)/i;
@@ -1402,7 +1403,8 @@ function applyPrefs(o){
   try{
     if(!o) return;
     const i=FILMS.findIndex(f=>f.slug===o.film); if(i>=0) S.film=i;
-    for(const k of ['strength','grain','hal']){ const v=Number(o[k]); if(isFinite(v)) S[k]=Math.max(0,Math.min(100,Math.round(v))); }
+    for(const k of ['grain','hal']){   // strength is not restored: every photo starts at its own default (85 / 100 for RAW)
+      const v=Number(o[k]); if(isFinite(v)) S[k]=Math.max(0,Math.min(100,Math.round(v))); }
     S.halT=!!o.halT; S.grainT=!!o.grainT;
     S.deep=o.dm===2?!!o.deep:true;   // Deep process is ON by default (0.1.12). 0.1.11 saved the switch as off even when nobody touched it, so prefs without the dm:2 marker count as unset and become ON once; from then on an explicit off is kept
     if(SCANS.includes(o.scan)) S.scan=o.scan;
@@ -1439,7 +1441,7 @@ void main(){ vec2 p=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2)); v_uv=p
     const MAIN=`#version 300 es
 precision highp float; precision highp int;
 uniform sampler2D u_src,u_lut,u_hal,u_prev;
-uniform float u_strength,u_hala,uDevelop,u_mode,u_tone,u_tk,u_tsat,u_tl; uniform vec2 u_ht;
+uniform float u_strength,u_hala,uDevelop,u_mode,u_tone,u_tk,u_tsat,u_tl,u_mono; uniform vec2 u_ht;
 uniform vec3 u_tw;
 in vec2 v_uv; out vec4 o;
 vec3 lut(vec3 c){
@@ -1455,7 +1457,8 @@ vec3 tone(vec3 g){
   float l=dot(g,vec3(.2126,.7152,.0722));
   g=clamp(mix(vec3(l),g,u_tsat),0.,1.);
   g+=(g*g*(3.-2.*g)-g)*u_tk;
-  g=g*u_tw+u_tl*(1.-g);
+  vec3 tw=u_mono>.5?vec3((u_tw.r+u_tw.g+u_tw.b)/3.):u_tw;   // a black & white film has no colour to warm: the scanner's warmth would tint it
+  g=g*tw+u_tl*(1.-g);
   return clamp(g,0.,1.);
 }
 uint pcg(uint v){ uint s=v*747796405u+2891336653u; uint w=((s>>((s>>28u)+4u))^s)*277803737u; return (w>>22u)^w; }
@@ -1486,7 +1489,8 @@ void main(){
     float lm=smoothstep(u_ht.x,u_ht.y,dot(c,vec3(.2126,.7152,.0722)));
     float lg=clamp(dot(g,vec3(.2126,.7152,.0722)),0.,1.);
     float ed=(1.-lm)*(1.-lm)*pow(1.-lg,1.2)*pow(u_hala,.7);
-    vec3 hg=(vec3(1.,.38,.08)*h.r*2.+vec3(.82,.16,.05)*h.g*1.7)*ed;
+    // colour film: orange-red (the red-sensitive layer). black & white film: a soft neutral glow (equal RGB)
+    vec3 hg=u_mono>.5 ? (vec3(.75)*h.r*2.+vec3(.45)*h.g*1.7)*ed : (vec3(1.,.38,.08)*h.r*2.+vec3(.82,.16,.05)*h.g*1.7)*ed;
     g=1.-(1.-g)*(1.-clamp(hg,0.,.97));
   }
   vec3 lat=g;
@@ -1702,7 +1706,7 @@ void main(){ o=vec4(texture(u_tex,v_uv).rgb,1.); }`;
         bind(0,H.tex);bind(1,luts[li]);bind(2,H.hal||black);bind(3,prev||black);
         gl.uniform2f(U.u_ht,H.ht?H.ht[0]:.75,H.ht?H.ht[1]:.95);
         gl.uniform1i(U.u_src,0);gl.uniform1i(U.u_lut,1);gl.uniform1i(U.u_hal,2);gl.uniform1i(U.u_prev,3);
-        gl.uniform1f(U.u_strength,p.strength);gl.uniform1f(U.u_hala,p.hal);
+        gl.uniform1f(U.u_strength,p.strength);gl.uniform1f(U.u_hala,p.hal);gl.uniform1f(U.u_mono,(p.mono!==undefined?p.mono:FILMS[i].type==='bw')?1:0);
         gl.uniform1f(U.uDevelop,p.dev===undefined?1:p.dev);gl.uniform1f(U.u_mode,p.mode||0);
         const T=p.tone; gl.uniform1f(U.u_tone,T?1:0);
         if(T){ gl.uniform1f(U.u_tk,T[0]); gl.uniform1f(U.u_tsat,T[1]); gl.uniform1f(U.u_tl,T[2]); gl.uniform3f(U.u_tw,T[3],T[4],T[5]); }
@@ -1736,7 +1740,7 @@ void main(){ o=vec4(texture(u_tex,v_uv).rgb,1.); }`;
 }
 
 /* ---------- state helpers ---------- */
-let engine=makeGL()||FL.makeCPU(FILMS.length);
+let engine=makeGL()||FL.makeCPU(FILMS.length,FILMS.map(f=>f.type==='bw'));
 S.engine=engine;
 const grainer=FL.makeGrain();
 const loaded=new Array(FILMS.length*2).fill(null);   // decoded <img> per LUT; [NF+i] = the Deep process strip of film i   // decoded <img> per LUT
@@ -1764,7 +1768,7 @@ hookEngine(engine);
 function fallbackToCPU(){
   if(engine.kind==='cpu') return;
   clearTimeout(lostT);
-  engine=FL.makeCPU(FILMS.length); S.engine=engine; syncEngineUI(); DEV.on=false; DEV.t=1; setHot(false);
+  engine=FL.makeCPU(FILMS.length,FILMS.map(f=>f.type==='bw')); S.engine=engine; syncEngineUI(); DEV.on=false; DEV.t=1; setHot(false);
   loaded.forEach((im,i)=>{ if(im) try{engine.setLut(i,im);}catch(e){} });
   ST.photos.forEach(p=>{ p.hd=null; }); ST.shared=null; 
   if(S.raw){ const f=S.raw.file,keep=Object.assign({},S.rawP); S.raw=null; openFile(f,keep); return; }   // RAW: develop again on the compatibility path
@@ -1801,7 +1805,7 @@ function params(){
   return Object.assign(baseParams(S.film),extras(),{dev:DEV.t,mode:DEV.mode});
 }
 const fullParams=fi=>Object.assign(baseParams(fi==null?S.film:fi),{dev:1});
-const frameOpts=date=>({name:edgeName(FILMS[S.film]),num:7,base:FILMS[S.film].negBase,date:S.fx.date?(date||S.fx.dateStr):null,dfmt:S.fx.dfmt});
+const frameOpts=date=>({name:edgeName(FILMS[S.film]),num:7,base:FILMS[S.film].negBase,date:S.fx.date?(date===undefined?S.fx.dateStr:date)||null:null,dfmt:S.fx.dfmt});
 function setHot(on){ el.app.classList.toggle('hot',!!on); }
 /* the picture window: the user's crop + straighten (non-destructive, in S.crop), then, for Instax, the 46:62 window on top (the picture area is cropped, not the card stretched).
    Everything after it (frame, date stamp, grain) works on this window, so borders and stamps follow the crop. */
@@ -2014,7 +2018,7 @@ function thumbsSoon(){ clearTimeout(thumbTT); thumbTT=setTimeout(buildThumbQueue
 function cropFor(ar){ return viewGeom(S.img.w,S.img.h,ar).xf; }
 function lookParams(L){
   const fi=filmIdx(L.film);
-  return {fi,strength:L.strength!=null?L.strength:DEF.strength,grain:L.grain!=null?L.grain:FILMS[fi].grain.amount,grainT:L.grain!=null,hal:L.hal!=null?L.hal:FILMS[fi].hal,leak:L.leak||0,dust:L.dust||0,seed:L.seed||1,frame:FRAMES.includes(L.frame)?L.frame:'none',date:!!L.date,dfmt:FL.DATE_FMTS.includes(L.dfmt)?L.dfmt:null,scan:SCANS.includes(L.scan)?L.scan:'none',push:PUSHES.includes(L.push)?L.push:0,lt:L.lt?FL.ltClean(L.lt):null,det:L.det?FL.detClean(L.det):null,deep:!!L.deep};
+  return {fi,strength:L.strength!=null?L.strength:defStrength(),strengthT:L.strength!=null,grain:L.grain!=null?L.grain:FILMS[fi].grain.amount,grainT:L.grain!=null,hal:L.hal!=null?L.hal:FILMS[fi].hal,leak:L.leak||0,dust:L.dust||0,seed:L.seed||1,frame:FRAMES.includes(L.frame)?L.frame:'none',date:!!L.date,dfmt:FL.DATE_FMTS.includes(L.dfmt)?L.dfmt:null,scan:SCANS.includes(L.scan)?L.scan:'none',push:PUSHES.includes(L.push)?L.push:0,lt:L.lt?FL.ltClean(L.lt):null,det:L.det?FL.detClean(L.det):null,deep:!!L.deep};
 }
 function clearThumbs(){ tCache.fill(null); for(const k in lCache) delete lCache[k]; document.querySelectorAll('.th.on').forEach(t=>t.classList.remove('on')); }
 function buildThumbQueue(){
@@ -2214,7 +2218,7 @@ function applyLook(L,scroll,node,live){
   const p=lookParams(L); if(p.fi<0) return;
   hideDone(); hideSuggest();
   if(!live&&S.img&&S.mode==='edit'){ swapAnim(p.fi); }
-  S.film=p.fi; S.strength=p.strength; S.grain=p.grain; S.grainT=p.grainT; S.scan=p.scan; S.push=p.push; if(FILMS[p.fi].deep) S.deep=p.deep;   // a look says on/off for the films that have Deep process (no flag = off, as it was shared); a look on another film leaves the switch alone
+  S.film=p.fi; S.strength=p.strength; S.strengthT=p.strengthT; S.grain=p.grain; S.grainT=p.grainT; S.scan=p.scan; S.push=p.push; if(FILMS[p.fi].deep) S.deep=p.deep;   // a look says on/off for the films that have Deep process (no flag = off, as it was shared); a look on another film leaves the switch alone
   if(L.hal!=null){ S.hal=L.hal; S.halT=true; } else { S.hal=0; S.halT=false; }
   S.fx.leak=p.leak; S.fx.dust=p.dust; S.fx.seed=p.seed; S.fx.frame=p.frame; S.fx.date=p.date; S.fx.autoFrame=null; if(p.dfmt) S.fx.dfmt=p.dfmt;
   if(p.lt||p.det){ if(p.lt) S.lt=p.lt; if(p.det) S.det=p.det; syncRawP(); if(S.raw) rawChanged(); thumbsSoon(); }
@@ -2299,7 +2303,7 @@ const CTL=[
  {k:'sharp',l:'c.sharp',edit:1,det:1,grp:'light',min:0,max:100,step:1,def:()=>0,get:()=>S.det.sharp,set:v=>{S.det.sharp=v;},fmt:v=>''+v,after:()=>ltAfter('sharp')},
  {k:'dn',l:'c.dn',edit:1,det:1,grp:'light',min:0,max:100,step:1,def:()=>0,get:()=>S.det.dn,set:v=>{S.det.dn=v;},fmt:v=>''+v,after:()=>ltAfter('dn')},
  {k:'deep',l:'c.deep',grp:'film',type:'deep'},
- {k:'strength',l:'c.strength',grp:'film',min:0,max:100,step:1,def:()=>DEF.strength,get:()=>S.strength,set:v=>{S.strength=v;},fmt:v=>v+'%',vt:v=>tr('c.strength.vt',{v})},
+ {k:'strength',l:'c.strength',grp:'film',min:0,max:100,step:1,def:()=>defStrength(),get:()=>S.strength,set:v=>{S.strength=v;S.strengthT=true;},reset:()=>{S.strengthT=false;S.strength=defStrength();},fmt:v=>v+'%',vt:v=>tr('c.strength.vt',{v})},
  {k:'grain',l:'c.grain',grp:'film',min:0,max:100,step:1,def:()=>FILMS[S.film].grain.amount,get:effGrain,set:v=>{S.grain=v;S.grainT=true;},reset:()=>{S.grainT=false;S.grain=DEF.grain;},fmt:v=>''+v},
  {k:'hal',l:'c.hal',gl:1,grp:'film',min:0,max:100,step:1,def:()=>FILMS[S.film].hal,get:effHal,set:v=>{S.hal=v;S.halT=true;},reset:()=>{S.hal=0;S.halT=false;},fmt:v=>''+v},
  {k:'scanpush',l:'c.scanpush',grp:'film',type:'two'},
@@ -2319,9 +2323,11 @@ function cropChanged(){
   const c=S.crop; c.ang=Math.max(-FL.CROP_ANG,Math.min(FL.CROP_ANG,c.ang||0));
   hideDone(); syncDock(); syncFxLine(); invalidate(); thumbsSoon(); histSoon();
 }
-const dateOn=()=>S.mode==='strip'?ST.date:S.fx.date;
+/* the stamp date is the photo's own capture time and nothing else: no capture date in the file = no stamp (the switch is disabled) */
+const hasDate=()=>!!S.fx.dateStr;
+const dateEff=()=>!!S.fx.date&&hasDate();
+const dateOn=()=>(S.mode==='strip'?ST.date:S.fx.date)&&hasDate();
 const dateDef=()=>S.mode==='strip'&&stDateDef();
-const fmtDate=s=>{ const m=/^(\d{4})-(\d\d)-(\d\d)/.exec(s||''); return m?m[3]+'.'+m[2]+'.'+m[1]:''; };
 const isDesktop=()=>window.matchMedia('(min-width:900px)').matches;
 const ctlOf=k=>CTL.find(c=>c.k===k);
 function isMod(c){
@@ -2329,7 +2335,7 @@ function isMod(c){
   if(c.type==='aspect') return S.crop.a!=='orig'||S.crop.z>1.0001;
   if(c.type==='cropbtn') return !!(S.crop.q||S.crop.fl);
   if(c.type==='frame') return S.fx.frame!=='none';
-  if(c.type==='date') return dateOn()!==dateDef();
+  if(c.type==='date') return (S.mode==='strip'?ST.date:S.fx.date)!==dateDef();
   if(c.type==='two') return S.scan!=='none'||S.push!==0;
   if(c.type==='deep') return !S.deep;   // differs from the default (on)
   return c.get()!==c.def();
@@ -2350,7 +2356,7 @@ function frameThumbsSoon(){ clearTimeout(FT.t); FT.t=setTimeout(frameThumbs,150)
 function frameThumbs(){
   const row=document.querySelector('.dial[data-k=frame] .fseg');
   if(!row||!S.img||S.mode!=='edit'||!row.offsetParent||!engine.hasLut(S.film)) return;
-  const key=[S.film,S.strength,deepOn(S.film),S.scan,S.push,JSON.stringify(S.crop),JSON.stringify(S.lt),S.fx.date,S.fx.dateStr,S.fx.dfmt,FL.lang,S.img.w,S.img.h,S.raw?1:0].join('|');
+  const key=[S.film,S.strength,deepOn(S.film),S.scan,S.push,JSON.stringify(S.crop),JSON.stringify(S.lt),dateEff(),S.fx.dateStr,S.fx.dfmt,FL.lang,S.img.w,S.img.h,S.raw?1:0].join('|');
   if(key===FT.key&&FT.img===S.img) return;
   FT.key=key; FT.img=S.img;
   const g0=FL.cropGeom(S.img.w,S.img.h,userCrop()), land=g0.w>=g0.h, BW=144, BH=104;
@@ -2365,7 +2371,7 @@ function frameThumbs(){
       tmp.width=pw; tmp.height=ph; tmp.getContext('2d').drawImage(engine.out,0,0,pw,ph);
       const cv=b.querySelector('canvas'); cv.width=g.W; cv.height=g.H;
       { const q=Math.min(74/g.W,54/g.H); cv.style.width=Math.round(g.W*q)+'px'; cv.style.height=Math.round(g.H*q)+'px'; }   // fit the tile's picture box
-      FL.composeOnto(cv.getContext('2d'),tmp,f,g,{name:edgeName(FILMS[S.film]),num:7,base:FILMS[S.film].negBase,date:S.fx.date?S.fx.dateStr:null,dfmt:S.fx.dfmt});
+      FL.composeOnto(cv.getContext('2d'),tmp,f,g,{name:edgeName(FILMS[S.film]),num:7,base:FILMS[S.film].negBase,date:dateEff()?S.fx.dateStr:null,dfmt:S.fx.dfmt});
       cv.classList.add('ok');
     }catch(e){ console.warn('frame tile',e); }
   });
@@ -2398,11 +2404,11 @@ function buildDock(){
       FT.key='';
       d.querySelectorAll('.fseg button[data-f]').forEach(b=>b.addEventListener('click',()=>{ S.fx.frame=b.dataset.f; S.fx.autoFrame=null; afterChange(); }));
     }else if(c.type==='date'){
-      d.innerHTML='<div class="drow"><span class="dl" id="dateLbl">'+tr(c.l)+'</span><button type="button" class="swt" id="dateSw" role="switch" aria-checked="false" aria-labelledby="dateLbl"></button><label class="dfield" id="dField"><span id="dTxt"></span><input type="date" id="dateIn" aria-label="'+tr('date.stampDate')+'"></label>'+rst+'</div>'
+      d.innerHTML='<div class="drow"><span class="dl" id="dateLbl">'+tr(c.l)+'</span><button type="button" class="swt" id="dateSw" role="switch" aria-checked="false" aria-labelledby="dateLbl" aria-describedby="dateNote"></button>'+rst+'</div>'
+        +'<p class="dhelp" id="dateNote" aria-live="polite" hidden></p>'
         +'<div class="dfmt" id="dFmtRow"><div class="seg" role="radiogroup" aria-label="'+tr('date.fmt')+'">'+FL.DATE_FMTS.map(f=>'<button type="button" role="radio" aria-checked="false" data-d="'+f+'" aria-label="'+dfmtAria[f]+'" dir="ltr">'+dfmtLbl[f]+'</button>').join('')+'</div></div>';
-      const sw=d.querySelector('#dateSw'),inp=d.querySelector('#dateIn');
-      sw.addEventListener('click',()=>{ if(S.mode==='strip') ST.date=!ST.date; else S.fx.date=!S.fx.date; afterChange(); });
-      inp.addEventListener('input',()=>{ if(/^\d{4}-\d\d-\d\d$/.test(inp.value)){ S.fx.dateStr=inp.value; syncDock(); invalidate(); } });
+      const sw=d.querySelector('#dateSw');
+      sw.addEventListener('click',()=>{ if(!hasDate()) return; if(S.mode==='strip') ST.date=!ST.date; else S.fx.date=!S.fx.date; afterChange(); });
       d.querySelectorAll('#dFmtRow button').forEach(b=>b.addEventListener('click',()=>{ S.fx.dfmt=b.dataset.d; afterChange(); }));
     }else if(c.type==='deep'){
       d.classList.add('wide');
@@ -2487,12 +2493,11 @@ function syncDock(){
       d.querySelectorAll('.fseg button[data-f]').forEach(b=>{ const on=b.dataset.f===S.fx.frame; b.setAttribute('aria-checked',on?'true':'false'); if(on&&FT.sel!==S.fx.frame){ FT.sel=S.fx.frame; if(d.offsetParent) try{ b.scrollIntoView({inline:'center',block:'nearest'}); }catch(e){} } });
       frameThumbsSoon();
     }else if(c.type==='date'){
-      const on=dateOn(); $('dateSw').setAttribute('aria-checked',on?'true':'false'); $('dField').hidden=!on;
+      const on=dateOn(); $('dateSw').setAttribute('aria-checked',on?'true':'false'); $('dateSw').disabled=!hasDate(); $('dateNote').hidden=hasDate(); $('dateNote').textContent=hasDate()?'':tr('date.none');
       $('dFmtRow').hidden=!on||(strip&&ST.style==='booth');
       d.querySelectorAll('#dFmtRow button').forEach(b=>b.setAttribute('aria-checked',b.dataset.d===S.fx.dfmt?'true':'false'));
       $('dateLbl').textContent=strip&&ST.style==='booth'?tr('stp.dateLine'):tr('c.date');
-      $('dTxt').textContent=fmtDate(S.fx.dateStr); $('dateIn').value=S.fx.dateStr||'';
-      $('dateSw').setAttribute('aria-label',$('dateLbl').textContent);
+            $('dateSw').setAttribute('aria-label',$('dateLbl').textContent);
     }else if(c.type==='deep'){
       $('deepSw').setAttribute('aria-checked',S.deep?'true':'false');
     }else if(c.type==='two'){
@@ -2556,14 +2561,14 @@ function resetGroup(g){
 function shuffleLeak(){ S.fx.seed=1+Math.floor(Math.random()*99998); if(S.fx.leak<20) S.fx.leak=60; afterChange(); }
 let undoSnap=null;
 function resetAll(){
-  undoSnap={deep:S.deep,strength:S.strength,grain:S.grain,grainT:S.grainT,hal:S.hal,halT:S.halT,scan:S.scan,push:S.push,fx:Object.assign({},S.fx),lt:Object.assign({},S.lt),det:Object.assign({},S.det),stDate:ST.date,stInv:ST.invert};
-  S.strength=DEF.strength;S.grain=DEF.grain;S.grainT=false;S.hal=DEF.hal;S.halT=false;S.scan='none';S.push=0;S.deep=true;
+  undoSnap={deep:S.deep,strength:S.strength,grain:S.grain,grainT:S.grainT,hal:S.hal,halT:S.halT,scan:S.scan,push:S.push,fx:Object.assign({},S.fx),lt:Object.assign({},S.lt),det:Object.assign({},S.det),stDate:ST.date,stInv:ST.invert,strengthT:S.strengthT};
+  S.strengthT=false;S.strength=defStrength();S.grain=DEF.grain;S.grainT=false;S.hal=DEF.hal;S.halT=false;S.scan='none';S.push=0;S.deep=true;
   Object.assign(S.fx,{leak:0,dust:0,seed:1,frame:'none',date:false,autoFrame:null});
   ST.date=stDateDef(); ST.invert=false; syncStripUI();
   S.lt=Object.assign({},FL.LT_DEF); S.det=Object.assign({},FL.DET_DEF); syncRawP(); if(S.raw) rawChanged();
   if(dockOpen()) closeLayerUI('dock');
   afterChange(); thumbsSoon();
-  toast(tr('adj.reset'),{btn:tr('undo'),ms:5000,fn:()=>{ const u=undoSnap; if(!u) return; S.strength=u.strength;S.grain=u.grain;S.grainT=u.grainT;S.hal=u.hal;S.halT=u.halT;S.scan=u.scan;S.push=u.push;S.deep=!!u.deep;Object.assign(S.fx,u.fx);S.lt=u.lt;S.det=u.det;syncRawP();ST.date=u.stDate;ST.invert=u.stInv; syncStripUI(); if(S.raw) rawChanged(); afterChange(); thumbsSoon(); }});
+  toast(tr('adj.reset'),{btn:tr('undo'),ms:5000,fn:()=>{ const u=undoSnap; if(!u) return; S.strength=u.strength;S.strengthT=!!u.strengthT;S.grain=u.grain;S.grainT=u.grainT;S.hal=u.hal;S.halT=u.halT;S.scan=u.scan;S.push=u.push;S.deep=!!u.deep;Object.assign(S.fx,u.fx);S.lt=u.lt;S.det=u.det;syncRawP();ST.date=u.stDate;ST.invert=u.stInv; syncStripUI(); if(S.raw) rawChanged(); afterChange(); thumbsSoon(); }});
 }
 /* dock open/close: a history layer so Back closes it */
 function setDock(on,silent){
@@ -2617,7 +2622,7 @@ function fitName(){
 function syncFxLine(){
   const items=[]; const add=(k,t)=>items.push([k,t]);
   if(engine.fx&&S.fx.leak>0) add('leak',tr('c.leak')); if(engine.fx&&S.fx.dust>0) add('dust',tr('c.dust.chip'));
-  if(S.fx.frame!=='none') add('frame',tr('c.frame')); if(S.fx.date) add('date',tr('c.date.chip'));
+  if(S.fx.frame!=='none') add('frame',tr('c.frame')); if(dateEff()) add('date',tr('c.date.chip'));
   const sig=items.map(a=>a[0]).join();
   if(el.fxline.dataset.sig===sig) return; el.fxline.dataset.sig=sig;
   el.fxline.textContent=''; el.fxline.hidden=!items.length||S.mode!=='edit'; el.fxline.classList.remove('fade');
@@ -2628,7 +2633,7 @@ function syncFxLine(){
 function fxFade(){ const f=el.fxline; if(!f||f.hidden) return; f.classList.toggle('fade',f.scrollWidth>f.clientWidth+1); }
 if(window.ResizeObserver) new ResizeObserver(()=>fxFade()).observe(el.fxline); else window.addEventListener('resize',fxFade);
 function syncHint(){
-  el.hint.hidden=S.seenHold||S.fx.frame!=='none'||S.fx.date||S.mode!=='edit'||!S.img||S.loading||S.errShown;
+  el.hint.hidden=S.seenHold||S.fx.frame!=='none'||dateEff()||S.mode!=='edit'||!S.img||S.loading||S.errShown;
 }
 function updateEnable(){
   const bad=S.loading||S.errShown;
@@ -2688,9 +2693,9 @@ function leaveRaw(){
   if(engine.clearRaw) engine.clearRaw();
 }
 function setPhoto(drawable,w,h,name,demo,meta){
-  leaveRaw(); hideDone(); hideBanner(); S.src=null; newPhotoState();
+  leaveRaw(); hideDone(); hideBanner(); S.src=null; newPhotoState(); autoStrength();
   meta=meta||{};
-  S.fx.dateStr=meta.date||FL.localDate();
+  S.fx.dateStr=meta.date||null;   // the capture date from the file, or none: never today's date, never the file's modified time
   const maxDim=Math.min(engine.maxTex,8192); const k=Math.min(1,maxDim/Math.max(w,h));
   const cw=Math.max(1,Math.round(w*k)),ch=Math.max(1,Math.round(h*k));
   const c=document.createElement('canvas');c.width=cw;c.height=ch;
@@ -2738,13 +2743,22 @@ async function decode(file,cap){
   return await new Promise((res,rej)=>{ const u=URL.createObjectURL(file),im=new Image();
     im.onload=()=>{res(im);setTimeout(()=>URL.revokeObjectURL(u),2000);}; im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('decode'));}; im.src=u; });
 }
-/* capture date + time: EXIF, else the file's modified time */
+/* capture date + time from the file's own metadata, exactly as the camera wrote it (no timezone shifting): JPEG / TIFF-RAW EXIF, or the Exif item of a HEIC.
+   No capture date in the metadata = no date at all (the file's modified time is NOT a capture time). */
 async function metaOf(file){
   let r=null,ex=null;
-  try{ const b=await file.slice(0,4*1024*1024).arrayBuffer(); r=FL.exifDT(b); ex=FL.exifFields(b); }catch(e){}
+  try{
+    const b=await file.slice(0,4*1024*1024).arrayBuffer(); ex=FL.exifFields(b); r=FL.exifDT(b);
+    if(!r){ const loc=FL.heicExifLoc(b); if(loc){ const x=await file.slice(loc.off,loc.off+Math.min(loc.len,262144)).arrayBuffer(); const tb=FL.heicExifTiff(x); if(tb) r=FL.exifDT(tb); } }
+  }catch(e){}
   if(r) return {date:r.d,dt:FL.dtFrom(r),exif:ex};
-  if(file.lastModified>315532800000){ const dt=FL.dtString(new Date(file.lastModified)); return {date:dt.slice(0,10).replace(/:/g,'-'),dt,exif:ex}; }
   return {date:null,dt:null,exif:ex};
+}
+/* RAW: the file's own EXIF first (the exact digits; DNG, NEF, CR2, ARW and the other TIFF-based ones), LibRaw's capture timestamp when that has nothing (it reads every RAW format, e.g. CR3 / RAF / ORF) */
+async function rawMetaOf(file,r){
+  const m=await metaOf(file); if(m.date) return m;
+  const st=FL.rawStamp(r&&r.meta&&r.meta.timestamp);
+  return st?{date:st.d,dt:FL.dtFrom(st),exif:m.exif}:m;
 }
 const nameOf=f=>(f.name||'photo').replace(/\.[^.]*$/,'')||'photo';
 function startEdit(){ if(S.mode==='home'){ discardSession(); enterMode('edit'); } }
@@ -2873,11 +2887,11 @@ async function openRawFile(file,keep){
     await sleep(0);
     if(job!==rawJob) return;
     const auto=rawAutoEv(r);
-    const meta=await metaOf(file);
+    const meta=await rawMetaOf(file,r);
     startEdit();
     leaveRaw();
     S.raw={w:r.w,h:r.h,data:r.data,baseline:r.baseline||0,autoEv:auto,file,js:engine.kind!=='webgl',half:r.half,meta:r.meta,jsCv:null};
-    if(!keep) newPhotoState();
+    if(!keep){ newPhotoState(); autoStrength(); }
     syncRawP();
     if(!S.raw.js){
       try{ engine.setRaw(r.data,r.w,r.h); S.raw.data=null; }
@@ -2887,7 +2901,7 @@ async function openRawFile(file,keep){
     if(S.raw.js){ const c=rawJS(); w=c.width;h=c.height; engine.setSource(c); }
     else engine.devRaw(rawGain(),rawWB(),S.rawP.hi/100);
     S.img={canvas:null,w,h,name:nameOf(file),demo:false,raw:true,dt:meta.dt,exif:meta.exif||null}; hideBanner(); S.src={file,raw:true};
-    S.fx.dateStr=meta.date||FL.localDate();
+    S.fx.dateStr=meta.date||null;
     el.demo.hidden=true; clearErr(); busyOff();
     clearThumbs(); S.dk=null; hideDone();
     beginDevelop(1); syncAll(); buildThumbQueue(); invalidate();
@@ -2930,11 +2944,13 @@ el.ovClose.addEventListener('click',()=>closeLayerUI('overlay'));
 function renderFull(type,q,src,fin){
   // full working resolution of the cropped window; toBlob is called in the same task as the draw so the buffer is still valid.
   // src = another photo (batch): {W,H,hd,date,raw}; default = the photo in the editor
-  src=src||{W:S.img.w,H:S.img.h,hd:null,date:S.fx.dateStr,raw:!!S.raw};
+  src=src||{W:S.img.w,H:S.img.h,hd:null,date:S.fx.dateStr,raw:!!S.raw,strength:null};
   const D=photoDims(src.W,src.H),crop=frameCrop(src.W,src.H); let w=D.w,h=D.h;
   for(let tries=0;tries<4;tries++){
     try{
-      if(!engine.render(S.film,w,h,Object.assign(fullParams(),extrasFor(src.raw)),crop,src.hd||undefined)) throw new Error('lut');
+      const fp=fullParams(); if(src.strength!=null) fp.strength=src.strength/100;
+      renderFull.last={strength:Math.round(fp.strength*100),date:frameOpts(src.date).date};   // test hook: what the last export used
+      if(!engine.render(S.film,w,h,Object.assign(fp,extrasFor(src.raw)),crop,src.hd||undefined)) throw new Error('lut');
       let out=FL.compose(engine.out,S.fx.frame,frameOpts(src.date));   // frame, borders and date stamp first ...
       const gp=grainFor(S.film); if(gp) out=grainer.apply(out,gp);   // ... then the grain goes over all of it, exactly like the preview
       lastDims=[out.width,out.height];
@@ -3075,11 +3091,12 @@ function beginStrip(){
   ST.style='neg'; ST.invert=false; ST.date=false; ST.zoom=false; ST.test=false; ST.car=0; syncStripUI();
 }
 async function loadStripPhoto(file,label){
-  const name=nameOf(file), meta=await metaOf(file);
+  const name=nameOf(file);
   if(isRawFile(file)){
     const buf=await file.arrayBuffer();
     const lowMem=navigator.deviceMemory&&navigator.deviceMemory<=4;
     const r=await rawDecode(buf,{cap:Math.min(engine.maxTex,8192),maxMP:lowMem?16:28},s=>setBusy(label,RAW_STAGES[s]||''));
+    const meta=await rawMetaOf(file,r);
     const R={w:r.w,h:r.h,data:r.data,baseline:r.baseline||0,autoEv:rawAutoEv(r),jsCv:null},P=Object.assign({},RAWDEF);
     let cv=null;
     if(engine.kind==='webgl'){ try{ cv=engine.rawToCanvas(r.data,r.w,r.h,rawGain(R,P),rawWB(P),0,SRC_MAX); }catch(e){ console.warn('strip raw gpu',e); } }
@@ -3090,6 +3107,7 @@ async function loadStripPhoto(file,label){
     }
     return mkPhoto(cv,name,meta);
   }
+  const meta=await metaOf(file);
   const bmp=await decode(file,SRC_MAX);
   const w=bmp.width||bmp.naturalWidth,h=bmp.height||bmp.naturalHeight;
   if(!w||!h) throw new Error('empty');
@@ -3113,7 +3131,7 @@ async function addPhotos(files){
       const ph=await loadStripPhoto(files[k],label);
       if(S.mode!=='strip'||ST.cancel){ freePhoto(ph); break; }
       ST.photos.push(ph);
-      if(ST.photos.length===1&&ph.date) S.fx.dateStr=ph.date;
+      if(ST.photos.length===1) S.fx.dateStr=ph.date||null;
     }catch(e){ if(e&&e.cancelled) break; bad++; console.warn('strip photo failed',e); }
   }
   ST.busy=false; busyOff(); setHot(false);
@@ -3128,7 +3146,7 @@ function stripChanged(){
   if(!ST.test&&f!==ST.ref){   // the first photo is the reference for the film thumbnails
     ST.ref=f||null;
     clearThumbs();
-    if(f){ S.img={canvas:f.canvas,w:f.w,h:f.h,name:f.name,demo:false,dt:f.dt}; engine.setSource(f.canvas); S.fx.dateStr=f.date||S.fx.dateStr; buildThumbQueue(); }
+    if(f){ S.img={canvas:f.canvas,w:f.w,h:f.h,name:f.name,demo:false,dt:f.dt}; engine.setSource(f.canvas); S.fx.dateStr=f.date||null; buildThumbQueue(); }
     else S.img=null;
   }
   renderTray(); syncAll(); invalidate();
@@ -3207,13 +3225,13 @@ function addTestFrame(){
 
 /* one pass over the strip: base, every frame through the GL pipeline at its cell size, finish. Same code for preview and export. */
 function rollCode(){
-  const ds=ST.photos.map(p=>p.date).filter(Boolean).sort(); const m=/^(\d{4})-(\d\d)/.exec(ds[0]||S.fx.dateStr||FL.localDate());
+  const ds=ST.photos.map(p=>p.date).filter(Boolean).sort(); const m=/^(\d{4})-(\d\d)/.exec(ds[0]||S.fx.dateStr||'');
   return m?m[2]+m[1].slice(2):'';
 }
 const negOK=()=>FILMS[S.film].negBase!=='none';   // slides, instant film and camera sims have no negative to show
 function drawStrip(c,g){
   const used=stripUsed(),inv=!!(ST.invert&&g.style==='neg'&&negOK()),story=!!g.story;
-  const o={invert:inv,nb:FILMS[S.film].negBase,nbs:used.map(p=>FILMS[photoFilm(p)].negBase),name:edgeName(FILMS[S.film]),names:used.map(p=>edgeName(FILMS[photoFilm(p)])),roll:rollCode(),start:12,date:ST.date?S.fx.dateStr:null,dfmt:S.fx.dfmt,dateLate:inv&&!story,tmp:ST.tmp.t};
+  const o={invert:inv,nb:FILMS[S.film].negBase,nbs:used.map(p=>FILMS[photoFilm(p)].negBase),name:edgeName(FILMS[S.film]),names:used.map(p=>edgeName(FILMS[photoFilm(p)])),roll:rollCode(),start:12,date:ST.date&&S.fx.dateStr?S.fx.dateStr:null,dfmt:S.fx.dfmt,dateLate:inv&&!story,tmp:ST.tmp.t};
   FL.stripBase(c,g,o);
   const fr_=ST.tmp.fr||(ST.tmp.fr=document.createElement('canvas'));
   used.forEach((p,i)=>{
@@ -3252,7 +3270,7 @@ function collageCanvas(W,H,cv){
   const used=stripUsed(),film=FILMS[S.film],type=film.frame==='instax'?'instax':'polaroid';
   cv=cv||document.createElement('canvas'); cv.width=W; cv.height=H;
   const L=FL.collage.layout(ST.ctpl,used.length,W,H,{cardType:type});
-  FL.collage.draw(cv.getContext('2d'),W,H,ST.ctpl,L,{bg:ST.bg,filmName:edgeName(film),nb:film.negBase,roll:rollCode(),date:ST.date?FL.dateText(S.fx.dateStr,S.fx.dfmt):'',marks:used.map(p=>!!p.mark)},(i,w,h)=>cellPhoto(used[i],w,h));
+  FL.collage.draw(cv.getContext('2d'),W,H,ST.ctpl,L,{bg:ST.bg,filmName:edgeName(film),nb:film.negBase,roll:rollCode(),date:ST.date&&S.fx.dateStr?FL.dateText(S.fx.dateStr,S.fx.dfmt):'',marks:used.map(p=>!!p.mark)},(i,w,h)=>cellPhoto(used[i],w,h));
   return {cv,L};
 }
 const clSize=()=>FL.collage.SIZES[ST.size]||FL.collage.SIZES['45'];
@@ -3643,7 +3661,7 @@ function applyRecipe(r,cats){
     const i=filmIdx(r.film);
     if(i>=0){
       if(i!==S.film){ S.look=null; swapAnim(i); S.film=i; }
-      S.strength=num(r.strength,0,100,DEF.strength); S.grainT=!!r.grainT; S.grain=r.grainT?num(r.grain,0,100,DEF.grain):DEF.grain; S.halT=!!r.halT; S.hal=r.halT?num(r.hal,0,100,0):0;
+      S.strengthT=isFinite(Number(r.strength))&&r.strength!==null&&r.strength!==''; S.strength=num(r.strength,0,100,defStrength()); S.grainT=!!r.grainT; S.grain=r.grainT?num(r.grain,0,100,DEF.grain):DEF.grain; S.halT=!!r.halT; S.hal=r.halT?num(r.hal,0,100,0):0;
       S.scan=SCANS.includes(r.scan)?r.scan:'none'; S.push=PUSHES.includes(r.push)?r.push:0; S.deep=!!r.deep;
     }
   }
@@ -3718,7 +3736,7 @@ async function beginBatch(files){
   clearErr();
   if(files.length<2){ S.batch=null; openFile(files[0]); return; }
   const cut=files.length>BATCH_MAX; files=files.slice(0,BATCH_MAX);
-  S.batch=null; newPhotoState(); S.batch={files,i:0};
+  S.batch=null; newPhotoState(); S.strengthT=false; S.batch={files,i:0};
   if(S.mode==='strip') goHome();
   await openFile(files[0]);
   if(!S.img){ S.batch=null; syncBatchBar(); return; }
@@ -3759,7 +3777,7 @@ async function batchOne(file,name,B,rec){
       const x=canvas.getContext('2d'); x.imageSmoothingQuality='high'; x.drawImage(bmp,0,0,canvas.width,canvas.height); if(bmp.close) bmp.close();
     }
     hd=engine.makeSource(canvas); if(!hd) throw new Error('source');
-    blob=await renderFull('image/jpeg',.93,{W:canvas.width,H:canvas.height,hd,date:meta.date||FL.localDate(),raw});
+    blob=await renderFull('image/jpeg',.93,{W:canvas.width,H:canvas.height,hd,date:meta.date||null,raw,strength:S.strengthT?null:defStrength(raw)});   // each photo: its own capture date (none = no stamp) and, unless the strength was set, its own default
     const bsrc={file,hash:null}, xm=await xmpSegFor(rec,bsrc);
     blob=await FL.addExif(blob,meta.dt||FL.dtFrom(new Date()),'DVLP · '+FILMS[S.film].name,meta.exif,xm);
     const sv=await saveBlob(name,blob);
@@ -4539,7 +4557,7 @@ try{
   checkHashLook();
   loadAllLuts();
   rollInit();
-  window.__filmLab={S,ST,DEV,NAV,TOUR,tourWanted,FILMS,FL,CTL,grainer,backupObj,restoreBackup,suggestFrame,hasLut:i=>engine.hasLut(i),hasDeep:i=>!!loaded[FILMS.length+i],deepOn,glTest:a=>engine.ctxTest?engine.ctxTest(a):false,dockSel,openDock,syncDock,toneArr,grainFor,frameCrop,photoDims,effGrain,effHal,showDone,hideDone,renderFull,selectFilm,applyLook,RF,RL,swapAnim,skipDevelop,goHome,enterMode,startTestStrip,saveLook,toggleFav,fr,rawGain,rawWB,engineKind:()=>engine.kind,drawStrip,renderStripBlob,renderStripBlobs,carPlan,carCanvas,storyCanvas,collageCanvas,applyRecipe,recipeNow,CATS_ALL,ROLL,rollRefresh,rollReedit,rollDelete,rollRecord,openRollAll,openRollEntry,restoreRoll,rollExport,maybeBanner,pickForRecipe,doExport,xmpSegFor,openRollSet,beginBatch,batchRun,importLook,lookCodeNow,curLook,openShare,openLookSheet,renameLook,readClip,copyText,beginStrip,addPhotos,stripUsed,syncStripUI,paintStrip,afterChange,syncAll,setTab,openAddSheet,
+  window.__filmLab={resetAll,defStrength,dateEff,frameOpts,metaOf,S,ST,DEV,NAV,TOUR,tourWanted,FILMS,FL,CTL,grainer,backupObj,restoreBackup,suggestFrame,hasLut:i=>engine.hasLut(i),hasDeep:i=>!!loaded[FILMS.length+i],deepOn,glTest:a=>engine.ctxTest?engine.ctxTest(a):false,dockSel,openDock,syncDock,toneArr,grainFor,frameCrop,photoDims,effGrain,effHal,showDone,hideDone,renderFull,selectFilm,applyLook,RF,RL,swapAnim,skipDevelop,goHome,enterMode,startTestStrip,saveLook,toggleFav,fr,rawGain,rawWB,engineKind:()=>engine.kind,drawStrip,renderStripBlob,renderStripBlobs,carPlan,carCanvas,storyCanvas,collageCanvas,applyRecipe,recipeNow,CATS_ALL,ROLL,rollRefresh,rollReedit,rollDelete,rollRecord,openRollAll,openRollEntry,restoreRoll,rollExport,maybeBanner,pickForRecipe,doExport,xmpSegFor,openRollSet,beginBatch,batchRun,importLook,lookCodeNow,curLook,openShare,openLookSheet,renameLook,readClip,copyText,beginStrip,addPhotos,stripUsed,syncStripUI,paintStrip,afterChange,syncAll,setTab,openAddSheet,
     rawPNG(i,p){ engine.render(i,S.img.w,S.img.h,Object.assign({strength:1,grain:0,hal:0,dev:1},p||{})); const c=document.createElement('canvas');c.width=S.img.w;c.height=S.img.h;c.getContext('2d').drawImage(engine.out,0,0);return c.toDataURL('image/png'); },
     rawPNGat(i,w,h,p){ engine.render(i,w,h,Object.assign({strength:1,grain:0,hal:0,dev:1},p||{})); const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(engine.out,0,0);return c.toDataURL('image/png'); },
     toCPU:()=>fallbackToCPU()};

@@ -266,7 +266,7 @@ window.FL=window.FL||{};
  "frame.instax.a":["מסגרת מיידית מיני","Mini instant frame"],
  "frame.print.a":["שוליים לבנים","White borders"],
  "frame.pan.a":["סרט פנורמי, 35 מ״מ","Panoramic 35 mm film"],
- "date.stampDate":["תאריך החותמת","Stamp date"],
+ "date.none":["לא נמצא תאריך צילום בתמונה","No capture date in this photo"],
  "date.fmt":["פורמט החותמת","Stamp format"],
  "dfmt.il":["יום נקודה חודש נקודה שנה","Day, month, year, with dots"],
  "dfmt.classic":["שנה חודש יום, בסגנון מצלמה חד-פעמית","Year, month, day, like a disposable camera"],

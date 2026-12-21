@@ -55,7 +55,7 @@ export async function decodeRaw(buf, opt, stage) {
   const out = {
     w, h, data, half,
     medianLin: dec((med + 0.5) / 1024), p99Lin: dec((p99 + 0.5) / 1024), baseline: bl,
-    meta: { make: meta.camera_make, model: meta.camera_model, iso: meta.iso_speed, flip: meta.flip, rawW: rw, rawH: rh }
+    meta: { make: meta.camera_make, model: meta.camera_model, iso: meta.iso_speed, flip: meta.flip, rawW: rw, rawH: rh, timestamp: meta.timestamp || 0 }   // timestamp: LibRaw's capture time as a time_t (the camera's clock run through mktime; 0 = none), read back by FL.rawStamp
   };
   try { lr.delete && lr.delete(); } catch (e) {}
   return out;

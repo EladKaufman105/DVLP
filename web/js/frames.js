@@ -33,16 +33,71 @@ FL.exifDT=function(buf){
   try{
     const T=FL.exifTiff(buf); if(!T) return null;
     const {tiff,u32,find,str,ifd0}=T;
+    /* the CAPTURE time only: DateTimeOriginal, else DateTimeDigitized (= CreateDate). IFD0 DateTime is the MODIFY date (an editor rewrites it), so it is never used. The digits are the camera's local time as written: no timezone is applied. */
     let s='';
     const ex=find(ifd0,0x8769);
-    if(ex>=0){ const exIfd=tiff+u32(ex+8); let e=find(exIfd,0x9003); if(e<0) e=find(exIfd,0x9004); if(e>=0) s=str(e); }
-    if(!/^\d{4}:\d\d:\d\d/.test(s)){ const e=find(ifd0,0x0132); if(e>=0) s=str(e); }
+    if(ex>=0){ const exIfd=tiff+u32(ex+8); for(const tag of [0x9003,0x9004]){ const e=find(exIfd,tag); if(e>=0){ const t=str(e); if(FL.exifOK(t)){ s=t; break; } } } }
+    if(!s) return null;
     const m=/^(\d{4}):(\d\d):(\d\d)(?:[ T](\d\d):(\d\d):(\d\d))?/.exec(s);
-    if(!m) return null;
-    const y=+m[1],mo=+m[2],d=+m[3];
-    if(y<1990||y>2100||mo<1||mo>12||d<1||d>31) return null;
     return {d:m[1]+'-'+m[2]+'-'+m[3],t:m[4]?(m[4]+':'+m[5]+':'+m[6]):'12:00:00'};
   }catch(e){ return null; }
+};
+/* a usable EXIF date string: 'YYYY:MM:DD ...' with a real-looking year, month and day (blank or zeroed fields are not dates) */
+FL.exifOK=function(s){
+  const m=/^(\d{4}):(\d\d):(\d\d)/.exec(s||''); if(!m) return false;
+  const y=+m[1],mo=+m[2],d=+m[3];
+  return y>=1990&&y<=2100&&mo>=1&&mo<=12&&d>=1&&d<=31;
+};
+/* LibRaw's timestamp (a time_t: LibRaw runs the camera's EXIF "YYYY:MM:DD HH:MM:SS" through mktime, i.e. as a LOCAL time of the machine it runs on - in the browser, the WASM mktime uses the page's own timezone).
+   Reading it back with the LOCAL getters therefore returns the digits the camera wrote, whatever the timezone is: nothing is shifted. -> {d,t}, or null when the file has none (0). */
+FL.rawStamp=function(ts){
+  ts=Number(ts); if(!isFinite(ts)||ts<=0) return null;
+  const x=new Date(ts*1000); if(isNaN(x)) return null;
+  const p=n=>(n<10?'0':'')+n, y=x.getFullYear();
+  if(y<1990||y>2100) return null;
+  return {d:y+'-'+p(x.getMonth()+1)+'-'+p(x.getDate()),t:p(x.getHours())+':'+p(x.getMinutes())+':'+p(x.getSeconds())};
+};
+/* HEIC/HEIF: where the Exif item lives. buf = the file head (the 'meta' box is there). Returns {off,len} (absolute file offsets) or null.
+   Walks meta > iinf/infe (which item is type 'Exif') and meta > iloc (where that item's bytes are). */
+FL.heicExifLoc=function(buf){
+  try{
+    const v=new DataView(buf),n=v.byteLength;
+    if(n<16||v.getUint32(4)!==0x66747970) return null;   // 'ftyp'
+    const u=(o,sz)=>sz===0?0:sz===4?v.getUint32(o):sz===2?v.getUint16(o):sz===1?v.getUint8(o):v.getUint32(o)*4294967296+v.getUint32(o+4);
+    const box=(o,end)=>{ if(o+8>end) return null; let sz=v.getUint32(o),hd=8; const t=v.getUint32(o+4); if(sz===1){ sz=u(o+8,8); hd=16; } else if(sz===0) sz=end-o; if(sz<hd||o+sz>end) sz=Math.min(sz,end-o); return {t,o,hd,end:o+sz}; };
+    let meta=null;
+    for(let o=0;o<n;){ const b=box(o,n); if(!b||b.end<=o) break; if(b.t===0x6d657461){ meta=b; break; } o=b.end; }
+    if(!meta) return null;
+    let exifId=-1,iloc=null;
+    for(let o=meta.o+meta.hd+4;o<meta.end;){
+      const b=box(o,meta.end); if(!b||b.end<=o) break;
+      if(b.t===0x696c6f63) iloc=b;
+      if(b.t===0x69696e66){   // iinf
+        const ver=v.getUint8(b.o+b.hd); let p=b.o+b.hd+4; p+=ver===0?2:4;
+        for(;p<b.end;){ const ib=box(p,b.end); if(!ib||ib.end<=p) break;
+          if(ib.t===0x696e6665){ const q=ib.o+ib.hd,iv=v.getUint8(q); if(iv>=2){ const id=iv===2?v.getUint16(q+4):v.getUint32(q+4), tp=v.getUint32(q+4+(iv===2?2:4)+2); if(tp===0x45786966) exifId=id; } }
+          p=ib.end; }
+      }
+      o=b.end;
+    }
+    if(exifId<0||!iloc) return null;
+    const ver=v.getUint8(iloc.o+iloc.hd); let p=iloc.o+iloc.hd+4;
+    const osz=v.getUint8(p)>>4,lsz=v.getUint8(p)&15,bsz=v.getUint8(p+1)>>4,isz=ver>=1?(v.getUint8(p+1)&15):0; p+=2;
+    let cnt; if(ver<2){ cnt=v.getUint16(p); p+=2; } else { cnt=v.getUint32(p); p+=4; }
+    for(let i=0;i<cnt&&p<iloc.end;i++){
+      let id; if(ver<2){ id=v.getUint16(p); p+=2; } else { id=v.getUint32(p); p+=4; }
+      let cm=0; if(ver>=1){ cm=v.getUint16(p)&15; p+=2; }
+      p+=2; const base=u(p,bsz); p+=bsz; const ec=v.getUint16(p); p+=2;
+      let off=-1,len=0;
+      for(let k=0;k<ec;k++){ if(ver>=1&&isz>0) p+=isz; const eo=u(p,osz); p+=osz; const el=u(p,lsz); p+=lsz; if(k===0){ off=base+eo; len=el; } }
+      if(id===exifId&&cm===0&&off>=0&&len>8) return {off,len};
+    }
+    return null;
+  }catch(e){ return null; }
+};
+/* the Exif item payload (uint32 offset to the TIFF header, then the bytes) -> a buffer that starts at the TIFF header, which exifDT reads like a RAW */
+FL.heicExifTiff=function(x){
+  try{ const v=new DataView(x),skip=v.getUint32(0); if(4+skip+8>x.byteLength) return null; return x.slice(4+skip); }catch(e){ return null; }
 };
 
 /* ---- geometry: where the photo sits inside the framed canvas ---- */

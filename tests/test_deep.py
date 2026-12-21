@@ -174,3 +174,26 @@ def test_credits_and_build_copies(page, server):
         for f in DEEP:
             assert os.path.isfile(os.path.join(os.path.dirname(WEB), root, "luts/deep", f + ".png")), (root, f)
         assert os.path.isfile(os.path.join(os.path.dirname(WEB), root, "luts/deep/LICENSE"))
+
+
+def test_every_deep_film_renders_differently_from_every_other(page, server, synth_png):
+    """0.1.13 report "Portra 400 and 800 look the same with Deep on": the strips ARE distinct files (mean |diff| 4.7 / 255 for 400 vs 800, smaller than the 13.5 of the
+    plain LUTs because the spectral model + the grey calibration remove much of the exposure/contrast difference) and the engine picks strip NF+i for film i."""
+    ready(page, server, synth_png)
+    strips = {s: np.asarray(Image.open(os.path.join(WEB, "luts/deep", s + ".png")).convert("RGB"), np.float64) for s in DEEP}
+    for a in DEEP:
+        for b in DEEP:
+            if a < b:
+                assert np.abs(strips[a] - strips[b]).mean() > 2.0, (a, b)
+    for engine in ("gpu", "cpu"):
+        if engine == "cpu":
+            page.evaluate("window.__filmLab.toCPU()")
+            page.wait_for_function("window.__filmLab.engineKind()==='cpu' && window.__filmLab.hasLut(window.__filmLab.S.film)", timeout=30000)
+            page.wait_for_function("[%s].every(s=>{const L=window.__filmLab;return L.hasDeep(L.FILMS.findIndex(f=>f.slug===s));})" % ",".join("'%s'" % d for d in DEEP), timeout=30000)
+        out = {s: raw(page, s, True) for s in DEEP}
+        print(engine, "portra 400 vs 800 rendered mean abs diff", round(float(np.abs(out["kodak-portra-400"] - out["kodak-portra-800"]).mean()), 2), "plain", round(float(np.abs(raw(page, "kodak-portra-400", False) - raw(page, "kodak-portra-800", False)).mean()), 2))
+        for a in DEEP:
+            for b in DEEP:
+                if a < b:
+                    assert np.abs(out[a] - out[b]).mean() > 2.0, (engine, a, b, np.abs(out[a] - out[b]).mean())
+            assert np.abs(out[a] - raw(page, a, False)).mean() > 5.0, (engine, a)

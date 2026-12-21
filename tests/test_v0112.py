@@ -341,7 +341,8 @@ def test_frame_tiles_render_and_select(browser, server, synth_png):
         pg.click('.fseg [data-f="print"]')
         assert pg.evaluate("%s.S.fx.frame" % L) == "print"
         assert pg.get_attribute('.fseg [data-f="print"]', "aria-checked") == "true" and pg.get_attribute('.fseg [data-f="none"]', "aria-checked") == "false"
-        # the date stamp shows in the previews once it is on
+        # the date stamp shows in the previews once it is on (a PNG has no capture date, so give the photo one the way a JPEG's EXIF would)
+        pg.evaluate("()=>{ const f=window.__filmLab; f.S.fx.dateStr='2024-05-17'; f.syncDock(); }")
         before = pg.evaluate(HASH)
         pg.click("#dateSw")
         pg.wait_for_function("(b=>JSON.stringify([...document.querySelectorAll('.fseg button')].map(b=>{const c=b.querySelector('canvas'); return c.width+'x'+c.height+':'+c.toDataURL().length+':'+c.toDataURL().slice(-60);}))!==b)(%s)" % json.dumps(json.dumps(before)), timeout=10000)

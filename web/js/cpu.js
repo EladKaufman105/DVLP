@@ -32,7 +32,7 @@ FL.halMap=function(sc,prev,lp){
   const T=blur(A,3.3), W=blur(T,Math.sqrt(10.5*10.5-3.3*3.3));
   return {w,h,t:T,g:W,sig,key,t0,t1};
 };
-FL.makeCPU=function(NF){
+FL.makeCPU=function(NF,mono){   // mono[i] = film i is black & white
   const out=document.createElement('canvas'); const ctx=out.getContext('2d',{willReadFrequently:true});
   const data=new Array(NF*2).fill(null); /* [0..NF) film LUTs, [NF..2NF) Deep process strips (same layout as the GPU engine) */ let srcC=null; const halC=new WeakMap();
   return {kind:'cpu',fx:false,hal:true,det:false,out,cap:1000,maxTex:8192,
@@ -41,7 +41,7 @@ FL.makeCPU=function(NF){
     hasLut(i){return !!data[i];},
     /* p.tone = [kContrast, saturation, blackLift, warmR, warmG, warmB] (scanner + push/pull), same maths as the shader; grain is a separate pass (FL.grainCPU) */
     render(i,w,h,p,crop,hnd){
-      const sc=hnd||srcC;
+      const sc=hnd||srcC, MO=p.mono!==undefined?!!p.mono:!!(mono&&mono[i]);
       const li=(p.deep&&data[i+NF])?i+NF:i;   // Deep process: the spectral strip when this film has one and it is loaded
       if(!sc||!data[li]) return false;
       out.width=w;out.height=h;
@@ -87,7 +87,8 @@ FL.makeCPU=function(NF){
             const l=.2126*R+.7152*G+.0722*B; R=l+(R-l)*T[1]; G=l+(G-l)*T[1]; B=l+(B-l)*T[1];
             R=Math.max(0,Math.min(1,R)); G=Math.max(0,Math.min(1,G)); B=Math.max(0,Math.min(1,B));
             const k2=T[0]; R+=(R*R*(3-2*R)-R)*k2; G+=(G*G*(3-2*G)-G)*k2; B+=(B*B*(3-2*B)-B)*k2;
-            R=(R*T[3]+T[2]*(1-R)); G=(G*T[4]+T[2]*(1-G)); B=(B*T[5]+T[2]*(1-B));
+            const wm=(T[3]+T[4]+T[5])/3, w0=MO?wm:T[3], w1=MO?wm:T[4], w2=MO?wm:T[5];   // black & white: no warmth
+            R=(R*w0+T[2]*(1-R)); G=(G*w1+T[2]*(1-G)); B=(B*w2+T[2]*(1-B));
           }
           if(HM){
             const vx=(x+.5)/w, vy=1-(y+.5)/h; let u=vx,v=vy;
@@ -97,9 +98,13 @@ FL.makeCPU=function(NF){
             const q=Math.max(0,Math.min(1,(.2126*r+.7152*g+.0722*b-HM.t0)/(HM.t1-HM.t0))),lm=q*q*(3-2*q);
             const lg=Math.max(0,Math.min(1,.2126*R+.7152*G+.0722*B));
             const ed=(1-lm)*(1-lm)*Math.pow(1-lg,1.2)*Math.pow(HA,.7);
-            R=1-(1-R)*(1-Math.min(.97,(1*ht*2+.82*hw2*1.7)*ed));
-            G=1-(1-G)*(1-Math.min(.97,(.38*ht*2+.16*hw2*1.7)*ed));
-            B=1-(1-B)*(1-Math.min(.97,(.08*ht*2+.05*hw2*1.7)*ed));
+            if(MO){   // black & white film: a neutral glow, same as the shader
+              const n=Math.min(.97,(.75*ht*2+.45*hw2*1.7)*ed); R=1-(1-R)*(1-n); G=1-(1-G)*(1-n); B=1-(1-B)*(1-n);
+            }else{
+              R=1-(1-R)*(1-Math.min(.97,(1*ht*2+.82*hw2*1.7)*ed));
+              G=1-(1-G)*(1-Math.min(.97,(.38*ht*2+.16*hw2*1.7)*ed));
+              B=1-(1-B)*(1-Math.min(.97,(.08*ht*2+.05*hw2*1.7)*ed));
+            }
           }
           d[k]=Math.max(0,Math.min(255,R*255));d[k+1]=Math.max(0,Math.min(255,G*255));d[k+2]=Math.max(0,Math.min(255,B*255));
         }

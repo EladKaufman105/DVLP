@@ -85,6 +85,6 @@ float dustA(vec2 q,float px,float amt){
 FL.GLSL_FX_APPLY=`
   if(u_leak>0.||u_dust>0.){
     float mn=min(u_out.x,u_out.y); vec2 q=(v_uv-.5)*u_out/mn;
-    if(u_leak>0.){ vec3 L=leakCol(q,mn); g=1.-(1.-g)*(1.-clamp(L*u_leak*1.1,0.,1.)); }
-    if(u_dust>0.){ g=mix(g,vec3(.96,.94,.9),clamp(dustA(q,1./mn,u_dust),0.,1.)*.92); }
+    if(u_leak>0.){ vec3 L=leakCol(q,mn); if(u_mono>.5) L=vec3(dot(L,vec3(.2126,.7152,.0722))); g=1.-(1.-g)*(1.-clamp(L*u_leak*1.1,0.,1.)); }
+    if(u_dust>0.){ g=mix(g,u_mono>.5?vec3(.95):vec3(.96,.94,.9),clamp(dustA(q,1./mn,u_dust),0.,1.)*.92); }
   }`;
