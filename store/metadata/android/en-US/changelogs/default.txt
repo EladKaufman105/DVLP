@@ -1,1 +1,1 @@
-Version 0.1.8: DVLP now speaks English. The interface follows your phone language (Hebrew or English), or pick it in Settings. Built-in looks have English names, and everything switches on the spot.
+Version 0.1.9: Halation now looks like real film. Bright highlights get a warm orange-red glow around their edges while the highlight itself stays clean white. It follows the Halation slider, and the compatibility mode shows it too.

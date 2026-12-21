@@ -1,9 +1,32 @@
-/* DVLP - compatibility renderer (no WebGL2): same LUT maths on the CPU, no halation / leak / dust. */
+/* DVLP - compatibility renderer (no WebGL2): same LUT maths on the CPU, with halation (same map and composite as the shader); no leak / dust. */
 window.FL=window.FL||{};
+/* halation map, same numbers as buildHal in index.html: luminance .75-.95 soft threshold at a 256px long edge, tight blur (sigma 3.3 px) in r, wide blur (sigma 10.5 px) in g */
+FL.halMap=function(sc,prev){
+  const a=sc.width/sc.height, w=a>=1?256:Math.max(16,Math.round(256*a)), h=a>=1?Math.max(16,Math.round(256/a)):256;
+  const c=document.createElement('canvas'); c.width=w; c.height=h; const x=c.getContext('2d',{willReadFrequently:true});
+  x.imageSmoothingQuality='high'; x.drawImage(sc,0,0,w,h);
+  const d=x.getImageData(0,0,w,h).data, n=w*h;
+  let sig=0; for(let i=0;i<d.length;i+=3) sig=(sig*31+d[i]+1)%1000000007;   // same picture as last time: keep the blurred maps (the RAW canvas is redrawn in place)
+  if(prev&&prev.sig===sig&&prev.w===w&&prev.h===h) return prev;
+  const sm=(e0,e1,v)=>{const t=Math.max(0,Math.min(1,(v-e0)/(e1-e0)));return t*t*(3-2*t);};
+  let A=new Float32Array(n),B=new Float32Array(n);
+  for(let i=0;i<n;i++) A[i]=sm(.75,.95,(.2126*d[i*4]+.7152*d[i*4+1]+.0722*d[i*4+2])/255);
+  const blur=(src,sig)=>{   // separable gaussian, clamp to edge
+    const r=Math.ceil(sig*3),k=new Float32Array(2*r+1); let ks=0;
+    for(let i=-r;i<=r;i++){k[i+r]=Math.exp(-i*i/(2*sig*sig));ks+=k[i+r];}
+    for(let i=0;i<k.length;i++) k[i]/=ks;
+    const t=new Float32Array(n),o=new Float32Array(n);
+    for(let y=0;y<h;y++)for(let x2=0;x2<w;x2++){let s=0;for(let i=-r;i<=r;i++){const xx=Math.min(w-1,Math.max(0,x2+i));s+=k[i+r]*src[y*w+xx];}t[y*w+x2]=s;}
+    for(let y=0;y<h;y++)for(let x2=0;x2<w;x2++){let s=0;for(let i=-r;i<=r;i++){const yy=Math.min(h-1,Math.max(0,y+i));s+=k[i+r]*t[yy*w+x2];}o[y*w+x2]=s;}
+    return o;
+  };
+  const T=blur(A,3.3), W=blur(T,Math.sqrt(10.5*10.5-3.3*3.3));
+  return {w,h,t:T,g:W,sig};
+};
 FL.makeCPU=function(NF){
   const out=document.createElement('canvas'); const ctx=out.getContext('2d',{willReadFrequently:true});
-  const data=new Array(NF).fill(null); let srcC=null;
-  return {kind:'cpu',fx:false,det:false,out,cap:1000,maxTex:8192,
+  const data=new Array(NF).fill(null); let srcC=null; const halC=new WeakMap();
+  return {kind:'cpu',fx:false,hal:true,det:false,out,cap:1000,maxTex:8192,
     setSource(c){srcC=c;},makeSource(c){return c;},freeSource(){},
     setLut(i,img){const c=document.createElement('canvas');c.width=1024;c.height=32;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0);data[i]=x.getImageData(0,0,1024,32).data;},
     hasLut(i){return !!data[i];},
@@ -28,6 +51,15 @@ FL.makeCPU=function(NF){
         }
       }else ctx.drawImage(sc,sx,sy,sw,sh,0,0,w,h);
       const im=ctx.getImageData(0,0,w,h),d=im.data,L=data[i],st=p.strength,T=p.tone||null,LP=p.light||null;
+      const HA=p.hal>0?p.hal:0; let HM=null;
+      if(HA){ HM=halC.get(sc); HM=FL.halMap(sc,HM); halC.set(sc,HM); }
+      // output pixel -> halation map coordinate (the shader's uv, y up): plain window, or uv = M*(v-.5)+C
+      const mx=crop&&crop.length===6?crop:null, cw0=crop&&!mx?crop:null;
+      const hs=(mp,u,v)=>{   // bilinear sample, u right, v up (texture rows run top-down)
+        const fx=Math.max(0,Math.min(HM.w-1,u*HM.w-.5)), fy=Math.max(0,Math.min(HM.h-1,(1-v)*HM.h-.5));
+        const x0=fx|0,y0=fy|0,x1=Math.min(HM.w-1,x0+1),y1=Math.min(HM.h-1,y0+1),ax=fx-x0,ay=fy-y0,W=HM.w;
+        return (mp[y0*W+x0]*(1-ax)+mp[y0*W+x1]*ax)*(1-ay)+(mp[y1*W+x0]*(1-ax)+mp[y1*W+x1]*ax)*ay;
+      };
       for(let y=0;y<h;y++){
         for(let x=0,k=y*w*4;x<w;x++,k+=4){
           let r=d[k]/255,g=d[k+1]/255,b=d[k+2]/255;
@@ -46,6 +78,18 @@ FL.makeCPU=function(NF){
             R=Math.max(0,Math.min(1,R)); G=Math.max(0,Math.min(1,G)); B=Math.max(0,Math.min(1,B));
             const k2=T[0]; R+=(R*R*(3-2*R)-R)*k2; G+=(G*G*(3-2*G)-G)*k2; B+=(B*B*(3-2*B)-B)*k2;
             R=(R*T[3]+T[2]*(1-R)); G=(G*T[4]+T[2]*(1-G)); B=(B*T[5]+T[2]*(1-B));
+          }
+          if(HM){
+            const vx=(x+.5)/w, vy=1-(y+.5)/h; let u=vx,v=vy;
+            if(mx){ u=mx[0]*(vx-.5)+mx[1]*(vy-.5)+mx[4]; v=mx[2]*(vx-.5)+mx[3]*(vy-.5)+mx[5]; }
+            else if(cw0){ u=cw0[2]+cw0[0]*vx; v=cw0[3]+cw0[1]*vy; }
+            const ht=hs(HM.t,u,v),hw2=hs(HM.g,u,v);
+            const q=Math.max(0,Math.min(1,(.2126*r+.7152*g+.0722*b-.75)/.2)),lm=q*q*(3-2*q);
+            const lg=Math.max(0,Math.min(1,.2126*R+.7152*G+.0722*B));
+            const ed=(1-lm)*(1-lm)*Math.pow(1-lg,.7)*HA;
+            R=1-(1-R)*(1-Math.min(.97,(1*ht*2+.82*hw2*1.7)*ed));
+            G=1-(1-G)*(1-Math.min(.97,(.38*ht*2+.16*hw2*1.7)*ed));
+            B=1-(1-B)*(1-Math.min(.97,(.08*ht*2+.05*hw2*1.7)*ed));
           }
           d[k]=Math.max(0,Math.min(255,R*255));d[k+1]=Math.max(0,Math.min(255,G*255));d[k+2]=Math.max(0,Math.min(255,B*255));
         }
