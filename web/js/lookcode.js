@@ -1,6 +1,6 @@
 /* DVLP - share a look: film + every setting as a short, versioned text code (base64url) that people copy and paste, and a QR code of the same text drawn locally (js/qrcode.js). Old links (…/DVLP/#look=<code>) still import, but the app no longer makes links.
    Layout (bytes): 0 version | 1-2 film hash | 3 strength | 4 grain | 5 flags | 6 scan/push/frame | 7 leak | 8 dust | 9-11 seed | [hal] | [7 x int8 light] | [2 x sharp, denoise] | [name len + utf8] | last: checksum.
-   flags: 1 hal, 2 date, 4 light, 8 details, 16 name, 32+64 date format, 128 Deep process (spectral film strip; codes made before it existed have the bit clear).   The film is a 16-bit hash of its slug, so the order of the film list can change without breaking old codes. */
+   flags: 1 hal, 2 date, 4 light, 8 details, 16 name, 32+64 date format, 128 Deep process (spectral film strip). A clear bit means OFF: codes made before it existed, and codes made with the switch off, were rendered without it and keep doing so, even though Deep process is now ON by default for a person's own edits (0.1.12).   The film is a 16-bit hash of its slug, so the order of the film list can change without breaking old codes. */
 window.FL=window.FL||{};
 FL.look={
   VER:1,

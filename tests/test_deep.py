@@ -63,7 +63,7 @@ def test_toggle_only_for_supported_films(page, server, synth_png):
     page.evaluate("window.__filmLab.selectFilm(window.__filmLab.FILMS.findIndex(f=>f.slug==='kodak-portra-400'))")
     page.evaluate("window.__filmLab.openDock()"); page.evaluate("window.__filmLab.dockSel('film')")
     sw = page.locator("#deepSw")
-    assert sw.is_visible() and sw.get_attribute("aria-checked") == "false"            # default is off
+    assert sw.is_visible() and sw.get_attribute("aria-checked") == "true"             # default is on (0.1.12)
     assert page.locator("#deepLbl").inner_text() == "עיבוד עמוק"
     assert "סימולציה פיזיקלית" in page.locator("#deepSub").inner_text()
     page.evaluate("window.__filmLab.selectFilm(window.__filmLab.FILMS.findIndex(f=>f.slug===%r))" % PLAIN)
@@ -78,16 +78,19 @@ def test_switch_state_survives_film_change(page, server, synth_png):
     L = "window.__filmLab"
     page.evaluate("%s.selectFilm(%s.FILMS.findIndex(f=>f.slug==='kodak-portra-400'))" % (L, L))
     page.evaluate("%s.openDock()" % L); page.evaluate("%s.dockSel('film')" % L)
+    assert page.evaluate("%s.S.deep" % L) is True and page.locator("#deepSw").get_attribute("aria-checked") == "true"   # on by default
     page.click("#deepSw")
-    assert page.evaluate("%s.S.deep" % L) is True and page.locator("#deepSw").get_attribute("aria-checked") == "true"
+    assert page.evaluate("%s.S.deep" % L) is False and page.locator("#deepSw").get_attribute("aria-checked") == "false"
     page.evaluate("%s.selectFilm(%s.FILMS.findIndex(f=>f.slug===%r))" % (L, L, PLAIN))
-    assert page.evaluate("%s.S.deep" % L) is True                                      # remembered, but not applied to a film without data
+    assert page.evaluate("%s.S.deep" % L) is False                                     # remembered, but not applied to a film without data
     assert not page.evaluate("%s.deepOn(%s.S.film)" % (L, L))
     page.evaluate("%s.selectFilm(%s.FILMS.findIndex(f=>f.slug==='kodak-ektar-100'))" % (L, L))
     page.evaluate("%s.dockSel('film')" % L)
-    assert page.locator("#deepSw").get_attribute("aria-checked") == "true"
+    assert page.locator("#deepSw").get_attribute("aria-checked") == "false"
     page.click("#deepSw")
-    assert page.evaluate("%s.S.deep" % L) is False
+    assert page.evaluate("%s.S.deep" % L) is True
+    page.evaluate("%s.selectFilm(%s.FILMS.findIndex(f=>f.slug===%r))" % (L, L, PLAIN))
+    assert page.evaluate("%s.S.deep" % L) is True and not page.evaluate("%s.deepOn(%s.S.film)" % (L, L))
     assert not page.errors, page.errors
 
 
@@ -112,6 +115,7 @@ def test_ui_switch_changes_export(page, server, synth_png):
     L = "window.__filmLab"
     page.evaluate("%s.selectFilm(%s.FILMS.findIndex(f=>f.slug==='kodak-portra-400'))" % (L, L))
     js = """async()=>{ const b=await window.__filmLab.renderFull('image/png',1); const u=new Uint8Array(await b.arrayBuffer()); let s=''; for(let i=0;i<u.length;i++) s+=String.fromCharCode(u[i]); return 'data:image/png;base64,'+btoa(s); }"""
+    page.evaluate("%s.S.deep=false" % L)
     a = png(page.evaluate(js))
     page.evaluate("%s.S.deep=true" % L)
     b = png(page.evaluate(js))

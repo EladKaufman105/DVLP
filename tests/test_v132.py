@@ -67,7 +67,7 @@ OVER = """()=>{
     if(seen.has(e)) continue; seen.add(e);
     const cs=getComputedStyle(e); if(cs.display==='none'||cs.visibility==='hidden') continue;
     const b=e.getBoundingClientRect(); if(!b.width||!b.height) continue;
-    if(e.closest('svg,canvas,.strip,.reel,.frame,.tray,.sw,.msg,[hidden]')) continue;
+    if(e.closest('svg,canvas,.strip,.reel,.fseg,.frame,.tray,.sw,.msg,[hidden]')) continue;
     if(e.closest('.zone>.fz')&&!e.closest('.ro,.tabrow')) continue;
     const scroller=/(auto|scroll)/.test(cs.overflowX)||/(auto|scroll)/.test(cs.overflowY);
     const ell=cs.textOverflow==='ellipsis';
@@ -103,7 +103,7 @@ def test_no_overflow(browser, server, vp):
         assert pg.evaluate("()=>[...document.querySelectorAll('.dial[data-k=aspect] .seg button')].every(b=>{const r=b.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth})")
         assert pg.evaluate("()=>document.querySelectorAll('.dial[data-k=aspect] .seg button').length") == 10
         pg.evaluate("()=>window.__filmLab.dockSel('print')")
-        assert pg.evaluate("()=>[...document.querySelectorAll('.dial[data-k=frame] .seg button')].map(b=>b.textContent)") == ["ללא", "35 מ״מ", "מיידי", "מיני", "שוליים", "פנורמה"]
+        assert pg.evaluate("()=>[...document.querySelectorAll('.dial[data-k=frame] .fseg button')].map(b=>b.textContent)") == ["ללא", "35 מ״מ", "מיידי", "מיני", "שוליים", "פנורמה"]
         # one reset per group, none per slider
         assert pg.evaluate("()=>document.querySelectorAll('.dreset').length") == 0
     finally:

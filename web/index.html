@@ -213,6 +213,14 @@ button{font:inherit;color:inherit;cursor:pointer;transition:transform var(--dur-
 .drow{display:flex;align-items:center;gap:10px;min-height:44px}
 .drow .dl{font-size:14px;color:var(--ink)}
 .dhelp{margin:0;padding:0 2px 6px;font-size:12px;line-height:1.35;color:var(--mute)}
+/* scanner / push: what the selected option does. In the flow of the Film group (it scrolls with the controls), so it can never sit on top of the pills */
+.dnote{grid-column:1/-1;margin:6px 0 0;padding:0 2px 6px}
+.dnote p{margin:0 0 3px;font:400 12px/1.4 var(--he);color:var(--mute);overflow-wrap:anywhere}
+.dnote p.fine{font-size:11px;opacity:.8}
+/* Deep process indicator: a tiny four-point spark in the accent gradient, next to a film name */
+.dpi{--dpi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z'/%3E%3C/svg%3E");display:inline-block;flex:none;width:.72em;height:.72em;margin-inline-start:.4em;vertical-align:-.04em;background:var(--accent-grad);-webkit-mask:var(--dpi) center/contain no-repeat;mask:var(--dpi) center/contain no-repeat}
+.nm .dpi{width:15px;height:15px;margin-inline-start:7px;vertical-align:.2em}
+.fzh .nmx .dpi{width:12px;height:12px}
 .dfmt{display:grid;grid-template-columns:minmax(0,1fr);min-height:44px;align-items:center}
 .dfmt .seg button{font-family:var(--mono);letter-spacing:0;font-weight:400}
 .cyc{min-height:44px;padding:0 8px;border-radius:22px;border:1px solid var(--ctl);background:transparent;display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;font-weight:500;color:var(--mute);white-space:nowrap}
@@ -220,12 +228,20 @@ button{font:inherit;color:inherit;cursor:pointer;transition:transform var(--dur-
 .cyc.on{border-color:var(--accent)}
 .cyc.on b{color:var(--accent)}
 .dial[data-k=frame] .seg,.dial[data-k=aspect] .seg{display:grid;gap:4px;padding:0;border:0;background:none;border-radius:0}
-.dial[data-k=frame] .seg{grid-template-columns:repeat(6,minmax(0,1fr))}
 .dial[data-k=aspect] .seg{grid-template-columns:repeat(5,minmax(0,1fr))}
 .dial[data-k=frame] .seg button,.dial[data-k=aspect] .seg button{min-height:44px;padding:0 2px;border:1px solid var(--ctl);border-radius:22px;font:500 12.5px var(--he);letter-spacing:0;overflow:hidden;color:var(--ink)}
 .dial[data-k=frame] .seg button[aria-checked=true],.dial[data-k=aspect] .seg button[aria-checked=true]{border-color:var(--accent);color:var(--accent);background:#2a1d16;box-shadow:none}
 .dial[data-k=aspect] .seg button.act{color:var(--mute)}
 .dial[data-k=aspect] .seg button:disabled{opacity:.35}
+/* frame style tiles: the current photo with each frame on it (same drawing code as the export), label underneath; scrolls sideways when they do not fit */
+.fseg{display:flex;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding:2px 0 6px}
+.fseg::-webkit-scrollbar{display:none}
+.fseg button{flex:none;width:84px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:6px 4px 7px;border:1px solid var(--ctl);border-radius:16px;background:transparent;color:var(--ink);font:500 12px/1.2 var(--he);white-space:nowrap}
+.fseg .fth{display:grid;place-items:center;width:100%;height:58px;border-radius:8px;background:#0d0b0a;overflow:hidden}
+.fseg canvas{display:block;visibility:hidden}
+.fseg canvas.ok{visibility:visible}
+.fseg .fl{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.fseg button[aria-checked=true]{border-color:var(--accent);color:var(--accent);background:#2a1d16}
 .dial[data-k=aspect] .seg svg{width:18px;height:18px;vertical-align:middle}
 .dial[data-k=aspect] .seg button.k2{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.1;white-space:nowrap}
 .dial[data-k=aspect] .seg .as{display:flex;align-items:center;gap:3px;font:400 10px/1 var(--mono);color:var(--mute)}
@@ -360,6 +376,8 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.4);background:var(-
 .mact.m2 button{flex:1 1 44%;white-space:normal;line-height:1.15;padding:4px 10px}
 .bpg{position:relative;height:6px;border-radius:3px;background:#2a2420;overflow:hidden}
 .bpg i{position:absolute;inset:0;background:var(--accent);transform-origin:left center;transform:scaleX(0);transition:transform .25s var(--ease)}
+.bpg.run::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent);transform:translateX(-100%);animation:shim 1.4s linear infinite}
+@keyframes shim{to{transform:translateX(100%)}}
 .bcnt{font:600 40px/1 var(--cond);direction:ltr;text-align:center}
 .bnm{font:400 13px/1.4 var(--mono);color:var(--mute);text-align:center;direction:ltr;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* sticky bar */
@@ -373,6 +391,15 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.4);background:var(-
 .save:disabled{background:#2a2420;color:#7d7468;cursor:default}
 .save[aria-busy=true]{background:#3a1c10;color:var(--ink);opacity:1}
 .save .spin{border-color:rgba(239,232,222,.2);border-top-color:var(--accent)}
+/* "developing": appears only when an export outlasts --dd (pure CSS delay, so it still shows while the main thread is busy, and a fast export never flashes it) */
+.save{position:relative;overflow:hidden}
+.save .sdev{position:absolute;inset:0;display:none;align-items:center;justify-content:center;gap:10px;background:#3a1c10;color:var(--ink);opacity:0}
+.save[aria-busy=true] .sdev{display:flex;animation:devshow .25s ease var(--dd,.3s) forwards}
+.save .sdev::before{content:"";position:absolute;inset:0;background:var(--accent-grad);opacity:.38;transform-origin:left center;transform:scaleX(.04);animation:devfill 16s cubic-bezier(.1,.65,.25,1) forwards}
+html[dir=rtl] .save .sdev::before{transform-origin:right center}
+.save .sdev>*{position:relative}
+@keyframes devshow{to{opacity:1}}
+@keyframes devfill{to{transform:scaleX(.94)}}
 .txt{min-height:44px;padding:0 12px;border:0;background:none;color:var(--mute);font-weight:500;font-size:15px}
 .txt:hover{color:var(--ink)}
 .txt.go{color:var(--accent)}
@@ -386,15 +413,18 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.4);background:var(-
 .toast .tx{min-width:44px;padding:0;color:var(--mute);font-size:18px}
 
 /* after saving: a persistent action row above the save bar (never a toast over the button) */
-.done{display:none;align-items:center;gap:6px;min-height:52px;padding:2px 0;border-top:1px solid #241e1a;background:var(--ground)}
+.done{display:none;align-items:center;gap:2px;min-height:52px;padding:2px 0;border-top:1px solid #241e1a;background:var(--ground)}
 .done.show{display:flex}
 .done .dt{flex:1;min-width:0;display:flex;align-items:center;gap:8px;font:500 14px/1.3 var(--he);color:var(--ink)}
 .done .dt svg{width:18px;height:18px;flex:none;color:var(--accent)}
-.done .dt span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.done .da{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--ctl);background:transparent;font-size:13px;font-weight:500;white-space:nowrap}
+.done .dm{min-width:0;overflow-wrap:anywhere}   /* the whole message always shows: it wraps instead of being cut */
+.done .dm .dd{font:400 12px/1.3 var(--mono);color:var(--mute);white-space:nowrap}
+.done .da{flex:none;width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;border:1px solid var(--ctl);background:transparent;color:var(--ink);display:grid;place-items:center}
 .done .da:hover{border-color:var(--ink)}
+.done .da[hidden]{display:none}
+.done .da svg,.done .dx svg{width:20px;height:20px}
 .app.dock-open .done{display:none}
-.done .dx{width:44px;min-height:44px;padding:0;border:0;background:none;color:var(--mute);font-size:20px}
+.done .dx{flex:none;width:44px;height:44px;min-height:44px;padding:0;border:0;background:none;color:var(--mute);display:grid;place-items:center}
 
 /* settings: haptics */
 
@@ -544,6 +574,19 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.4);background:var(-
 .pr.h.fast.in .paper{animation-duration:.3s}
 @keyframes slotx{to{transform:none}}
 .pr.h .slotln{right:auto;width:2px;height:auto;bottom:0}
+/* slow export: the print dims like a sheet in the developer tray, with a spinner, "Developing…" and a slow progress fill */
+.pdev{display:none;flex-direction:column;align-items:center;gap:12px;min-height:32px;font-size:17px;font-weight:500;opacity:0}
+.pdev .pdr{display:flex;align-items:center;gap:10px}
+.pdev .pbar{display:block;width:min(var(--pw),240px);height:3px;border-radius:2px;background:rgba(255,255,255,.14);overflow:hidden}
+.pdev .pbar b{display:block;height:100%;background:var(--accent-grad);transform-origin:left center;transform:scaleX(.04);animation:devfill 16s cubic-bezier(.1,.65,.25,1) forwards}
+html[dir=rtl] .pdev .pbar b{transform-origin:right center}
+.pr.busy .pdev{display:flex;animation:devshow .3s ease var(--dd,1s) forwards}
+.pr.busy.ok .pdev{display:none}
+.pr.busy .paper canvas{animation:devdim .6s ease var(--dd,1s) forwards,devbreathe 2.6s ease-in-out calc(var(--dd,1s) + .6s) infinite alternate}
+.pr.rev .paper canvas{animation:devclear .6s ease both}
+@keyframes devdim{from{filter:none}to{filter:brightness(.7) saturate(.8)}}
+@keyframes devbreathe{from{filter:brightness(.7) saturate(.8)}to{filter:brightness(.9) saturate(.92)}}
+@keyframes devclear{from{filter:brightness(.7) saturate(.8)}to{filter:none}}
 
 /* overlays: crop, and the long-press-to-save fallback */
 /* every overlay and sheet: the backdrop fades, the content rises 20px and fades in; closing runs it backwards and the element only turns invisible (and inert) once that has played - pure CSS, so nothing can stay stuck */
@@ -806,7 +849,8 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.4);background:var(-
   .dial.wide{grid-template-columns:minmax(0,1fr);grid-template-areas:"l" "c"}
   .dial.wide>.dl{display:flex}
   .dial.wide>.seg,.dial.wide>.dsec{grid-area:c}
-  .dial.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"c c2"}
+  .dial.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"c c2" "n n"}
+  .dial.two>.dnote{grid-area:n}
   .dial.two>.cyc:nth-child(1){grid-area:c}
   .dial.two>.cyc:nth-child(2){grid-area:c2}
   .dial[data-k=save]{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;grid-template-areas:none;padding:6px 0}
@@ -843,6 +887,10 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.4);background:var(-
 .app[data-mode=strip] .bar{margin-top:auto}
 }
 @media (prefers-reduced-motion:reduce){
+  .pr.busy .paper canvas{animation:devdim .01s linear var(--dd,.3s) forwards}
+  .pr.rev .paper canvas{animation:none}
+  .pdev .pbar b,.save .sdev::before{animation:none;transform:scaleX(.5)}
+  .bpg.run::after{animation:none;display:none}
   .safe{animation:none;opacity:.2}.dot,.pr .lamp{animation:none}
   .spin{animation-duration:2s}
   .app.dock-open .sheet{animation:none}
@@ -993,13 +1041,13 @@ html[dir=ltr] #hPriv .sc{transform:none}
       <div class="dsub" id="dockSub" hidden><span id="dockSubTxt"></span><button type="button" class="mini" id="shuffleBtn" hidden data-i18n="shuffle"></button></div>
     </section>
 
-    <div class="done" id="done" role="status"><div class="dt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span id="doneTxt"></span></div><button type="button" class="da" id="doneShare" hidden data-i18n="share"></button><button type="button" class="da" id="doneOpen" hidden data-i18n="done.openGallery"></button><button type="button" class="dx" id="doneX" data-i18n-aria="close">×</button></div>
+    <div class="done" id="done" role="status"><div class="dt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="dm"><span id="doneTxt"></span><span class="dd" id="doneDims" hidden></span></span></div><button type="button" class="da" id="doneShare" hidden data-i18n-aria="share" data-i18n-title="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4"/><path d="M5 12v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button><button type="button" class="da" id="doneOpen" hidden data-i18n-aria="done.openGallery" data-i18n-title="done.openGallery"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-9 8.5"/></svg></button><button type="button" class="dx" id="doneX" data-i18n-aria="close" data-i18n-title="close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     </div>
     <div class="bar">
       <button type="button" class="adj" id="adjBtn" aria-expanded="false" aria-controls="sheet">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span data-i18n="adj"></span>
       </button>
-      <button type="button" class="save" id="saveBtn" data-nohap="1" data-i18n-aria="print.aria"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/></svg><span id="saveTxt" data-i18n="print"></span></button>
+      <button type="button" class="save" id="saveBtn" data-nohap="1" data-i18n-aria="print.aria"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/></svg><span id="saveTxt" data-i18n="print"></span><span class="sdev" aria-hidden="true"><span class="spin"></span><span data-i18n="dev.ing"></span></span></button>
     </div>
   </div>
 
@@ -1008,6 +1056,7 @@ html[dir=ltr] #hPriv .sc{transform:none}
   <div class="pr" id="pr" aria-hidden="true">
     <div class="lamp"></div>
     <div class="win"><div class="slotln"></div><div class="paper" id="prPaper"><canvas id="prCv" width="2" height="2"></canvas><i class="veil"></i><i class="tint"></i></div></div>
+    <div class="pdev" id="prDev"><div class="pdr"><span class="spin"></span><span data-i18n="dev.ing"></span></div><i class="pbar"><b></b></i></div>
     <div class="pdone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="ready"></span></div>
   </div>
 
@@ -1299,7 +1348,7 @@ const el={app:$('app'),stage:$('stage'),view:$('view'),file:$('file'),reel:$('re
   sw:$('sw'),swi:$('swi'),stCv:$('stCv'),selBox:$('selBox'),stEmpty:$('stEmpty'),stSeg:$('stSeg'),invBtn:$('invBtn'),tray:$('tray'),tact:$('tact'),stNote:$('stNote'),fileMulti:$('fileMulti'),
   fChip:$('fChip'),fChipTxt:$('fChipTxt'),fzName:$('fzName'),zoom:$('zoomBtn'),
   resume:$('resume'),resCv:$('resCv'),resSub:$('resSub'),hStat:$('hStat'),hTxt:$('hTxt'),hSub:$('hSub'),hSpin:$('hSpin'),hCancel:$('hCancel'),hErrBtn:$('hErrBtn')};
-el.vibe=$('curVibe'); el.nmBox=$('curName'); el.done=$('done'); el.doneTxt=$('doneTxt'); el.doneShare=$('doneShare'); el.doneOpen=$('doneOpen');
+el.vibe=$('curVibe'); el.nmBox=$('curName'); el.done=$('done'); el.doneTxt=$('doneTxt'); el.doneShare=$('doneShare'); el.doneDims=$('doneDims'); el.doneOpen=$('doneOpen');
 const vctx=el.view.getContext('2d');
 const RMq=window.matchMedia('(prefers-reduced-motion:reduce)');
 const RM=()=>RMq.matches;
@@ -1329,7 +1378,7 @@ window.DVLP=window.DVLP||{}; window.DVLP.haptic=haptic; window.DVLP.hapticLevel=
 /* every button / chip / switch gives a click, except the reel frames (ticks) and the print button (shutter) */
 document.addEventListener('click',e=>{ const t=e.target&&e.target.closest?e.target.closest('button,[role=switch],[role=radio],[role=checkbox],[role=tab]'):null; if(!t||t.disabled||t.closest('[data-nohap],.frame')) return; haptic('click'); },true);
 
-const S={mode:'home',film:Math.max(0,FILMS.findIndex(f=>f.slug==='kodak-portra-400')),strength:DEF.strength,grain:DEF.grain,grainT:false,hal:DEF.hal,halT:false,scan:'none',push:0,deep:false,fx:Object.assign({},FXDEF,{dateStr:FL.localDate()}),held:false,exporting:false,pend:false,
+const S={mode:'home',film:Math.max(0,FILMS.findIndex(f=>f.slug==='kodak-portra-400')),strength:DEF.strength,grain:DEF.grain,grainT:false,hal:DEF.hal,halT:false,scan:'none',push:0,deep:true,fx:Object.assign({},FXDEF,{dateStr:FL.localDate()}),held:false,exporting:false,pend:false,
   img:null /* {canvas,w,h,name,demo,dt} */, engine:null, lastBlob:null, lastName:'',
   raw:null /* RAW photo being developed: {w,h,data,autoEv,baseline,file,js,...} */, rawP:{ev:0,temp:0,tint:0,hi:0},
   lt:Object.assign({},FL.LT_DEF), det:Object.assign({},FL.DET_DEF), crop:FL.cropDef(), hist:false, clip:null, batch:null,
@@ -1356,7 +1405,8 @@ function applyPrefs(o){
     if(!o) return;
     const i=FILMS.findIndex(f=>f.slug===o.film); if(i>=0) S.film=i;
     for(const k of ['strength','grain','hal']){ const v=Number(o[k]); if(isFinite(v)) S[k]=Math.max(0,Math.min(100,Math.round(v))); }
-    S.halT=!!o.halT; S.grainT=!!o.grainT; S.deep=!!o.deep;
+    S.halT=!!o.halT; S.grainT=!!o.grainT;
+    S.deep=o.dm===2?!!o.deep:true;   // Deep process is ON by default (0.1.12). 0.1.11 saved the switch as off even when nobody touched it, so prefs without the dm:2 marker count as unset and become ON once; from then on an explicit off is kept
     if(SCANS.includes(o.scan)) S.scan=o.scan;
     if(PUSHES.includes(o.push)) S.push=o.push;
     if(FL.DATE_FMTS.includes(o.dfmt)) S.fx.dfmt=o.dfmt;
@@ -1374,7 +1424,7 @@ function loadPrefs(){
   S.saved=FL.loadLooks();
   S.seenHold=lsGet(SEEN_HOLD)==='1'; S.seenReel=lsGet(SEEN_REEL)==='1';
 }
-const prefsObj=()=>({film:FILMS[S.film].slug,strength:S.strength,grain:S.grain,grainT:S.grainT,hal:S.hal,halT:S.halT,scan:S.scan,push:S.push,deep:S.deep,leak:S.fx.leak,dust:S.fx.dust,seed:S.fx.seed,frame:S.fx.frame,date:S.fx.date,dfmt:S.fx.dfmt,hapt:HAP.lvl});
+const prefsObj=()=>({film:FILMS[S.film].slug,strength:S.strength,grain:S.grain,grainT:S.grainT,hal:S.hal,halT:S.halT,scan:S.scan,push:S.push,deep:S.deep,dm:2,leak:S.fx.leak,dust:S.fx.dust,seed:S.fx.seed,frame:S.fx.frame,date:S.fx.date,dfmt:S.fx.dfmt,hapt:HAP.lvl});
 function savePrefs(){ lsSet(STORE,JSON.stringify(prefsObj())); }
 function saveFavs(){ lsSet(FAVKEY,JSON.stringify(S.favs)); }
 
@@ -1938,8 +1988,17 @@ function lookTap(L,o){
   applyLook(L,true,o.root);
 }
 function blit(o,c){ o.ctx.drawImage(c,0,0); o.th.classList.add('on'); }
+/* Deep process indicator: a tiny spark next to a film name while the switch is on for a film that has spectral data (nothing for the other films) */
+function deepMark(){ const m=document.createElement('span'); m.className='dpi'; m.setAttribute('role','img'); const t=tr('deep.on'); m.setAttribute('aria-label',t); m.title=t; return m; }
+function putDeepMark(host,on){ if(!host) return; const old=host.querySelector(':scope>.dpi'); if(old) old.remove(); if(on) host.appendChild(deepMark()); }
+function syncDeepMarks(cf){
+  const on=deepOn(cf);
+  fr.films.forEach((arr,i)=>arr.forEach(o=>putDeepMark(o.root.querySelector('.ep.nmx'),on&&i===cf)));
+  for(const id in fr.looks){ const lo=fr.looks[id]; putDeepMark(lo.root.querySelector('.ep.nmx'),on&&!!(S.look&&S.look.id===id&&S.mode==='edit')); }
+}
 function syncReel(){
   const cf=curFilm(); let done=false;
+  syncDeepMarks(cf);
   fr.films.forEach((arr,i)=>arr.forEach(o=>{ o.fb.setAttribute('aria-pressed',i===cf?'true':'false'); o.fb.tabIndex=(i===cf&&!done)?0:-1; if(i===cf) done=true; }));
   let lk=false;
   for(const id in fr.looks){ const on=!!(S.look&&S.look.id===id&&S.mode==='edit'); fr.looks[id].fb.setAttribute('aria-pressed',on?'true':'false'); if(on&&!lk){ lk=true; fr.looks[id].fb.tabIndex=0; } else fr.looks[id].fb.tabIndex=-1; }
@@ -2022,11 +2081,12 @@ function loadDeepLut(i){
     im.src='luts/deep/'+FILMS[i].slug+'.png';
   });
 }
+let deepReady=false;   // the Deep process strips are loaded (or gave up): an export before that would silently print the plain look, now that Deep process is on by default
 async function loadAllLuts(){
   const order=FILMS.map((f,i)=>i).sort((a,b)=>Math.abs(a-S.film)-Math.abs(b-S.film));
   await loadLut(order[0]);
   await Promise.all(order.slice(1).map(loadLut));
-  await Promise.all(order.filter(i=>FILMS[i].deep).map(loadDeepLut));
+  try{ await Promise.all(order.filter(i=>FILMS[i].deep).map(loadDeepLut)); }finally{ deepReady=true; }
 }
 
 /* ---------- reel component: fixed centre selector, native momentum scrolling, live selection ---------- */
@@ -2156,7 +2216,7 @@ function applyLook(L,scroll,node,live){
   const p=lookParams(L); if(p.fi<0) return;
   hideDone(); hideSuggest();
   if(!live&&S.img&&S.mode==='edit'){ swapAnim(p.fi); }
-  S.film=p.fi; S.strength=p.strength; S.grain=p.grain; S.grainT=p.grainT; S.scan=p.scan; S.push=p.push; S.deep=p.deep;
+  S.film=p.fi; S.strength=p.strength; S.grain=p.grain; S.grainT=p.grainT; S.scan=p.scan; S.push=p.push; if(FILMS[p.fi].deep) S.deep=p.deep;   // a look says on/off for the films that have Deep process (no flag = off, as it was shared); a look on another film leaves the switch alone
   if(L.hal!=null){ S.hal=L.hal; S.halT=true; } else { S.hal=0; S.halT=false; }
   S.fx.leak=p.leak; S.fx.dust=p.dust; S.fx.seed=p.seed; S.fx.frame=p.frame; S.fx.date=p.date; S.fx.autoFrame=null; if(p.dfmt) S.fx.dfmt=p.dfmt;
   if(p.lt||p.det){ if(p.lt) S.lt=p.lt; if(p.det) S.det=p.det; syncRawP(); if(S.raw) rawChanged(); thumbsSoon(); }
@@ -2273,7 +2333,7 @@ function isMod(c){
   if(c.type==='frame') return S.fx.frame!=='none';
   if(c.type==='date') return dateOn()!==dateDef();
   if(c.type==='two') return S.scan!=='none'||S.push!==0;
-  if(c.type==='deep') return deepOn(S.film);
+  if(c.type==='deep') return !S.deep;   // differs from the default (on)
   return c.get()!==c.def();
 }
 function dockAvail(c){
@@ -2285,6 +2345,33 @@ function dockAvail(c){
 }
 const grpAvail=g=>g==='more'||CTL.some(c=>c.grp===g&&dockAvail(c));
 const D={chips:{},dials:{},grps:{}};
+/* frame tiles: the photo (with the current film and crop) at tile size, drawn with FL.frameGeom / FL.composeOnto - the same code the export uses - so the preview is exact.
+   Rendered a moment after the last change, only while the Frame group is on screen, and only when something that shows in it changed (cached by key). */
+const FT={key:'',t:0,sel:null};
+function frameThumbsSoon(){ clearTimeout(FT.t); FT.t=setTimeout(frameThumbs,150); }
+function frameThumbs(){
+  const row=document.querySelector('.dial[data-k=frame] .fseg');
+  if(!row||!S.img||S.mode!=='edit'||!row.offsetParent||!engine.hasLut(S.film)) return;
+  const key=[S.film,S.strength,deepOn(S.film),S.scan,S.push,JSON.stringify(S.crop),JSON.stringify(S.lt),S.fx.date,S.fx.dateStr,S.fx.dfmt,FL.lang,S.img.w,S.img.h,S.raw?1:0].join('|');
+  if(key===FT.key&&FT.img===S.img) return;
+  FT.key=key; FT.img=S.img;
+  const g0=FL.cropGeom(S.img.w,S.img.h,userCrop()), land=g0.w>=g0.h, BW=144, BH=104;
+  const tmp=FT.tmp||(FT.tmp=document.createElement('canvas'));
+  const prm=Object.assign({strength:S.strength/100,hal:0,dev:1,deep:deepOn(S.film),tone:toneArr()},thumbX());
+  row.querySelectorAll('button[data-f]').forEach(b=>{
+    try{
+      const f=b.dataset.f, ar=f==='pan'?(land?65/24:24/65):f==='instax'?(land?62/46:46/62):g0.w/g0.h;
+      const pw0=ar>=1?1000:Math.round(1000*ar), ph0=Math.round(pw0/ar), gg=FL.frameGeom(f,pw0,ph0), k=Math.min(BW/gg.W,BH/gg.H);
+      const pw=Math.max(8,Math.round(pw0*k)), ph=Math.max(8,Math.round(ph0*k)), g=FL.frameGeom(f,pw,ph);
+      if(!engine.render(S.film,pw,ph,prm,cropFor(ar))) return;
+      tmp.width=pw; tmp.height=ph; tmp.getContext('2d').drawImage(engine.out,0,0,pw,ph);
+      const cv=b.querySelector('canvas'); cv.width=g.W; cv.height=g.H;
+      { const q=Math.min(74/g.W,54/g.H); cv.style.width=Math.round(g.W*q)+'px'; cv.style.height=Math.round(g.H*q)+'px'; }   // fit the tile's picture box
+      FL.composeOnto(cv.getContext('2d'),tmp,f,g,{name:edgeName(FILMS[S.film]),num:7,base:FILMS[S.film].negBase,date:S.fx.date?S.fx.dateStr:null,dfmt:S.fx.dfmt});
+      cv.classList.add('ok');
+    }catch(e){ console.warn('frame tile',e); }
+  });
+}
 function buildDock(){
   const chips=el.dchips, panel=el.dpanel;
   const mkChip=(id,txt,aria)=>{ const b=document.createElement('button'); b.type='button'; b.className='dchip'; b.dataset.g=id; b.textContent=txt; b.setAttribute('role','tab'); b.setAttribute('aria-selected','false'); if(aria) b.setAttribute('aria-label',aria); b.addEventListener('click',()=>dockSel(id)); D.chips[id]=b; chips.appendChild(b); return b; };
@@ -2309,8 +2396,9 @@ function buildDock(){
       d.querySelector('#cCar').addEventListener('click',()=>{ S.car1=!S.car1; hideDone(); syncDock(); placeOverlays(); });
     }else if(c.type==='frame'){
       d.classList.add('wide');
-      d.innerHTML='<span class="dl" id="frLbl">'+tr(c.l)+'</span><div class="seg" role="radiogroup" aria-labelledby="frLbl">'+FRAMES.map(f=>'<button type="button" role="radio" aria-checked="false" data-f="'+f+'" aria-label="'+frameAria[f]+'">'+frameLbl[f]+'</button>').join('')+'</div>'+rst;
-      d.querySelectorAll('.seg button[data-f]').forEach(b=>b.addEventListener('click',()=>{ S.fx.frame=b.dataset.f; S.fx.autoFrame=null; afterChange(); }));
+      d.innerHTML='<span class="dl" id="frLbl">'+tr(c.l)+'</span><div class="fseg" role="radiogroup" aria-labelledby="frLbl">'+FRAMES.map(f=>'<button type="button" role="radio" aria-checked="false" data-f="'+f+'" aria-label="'+frameAria[f]+'"><span class="fth"><canvas width="2" height="2"></canvas></span><span class="fl">'+frameLbl[f]+'</span></button>').join('')+'</div>'+rst;
+      FT.key='';
+      d.querySelectorAll('.fseg button[data-f]').forEach(b=>b.addEventListener('click',()=>{ S.fx.frame=b.dataset.f; S.fx.autoFrame=null; afterChange(); }));
     }else if(c.type==='date'){
       d.innerHTML='<div class="drow"><span class="dl" id="dateLbl">'+tr(c.l)+'</span><button type="button" class="swt" id="dateSw" role="switch" aria-checked="false" aria-labelledby="dateLbl"></button><label class="dfield" id="dField"><span id="dTxt"></span><input type="date" id="dateIn" aria-label="'+tr('date.stampDate')+'"></label>'+rst+'</div>'
         +'<div class="dfmt" id="dFmtRow"><div class="seg" role="radiogroup" aria-label="'+tr('date.fmt')+'">'+FL.DATE_FMTS.map(f=>'<button type="button" role="radio" aria-checked="false" data-d="'+f+'" aria-label="'+dfmtAria[f]+'" dir="ltr">'+dfmtLbl[f]+'</button>').join('')+'</div></div>';
@@ -2324,9 +2412,10 @@ function buildDock(){
       d.querySelector('#deepSw').addEventListener('click',()=>{ S.deep=!S.deep; afterChange(); thumbsSoon(); });
     }else if(c.type==='two'){
       d.classList.add('two');
-      d.innerHTML='<button type="button" class="cyc" id="scanBtn" title="'+tr('scan.title')+'"></button><button type="button" class="cyc" id="pushBtn"></button>'+rst;
-      d.querySelector('#scanBtn').addEventListener('click',()=>{ S.scan=SCANS[(SCANS.indexOf(S.scan)+1)%SCANS.length]; afterChange(); });
-      d.querySelector('#pushBtn').addEventListener('click',()=>{ S.push=PUSHES[(PUSHES.indexOf(S.push)+1)%PUSHES.length]; afterChange(); });
+      d.innerHTML='<button type="button" class="cyc" id="scanBtn" title="'+tr('scan.title')+'"></button><button type="button" class="cyc" id="pushBtn"></button><div class="dnote" id="scanNote" aria-live="polite"><p id="scanD"></p><p id="pushD"></p><p class="fine" id="scanFine"></p></div>'+rst;
+      const seeNote=()=>{ try{ $('scanNote').scrollIntoView({block:'nearest'}); }catch(e){} };
+      d.querySelector('#scanBtn').addEventListener('click',()=>{ S.scan=SCANS[(SCANS.indexOf(S.scan)+1)%SCANS.length]; afterChange(); seeNote(); });
+      d.querySelector('#pushBtn').addEventListener('click',()=>{ S.push=PUSHES[(PUSHES.indexOf(S.push)+1)%PUSHES.length]; afterChange(); seeNote(); });
     }else{
       const id='r-'+c.k;
       d.innerHTML='<label for="'+id+'">'+tr(c.l)+'</label><div class="rw"><input type="range" id="'+id+'" min="'+c.min+'" max="'+c.max+'" step="'+c.step+'"><i class="tk" aria-hidden="true"></i></div><span class="val" aria-hidden="true"></span>'+(c.shuffle?'<button type="button" class="mini xtra">'+tr('shuffle')+'</button>':'')+rst;
@@ -2373,10 +2462,10 @@ function dockSel(g){
   for(const k in D.chips) D.chips[k].setAttribute('aria-selected',k===g?'true':'false');
     dockSub();
 }
-/* the thin line under the list: "another leak" in Effects, the honest scanner note in Film */
+/* the thin line under the list: "another leak" in Effects (the scanner / push explanations live inside the Film group) */
 function dockSub(){
-  const fx=S.dk==='fx'&&engine.fx, note=S.dk==='film'&&S.scan!=='none'?tr('scan.note'):'';
-  el.shuffle.hidden=!fx; el.dockSubTxt.textContent=note; $('dockSub').hidden=!(fx||note);
+  const fx=S.dk==='fx'&&engine.fx;
+  el.shuffle.hidden=!fx; el.dockSubTxt.textContent=''; $('dockSub').hidden=!fx;
 }
 function defaultGroup(){
   if(S.dk&&grpAvail(S.dk)) return S.dk;
@@ -2397,7 +2486,8 @@ function syncDock(){
       const wide=carWide(); $('cCar').hidden=!wide; $('cCar').setAttribute('aria-pressed',wide&&S.car1?'true':'false'); $('cCar').classList.toggle('on',!!(wide&&S.car1));
       const nine=cropIs916(); $('cSafe').hidden=!nine; $('cSafe').setAttribute('aria-pressed',k.safe?'true':'false'); $('cSafe').classList.toggle('on',k.safe);
     }else if(c.type==='frame'){
-      d.querySelectorAll('.seg button[data-f]').forEach(b=>b.setAttribute('aria-checked',b.dataset.f===S.fx.frame?'true':'false'));
+      d.querySelectorAll('.fseg button[data-f]').forEach(b=>{ const on=b.dataset.f===S.fx.frame; b.setAttribute('aria-checked',on?'true':'false'); if(on&&FT.sel!==S.fx.frame){ FT.sel=S.fx.frame; if(d.offsetParent) try{ b.scrollIntoView({inline:'center',block:'nearest'}); }catch(e){} } });
+      frameThumbsSoon();
     }else if(c.type==='date'){
       const on=dateOn(); $('dateSw').setAttribute('aria-checked',on?'true':'false'); $('dField').hidden=!on;
       $('dFmtRow').hidden=!on||(strip&&ST.style==='booth');
@@ -2413,6 +2503,8 @@ function syncDock(){
       sb.setAttribute('aria-label',tr('scan.a',{v:scanLbl[S.scan]}));
       pb.innerHTML=tr('push.btn')+' <b></b>'; pb.lastChild.textContent='⁦'+pushLbl(S.push)+'⁩'; pb.lastChild.className='n'; pb.classList.toggle('on',S.push!==0);
       pb.setAttribute('aria-label',tr('push.a',{v:S.push>0?tr('push.n',{n:S.push}):S.push<0?tr('push.pull'):tr('none')}));
+      $('scanD').textContent=tr('scan.d.'+S.scan); $('pushD').textContent=tr('push.d.'+(S.push<0?'m1':S.push));
+      $('scanFine').textContent=S.scan!=='none'?tr('scan.note'):''; $('scanFine').hidden=S.scan==='none';
     }else{
       const v=c.get(), r=c.el;
       r.value=v; r.style.setProperty('--p',((v-c.min)/(c.max-c.min)*100)+'%');
@@ -2443,7 +2535,7 @@ function resetState(c){
   if(c.type==='frame'){ S.fx.frame='none'; S.fx.autoFrame=null; }
   else if(c.type==='date'){ if(S.mode==='strip') ST.date=dateDef(); else S.fx.date=false; }
   else if(c.type==='two'){ S.scan='none'; S.push=0; }
-  else if(c.type==='deep'){ S.deep=false; }
+  else if(c.type==='deep'){ S.deep=true; }
   else if(c.type==='aspect'){ const k=S.crop; k.a='orig'; k.sw=false; k.px=k.py=.5; k.z=1; k.safe=false; }
   else if(c.type==='cropbtn'){ const k=S.crop; k.q=0; k.fl=false; k.px=k.py=.5; }
   else if(c.type==='sub') return;
@@ -2467,7 +2559,7 @@ function shuffleLeak(){ S.fx.seed=1+Math.floor(Math.random()*99998); if(S.fx.lea
 let undoSnap=null;
 function resetAll(){
   undoSnap={deep:S.deep,strength:S.strength,grain:S.grain,grainT:S.grainT,hal:S.hal,halT:S.halT,scan:S.scan,push:S.push,fx:Object.assign({},S.fx),lt:Object.assign({},S.lt),det:Object.assign({},S.det),stDate:ST.date,stInv:ST.invert};
-  S.strength=DEF.strength;S.grain=DEF.grain;S.grainT=false;S.hal=DEF.hal;S.halT=false;S.scan='none';S.push=0;S.deep=false;
+  S.strength=DEF.strength;S.grain=DEF.grain;S.grainT=false;S.hal=DEF.hal;S.halT=false;S.scan='none';S.push=0;S.deep=true;
   Object.assign(S.fx,{leak:0,dust:0,seed:1,frame:'none',date:false,autoFrame:null});
   ST.date=stDateDef(); ST.invert=false; syncStripUI();
   S.lt=Object.assign({},FL.LT_DEF); S.det=Object.assign({},FL.DET_DEF); syncRawP(); if(S.raw) rawChanged();
@@ -2500,6 +2592,7 @@ function syncReadout(){
     el.br.textContent=edgeName(f); el.ti.textContent=lname(L);
     if(lookDirty()){ const em=document.createElement('em'); em.textContent=tr('lk.mod'); el.ti.appendChild(em); }
   }else{ el.br.textContent=f.brand; el.ti.textContent=f.title; }
+  putDeepMark(el.ti,deepOn(i));
   el.vibe.textContent=FL.lang==='en'&&f.vibeEn?f.vibeEn:f.vibe;
   // ONE info line: type · speed · status · approx / adjusted (small pills, never wraps)
   el.mt.textContent='';
@@ -2513,7 +2606,7 @@ function syncReadout(){
   const isFav=S.favs.includes(f.slug);
   el.fav.setAttribute('aria-pressed',isFav?'true':'false'); el.fav.setAttribute('aria-label',isFav?tr('fav.remove'):tr('fav.add'));
   el.prev.disabled=i===0||S.loading; el.next.disabled=i===FILMS.length-1||S.loading;
-  el.fzName.textContent=f.name; el.fChipTxt.textContent=''; const b=document.createElement('i'); b.textContent=f.brand; el.fChipTxt.append(b,document.createTextNode(f.title));
+  el.fzName.textContent=f.name; putDeepMark(el.fzName,deepOn(i)); el.fChipTxt.textContent=''; const b=document.createElement('i'); b.textContent=f.brand; el.fChipTxt.append(b,document.createTextNode(f.title)); putDeepMark(el.fChipTxt,deepOn(i));
   $('fChip').setAttribute('aria-label',tr('film.choose',{name:f.name}));
 }
 /* the name is ONE line: the font shrinks to fit (line height is fixed, so nothing moves) */
@@ -2863,7 +2956,7 @@ function printOn(src,horiz){
 }
 async function printOff(){
   el.pr.classList.remove('in'); await sleep(RM()?30:220);
-  el.pr.classList.remove('show','ok'); setHot(DEV.on);
+  el.pr.classList.remove('show','ok','busy','rev'); setHot(DEV.on);
 }
 const fontsReady=()=>Promise.race([Promise.all(['500 20px "Barlow Condensed"','400 20px Cousine','700 20px Cousine'].map(f=>document.fonts?document.fonts.load(f):0)).catch(()=>0),sleep(1500)]);
 /* a wide single photo as a carousel: the picture (with its frame) contained on N 4:5 slides, cut into one JPEG per slide; falls back to smaller sizes on memory errors */
@@ -2886,19 +2979,21 @@ async function doExport(){
   if(S.exporting||S.loading||S.errShown||(strip?ST.photos.length<2:!S.img)) return;
   if(!strip&&S.batch){ batchOpen(); return; }
   const films=strip?stripUsed().map(photoFilm):[S.film];
-  if(films.some(i=>!engine.hasLut(i))){ toast(tr('film.loading'),{icon:false}); return; }
+  if(films.some(i=>!engine.hasLut(i)||(deepOn(i)&&!deepReady))){ toast(tr('film.loading'),{icon:false}); return; }
   S.exporting=true; hideToast(); hideDone(); updateEnable();
   const rec=recipeNow(), srcInfo=strip?null:S.src, demoImg=!strip&&!!(S.img&&S.img.demo), rkind=strip?rollKind():'single', wide=!strip&&carOn(), rstrip=strip?rollStripInfo():null;
-  el.save.setAttribute('aria-busy','true'); el.saveTxt.textContent=tr('printing'); el.save.insertAdjacentHTML('afterbegin','<span class="spin" id="saveSpin"></span>');
+  el.save.setAttribute('aria-busy','true');   // the "Developing…" fill on the button and on the paper only shows if the export outlasts --dd (CSS delay)
   if(dockOpen()) closeLayerUI('dock');
   const fast=S.printN>=1; S.printN++; el.pr.classList.toggle('fast',fast);
   haptic('shutter');
   printOn(strip?el.stCv:el.view,strip&&ST.style==='neg');
+  const ddMs=Math.max(300,RM()?300:(fast?500:1000)); el.pr.style.setProperty('--dd',ddMs+'ms'); el.save.style.setProperty('--dd',ddMs+'ms'); el.pr.classList.remove('rev','ok'); el.pr.classList.add('busy');
   let blob=null,filename='',failed_=false,t0=performance.now(),files=[];
   // the real JPEG encode runs in parallel with the print animation
   const enc=(async()=>{
-    await sleep(RM()?0:90); await nextFrame();
+    await sleep(RM()?0:90); await nextFrame();   // yield first so the paper and the busy state paint before the heavy work
     await fontsReady();
+    if(window.__dvlpExportDelay) await sleep(window.__dvlpExportDelay);   // test hook: pretend the export is slow
     if(strip) files=await renderStripBlobs(); else if(wide) files=await renderWideBlobs(); else files=[{blob:await renderFull('image/jpeg',0.93),name:(S.img.name||'photo')+'-'+FILMS[S.film].slug+'.jpg'}];
     const first=strip?ST.photos[0]:S.img;
     const dt=(first&&first.dt)||FL.dtFrom(new Date());
@@ -2909,6 +3004,7 @@ async function doExport(){
     S.lastBlob=blob;
   })().catch(e=>{ failed_=true; console.warn('export failed',e); });
   await Promise.all([sleep(RM()?250:(fast?500:1000)),enc]);
+  el.pr.classList.toggle('rev',!failed_&&performance.now()-t0>ddMs+60&&!RM()); el.pr.classList.remove('busy');
   if(!failed_){ el.pr.classList.add('ok'); await sleep(RM()?120:(fast?160:380)); }
   let status='none'; // none | saved | declined
   let savedTo='',saveRes=null;
@@ -2928,11 +3024,10 @@ async function doExport(){
   if(failed_||!blob) toast(tr('save.failed'),{icon:false,ms:6000});
   else if(status==='saved'){
     const uri=(saveRes&&typeof saveRes.uri==='string')?saveRes.uri:'';
-    showDone({blob,filename,uri,text:(files.length>1?tr('save.slides',{n:files.length})+(uri?tr('save.toGallery'):savedTo==='downloads'?tr('save.toDownloads'):''):(uri?tr('save.gallery'):savedTo==='downloads'?tr('save.downloads'):tr('save.plain')))+(dims?' · '+dims:'')});
+    showDone({blob,filename,uri,dims,text:(files.length>1?tr('save.slides',{n:files.length})+(uri?tr('save.toGallery'):savedTo==='downloads'?tr('save.toDownloads'):''):(uri?tr('save.gallery'):savedTo==='downloads'?tr('save.downloads'):tr('save.plain')))});
   }
   else if(status==='declined') toast(tr('save.declined'),{icon:false,btn:tr('save.showPhoto'),sticky:true,fn:()=>showOverlay(blob)});
   else showOverlay(blob);
-  const sp=document.getElementById('saveSpin'); if(sp) sp.remove();
   el.save.removeAttribute('aria-busy'); el.saveTxt.textContent=saveLabel(); S.exporting=false; updateEnable();
 }
 
@@ -2943,7 +3038,7 @@ function showDone(o){
   const n=NAT();
   o.canOpen=!!(o.uri&&n&&typeof n.openSaved==='function');
   o.canShare=!!((o.uri&&n&&typeof n.shareSaved==='function')||webShareOK(o.blob,o.filename));
-  S.done=o; el.doneTxt.textContent=o.text; el.doneShare.hidden=!o.canShare; el.doneOpen.hidden=!o.canOpen; el.done.classList.add('show');
+  S.done=o; el.doneTxt.textContent=o.text; el.doneDims.textContent=o.dims?' · '+o.dims:''; el.doneDims.hidden=!o.dims; el.doneShare.hidden=!o.canShare; el.doneOpen.hidden=!o.canOpen; el.done.classList.add('show');
 }
 function hideDone(){ if(!S.done) return; S.done=null; el.done.classList.remove('show'); }
 function doneShare(){
@@ -3679,10 +3774,10 @@ async function batchOne(file,name,B,rec){
 }
 async function batchRun(){
   const B=S.batch; if(!B||BRUN) return;
-  if(!engine.hasLut(S.film)){ toast(tr('film.loading'),{icon:false}); return; }
+  if(!engine.hasLut(S.film)||(deepOn(S.film)&&!deepReady)){ toast(tr('film.loading'),{icon:false}); return; }
   const rec=recipeNow(), run=BRUN={cancel:false}; const files=B.files.slice(),n=files.length,slug=FILMS[S.film].slug,used=new Set(); let ok=0,bad=0;
   S.exporting=true; updateEnable(); hideDone(); setHot(true);
-  $('batGo').hidden=true; $('batCancel').textContent=tr('stop'); $('batTitle').textContent=tr('printing');
+  $('batGo').hidden=true; $('batCancel').textContent=tr('stop'); $('batTitle').textContent=tr('dev.ing'); document.querySelector('#batOv .bpg').classList.add('run');
   await fontsReady();
   for(let i=0;i<n&&!run.cancel;i++){
     let nm=nameOf(files[i])+'-'+slug; let u=nm,k=2; while(used.has(u)) u=nm+'-'+(k++); used.add(u);
@@ -3692,7 +3787,7 @@ async function batchRun(){
     batchProgress(i+1,n,files[i].name||'');
     await sleep(10);
   }
-  BRUN=null; S.exporting=false; setHot(DEV.on); updateEnable(); invalidate();
+  BRUN=null; S.exporting=false; document.querySelector('#batOv .bpg').classList.remove('run'); setHot(DEV.on); updateEnable(); invalidate();
   $('batTitle').textContent=run.cancel?tr('bat.stopped'):tr('ready');
   $('batNote').textContent=(run.cancel?tr('bat.stoppedAfter'):'')+tr('bat.saved',{n:ok})+(bad?tr('bat.failed',{n:bad}):'.');
   $('batCancel').textContent=tr('close'); run.done=true;

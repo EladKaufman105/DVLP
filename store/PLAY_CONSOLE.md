@@ -1,4 +1,4 @@
-# DVLP 0.1.11 – רשימת מילוי ל-Google Play Console
+# DVLP 0.1.12 – רשימת מילוי ל-Google Play Console
 
 מדריך צעד אחר צעד, אפשר לעבוד איתו מהטלפון או מהמחשב (בטלפון עדיף לפתוח את Play Console בדפדפן במצב "אתר למחשב"). עוברים על הסעיפים לפי הסדר. ליד כל שדה כתוב מה למלא, ובדרך כלל אפשר פשוט להעתיק.
 
@@ -13,9 +13,9 @@
 | אייקון 512×512 | `icon-512.png` |
 | גרפיקה ראשית 1024×500 | עברית: `feature-graphic-1024x500.png` · אנגלית (en-US): `feature-graphic-1024x500-en.png` |
 | תמונות לטלפון, עברית (8, לפי הסדר 01 עד 08) | `he/` |
-| תמונות לטלפון, אנגלית (8, לפי הסדר 01 עד 08) | `en/` (הממשק בתוך התמונות באנגלית, כמו באפליקציה 0.1.11) |
+| תמונות לטלפון, אנגלית (8, לפי הסדר 01 עד 08) | `en/` (הממשק בתוך התמונות באנגלית, כמו באפליקציה 0.1.12) |
 | טקסטים: שם, תיאור קצר, תיאור מלא, מה חדש | `metadata/he-IL/` ו-`metadata/en-US/` |
-| קובץ ההעלאה | `DVLP.aab` מדף ה-Release של גרסה **v0.1.11** ב-GitHub (ראו סעיף 7) |
+| קובץ ההעלאה | `DVLP.aab` מדף ה-Release של גרסה **v0.1.12** ב-GitHub (ראו סעיף 7) |
 
 הטקסטים הקצרים, להעתקה ישירה:
 
@@ -23,8 +23,8 @@
 - **שם (אנגלית):** `DVLP – Film Lab`
 - **תיאור קצר (עברית):** `לוקים בסגנון פילם ופיתוח RAW. הכול על המכשיר, בלי חשבון ובלי פרסומות`
 - **תיאור קצר (אנגלית):** `Film-inspired looks and RAW development. All on your device, no account, no ads`
-- **מה חדש (עברית):** `גרסה 0.1.11: מתג חדש, "עיבוד עמוק". בחמישה לוקים של פילם הוא מחליף את הלוק בסימולציה פיזיקלית של הפילם וההדפסה: גווני עור נאמנים יותר, אדומים וכתומים חלקים יותר וירידה רכה יותר בהיילייט. כבוי כברירת מחדל, עובד בתצוגה, בייצוא, באצווה וב-RAW, ונשמר בלוקים משותפים.`
-- **מה חדש (אנגלית):** `Version 0.1.11: new "Deep process" switch. For five film looks it swaps in a physical simulation of the film and its print: truer skin tones, smoother reds and oranges and a softer highlight roll-off. Off by default; works in preview, export, batch and RAW, and travels with shared looks.`
+- **מה חדש (עברית):** `גרסה 0.1.12: "עיבוד עמוק" דלוק עכשיו כברירת מחדל בחמשת הפילמים שיש להם אותו (ניצוץ קטן ליד שם הפילם מראה שהוא פעיל). סורק ופוש מסבירים מה הם עושים ולא מתנגשים בטקסט. שורת השמירה מסודרת יותר, עם אייקונים לשיתוף ולפתיחה. ייצוא איטי מציג התקדמות "מפתח…" במקום להיתקע.`
+- **מה חדש (אנגלית):** `Version 0.1.12: "Deep process" is now on by default for the five films that have it (a small spark next to the film name shows when it is active). Scanner and Push now explain what they do, and no longer overlap. The save bar is tidier, with icon buttons for share and open. Slow exports show a "Developing…" progress state instead of freezing.`
 - את **התיאור המלא** מעתיקים כולו מהקובץ `full_description.txt` (אותה תיקייה). אסור לשנות בו שמות של מותגי פילם.
 
 ## 1. יצירת האפליקציה
@@ -120,8 +120,8 @@
 
 ## 7. הגרסה: יצירת ה-AAB והעלאה
 
-1. **להשיג את הקובץ `DVLP.aab`**: ב-GitHub נכנסים ל-`https://github.com/EladKaufman105/DVLP/releases`, פותחים את **v0.1.11**, ובחלק **Assets** מורידים את `DVLP.aab` (לא את ה-APK).
-   - אם עוד אין Release בשם v0.1.11: ב-GitHub נכנסים ל-**Actions > Build DVLP APK > Run workflow**, מסמנים `release` ומריצים. אחרי כמה דקות ה-Release מופיע עם `DVLP.aab` ו-`DVLP.apk`.
+1. **להשיג את הקובץ `DVLP.aab`**: ב-GitHub נכנסים ל-`https://github.com/EladKaufman105/DVLP/releases`, פותחים את **v0.1.12**, ובחלק **Assets** מורידים את `DVLP.aab` (לא את ה-APK).
+   - אם עוד אין Release בשם v0.1.12: ב-GitHub נכנסים ל-**Actions > Build DVLP APK > Run workflow**, מסמנים `release` ומריצים. אחרי כמה דקות ה-Release מופיע עם `DVLP.aab` ו-`DVLP.apk`.
 2. **חתימה (App signing):** בהעלאה הראשונה Play מציעה **Play App Signing** (ברירת מחדל) – ממשיכים איתה. המפתח של DVLP (`keystore/dvlp-release.jks.enc` שנוצר ב-GitHub) משמש כ-**upload key** (מפתח העלאה), ו-Google חותמת מחדש בפני המשתמשים.
    - חשוב: אפליקציה שהותקנה מ-APK של GitHub חתומה במפתח אחר מזה שבגרסת Play, ולכן אי אפשר לעדכן אחת מעל השנייה. מי שעובר מ-GitHub ל-Play יצטרך להסיר ולהתקין מחדש (קודם לגבות מתוך האפליקציה: "גיבוי ושחזור").
 3. חשבון מפתח **אישי חדש** חייב קודם **בדיקה סגורה**, ורק אחריה אפשר ל-Production (סעיפים 8 ו-9).
@@ -139,14 +139,14 @@
 **ב. העלאת הגרסה**
 1. בלשונית **Releases**: **Create new release**.
 2. **App bundles**: מעלים `DVLP.aab`.
-3. **Release name**: `0.1.11`.
+3. **Release name**: `0.1.12`.
 4. **Release notes**: מדביקים (הפורמט עם התגיות הוא של Play, ייתכן שהמסך מציע שדה נפרד לכל שפה):
 ```
 <he-IL>
-גרסה 0.1.11: מתג חדש, "עיבוד עמוק". בחמישה לוקים של פילם הוא מחליף את הלוק בסימולציה פיזיקלית של הפילם וההדפסה: גווני עור נאמנים יותר, אדומים וכתומים חלקים יותר וירידה רכה יותר בהיילייט. כבוי כברירת מחדל, עובד בתצוגה, בייצוא, באצווה וב-RAW, ונשמר בלוקים משותפים.
+גרסה 0.1.12: "עיבוד עמוק" דלוק עכשיו כברירת מחדל בחמשת הפילמים שיש להם אותו (ניצוץ קטן ליד שם הפילם מראה שהוא פעיל). סורק ופוש מסבירים מה הם עושים ולא מתנגשים בטקסט. שורת השמירה מסודרת יותר, עם אייקונים לשיתוף ולפתיחה. ייצוא איטי מציג התקדמות "מפתח…" במקום להיתקע.
 </he-IL>
 <en-US>
-Version 0.1.11: new "Deep process" switch. For five film looks it swaps in a physical simulation of the film and its print: truer skin tones, smoother reds and oranges and a softer highlight roll-off. Off by default; works in preview, export, batch and RAW, and travels with shared looks.
+Version 0.1.12: "Deep process" is now on by default for the five films that have it (a small spark next to the film name shows when it is active). Scanner and Push now explain what they do, and no longer overlap. The save bar is tidier, with icon buttons for share and open. Slow exports show a "Developing…" progress state instead of freezing.
 </en-US>
 ```
 5. **Next > Save > Go to publishing overview > Send changes for review**, ואז **Start rollout to Closed testing** (השמות המדויקים של הכפתורים עשויים להשתנות). ממתינים לאישור של Google (מהשעות עד כמה ימים).
@@ -172,7 +172,7 @@ Version 0.1.11: new "Deep process" switch. For five film looks it swaps in a phy
 
 - [ ] כל סעיפי **App content** מסומנים Complete.
 - [ ] כתובת מדיניות הפרטיות נפתחת בדפדפן ומציגה עברית ואנגלית.
-- [ ] ה-`DVLP.aab` הוא מגרסה v0.1.11, ובדף ההרשאות רק רטט (VIBRATE), ו-WRITE_EXTERNAL_STORAGE עד אנדרואיד 9. אין הרשאת אינטרנט.
+- [ ] ה-`DVLP.aab` הוא מגרסה v0.1.12, ובדף ההרשאות רק רטט (VIBRATE), ו-WRITE_EXTERNAL_STORAGE עד אנדרואיד 9. אין הרשאת אינטרנט.
 - [ ] בטקסטים ובתמונות אין שמות של מותגי פילם. התיאור המלא כולל את ההצהרה שאין קשר ליצרני פילם או מצלמות.
 - [ ] 8 תמונות לטלפון בכל שפה, בסדר הנכון.
 
