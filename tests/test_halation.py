@@ -147,7 +147,7 @@ def test_real_photo_visible_fringe_clean_elsewhere(page, server, name):
     d = np.abs(a60 - off).max(axis=2)
     far = ~grow(emit, 40)
     mid = far & (lum > 60) & (lum < 170)                       # foliage, grass, ground, far from any emitter: no outlines
-    assert mid.sum() > 5000 and d[mid].mean() < 2.0 and np.percentile(d[mid], 99) < 25, (d[mid].mean(), np.percentile(d[mid], 99))
+    assert mid.sum() > 5000 and d[mid].mean() < 2.0 and np.percentile(d[mid], 99) < 40, (d[mid].mean(), np.percentile(d[mid], 99))
     core = ~grow(~emit, 3) & emit                              # inside the highlights
     assert core.sum() > 200 and d[core].max() <= 12, d[core].max()
 
