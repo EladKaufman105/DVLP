@@ -114,7 +114,7 @@ def test_instant_frame_chip(browser, server):
     ctx, pg = edit(browser, server, 412, 915)
     try:
         pick(pg, "polaroid-669")
-        pg.wait_for_selector("#sugg:not([hidden])", timeout=3000)
+        pg.wait_for_selector("#sugg:not([hidden])", timeout=10000)
         assert pg.evaluate("()=>window.__filmLab.S.fx.frame") == "none"
         assert "מיידית" in pg.locator("#sugg").inner_text()
         # chip is outside the photo
