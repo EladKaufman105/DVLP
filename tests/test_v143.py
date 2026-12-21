@@ -224,14 +224,16 @@ def test_sheets_visible_then_inert(page, server, synth_png, reduced):
         assert page.evaluate(STATE, oid)["vis"] == "hidden", oid
         page.evaluate(opener)
         page.wait_for_selector("#%s.show" % oid)
-        page.wait_for_timeout(450)
+        page.wait_for_function("id=>!document.getElementById(id).getAnimations({subtree:true}).some(a=>a.playState==='running')", arg=oid, timeout=5000)
+        page.wait_for_timeout(100)
         s = page.evaluate(STATE, oid)
         assert s["vis"] == "visible" and s["pe"] == "auto" and float(s["op"]) == 1 and s["tr"] in ("none", "matrix(1, 0, 0, 1, 0, 0)") and s["hit"], (oid, s)
         page.click("#" + closer)
         page.wait_for_function("id=>!document.getElementById(id).classList.contains('show')", arg=oid)
         if not reduced:   # not hidden before the closing transition ends, inert at once
             assert page.evaluate(STATE, oid)["pe"] == "none", oid
-        page.wait_for_timeout(450)
+        page.wait_for_function("id=>!document.getElementById(id).getAnimations({subtree:true}).some(a=>a.playState==='running')", arg=oid, timeout=5000)
+        page.wait_for_timeout(100)
         s = page.evaluate(STATE, oid)
         assert s["vis"] == "hidden" and s["pe"] == "none" and not s["hit"], (oid, s)
     # the settings sheet leads to backup and credits: those animate the same way
