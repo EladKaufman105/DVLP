@@ -1,1 +1,1 @@
-Version 0.1.9: Halation now looks like real film. Bright highlights get a warm orange-red glow around their edges while the highlight itself stays clean white. It follows the Halation slider, and the compatibility mode shows it too.
+Version 0.1.10: Halation now shows on real photos too. The orange-red glow around bright surfaces adapts to each picture, so sunlit areas that are not fully blown out glow as well, in JPEG and RAW. It follows the Halation slider and is clearly visible from the middle of its range.

@@ -1,4 +1,4 @@
-# DVLP 0.1.9 – רשימת מילוי ל-Google Play Console
+# DVLP 0.1.10 – רשימת מילוי ל-Google Play Console
 
 מדריך צעד אחר צעד, אפשר לעבוד איתו מהטלפון או מהמחשב (בטלפון עדיף לפתוח את Play Console בדפדפן במצב "אתר למחשב"). עוברים על הסעיפים לפי הסדר. ליד כל שדה כתוב מה למלא, ובדרך כלל אפשר פשוט להעתיק.
 
@@ -13,9 +13,9 @@
 | אייקון 512×512 | `icon-512.png` |
 | גרפיקה ראשית 1024×500 | עברית: `feature-graphic-1024x500.png` · אנגלית (en-US): `feature-graphic-1024x500-en.png` |
 | תמונות לטלפון, עברית (8, לפי הסדר 01 עד 08) | `he/` |
-| תמונות לטלפון, אנגלית (8, לפי הסדר 01 עד 08) | `en/` (הממשק בתוך התמונות באנגלית, כמו באפליקציה 0.1.9) |
+| תמונות לטלפון, אנגלית (8, לפי הסדר 01 עד 08) | `en/` (הממשק בתוך התמונות באנגלית, כמו באפליקציה 0.1.10) |
 | טקסטים: שם, תיאור קצר, תיאור מלא, מה חדש | `metadata/he-IL/` ו-`metadata/en-US/` |
-| קובץ ההעלאה | `DVLP.aab` מדף ה-Release של גרסה **v0.1.9** ב-GitHub (ראו סעיף 7) |
+| קובץ ההעלאה | `DVLP.aab` מדף ה-Release של גרסה **v0.1.10** ב-GitHub (ראו סעיף 7) |
 
 הטקסטים הקצרים, להעתקה ישירה:
 
@@ -23,8 +23,8 @@
 - **שם (אנגלית):** `DVLP – Film Lab`
 - **תיאור קצר (עברית):** `לוקים בסגנון פילם ופיתוח RAW. הכול על המכשיר, בלי חשבון ובלי פרסומות`
 - **תיאור קצר (אנגלית):** `Film-inspired looks and RAW development. All on your device, no account, no ads`
-- **מה חדש (עברית):** `גרסה 0.1.9: ההילה סביב אור חזק נראית עכשיו כמו בפילם אמיתי. סביב הקצוות של אזורים בהירים מופיע זוהר כתום-אדום, והאזור הבהיר עצמו נשאר לבן ונקי. זה עובד עם סליידר ההילה, וגם במצב תאימות.`
-- **מה חדש (אנגלית):** `Version 0.1.9: Halation now looks like real film. Bright highlights get a warm orange-red glow around their edges while the highlight itself stays clean white. It follows the Halation slider, and the compatibility mode shows it too.`
+- **מה חדש (עברית):** `גרסה 0.1.10: ההילה עובדת עכשיו גם על תמונות אמיתיות. הזוהר הכתום-אדום סביב משטחים בהירים מתאים את עצמו לכל תמונה, כך שגם אזורים מוארים שלא שרופים לגמרי זוהרים, ב-JPEG וב-RAW. ההילה עוקבת אחרי הסליידר ונראית היטב כבר מאמצע הטווח.`
+- **מה חדש (אנגלית):** `Version 0.1.10: Halation now shows on real photos too. The orange-red glow around bright surfaces adapts to each picture, so sunlit areas that are not fully blown out glow as well, in JPEG and RAW. It follows the Halation slider and is clearly visible from the middle of its range.`
 - את **התיאור המלא** מעתיקים כולו מהקובץ `full_description.txt` (אותה תיקייה). אסור לשנות בו שמות של מותגי פילם.
 
 ## 1. יצירת האפליקציה
@@ -120,8 +120,8 @@
 
 ## 7. הגרסה: יצירת ה-AAB והעלאה
 
-1. **להשיג את הקובץ `DVLP.aab`**: ב-GitHub נכנסים ל-`https://github.com/EladKaufman105/DVLP/releases`, פותחים את **v0.1.9**, ובחלק **Assets** מורידים את `DVLP.aab` (לא את ה-APK).
-   - אם עוד אין Release בשם v0.1.9: ב-GitHub נכנסים ל-**Actions > Build DVLP APK > Run workflow**, מסמנים `release` ומריצים. אחרי כמה דקות ה-Release מופיע עם `DVLP.aab` ו-`DVLP.apk`.
+1. **להשיג את הקובץ `DVLP.aab`**: ב-GitHub נכנסים ל-`https://github.com/EladKaufman105/DVLP/releases`, פותחים את **v0.1.10**, ובחלק **Assets** מורידים את `DVLP.aab` (לא את ה-APK).
+   - אם עוד אין Release בשם v0.1.10: ב-GitHub נכנסים ל-**Actions > Build DVLP APK > Run workflow**, מסמנים `release` ומריצים. אחרי כמה דקות ה-Release מופיע עם `DVLP.aab` ו-`DVLP.apk`.
 2. **חתימה (App signing):** בהעלאה הראשונה Play מציעה **Play App Signing** (ברירת מחדל) – ממשיכים איתה. המפתח של DVLP (`keystore/dvlp-release.jks.enc` שנוצר ב-GitHub) משמש כ-**upload key** (מפתח העלאה), ו-Google חותמת מחדש בפני המשתמשים.
    - חשוב: אפליקציה שהותקנה מ-APK של GitHub חתומה במפתח אחר מזה שבגרסת Play, ולכן אי אפשר לעדכן אחת מעל השנייה. מי שעובר מ-GitHub ל-Play יצטרך להסיר ולהתקין מחדש (קודם לגבות מתוך האפליקציה: "גיבוי ושחזור").
 3. חשבון מפתח **אישי חדש** חייב קודם **בדיקה סגורה**, ורק אחריה אפשר ל-Production (סעיפים 8 ו-9).
@@ -139,14 +139,14 @@
 **ב. העלאת הגרסה**
 1. בלשונית **Releases**: **Create new release**.
 2. **App bundles**: מעלים `DVLP.aab`.
-3. **Release name**: `0.1.9`.
+3. **Release name**: `0.1.10`.
 4. **Release notes**: מדביקים (הפורמט עם התגיות הוא של Play, ייתכן שהמסך מציע שדה נפרד לכל שפה):
 ```
 <he-IL>
-גרסה 0.1.9: ההילה סביב אור חזק נראית עכשיו כמו בפילם אמיתי. סביב הקצוות של אזורים בהירים מופיע זוהר כתום-אדום, והאזור הבהיר עצמו נשאר לבן ונקי. זה עובד עם סליידר ההילה, וגם במצב תאימות.
+גרסה 0.1.10: ההילה עובדת עכשיו גם על תמונות אמיתיות. הזוהר הכתום-אדום סביב משטחים בהירים מתאים את עצמו לכל תמונה, כך שגם אזורים מוארים שלא שרופים לגמרי זוהרים, ב-JPEG וב-RAW. ההילה עוקבת אחרי הסליידר ונראית היטב כבר מאמצע הטווח.
 </he-IL>
 <en-US>
-Version 0.1.9: Halation now looks like real film. Bright highlights get a warm orange-red glow around their edges while the highlight itself stays clean white. It follows the Halation slider, and the compatibility mode shows it too.
+Version 0.1.10: Halation now shows on real photos too. The orange-red glow around bright surfaces adapts to each picture, so sunlit areas that are not fully blown out glow as well, in JPEG and RAW. It follows the Halation slider and is clearly visible from the middle of its range.
 </en-US>
 ```
 5. **Next > Save > Go to publishing overview > Send changes for review**, ואז **Start rollout to Closed testing** (השמות המדויקים של הכפתורים עשויים להשתנות). ממתינים לאישור של Google (מהשעות עד כמה ימים).
@@ -172,7 +172,7 @@ Version 0.1.9: Halation now looks like real film. Bright highlights get a warm o
 
 - [ ] כל סעיפי **App content** מסומנים Complete.
 - [ ] כתובת מדיניות הפרטיות נפתחת בדפדפן ומציגה עברית ואנגלית.
-- [ ] ה-`DVLP.aab` הוא מגרסה v0.1.9, ובדף ההרשאות רק רטט (VIBRATE), ו-WRITE_EXTERNAL_STORAGE עד אנדרואיד 9. אין הרשאת אינטרנט.
+- [ ] ה-`DVLP.aab` הוא מגרסה v0.1.10, ובדף ההרשאות רק רטט (VIBRATE), ו-WRITE_EXTERNAL_STORAGE עד אנדרואיד 9. אין הרשאת אינטרנט.
 - [ ] בטקסטים ובתמונות אין שמות של מותגי פילם. התיאור המלא כולל את ההצהרה שאין קשר ליצרני פילם או מצלמות.
 - [ ] 8 תמונות לטלפון בכל שפה, בסדר הנכון.
 

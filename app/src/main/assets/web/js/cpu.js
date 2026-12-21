@@ -1,16 +1,25 @@
 /* DVLP - compatibility renderer (no WebGL2): same LUT maths on the CPU, with halation (same map and composite as the shader); no leak / dust. */
 window.FL=window.FL||{};
-/* halation map, same numbers as buildHal in index.html: luminance .75-.95 soft threshold at a 256px long edge, tight blur (sigma 3.3 px) in r, wide blur (sigma 10.5 px) in g */
-FL.halMap=function(sc,prev){
+/* halation map, same numbers as ensureHal in index.html: luminance (after the light controls) at a 256px long edge, soft threshold t0..t1 = (98.5th percentile clamped .62-.95) - .1 .. that, tight blur (sigma 3.3 px) in r, wide blur (sigma 10.5 px) in g */
+FL.halMap=function(sc,prev,lp){
   const a=sc.width/sc.height, w=a>=1?256:Math.max(16,Math.round(256*a)), h=a>=1?Math.max(16,Math.round(256/a)):256;
   const c=document.createElement('canvas'); c.width=w; c.height=h; const x=c.getContext('2d',{willReadFrequently:true});
   x.imageSmoothingQuality='high'; x.drawImage(sc,0,0,w,h);
   const d=x.getImageData(0,0,w,h).data, n=w*h;
-  let sig=0; for(let i=0;i<d.length;i+=3) sig=(sig*31+d[i]+1)%1000000007;   // same picture as last time: keep the blurred maps (the RAW canvas is redrawn in place)
-  if(prev&&prev.sig===sig&&prev.w===w&&prev.h===h) return prev;
+  const key=lp?JSON.stringify(lp):'n';
+  let sig=0; for(let i=0;i<d.length;i+=3) sig=(sig*31+d[i]+1)%1000000007;   // same picture and light as last time: keep the blurred maps (the RAW canvas is redrawn in place)
+  if(prev&&prev.sig===sig&&prev.key===key&&prev.w===w&&prev.h===h) return prev;
   const sm=(e0,e1,v)=>{const t=Math.max(0,Math.min(1,(v-e0)/(e1-e0)));return t*t*(3-2*t);};
   let A=new Float32Array(n),B=new Float32Array(n);
-  for(let i=0;i<n;i++) A[i]=sm(.75,.95,(.2126*d[i*4]+.7152*d[i*4+1]+.0722*d[i*4+2])/255);
+  const hist=new Uint32Array(256);
+  for(let i=0;i<n;i++){
+    let r=d[i*4]/255,g=d[i*4+1]/255,b=d[i*4+2]/255;
+    if(lp){ const q=FL.lightRGB(r,g,b,lp); r=q[0]; g=q[1]; b=q[2]; }
+    const l=.2126*r+.7152*g+.0722*b; A[i]=l; hist[Math.max(0,Math.min(255,Math.round(l*255)))]++;
+  }
+  let acc=0,pc=255; for(let i=255;i>=0;i--){ acc+=hist[i]; if(acc>=n*.015){ pc=i; break; } }
+  const t1=Math.min(.95,Math.max(.62,pc/255)),t0=t1-.1;
+  for(let i=0;i<n;i++) A[i]=sm(t0,t1,A[i]);
   const blur=(src,sig)=>{   // separable gaussian, clamp to edge
     const r=Math.ceil(sig*3),k=new Float32Array(2*r+1); let ks=0;
     for(let i=-r;i<=r;i++){k[i+r]=Math.exp(-i*i/(2*sig*sig));ks+=k[i+r];}
@@ -21,7 +30,7 @@ FL.halMap=function(sc,prev){
     return o;
   };
   const T=blur(A,3.3), W=blur(T,Math.sqrt(10.5*10.5-3.3*3.3));
-  return {w,h,t:T,g:W,sig};
+  return {w,h,t:T,g:W,sig,key,t0,t1};
 };
 FL.makeCPU=function(NF){
   const out=document.createElement('canvas'); const ctx=out.getContext('2d',{willReadFrequently:true});
@@ -52,7 +61,7 @@ FL.makeCPU=function(NF){
       }else ctx.drawImage(sc,sx,sy,sw,sh,0,0,w,h);
       const im=ctx.getImageData(0,0,w,h),d=im.data,L=data[i],st=p.strength,T=p.tone||null,LP=p.light||null;
       const HA=p.hal>0?p.hal:0; let HM=null;
-      if(HA){ HM=halC.get(sc); HM=FL.halMap(sc,HM); halC.set(sc,HM); }
+      if(HA){ HM=halC.get(sc); HM=FL.halMap(sc,HM,LP); halC.set(sc,HM); }
       // output pixel -> halation map coordinate (the shader's uv, y up): plain window, or uv = M*(v-.5)+C
       const mx=crop&&crop.length===6?crop:null, cw0=crop&&!mx?crop:null;
       const hs=(mp,u,v)=>{   // bilinear sample, u right, v up (texture rows run top-down)
@@ -84,9 +93,9 @@ FL.makeCPU=function(NF){
             if(mx){ u=mx[0]*(vx-.5)+mx[1]*(vy-.5)+mx[4]; v=mx[2]*(vx-.5)+mx[3]*(vy-.5)+mx[5]; }
             else if(cw0){ u=cw0[2]+cw0[0]*vx; v=cw0[3]+cw0[1]*vy; }
             const ht=hs(HM.t,u,v),hw2=hs(HM.g,u,v);
-            const q=Math.max(0,Math.min(1,(.2126*r+.7152*g+.0722*b-.75)/.2)),lm=q*q*(3-2*q);
+            const q=Math.max(0,Math.min(1,(.2126*r+.7152*g+.0722*b-HM.t0)/(HM.t1-HM.t0))),lm=q*q*(3-2*q);
             const lg=Math.max(0,Math.min(1,.2126*R+.7152*G+.0722*B));
-            const ed=(1-lm)*(1-lm)*Math.pow(1-lg,.7)*HA;
+            const ed=(1-lm)*(1-lm)*Math.pow(1-lg,1.2)*Math.pow(HA,.7);
             R=1-(1-R)*(1-Math.min(.97,(1*ht*2+.82*hw2*1.7)*ed));
             G=1-(1-G)*(1-Math.min(.97,(.38*ht*2+.16*hw2*1.7)*ed));
             B=1-(1-B)*(1-Math.min(.97,(.08*ht*2+.05*hw2*1.7)*ed));

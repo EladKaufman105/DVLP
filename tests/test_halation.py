@@ -117,3 +117,46 @@ def test_export_matches_preview(scene):
     assert d.mean() < 2.0, d.mean()
     x, y = OUT[0] // 2, OUT[1] // 2
     assert np.abs(small[y, x] - prev[y, x]).max() < 25
+
+
+# ---- real photos of the owner (sunlit cream air-conditioner on dark foliage; the JPEG is a phone shot, the other a flat, dark render of the RAW shot) ----
+import os
+P160 = "kodak-portra-160"
+DATA = os.path.join(os.path.dirname(__file__), "data")
+
+
+def grow(mask, r):
+    m = Image.fromarray((mask * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(2 * r + 1))
+    return np.asarray(m) > 127
+
+
+@pytest.mark.parametrize("name", ["ac_jpeg.jpg", "ac_raw_render.jpg"])
+def test_real_photo_visible_fringe_clean_elsewhere(page, server, name):
+    data = open(os.path.join(DATA, name), "rb").read()
+    open_image(page, server, data, name)
+    assert page.evaluate("window.__filmLab.FILMS.find(f=>f.slug==='%s').hal" % P160) == 0     # Portra 160 has no halation by itself: the slider drives it
+    off, a20, a60 = render(page, P160, 0), render(page, P160, 20), render(page, P160, 60)
+    lum = off @ np.array([.2126, .7152, .0722], np.float32)
+    emit = lum >= np.percentile(lum, 99)                       # the brightest 1%: sunlit unit, bright board
+    ring = grow(emit, 7) & ~grow(emit, 2) & (lum < 90)         # just outside them, on a dark neighbour
+    assert ring.sum() > 150, ring.sum()
+    g60, g20 = (a60 - off)[ring], (a20 - off)[ring]
+    q60, q20 = np.percentile(g60, 75, axis=0), np.percentile(g20, 75, axis=0)     # the glow is strongest right at the edge: the upper quartile of the ring
+    assert q60[0] > 40 and q60[0] > q60[1] > q60[2], q60                          # orange-red (R > G > B), clearly visible at 60
+    assert q20[0] > 15, q20                                                       # and already showing at 20
+    d = np.abs(a60 - off).max(axis=2)
+    far = ~grow(emit, 40)
+    mid = far & (lum > 60) & (lum < 170)                       # foliage, grass, ground, far from any emitter: no outlines
+    assert mid.sum() > 5000 and d[mid].mean() < 2.0 and np.percentile(d[mid], 99) < 25, (d[mid].mean(), np.percentile(d[mid], 99))
+    core = ~grow(~emit, 3) & emit                              # inside the highlights
+    assert core.sum() > 200 and d[core].max() <= 12, d[core].max()
+
+
+def test_real_photo_gpu_and_cpu_agree(page, server):
+    open_image(page, server, open(os.path.join(DATA, "ac_jpeg.jpg"), "rb").read(), "ac_jpeg.jpg")
+    gpu = render(page, P160, 60)
+    page.evaluate("window.__filmLab.toCPU()")
+    page.wait_for_function("window.__filmLab.engineKind()==='cpu' && window.__filmLab.hasLut(window.__filmLab.S.film)", timeout=30000)
+    cpu = render(page, P160, 60)
+    d = np.abs(gpu - cpu)
+    assert d.mean() < 3.0 and np.percentile(d.max(axis=2), 99.5) < 60, (d.mean(), np.percentile(d.max(axis=2), 99.5))
