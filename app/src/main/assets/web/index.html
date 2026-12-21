@@ -2496,7 +2496,7 @@ function syncDock(){
     }else if(c.type==='date'){
       const on=dateOn(); $('dateSw').setAttribute('aria-checked',on?'true':'false'); $('dateSw').disabled=!hasDate(); $('dateNote').hidden=hasDate(); $('dateNote').textContent=hasDate()?'':tr('date.none');
       $('dFmtRow').hidden=!on||(strip&&ST.style==='booth');
-      d.querySelectorAll('#dFmtRow button').forEach(b=>b.setAttribute('aria-checked',b.dataset.d===S.fx.dfmt?'true':'false'));
+      d.querySelectorAll('#dFmtRow button').forEach(b=>{ b.setAttribute('aria-checked',b.dataset.d===S.fx.dfmt?'true':'false'); b.textContent=(hasDate()&&FL.dateText(S.fx.dateStr,b.dataset.d))||dfmtLbl[b.dataset.d]; });   // show the photo's own date in each format
       $('dateLbl').textContent=strip&&ST.style==='booth'?tr('stp.dateLine'):tr('c.date');
             $('dateSw').setAttribute('aria-label',$('dateLbl').textContent);
     }else if(c.type==='deep'){
