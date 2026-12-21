@@ -155,6 +155,9 @@ def test_deep_defaults_on_for_a_new_user_and_off_persists(browser, server, synth
         ready(pg, server, synth_png)
         assert pg.evaluate("%s.S.deep" % L) is True
         film(pg, "kodak-portra-400")
+        # the reel scrolls to the film; until it has settled, its scroll handler can still commit a neighbour: wait until the film has held for 700 ms
+        pg.wait_for_function("""()=>{ const L=window.__filmLab,i=L.FILMS.findIndex(f=>f.slug==='kodak-portra-400'),w=window.__held=window.__held||{t:performance.now()};
+            if(L.S.film!==i){ w.t=performance.now(); return false; } return performance.now()-w.t>700; }""", timeout=15000)
         assert pg.evaluate("%s.deepOn(%s.S.film)" % (L, L)) is True
         film_group(pg)
         assert pg.get_attribute("#deepSw", "aria-checked") == "true"

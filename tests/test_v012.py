@@ -312,6 +312,7 @@ def test_a2hs_shows_in_ios_mode(browser, server):
     try:
         pg = a2hs_open(ctx, server)
         pg.wait_for_function("document.getElementById('a2hsOv').classList.contains('show')", timeout=8000)
+        pg.wait_for_function("document.getElementById('a2hsImg').naturalWidth>0", timeout=8000)   # the picture decodes a moment after the dialog opens
         r = pg.evaluate("""()=>({title:document.getElementById('a2hsTitle').textContent, steps:[...document.querySelectorAll('#a2hsSteps li')].map(l=>l.textContent), go:document.getElementById('a2hsGo').textContent,
           later:document.getElementById('a2hsLater').hidden, focus:document.activeElement.id, img:document.getElementById('a2hsImg').naturalWidth, modal:document.getElementById('a2hsOv').getAttribute('aria-modal')})""")
         assert r["title"] == "הוסיפו את DVLP למסך הבית" and r["go"] == "הבנתי" and r["later"] is True and r["modal"] == "true"
