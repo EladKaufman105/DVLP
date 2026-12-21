@@ -12,6 +12,7 @@ FL.rcode={
     if(r.halT) L.hal=r.hal;
     if(r.scan&&r.scan!=='none') L.scan=r.scan;
     if(r.push) L.push=r.push;
+    if(r.deep) L.deep=true;
     if(!FL.ltIsDef(r.lt)) L.lt=Object.assign({},r.lt);
     if(!FL.detIsDef(r.det)) L.det=Object.assign({},r.det);
     let code=FL.look.encode(L);
@@ -30,7 +31,7 @@ FL.rcode={
         const a=new TextDecoder().decode(FL.look.unb64(parts[1])).split(',');
         crop=FL.cropClean({a:a[0],sw:a[1]==='1',q:+a[2],fl:a[3]==='1',ang:+a[4],px:+a[5],py:+a[6],z:+a[7]});
       }
-      return {v:1,film:L.film,strength:L.strength,grain:L.grain,grainT:true,hal:L.hal==null?0:L.hal,halT:L.hal!=null,scan:L.scan||'none',push:L.push||0,
+      return {v:1,film:L.film,strength:L.strength,grain:L.grain,grainT:true,hal:L.hal==null?0:L.hal,halT:L.hal!=null,scan:L.scan||'none',push:L.push||0,deep:!!L.deep,
         leak:L.leak,dust:L.dust,seed:L.seed,frame:L.frame,date:!!L.date,dfmt:L.dfmt||FL.DATE_FMTS[0],lt:FL.ltClean(L.lt),det:FL.detClean(L.det),crop};
     }catch(e){ return null; }
   }

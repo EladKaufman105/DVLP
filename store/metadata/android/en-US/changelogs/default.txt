@@ -1,1 +1,1 @@
-Version 0.1.10: Halation now shows on real photos too. The orange-red glow around bright surfaces adapts to each picture, so sunlit areas that are not fully blown out glow as well, in JPEG and RAW. It follows the Halation slider and is clearly visible from the middle of its range.
+Version 0.1.11: new "Deep process" switch. For five film looks it swaps in a physical simulation of the film and its print: truer skin tones, smoother reds and oranges and a softer highlight roll-off. Off by default; works in preview, export, batch and RAW, and travels with shared looks.

@@ -34,7 +34,7 @@ FL.halMap=function(sc,prev,lp){
 };
 FL.makeCPU=function(NF){
   const out=document.createElement('canvas'); const ctx=out.getContext('2d',{willReadFrequently:true});
-  const data=new Array(NF).fill(null); let srcC=null; const halC=new WeakMap();
+  const data=new Array(NF*2).fill(null); /* [0..NF) film LUTs, [NF..2NF) Deep process strips (same layout as the GPU engine) */ let srcC=null; const halC=new WeakMap();
   return {kind:'cpu',fx:false,hal:true,det:false,out,cap:1000,maxTex:8192,
     setSource(c){srcC=c;},makeSource(c){return c;},freeSource(){},
     setLut(i,img){const c=document.createElement('canvas');c.width=1024;c.height=32;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0);data[i]=x.getImageData(0,0,1024,32).data;},
@@ -42,7 +42,8 @@ FL.makeCPU=function(NF){
     /* p.tone = [kContrast, saturation, blackLift, warmR, warmG, warmB] (scanner + push/pull), same maths as the shader; grain is a separate pass (FL.grainCPU) */
     render(i,w,h,p,crop,hnd){
       const sc=hnd||srcC;
-      if(!sc||!data[i]) return false;
+      const li=(p.deep&&data[i+NF])?i+NF:i;   // Deep process: the spectral strip when this film has one and it is loaded
+      if(!sc||!data[li]) return false;
       out.width=w;out.height=h;
       let sx=0,sy=0,sw=sc.width,sh=sc.height;
       if(crop&&crop.length!==6){sx=crop[2]*sw;sy=(1-crop[3]-crop[1])*sh;sw*=crop[0];sh*=crop[1];}
@@ -59,7 +60,7 @@ FL.makeCPU=function(NF){
           ctx.drawImage(sc,0,0); ctx.setTransform(1,0,0,1,0,0);
         }
       }else ctx.drawImage(sc,sx,sy,sw,sh,0,0,w,h);
-      const im=ctx.getImageData(0,0,w,h),d=im.data,L=data[i],st=p.strength,T=p.tone||null,LP=p.light||null;
+      const im=ctx.getImageData(0,0,w,h),d=im.data,L=data[li],st=p.strength,T=p.tone||null,LP=p.light||null;
       const HA=p.hal>0?p.hal:0; let HM=null;
       if(HA){ HM=halC.get(sc); HM=FL.halMap(sc,HM,LP); halC.set(sc,HM); }
       // output pixel -> halation map coordinate (the shader's uv, y up): plain window, or uv = M*(v-.5)+C

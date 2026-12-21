@@ -1,6 +1,6 @@
 /* DVLP - share a look: film + every setting as a short, versioned text code (base64url) that people copy and paste, and a QR code of the same text drawn locally (js/qrcode.js). Old links (…/DVLP/#look=<code>) still import, but the app no longer makes links.
    Layout (bytes): 0 version | 1-2 film hash | 3 strength | 4 grain | 5 flags | 6 scan/push/frame | 7 leak | 8 dust | 9-11 seed | [hal] | [7 x int8 light] | [2 x sharp, denoise] | [name len + utf8] | last: checksum.
-   flags: 1 hal, 2 date, 4 light, 8 details, 16 name, 32+64 date format.   The film is a 16-bit hash of its slug, so the order of the film list can change without breaking old codes. */
+   flags: 1 hal, 2 date, 4 light, 8 details, 16 name, 32+64 date format, 128 Deep process (spectral film strip; codes made before it existed have the bit clear).   The film is a 16-bit hash of its slug, so the order of the film list can change without breaking old codes. */
 window.FL=window.FL||{};
 FL.look={
   VER:1,
@@ -25,7 +25,7 @@ FL.look={
     const hasHal=L.hal!=null, lt=L.lt&&Object.keys(FL.LT_DEF).some(k=>L.lt[k]), det=L.det&&(L.det.sharp||L.det.dn);
     const name=F.cleanName(L.he,48), nb=name?Array.from(new TextEncoder().encode(name)):[];
     const df=Math.max(0,FL.DATE_FMTS.indexOf(L.dfmt));
-    out.push((hasHal?1:0)|(L.date?2:0)|(lt?4:0)|(det?8:0)|(nb.length?16:0)|(df<<5));
+    out.push((hasHal?1:0)|(L.date?2:0)|(lt?4:0)|(det?8:0)|(nb.length?16:0)|(df<<5)|(L.deep?128:0));
     const sc=Math.max(0,F.SCANS.indexOf(L.scan)), pu=Math.max(0,F.PUSHES.indexOf(L.push==null?0:L.push)), fr=Math.max(0,F.FRAMES.indexOf(L.frame));
     out.push(sc|(pu<<2)|(fr<<4));
     out.push(c(L.leak,0,100),c(L.dust,0,100));
@@ -56,6 +56,7 @@ FL.look={
       const sc=F.SCANS[sp&3]; if(sc&&sc!=='none') L.scan=sc;
       const pv=F.PUSHES[(sp>>2)&3]; if(pv) L.push=pv;
       if(L.date){ const d=(fl>>5)&3; if(d>0&&FL.DATE_FMTS[d]) L.dfmt=FL.DATE_FMTS[d]; }
+      if(fl&128) L.deep=true;
       if(fl&1){ L.hal=cl(u[p++],0,100); }
       if(fl&4){ const a=[];for(let i=0;i<7;i++) a.push(i8(u[p++])); L.lt={ev:cl(a[0]*5,-200,200),ct:cl(a[1],-100,100),hi:cl(a[2],-100,100),sh:cl(a[3],-100,100),temp:cl(a[4],-100,100),tint:cl(a[5],-100,100),sat:cl(a[6],-100,100)}; }
       if(fl&8){ L.det={sharp:cl(u[p++],0,100),dn:cl(u[p++],0,100)}; }

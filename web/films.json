@@ -22,6 +22,7 @@
   "negBase": "orange",
   "frame": "neg35",
   "origin": "rt",
+  "deep": true,
   "sources": [
    "https://rawpedia.rawtherapee.com/Film_Emulation",
    "https://github.com/cedeber/hald-clut"
@@ -50,6 +51,7 @@
   "negBase": "orange",
   "frame": "neg35",
   "origin": "rt",
+  "deep": true,
   "sources": [
    "https://rawpedia.rawtherapee.com/Film_Emulation",
    "https://github.com/cedeber/hald-clut"
@@ -78,6 +80,7 @@
   "negBase": "orange",
   "frame": "neg35",
   "origin": "rt",
+  "deep": true,
   "sources": [
    "https://rawpedia.rawtherapee.com/Film_Emulation",
    "https://github.com/cedeber/hald-clut"
@@ -107,6 +110,7 @@
   "negBase": "orange",
   "frame": "neg35",
   "origin": "rt",
+  "deep": true,
   "sources": [
    "https://www.kodak.com/en/still-film/products/professional/",
    "https://rawpedia.rawtherapee.com/Film_Emulation",
@@ -165,6 +169,7 @@
   "negBase": "orange",
   "frame": "neg35",
   "origin": "rt",
+  "deep": true,
   "sources": [
    "https://petapixel.com/2021/01/15/fujifilm-has-discontinued-its-pro-400h-color-negative-film",
    "https://en.wikipedia.org/wiki/Fujicolor_Pro",

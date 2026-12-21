@@ -212,6 +212,7 @@ button{font:inherit;color:inherit;cursor:pointer;transition:transform var(--dur-
 .dial[data-k=date]{display:block}
 .drow{display:flex;align-items:center;gap:10px;min-height:44px}
 .drow .dl{font-size:14px;color:var(--ink)}
+.dhelp{margin:0;padding:0 2px 6px;font-size:12px;line-height:1.35;color:var(--mute)}
 .dfmt{display:grid;grid-template-columns:minmax(0,1fr);min-height:44px;align-items:center}
 .dfmt .seg button{font-family:var(--mono);letter-spacing:0;font-weight:400}
 .cyc{min-height:44px;padding:0 8px;border-radius:22px;border:1px solid var(--ctl);background:transparent;display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;font-weight:500;color:var(--mute);white-space:nowrap}
@@ -1272,7 +1273,7 @@ function splitFilm(name,brand){
 const FILMS=FILMS_DATA.map(f=>{
   const nm=splitFilm(f.name,f.brand);
   return {name:f.name,slug:f.slug,g:GROUPS.indexOf(f.group),type:f.type,speed:f.speed||null,status:f.status||null,statusYear:f.statusYear||0,approx:!!f.approx,adjusted:!!f.adjusted,origin:f.origin||'dvlp',
-    vibe:f.vibe||'',vibeEn:f.vibeEn||'',grain:f.grain||{size:1,chroma:0,amount:25},hal:f.halation||0,negBase:f.negBase||'none',frame:f.frame||'none',brand:nm[0],title:nm[1].replace(/ Style$/,'')};
+    vibe:f.vibe||'',vibeEn:f.vibeEn||'',grain:f.grain||{size:1,chroma:0,amount:25},hal:f.halation||0,negBase:f.negBase||'none',frame:f.frame||'none',deep:!!f.deep,brand:nm[0],title:nm[1].replace(/ Style$/,'')};
 });
 /* the name as printed on the film edge: never "STYLE" */
 const edgeName=f=>f.name.replace(/ Style$/i,'');
@@ -1328,7 +1329,7 @@ window.DVLP=window.DVLP||{}; window.DVLP.haptic=haptic; window.DVLP.hapticLevel=
 /* every button / chip / switch gives a click, except the reel frames (ticks) and the print button (shutter) */
 document.addEventListener('click',e=>{ const t=e.target&&e.target.closest?e.target.closest('button,[role=switch],[role=radio],[role=checkbox],[role=tab]'):null; if(!t||t.disabled||t.closest('[data-nohap],.frame')) return; haptic('click'); },true);
 
-const S={mode:'home',film:Math.max(0,FILMS.findIndex(f=>f.slug==='kodak-portra-400')),strength:DEF.strength,grain:DEF.grain,grainT:false,hal:DEF.hal,halT:false,scan:'none',push:0,fx:Object.assign({},FXDEF,{dateStr:FL.localDate()}),held:false,exporting:false,pend:false,
+const S={mode:'home',film:Math.max(0,FILMS.findIndex(f=>f.slug==='kodak-portra-400')),strength:DEF.strength,grain:DEF.grain,grainT:false,hal:DEF.hal,halT:false,scan:'none',push:0,deep:false,fx:Object.assign({},FXDEF,{dateStr:FL.localDate()}),held:false,exporting:false,pend:false,
   img:null /* {canvas,w,h,name,demo,dt} */, engine:null, lastBlob:null, lastName:'',
   raw:null /* RAW photo being developed: {w,h,data,autoEv,baseline,file,js,...} */, rawP:{ev:0,temp:0,tint:0,hi:0},
   lt:Object.assign({},FL.LT_DEF), det:Object.assign({},FL.DET_DEF), crop:FL.cropDef(), hist:false, clip:null, batch:null,
@@ -1355,7 +1356,7 @@ function applyPrefs(o){
     if(!o) return;
     const i=FILMS.findIndex(f=>f.slug===o.film); if(i>=0) S.film=i;
     for(const k of ['strength','grain','hal']){ const v=Number(o[k]); if(isFinite(v)) S[k]=Math.max(0,Math.min(100,Math.round(v))); }
-    S.halT=!!o.halT; S.grainT=!!o.grainT;
+    S.halT=!!o.halT; S.grainT=!!o.grainT; S.deep=!!o.deep;
     if(SCANS.includes(o.scan)) S.scan=o.scan;
     if(PUSHES.includes(o.push)) S.push=o.push;
     if(FL.DATE_FMTS.includes(o.dfmt)) S.fx.dfmt=o.dfmt;
@@ -1373,7 +1374,7 @@ function loadPrefs(){
   S.saved=FL.loadLooks();
   S.seenHold=lsGet(SEEN_HOLD)==='1'; S.seenReel=lsGet(SEEN_REEL)==='1';
 }
-const prefsObj=()=>({film:FILMS[S.film].slug,strength:S.strength,grain:S.grain,grainT:S.grainT,hal:S.hal,halT:S.halT,scan:S.scan,push:S.push,leak:S.fx.leak,dust:S.fx.dust,seed:S.fx.seed,frame:S.fx.frame,date:S.fx.date,dfmt:S.fx.dfmt,hapt:HAP.lvl});
+const prefsObj=()=>({film:FILMS[S.film].slug,strength:S.strength,grain:S.grain,grainT:S.grainT,hal:S.hal,halT:S.halT,scan:S.scan,push:S.push,deep:S.deep,leak:S.fx.leak,dust:S.fx.dust,seed:S.fx.seed,frame:S.fx.frame,date:S.fx.date,dfmt:S.fx.dfmt,hapt:HAP.lvl});
 function savePrefs(){ lsSet(STORE,JSON.stringify(prefsObj())); }
 function saveFavs(){ lsSet(FAVKEY,JSON.stringify(S.favs)); }
 
@@ -1503,12 +1504,12 @@ void main(){ o=vec4(texture(u_tex,v_uv).rgb,1.); }`;
     // every GL resource lives here, so a restored context can rebuild all of it (see build())
     let pMain,pLum,pThr,pBlur,pCopy,pRaw,fbo,black;
     let ed=null /* the editor's source: {tex,hal} */,prev=null,rawTex=null,rawW=0,rawH=0;
-    let luts=new Array(FILMS.length).fill(null);
+    let luts=new Array(FILMS.length*2).fill(null);   // [0..NF) the film LUTs, [NF..2NF) the Deep process strips of the films that have one
     const E={kind:'webgl',fx:true,det:true,out:cv,cap:Math.min(maxTex,2400),maxTex,lost:false};
     function build(){
       pMain=prog(MAIN);pLum=prog(LUM);pThr=prog(THR);pBlur=prog(BLUR);pCopy=prog(COPY);pRaw=null;
       fbo=gl.createFramebuffer();
-      ed=null;prev=null;rawTex=null;rawW=0;rawH=0;luts=new Array(FILMS.length).fill(null);
+      ed=null;prev=null;rawTex=null;rawW=0;rawH=0;luts=new Array(FILMS.length*2).fill(null);
       // 1x1 black fallback for the halation / previous-frame samplers
       black=mkTex(0,0,gl.LINEAR); gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([0,0,0,255]));
     }
@@ -1643,13 +1644,14 @@ void main(){ o=vec4(texture(u_tex,v_uv).rgb,1.); }`;
         if(E.lost) return false;
         const H=hnd||ed;
         if(!H||!luts[i]) return false;
+        const li=(p.deep&&luts[i+FILMS.length])?i+FILMS.length:i;   // Deep process: the spectral strip when this film has one and it is loaded
         if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}
         if(gl.drawingBufferWidth!==w||gl.drawingBufferHeight!==h) throw new Error('size');
         const U=pMain.u;
         gl.useProgram(pMain.p);
         if(p.hal>0) ensureHal(H,p.light||null);
         gl.useProgram(pMain.p);
-        bind(0,H.tex);bind(1,luts[i]);bind(2,H.hal||black);bind(3,prev||black);
+        bind(0,H.tex);bind(1,luts[li]);bind(2,H.hal||black);bind(3,prev||black);
         gl.uniform2f(U.u_ht,H.ht?H.ht[0]:.75,H.ht?H.ht[1]:.95);
         gl.uniform1i(U.u_src,0);gl.uniform1i(U.u_lut,1);gl.uniform1i(U.u_hal,2);gl.uniform1i(U.u_prev,3);
         gl.uniform1f(U.u_strength,p.strength);gl.uniform1f(U.u_hala,p.hal);
@@ -1689,7 +1691,7 @@ void main(){ o=vec4(texture(u_tex,v_uv).rgb,1.); }`;
 let engine=makeGL()||FL.makeCPU(FILMS.length);
 S.engine=engine;
 const grainer=FL.makeGrain();
-const loaded=new Array(FILMS.length).fill(null);   // decoded <img> per LUT
+const loaded=new Array(FILMS.length*2).fill(null);   // decoded <img> per LUT; [NF+i] = the Deep process strip of film i   // decoded <img> per LUT
 const failed=new Array(FILMS.length).fill(false);
 let lostT=0;
 /* WebGL context lost: wait for the browser to give it back, rebuild every texture and program, repaint. Never restored (4 s) or the rebuild fails: compatibility mode. */
@@ -1740,7 +1742,8 @@ function grainFor(fi){
   const f=FILMS[fi],b=pushT(S.push);
   return FL.grainParams(Math.min(1,effGrainFor(fi)/100*b.ga),f.grain.size*b.gs,f.grain.chroma);
 }
-function baseParams(fi){ return {strength:S.strength/100,hal:effHalFor(fi)/100,leak:engine.fx?S.fx.leak/100:0,dust:engine.fx?S.fx.dust/100:0,seed:S.fx.seed,tone:toneArr()}; }
+const deepOn=fi=>!!(S.deep&&FILMS[fi]&&FILMS[fi].deep);   // Deep process is on for this film (the switch is part of the edit and stays set while another film is open)
+function baseParams(fi){ return {deep:deepOn(fi),strength:S.strength/100,hal:effHalFor(fi)/100,leak:engine.fx?S.fx.leak/100:0,dust:engine.fx?S.fx.dust/100:0,seed:S.fx.seed,tone:toneArr()}; }
 /* light + details of the photo in the editor: before the film LUT, so the film is the last colour step */
 const extrasFor=raw=>({light:FL.lightParams(S.lt,!!raw),det:engine.det?FL.detailParams(S.det):null});
 const extras=()=>extrasFor(!!S.raw);
@@ -1954,7 +1957,7 @@ function thumbsSoon(){ clearTimeout(thumbTT); thumbTT=setTimeout(buildThumbQueue
 function cropFor(ar){ return viewGeom(S.img.w,S.img.h,ar).xf; }
 function lookParams(L){
   const fi=filmIdx(L.film);
-  return {fi,strength:L.strength!=null?L.strength:DEF.strength,grain:L.grain!=null?L.grain:FILMS[fi].grain.amount,grainT:L.grain!=null,hal:L.hal!=null?L.hal:FILMS[fi].hal,leak:L.leak||0,dust:L.dust||0,seed:L.seed||1,frame:FRAMES.includes(L.frame)?L.frame:'none',date:!!L.date,dfmt:FL.DATE_FMTS.includes(L.dfmt)?L.dfmt:null,scan:SCANS.includes(L.scan)?L.scan:'none',push:PUSHES.includes(L.push)?L.push:0,lt:L.lt?FL.ltClean(L.lt):null,det:L.det?FL.detClean(L.det):null};
+  return {fi,strength:L.strength!=null?L.strength:DEF.strength,grain:L.grain!=null?L.grain:FILMS[fi].grain.amount,grainT:L.grain!=null,hal:L.hal!=null?L.hal:FILMS[fi].hal,leak:L.leak||0,dust:L.dust||0,seed:L.seed||1,frame:FRAMES.includes(L.frame)?L.frame:'none',date:!!L.date,dfmt:FL.DATE_FMTS.includes(L.dfmt)?L.dfmt:null,scan:SCANS.includes(L.scan)?L.scan:'none',push:PUSHES.includes(L.push)?L.push:0,lt:L.lt?FL.ltClean(L.lt):null,det:L.det?FL.detClean(L.det):null,deep:!!L.deep};
 }
 function clearThumbs(){ tCache.fill(null); for(const k in lCache) delete lCache[k]; document.querySelectorAll('.th.on').forEach(t=>t.classList.remove('on')); }
 function buildThumbQueue(){
@@ -1976,13 +1979,13 @@ function pumpThumbs(){
       try{
         if(!S.img) continue;
         if(it.f!=null){
-          if(engine.render(it.f,TW,TH,Object.assign({strength:1,hal:0,dev:1},thumbX()),cropFor(1.5))){
+          if(engine.render(it.f,TW,TH,Object.assign({strength:1,hal:0,dev:1,deep:deepOn(it.f)},thumbX()),cropFor(1.5))){
             const c=tCache[it.f]||(tCache[it.f]=document.createElement('canvas')); c.width=TW;c.height=TH; c.getContext('2d').drawImage(engine.out,0,0,TW,TH);
             fr.films[it.f].forEach(o=>blit(o,c));
           }
         }else{
           const p=lookParams(it.l);
-          if(p.fi>=0&&engine.render(p.fi,TW,TH,Object.assign({strength:p.strength/100,hal:p.hal/100,leak:engine.fx?p.leak/100:0,dust:engine.fx?p.dust/100:0,seed:p.seed,dev:1},thumbX()),cropFor(1.5))){
+          if(p.fi>=0&&engine.render(p.fi,TW,TH,Object.assign({deep:p.deep&&FILMS[p.fi].deep,strength:p.strength/100,hal:p.hal/100,leak:engine.fx?p.leak/100:0,dust:engine.fx?p.dust/100:0,seed:p.seed,dev:1},thumbX()),cropFor(1.5))){
             const c=lCache[it.l.id]||(lCache[it.l.id]=document.createElement('canvas')); c.width=TW;c.height=TH; c.getContext('2d').drawImage(engine.out,0,0,TW,TH);
             if(fr.looks[it.l.id]) blit(fr.looks[it.l.id],c);
           }
@@ -2008,10 +2011,22 @@ function loadLut(i){
     im.src='luts/'+FILMS[i].slug+'.png';
   });
 }
+/* Deep process strips (luts/deep/<slug>.png, same 32^3 strip layout): only for the films with "deep": true in films.json. A missing strip just means the normal look is used. */
+function loadDeepLut(i){
+  return new Promise(res=>{
+    const k=FILMS.length+i, im=new Image(); im.decoding='async';
+    im.onload=()=>{ try{ loaded[k]=im; engine.setLut(k,im); }catch(e){}
+      if(S.deep&&FILMS[i].deep&&S.film===i) invalidate();
+      thumbsSoon(); res(); };
+    im.onerror=()=>res();
+    im.src='luts/deep/'+FILMS[i].slug+'.png';
+  });
+}
 async function loadAllLuts(){
   const order=FILMS.map((f,i)=>i).sort((a,b)=>Math.abs(a-S.film)-Math.abs(b-S.film));
   await loadLut(order[0]);
   await Promise.all(order.slice(1).map(loadLut));
+  await Promise.all(order.filter(i=>FILMS[i].deep).map(loadDeepLut));
 }
 
 /* ---------- reel component: fixed centre selector, native momentum scrolling, live selection ---------- */
@@ -2105,7 +2120,7 @@ document.addEventListener('pointerdown',skipDevelop,{capture:true,passive:true})
 
 /* ---------- selection: films, looks, favourites ---------- */
 function lookDirty(){ return !!(S.look&&S.look.snap!==snapKey()); }
-const snapKey=()=>[S.film,S.strength,effGrain(),effHal(),S.fx.leak,S.fx.dust,S.fx.seed,S.fx.frame,S.fx.date,S.scan,S.push].join('|');
+const snapKey=()=>[S.film,S.strength,effGrain(),effHal(),S.fx.leak,S.fx.dust,S.fx.seed,S.fx.frame,S.fx.date,S.scan,S.push,S.deep].join('|');
 function selectFilm(i,scroll,animate,node,silent){
   if(i<0||i>=FILMS.length) return;
   if(S.mode==='strip'&&ST.test){
@@ -2141,7 +2156,7 @@ function applyLook(L,scroll,node,live){
   const p=lookParams(L); if(p.fi<0) return;
   hideDone(); hideSuggest();
   if(!live&&S.img&&S.mode==='edit'){ swapAnim(p.fi); }
-  S.film=p.fi; S.strength=p.strength; S.grain=p.grain; S.grainT=p.grainT; S.scan=p.scan; S.push=p.push;
+  S.film=p.fi; S.strength=p.strength; S.grain=p.grain; S.grainT=p.grainT; S.scan=p.scan; S.push=p.push; S.deep=p.deep;
   if(L.hal!=null){ S.hal=L.hal; S.halT=true; } else { S.hal=0; S.halT=false; }
   S.fx.leak=p.leak; S.fx.dust=p.dust; S.fx.seed=p.seed; S.fx.frame=p.frame; S.fx.date=p.date; S.fx.autoFrame=null; if(p.dfmt) S.fx.dfmt=p.dfmt;
   if(p.lt||p.det){ if(p.lt) S.lt=p.lt; if(p.det) S.det=p.det; syncRawP(); if(S.raw) rawChanged(); thumbsSoon(); }
@@ -2225,6 +2240,7 @@ const CTL=[
  {k:'detsub',l:'c.detsub',edit:1,grp:'light',type:'sub'},
  {k:'sharp',l:'c.sharp',edit:1,det:1,grp:'light',min:0,max:100,step:1,def:()=>0,get:()=>S.det.sharp,set:v=>{S.det.sharp=v;},fmt:v=>''+v,after:()=>ltAfter('sharp')},
  {k:'dn',l:'c.dn',edit:1,det:1,grp:'light',min:0,max:100,step:1,def:()=>0,get:()=>S.det.dn,set:v=>{S.det.dn=v;},fmt:v=>''+v,after:()=>ltAfter('dn')},
+ {k:'deep',l:'c.deep',grp:'film',type:'deep'},
  {k:'strength',l:'c.strength',grp:'film',min:0,max:100,step:1,def:()=>DEF.strength,get:()=>S.strength,set:v=>{S.strength=v;},fmt:v=>v+'%',vt:v=>tr('c.strength.vt',{v})},
  {k:'grain',l:'c.grain',grp:'film',min:0,max:100,step:1,def:()=>FILMS[S.film].grain.amount,get:effGrain,set:v=>{S.grain=v;S.grainT=true;},reset:()=>{S.grainT=false;S.grain=DEF.grain;},fmt:v=>''+v},
  {k:'hal',l:'c.hal',gl:1,grp:'film',min:0,max:100,step:1,def:()=>FILMS[S.film].hal,get:effHal,set:v=>{S.hal=v;S.halT=true;},reset:()=>{S.hal=0;S.halT=false;},fmt:v=>''+v},
@@ -2257,9 +2273,11 @@ function isMod(c){
   if(c.type==='frame') return S.fx.frame!=='none';
   if(c.type==='date') return dateOn()!==dateDef();
   if(c.type==='two') return S.scan!=='none'||S.push!==0;
+  if(c.type==='deep') return deepOn(S.film);
   return c.get()!==c.def();
 }
 function dockAvail(c){
+  if(c.type==='deep') return !!FILMS[S.film].deep;   // only the films with spectral data show the switch
   if(c.det) return S.mode==='edit'&&!!engine.det;
   if(c.gl) return c.k==="hal"?(engine.fx||!!engine.hal):engine.fx;
   if(c.edit) return S.mode==='edit';
@@ -2300,6 +2318,10 @@ function buildDock(){
       sw.addEventListener('click',()=>{ if(S.mode==='strip') ST.date=!ST.date; else S.fx.date=!S.fx.date; afterChange(); });
       inp.addEventListener('input',()=>{ if(/^\d{4}-\d\d-\d\d$/.test(inp.value)){ S.fx.dateStr=inp.value; syncDock(); invalidate(); } });
       d.querySelectorAll('#dFmtRow button').forEach(b=>b.addEventListener('click',()=>{ S.fx.dfmt=b.dataset.d; afterChange(); }));
+    }else if(c.type==='deep'){
+      d.classList.add('wide');
+      d.innerHTML='<div class="drow"><span class="dl" id="deepLbl">'+tr(c.l)+'</span><button type="button" class="swt" id="deepSw" role="switch" aria-checked="false" aria-labelledby="deepLbl" aria-describedby="deepSub"></button></div><p class="dhelp" id="deepSub">'+tr('c.deep.sub')+'</p>';
+      d.querySelector('#deepSw').addEventListener('click',()=>{ S.deep=!S.deep; afterChange(); thumbsSoon(); });
     }else if(c.type==='two'){
       d.classList.add('two');
       d.innerHTML='<button type="button" class="cyc" id="scanBtn" title="'+tr('scan.title')+'"></button><button type="button" class="cyc" id="pushBtn"></button>'+rst;
@@ -2383,6 +2405,8 @@ function syncDock(){
       $('dateLbl').textContent=strip&&ST.style==='booth'?tr('stp.dateLine'):tr('c.date');
       $('dTxt').textContent=fmtDate(S.fx.dateStr); $('dateIn').value=S.fx.dateStr||'';
       $('dateSw').setAttribute('aria-label',$('dateLbl').textContent);
+    }else if(c.type==='deep'){
+      $('deepSw').setAttribute('aria-checked',S.deep?'true':'false');
     }else if(c.type==='two'){
       const sb=$('scanBtn'),pb=$('pushBtn');
       sb.innerHTML=tr('scan.btn')+' <b></b>'; sb.lastChild.textContent=scanLbl[S.scan]; sb.lastChild.className=S.scan==='none'?'':'n'; sb.classList.toggle('on',S.scan!=='none');
@@ -2419,6 +2443,7 @@ function resetState(c){
   if(c.type==='frame'){ S.fx.frame='none'; S.fx.autoFrame=null; }
   else if(c.type==='date'){ if(S.mode==='strip') ST.date=dateDef(); else S.fx.date=false; }
   else if(c.type==='two'){ S.scan='none'; S.push=0; }
+  else if(c.type==='deep'){ S.deep=false; }
   else if(c.type==='aspect'){ const k=S.crop; k.a='orig'; k.sw=false; k.px=k.py=.5; k.z=1; k.safe=false; }
   else if(c.type==='cropbtn'){ const k=S.crop; k.q=0; k.fl=false; k.px=k.py=.5; }
   else if(c.type==='sub') return;
@@ -2441,14 +2466,14 @@ function resetGroup(g){
 function shuffleLeak(){ S.fx.seed=1+Math.floor(Math.random()*99998); if(S.fx.leak<20) S.fx.leak=60; afterChange(); }
 let undoSnap=null;
 function resetAll(){
-  undoSnap={strength:S.strength,grain:S.grain,grainT:S.grainT,hal:S.hal,halT:S.halT,scan:S.scan,push:S.push,fx:Object.assign({},S.fx),lt:Object.assign({},S.lt),det:Object.assign({},S.det),stDate:ST.date,stInv:ST.invert};
-  S.strength=DEF.strength;S.grain=DEF.grain;S.grainT=false;S.hal=DEF.hal;S.halT=false;S.scan='none';S.push=0;
+  undoSnap={deep:S.deep,strength:S.strength,grain:S.grain,grainT:S.grainT,hal:S.hal,halT:S.halT,scan:S.scan,push:S.push,fx:Object.assign({},S.fx),lt:Object.assign({},S.lt),det:Object.assign({},S.det),stDate:ST.date,stInv:ST.invert};
+  S.strength=DEF.strength;S.grain=DEF.grain;S.grainT=false;S.hal=DEF.hal;S.halT=false;S.scan='none';S.push=0;S.deep=false;
   Object.assign(S.fx,{leak:0,dust:0,seed:1,frame:'none',date:false,autoFrame:null});
   ST.date=stDateDef(); ST.invert=false; syncStripUI();
   S.lt=Object.assign({},FL.LT_DEF); S.det=Object.assign({},FL.DET_DEF); syncRawP(); if(S.raw) rawChanged();
   if(dockOpen()) closeLayerUI('dock');
   afterChange(); thumbsSoon();
-  toast(tr('adj.reset'),{btn:tr('undo'),ms:5000,fn:()=>{ const u=undoSnap; if(!u) return; S.strength=u.strength;S.grain=u.grain;S.grainT=u.grainT;S.hal=u.hal;S.halT=u.halT;S.scan=u.scan;S.push=u.push;Object.assign(S.fx,u.fx);S.lt=u.lt;S.det=u.det;syncRawP();ST.date=u.stDate;ST.invert=u.stInv; syncStripUI(); if(S.raw) rawChanged(); afterChange(); thumbsSoon(); }});
+  toast(tr('adj.reset'),{btn:tr('undo'),ms:5000,fn:()=>{ const u=undoSnap; if(!u) return; S.strength=u.strength;S.grain=u.grain;S.grainT=u.grainT;S.hal=u.hal;S.halT=u.halT;S.scan=u.scan;S.push=u.push;S.deep=!!u.deep;Object.assign(S.fx,u.fx);S.lt=u.lt;S.det=u.det;syncRawP();ST.date=u.stDate;ST.invert=u.stInv; syncStripUI(); if(S.raw) rawChanged(); afterChange(); thumbsSoon(); }});
 }
 /* dock open/close: a history layer so Back closes it */
 function setDock(on,silent){
@@ -3514,7 +3539,7 @@ $('histBtn').addEventListener('click',()=>{ S.hist=!S.hist; lsSet('dvlp.hist',S.
 const CATS=['look','light','fx','print','crop'].map(id=>({id,get l(){return tr('cat.'+id);},get d(){return tr('cat.'+id+'.d');}}));
 const CATS_ALL=CATS.map(c=>c.id);
 function recipeNow(){
-  return {v:1,film:FILMS[S.film].slug,strength:S.strength,grain:effGrain(),grainT:S.grainT,hal:effHal(),halT:S.halT,scan:S.scan,push:S.push,leak:S.fx.leak,dust:S.fx.dust,seed:S.fx.seed,
+  return {v:1,film:FILMS[S.film].slug,strength:S.strength,grain:effGrain(),grainT:S.grainT,hal:effHal(),halT:S.halT,scan:S.scan,push:S.push,deep:!!S.deep,leak:S.fx.leak,dust:S.fx.dust,seed:S.fx.seed,
     frame:S.fx.frame,date:S.fx.date,dfmt:S.fx.dfmt,lt:Object.assign({},S.lt),det:Object.assign({},S.det),crop:Object.assign({},S.crop)};
 }
 const num=(v,a,b,d)=>{ v=Number(v); return isFinite(v)?Math.max(a,Math.min(b,Math.round(v))):d; };
@@ -3526,7 +3551,7 @@ function applyRecipe(r,cats){
     if(i>=0){
       if(i!==S.film){ S.look=null; swapAnim(i); S.film=i; }
       S.strength=num(r.strength,0,100,DEF.strength); S.grainT=!!r.grainT; S.grain=r.grainT?num(r.grain,0,100,DEF.grain):DEF.grain; S.halT=!!r.halT; S.hal=r.halT?num(r.hal,0,100,0):0;
-      S.scan=SCANS.includes(r.scan)?r.scan:'none'; S.push=PUSHES.includes(r.push)?r.push:0;
+      S.scan=SCANS.includes(r.scan)?r.scan:'none'; S.push=PUSHES.includes(r.push)?r.push:0; S.deep=!!r.deep;
     }
   }
   if(has('light')){ S.lt=FL.ltClean(r.lt); S.det=FL.detClean(r.det); syncRawP(); if(S.raw) rawChanged(); }
@@ -3683,6 +3708,7 @@ function curLook(name){
   if(S.halT) L.hal=S.hal;
   if(S.scan!=='none') L.scan=S.scan;
   if(S.push!==0) L.push=S.push;
+  if(S.deep&&FILMS[S.film].deep) L.deep=true;
   if(!FL.ltIsDef(S.lt)) L.lt=Object.assign({},S.lt);
   if(!FL.detIsDef(S.det)) L.det=Object.assign({},S.det);
   return L;
@@ -4420,7 +4446,7 @@ try{
   checkHashLook();
   loadAllLuts();
   rollInit();
-  window.__filmLab={S,ST,DEV,NAV,TOUR,tourWanted,FILMS,FL,CTL,grainer,backupObj,restoreBackup,suggestFrame,hasLut:i=>engine.hasLut(i),glTest:a=>engine.ctxTest?engine.ctxTest(a):false,dockSel,openDock,syncDock,toneArr,grainFor,frameCrop,photoDims,effGrain,effHal,showDone,hideDone,renderFull,selectFilm,applyLook,RF,RL,swapAnim,skipDevelop,goHome,enterMode,startTestStrip,saveLook,toggleFav,fr,rawGain,rawWB,engineKind:()=>engine.kind,drawStrip,renderStripBlob,renderStripBlobs,carPlan,carCanvas,storyCanvas,collageCanvas,applyRecipe,recipeNow,CATS_ALL,ROLL,rollRefresh,rollReedit,rollDelete,rollRecord,openRollAll,openRollEntry,restoreRoll,rollExport,maybeBanner,pickForRecipe,doExport,xmpSegFor,openRollSet,beginBatch,batchRun,importLook,lookCodeNow,curLook,openShare,openLookSheet,renameLook,readClip,copyText,beginStrip,addPhotos,stripUsed,syncStripUI,paintStrip,afterChange,syncAll,setTab,openAddSheet,
+  window.__filmLab={S,ST,DEV,NAV,TOUR,tourWanted,FILMS,FL,CTL,grainer,backupObj,restoreBackup,suggestFrame,hasLut:i=>engine.hasLut(i),hasDeep:i=>!!loaded[FILMS.length+i],deepOn,glTest:a=>engine.ctxTest?engine.ctxTest(a):false,dockSel,openDock,syncDock,toneArr,grainFor,frameCrop,photoDims,effGrain,effHal,showDone,hideDone,renderFull,selectFilm,applyLook,RF,RL,swapAnim,skipDevelop,goHome,enterMode,startTestStrip,saveLook,toggleFav,fr,rawGain,rawWB,engineKind:()=>engine.kind,drawStrip,renderStripBlob,renderStripBlobs,carPlan,carCanvas,storyCanvas,collageCanvas,applyRecipe,recipeNow,CATS_ALL,ROLL,rollRefresh,rollReedit,rollDelete,rollRecord,openRollAll,openRollEntry,restoreRoll,rollExport,maybeBanner,pickForRecipe,doExport,xmpSegFor,openRollSet,beginBatch,batchRun,importLook,lookCodeNow,curLook,openShare,openLookSheet,renameLook,readClip,copyText,beginStrip,addPhotos,stripUsed,syncStripUI,paintStrip,afterChange,syncAll,setTab,openAddSheet,
     rawPNG(i,p){ engine.render(i,S.img.w,S.img.h,Object.assign({strength:1,grain:0,hal:0,dev:1},p||{})); const c=document.createElement('canvas');c.width=S.img.w;c.height=S.img.h;c.getContext('2d').drawImage(engine.out,0,0);return c.toDataURL('image/png'); },
     rawPNGat(i,w,h,p){ engine.render(i,w,h,Object.assign({strength:1,grain:0,hal:0,dev:1},p||{})); const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(engine.out,0,0);return c.toDataURL('image/png'); },
     toCPU:()=>fallbackToCPU()};

@@ -22,7 +22,7 @@ def test_film_list_parsed():
     assert len(FILM_SLUGS) == 37 and len(set(FILM_SLUGS)) == 37
 
 
-@pytest.mark.parametrize("path", sorted(glob.glob(os.path.join(LUT_DIR, "*"))))
+@pytest.mark.parametrize("path", sorted(p for p in glob.glob(os.path.join(LUT_DIR, "*")) if os.path.isfile(p)))
 def test_lut_file_format(path):
     assert path.endswith(".png"), "unexpected file in luts/: " + path
     im = Image.open(path)
