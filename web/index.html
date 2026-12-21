@@ -221,7 +221,7 @@ button{font:inherit;color:inherit;cursor:pointer;transition:transform var(--dur-
 .dpi{--dpi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z'/%3E%3C/svg%3E");display:inline-block;flex:none;width:.72em;height:.72em;margin-inline-start:.4em;vertical-align:-.04em;background:var(--accent-grad);-webkit-mask:var(--dpi) center/contain no-repeat;mask:var(--dpi) center/contain no-repeat}
 .nm .dpi{width:15px;height:15px;margin-inline-start:7px;vertical-align:.2em}
 .fzh .nmx .dpi{width:12px;height:12px}
-.dfmt{display:grid;grid-template-columns:minmax(0,1fr);min-height:44px;align-items:center}
+.dfmt{display:grid;grid-template-columns:minmax(0,1fr);min-height:44px;align-items:center;padding-bottom:10px}
 .dfmt .seg button{font-family:var(--mono);letter-spacing:0;font-weight:400}
 .cyc{min-height:44px;padding:0 8px;border-radius:22px;border:1px solid var(--ctl);background:transparent;display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;font-weight:500;color:var(--mute);white-space:nowrap}
 .cyc b{color:var(--ink);font-weight:500}
@@ -1386,7 +1386,8 @@ const RAWDEF={ev:0,temp:0,tint:0,hi:0};
 /* the RAW develop pass owns exposure, temperature, tint and highlight recovery; everything else of the light group runs in the shader on top */
 function syncRawP(){ S.rawP={ev:S.lt.ev,temp:S.lt.temp,tint:S.lt.tint,hi:Math.max(0,-S.lt.hi)}; }
 /* a new photo starts neutral (light, details, crop); a batch keeps the recipe it is built on */
-const defStrength=raw=>(raw===undefined?!!S.raw:raw)?DEF.strengthRaw:DEF.strength;
+/* 100 for a RAW and for any black & white film (it must never keep leftover colour by default), 85 for a colour film on a regular photo */
+const defStrength=(raw,fi)=>((raw===undefined?!!S.raw:raw)||FILMS[fi===undefined?S.film:fi].type==='bw')?DEF.strengthRaw:DEF.strength;
 /* a photo was opened: strength goes to ITS default unless the user (or a look / recipe / code with an explicit strength) set it; a batch keeps a set value for all files and uses each file's default otherwise */
 function autoStrength(){ if(!S.batch) S.strengthT=false; if(!S.strengthT) S.strength=defStrength(); }
 function newPhotoState(){ if(S.batch) return; S.lt=Object.assign({},FL.LT_DEF); S.det=Object.assign({},FL.DET_DEF); S.crop=FL.cropDef(); syncRawP(); }
@@ -2020,7 +2021,7 @@ function thumbsSoon(){ clearTimeout(thumbTT); thumbTT=setTimeout(buildThumbQueue
 function cropFor(ar){ return viewGeom(S.img.w,S.img.h,ar).xf; }
 function lookParams(L){
   const fi=filmIdx(L.film);
-  return {fi,strength:L.strength!=null?L.strength:defStrength(),strengthT:L.strength!=null,grain:L.grain!=null?L.grain:FILMS[fi].grain.amount,grainT:L.grain!=null,hal:L.hal!=null?L.hal:FILMS[fi].hal,leak:L.leak||0,dust:L.dust||0,seed:L.seed||1,frame:FRAMES.includes(L.frame)?L.frame:'none',date:!!L.date,dfmt:FL.DATE_FMTS.includes(L.dfmt)?L.dfmt:null,scan:SCANS.includes(L.scan)?L.scan:'none',push:PUSHES.includes(L.push)?L.push:0,lt:L.lt?FL.ltClean(L.lt):null,det:L.det?FL.detClean(L.det):null,deep:!!L.deep};
+  return {fi,strength:L.strength!=null?L.strength:defStrength(undefined,fi),strengthT:L.strength!=null,grain:L.grain!=null?L.grain:FILMS[fi].grain.amount,grainT:L.grain!=null,hal:L.hal!=null?L.hal:FILMS[fi].hal,leak:L.leak||0,dust:L.dust||0,seed:L.seed||1,frame:FRAMES.includes(L.frame)?L.frame:'none',date:!!L.date,dfmt:FL.DATE_FMTS.includes(L.dfmt)?L.dfmt:null,scan:SCANS.includes(L.scan)?L.scan:'none',push:PUSHES.includes(L.push)?L.push:0,lt:L.lt?FL.ltClean(L.lt):null,det:L.det?FL.detClean(L.det):null,deep:!!L.deep};
 }
 function clearThumbs(){ tCache.fill(null); for(const k in lCache) delete lCache[k]; document.querySelectorAll('.th.on').forEach(t=>t.classList.remove('on')); }
 function buildThumbQueue(){
@@ -2161,7 +2162,7 @@ function liveFilm(i){
   if(S.mode==='home'||i===curFilm()||i<0||i>=FILMS.length) return;
   hideSuggest();
   if(S.mode==='strip'&&ST.test){ const p=ST.photos[ST.sel]; if(!p) return; p.film=i; }
-  else{ S.film=i; S.look=null; }
+  else{ S.film=i; S.look=null; if(!S.strengthT) S.strength=defStrength(); }
   syncReadout(); invalidate();
 }
 function commitFilm(){
@@ -2194,7 +2195,7 @@ function selectFilm(i,scroll,animate,node,silent){
   const changed=i!==S.film;
   if(changed){ S.look=null; hideDone(); }
   if(animate&&changed&&S.img&&S.mode==='edit'){ swapAnim(i); }
-  S.film=i;
+  S.film=i; if(!S.strengthT) S.strength=defStrength();   // an untouched strength follows the film's default (B&W 100, colour 85)
   if(changed&&S.mode==='edit'&&S.img) suggestFrame(i,450);
   savePrefs();
   reelSmooth=!!scroll; reelNode=node||null;
@@ -2410,7 +2411,7 @@ function buildDock(){
         +'<p class="dhelp" id="dateNote" aria-live="polite" hidden></p>'
         +'<div class="dfmt" id="dFmtRow"><div class="seg" role="radiogroup" aria-label="'+tr('date.fmt')+'">'+FL.DATE_FMTS.map(f=>'<button type="button" role="radio" aria-checked="false" data-d="'+f+'" aria-label="'+dfmtAria[f]+'" dir="ltr">'+dfmtLbl[f]+'</button>').join('')+'</div></div>';
       const sw=d.querySelector('#dateSw');
-      sw.addEventListener('click',()=>{ if(!hasDate()) return; if(S.mode==='strip') ST.date=!ST.date; else S.fx.date=!S.fx.date; afterChange(); });
+      sw.addEventListener('click',()=>{ if(!hasDate()) return; if(S.mode==='strip') ST.date=!ST.date; else S.fx.date=!S.fx.date; afterChange(); if(dateOn()) requestAnimationFrame(()=>{ const r=$('dFmtRow'); if(r&&!r.hidden) r.scrollIntoView({block:'end'}); }); });   // the format row appears below the switch: scroll the panel so it is fully in view
       d.querySelectorAll('#dFmtRow button').forEach(b=>b.addEventListener('click',()=>{ S.fx.dfmt=b.dataset.d; afterChange(); }));
     }else if(c.type==='deep'){
       d.classList.add('wide');
@@ -3662,7 +3663,7 @@ function applyRecipe(r,cats){
   if(has('look')){
     const i=filmIdx(r.film);
     if(i>=0){
-      if(i!==S.film){ S.look=null; swapAnim(i); S.film=i; }
+      if(i!==S.film){ S.look=null; swapAnim(i); S.film=i; if(!S.strengthT) S.strength=defStrength(); }
       S.strengthT=isFinite(Number(r.strength))&&r.strength!==null&&r.strength!==''; S.strength=num(r.strength,0,100,defStrength()); S.grainT=!!r.grainT; S.grain=r.grainT?num(r.grain,0,100,DEF.grain):DEF.grain; S.halT=!!r.halT; S.hal=r.halT?num(r.hal,0,100,0):0;
       S.scan=SCANS.includes(r.scan)?r.scan:'none'; S.push=PUSHES.includes(r.push)?r.push:0; S.deep=!!r.deep;
     }

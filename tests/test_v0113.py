@@ -441,3 +441,40 @@ def test_batch_uses_each_files_default_unless_strength_was_set(page, server):
     page.wait_for_function("window.__saved.length===2", timeout=120000)
     assert page.evaluate("window.__used.slice(1).map(u=>u.strength)") == [45, 45]
     assert not page.errors, page.errors
+
+
+# ================================================================ 7. follow-ups: B&W default 100, format row in view
+def test_bw_film_defaults_to_100_and_follows_film_changes_until_touched(page, server):
+    open_bytes(page, server, jpeg(orig=ORIGINAL))
+    sel = "s=>{ const L=window.__filmLab; L.selectFilm(L.FILMS.findIndex(f=>f.slug===s)); }"
+    page.evaluate(sel, "kodak-portra-400")
+    assert strength(page) == 85
+    page.evaluate(sel, "ilford-hp5-plus-400")                       # untouched -> follows the film
+    assert strength(page) == 100 and page.evaluate("%s.defStrength()" % L) == 100
+    page.evaluate(sel, "kodak-portra-400")
+    assert strength(page) == 85
+    page.evaluate(sel, "kodak-tri-x-400")
+    group(page, "film")
+    assert page.input_value("#r-strength") == "100"
+    slide(page, 70)                                                  # a user value stays across films
+    page.evaluate(sel, "kodak-portra-400")
+    assert strength(page) == 70
+    page.evaluate(sel, "ilford-hp5-plus-400")
+    assert strength(page) == 70
+    group_reset(page, "film")
+    assert strength(page) == 100                                     # Reset on a B&W film -> 100
+    page.evaluate(sel, "kodak-portra-400")
+    assert strength(page) == 85
+    # opening a photo while a B&W film is selected starts at 100
+    page.evaluate(sel, "ilford-hp5-plus-400")
+    open_bytes(page, server, jpeg(), name="bw.jpg", fresh=False)
+    assert strength(page) == 100
+    assert not page.errors, page.errors
+
+
+def test_format_row_fully_visible_after_turning_the_stamp_on(page, server):
+    open_bytes(page, server, jpeg(orig=ORIGINAL))
+    stamp_on(page)
+    page.wait_for_function("""()=>{ const r=document.getElementById('dFmtRow').getBoundingClientRect(), p=document.getElementById('dpanel').getBoundingClientRect();
+        return r.height>30 && r.top>=p.top-1 && r.bottom<=p.bottom+1; }""", timeout=5000)
+    assert not page.errors, page.errors
