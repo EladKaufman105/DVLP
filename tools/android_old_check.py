@@ -58,6 +58,7 @@ def tap(pattern, sec=25):
                 a = list(map(int, re.findall(r"\d+", re.search(r'bounds="([^"]*)"', node).group(1))))
                 adb("shell", "input", "tap", str((a[0] + a[2]) // 2), str((a[1] + a[3]) // 2)); return True
         time.sleep(1)
+    print('on screen:', re.findall(r' text="([^"]+)"', x)[:30], adb('shell','dumpsys','window','windows',check=False).split('mCurrentFocus')[-1][:120]); print(adb('shell','uiautomator','dump',check=False)[:200])
     return False
 
 

@@ -579,13 +579,18 @@ class MainActivity : ComponentActivity() {
                     contentResolver.update(s.uri, v, null, null)
                     s.uri.toString()
                 } else {
-                    // the scanner puts the file in the gallery and gives back its content:// address, which Share and Open need
+                    // a gallery row of its own gives the content:// address at once (Share and Open need it); the scanner then fills in the size and dates
                     val path = s.file!!.absolutePath
-                    val found = AtomicReference<Uri?>(null)
-                    val done = CountDownLatch(1)
-                    MediaScannerConnection.scanFile(this@MainActivity, arrayOf(path), null) { _, uri -> found.set(uri); done.countDown() }
-                    done.await(4, TimeUnit.SECONDS)
-                    found.get()?.toString() ?: path
+                    val uri = try {
+                        contentResolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, ContentValues().apply {
+                            @Suppress("DEPRECATION") put(MediaStore.Images.Media.DATA, path)
+                            put(MediaStore.Images.Media.DISPLAY_NAME, s.file.name)
+                            put(MediaStore.Images.Media.MIME_TYPE, mimeFor(s.file.name, ""))
+                            put(MediaStore.Images.Media.DATE_ADDED, System.currentTimeMillis() / 1000)
+                        })
+                    } catch (e: Exception) { Log.w(TAG, "gallery row", e); null }
+                    MediaScannerConnection.scanFile(this@MainActivity, arrayOf(path), null, null)
+                    uri?.toString() ?: path
                 }
             } catch (e: Exception) {
                 Log.e(TAG, "saveCommit", e); discard(s); ""
