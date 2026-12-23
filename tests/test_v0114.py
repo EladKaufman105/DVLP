@@ -186,3 +186,22 @@ def test_share_from_the_roll(browser, apk_server, synth_png):
             pg.screenshot(path=os.environ["DVLP_SHOT"])
     finally:
         ctx.close()
+
+
+# ---------------------------------------------------------------- RAW highlights: one smooth bend up to the file's own white
+def test_raw_highlight_bend_in_shader_and_js_twin():
+    """Mid-tones untouched, never folding back, white exactly at the file's white, and more room below white than the old exponential shoulder left."""
+    import numpy as np
+    html = open(os.path.join(ROOT, "web/index.html"), encoding="utf-8").read()
+    assert "float a=mix(.45,.1,u_hi),W=clamp(u_gain,1.,2.5);" in html and "a=0.45+(0.1-0.45)*(P.hi/100),WP=clampN(gain,1,2.5)" in html   # the GPU pass and its JS twin use the same numbers
+
+    def bend(x, gain, a=.45):
+        w = min(max(gain, 1), 2.5); s = (w - a) / (1 - a); u = np.clip((x - a) / (w - a), 0, 1)
+        return np.where(x < a, x, a + (1 - a) * u * s / (1 + (s - 1) * u))
+    for gain in (.5, 1., 1.11, 1.37, 2.5, 8.):
+        x = np.linspace(0, gain, 4001); y = bend(x, gain)
+        assert (np.diff(y) >= -1e-12).all() and np.allclose(y[x < .45], x[x < .45]) and np.abs(np.diff(y)).max() < 1.01 * gain / 4000, gain
+        if gain >= 1:
+            assert abs(y[-1] - 1) < 1e-9
+    old = lambda x: np.where(x < .78, x, .78 + .22 * (1 - np.exp(-(x - .78) / .22)))
+    assert 1 - bend(np.array([.96]), 1.37)[0] > 1.8 * (1 - old(.96) / old(1.5))
