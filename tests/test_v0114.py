@@ -125,3 +125,64 @@ def test_manifest_and_native_side_agree():
     kt = open(os.path.join(ROOT, "app/src/main/java/com/eladkaufman/dvlp/MainActivity.kt"), encoding="utf-8").read()
     assert "WRITE_EXTERNAL_STORAGE" in man and 'maxSdkVersion="28"' in man
     assert "ActivityResultContracts.RequestPermission()" in kt and "fun storageAsk()" in kt and "fun storageReady()" in kt
+
+
+# ---------------------------------------------------------------- 0.1.15: the gallery first, and Share in the roll
+AND = "Mozilla/5.0 (Linux; Android 14; V2408A) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36"
+
+
+def test_android_opens_the_gallery_and_keeps_a_way_to_files(browser, server, synth_png):
+    ctx = browser.new_context(viewport={"width": 390, "height": 844}, user_agent=AND)
+    pg = ctx.new_page()
+    try:
+        pg.goto(server, wait_until="load")
+        pg.wait_for_function("window.DVLP_ready===true && window.__filmLab", timeout=30000)
+        assert pg.evaluate("['file','fileMulti','fileBatch','fileRoll'].map(i=>document.getElementById(i).accept)") == ["image/*"] * 4
+        b = pg.locator("#hFiles")
+        assert b.is_visible() and b.bounding_box()["height"] >= 44
+        assert ".cr3" in pg.evaluate("document.getElementById('fileAny').accept")
+        with pg.expect_file_chooser() as fc:
+            b.click()
+        fc.value.set_files([{"name": "a.png", "mimeType": "image/png", "buffer": synth_png}])
+        pg.wait_for_function("%s.S.mode==='edit' && %s.S.img && !%s.S.batch" % (L, L, L), timeout=30000)
+    finally:
+        ctx.close()
+
+
+def test_computers_keep_the_raw_list(page, server):
+    page.goto(server, wait_until="load")
+    page.wait_for_function("window.DVLP_ready===true", timeout=30000)
+    acc = page.evaluate("['file','fileMulti','fileBatch','fileRoll'].map(i=>document.getElementById(i).accept)")
+    assert all(".dng" in a and ".cr3" in a for a in acc), acc
+    assert not page.locator("#hFiles").is_visible()
+
+
+def test_share_from_the_roll(browser, apk_server, synth_png):
+    ctx, pg = native_page(browser, ok=True, answer=True)
+    ctx.add_init_script("window.__sh=[];window.__gone=false;DVLPNative.findSaved=(u,n)=>{ __sh.push(['find',u,n]); return __gone?'':(u||'content://byname/1'); };DVLPNative.shareSaved=(u,m)=>{ __sh.push(['share',u,m]); return true; };DVLPNative.shareSavedAll=j=>{ __sh.push(['all',j]); return true; };")
+    try:
+        open_image(pg, apk_server, synth_png)
+        export(pg)
+        pg.wait_for_function("%s.ROLL.entries.length===1" % L, timeout=20000)
+        assert pg.evaluate("%s.ROLL.entries[0].uris" % L) == ["content://media/external/images/media/7"]
+        pg.evaluate("history.back()"); pg.wait_for_function("%s.S.mode==='home'" % L, timeout=10000)
+        pg.locator("#rollStrip .rf").first.click()
+        s = pg.locator("#raShare"); s.wait_for(state="visible", timeout=5000)
+        s.click()
+        assert pg.evaluate("__sh.at(-1)") == ["share", "content://media/external/images/media/7", "image/jpeg"]
+        # a print from before the address was kept: found by its name; a deleted one says so
+        pg.evaluate("%s.ROLL.entries[0].uris=undefined; __sh.length=0" % L); s.click()
+        assert pg.evaluate("__sh[0][2]").endswith(".jpg") and pg.evaluate("__sh[1][1]") == "content://byname/1"
+        pg.evaluate("__gone=true;__sh.length=0"); s.click()
+        assert pg.evaluate("__sh.length") == 1
+        pg.wait_for_function("document.body.innerText.includes('כבר לא בגלריה')", timeout=5000)
+        pg.wait_for_timeout(600)                                                          # the entrance and press animations are over
+        e, h = pg.locator("#raEdit").bounding_box(), s.bounding_box()
+        assert abs(e["y"] - h["y"]) < 2 and e["width"] > h["width"] > 90, (e, h)          # side by side
+        assert pg.evaluate("""()=>{ const r=document.getElementById('toast').getBoundingClientRect(), t=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2); return !!t&&!!t.closest('#toast'); }""")   # on top of the print, not behind it
+        w = [pg.locator(i).bounding_box() for i in ("#raApply", "#raCode", "#raDel")]
+        assert max(x["y"] for x in w) - min(x["y"] for x in w) < 2 and min(x["width"] for x in w) > 90, w
+        if os.environ.get("DVLP_SHOT"):
+            pg.screenshot(path=os.environ["DVLP_SHOT"])
+    finally:
+        ctx.close()

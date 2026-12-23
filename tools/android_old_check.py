@@ -32,7 +32,7 @@ class Page:
 
     def send(self, js):
         self.n += 1
-        self.ws.send(json.dumps({"id": self.n, "method": "Runtime.evaluate", "params": {"expression": js, "awaitPromise": False, "returnByValue": True}}))
+        self.ws.send(json.dumps({"id": self.n, "method": "Runtime.evaluate", "params": {"expression": js, "awaitPromise": False, "returnByValue": True, "userGesture": True}}))
         while True:
             m = json.loads(self.ws.recv())
             if m.get("id") == self.n:
@@ -65,16 +65,32 @@ def tap(pattern, sec=25):
     return False
 
 
+def focus():
+    return " ".join(re.findall(r"mCurrentFocus=Window\{[^}]* (\S+)\}", adb("shell", "dumpsys", "window", check=False)))
+
+
+def pickers(p):
+    """what each "open" button brings up"""
+    for what, want_files in (("hOpen", False), ("hBatch", False), ("hFiles", True)):
+        if not p.wait("!!(window.DVLP_ready===true&&document.getElementById('%s'))" % what, 60):
+            print("NOTE: the page does not run here, pickers not checked"); return
+        p.send("document.querySelector('.tour.show')&&history.back();document.getElementById('%s').click();0" % what)
+        f = ""
+        for _ in range(20):
+            time.sleep(1); f = focus()
+            if f and PKG not in f and "ANR" not in f: break
+        print("%-7s -> %s" % (what, f))
+        docs = "documentsui" in f
+        assert f and PKG not in f and docs == want_files, (what, f)
+        adb("shell", "input", "keyevent", "BACK"); time.sleep(3)
+        if PKG not in focus(): adb("shell", "input", "keyevent", "BACK"); time.sleep(3)
+    print("PICKERS OK")
+
+
 def files(): return [l for l in adb("shell", "ls", "-l", "/sdcard/Pictures/DVLP", check=False).splitlines() if ".jpg" in l]
 
 
-def main():
-    print("Android", adb("shell", "getprop", "ro.build.version.release").strip(), "API", adb("shell", "getprop", "ro.build.version.sdk").strip())
-    adb("shell", "monkey", "-p", PKG, "-c", "android.intent.category.LAUNCHER", "1")
-    p = Page(); time.sleep(4)
-    print("WebView:", p.send("navigator.userAgent"))
-    if not p.wait("typeof claude!=='undefined'&&typeof claude.use==='function'", 30): sys.exit("the save bridge is not in the page")
-    if p.send("DVLPNative.storageReady()") is not False: sys.exit("a fresh install must not have the permission yet")
+def save_old(p):
     save = """(function(){ window.__r=null; claude.use('downloads').then(function(d){ return d.save({filename:'check.jpg',data:new Blob([new Uint8Array(4000000)],{type:'image/jpeg'})}); })
       .then(function(r){ window.__r='ok '+r.uri; },function(e){ window.__r='err '+(e.code||'')+' '+e.message; }); })()"""
     p.send(save)
@@ -87,6 +103,18 @@ def main():
     assert r.startswith("ok content://") and len(files()) == 1 and " 4000000 " in files()[0], (r, files())
     print("SAVE OK")
 
+
+def main():
+    print("Android", adb("shell", "getprop", "ro.build.version.release").strip(), "API", adb("shell", "getprop", "ro.build.version.sdk").strip())
+    adb("shell", "monkey", "-p", PKG, "-c", "android.intent.category.LAUNCHER", "1")
+    p = Page(); time.sleep(4)
+    print("WebView:", p.send("navigator.userAgent"))
+    if not p.wait("typeof claude!=='undefined'&&typeof claude.use==='function'", 30): sys.exit("the save bridge is not in the page")
+    old = int(adb("shell", "getprop", "ro.build.version.sdk").strip()) < 29
+    if p.send("DVLPNative.storageReady()") is not (not old): sys.exit("storage permission state is wrong for this Android")
+    if old: save_old(p)
+    pickers(p)
+    had = len(files())
     if not p.wait("!!(window.DVLP_ready===true&&window.__filmLab)", 60):
         print("NOTE: this emulator's WebView is too old to run the page itself; only the save path was checked"); return
     print("engine:", p.send("__filmLab.engineKind()"), "deviceMemory:", p.send("navigator.deviceMemory"))
@@ -106,7 +134,17 @@ def main():
     if not p.wait("!__filmLab.S.exporting", 300): sys.exit("the export never finished")
     print("\n".join(files()))
     print("share / open buttons:", p.send("JSON.stringify([!!(__filmLab.S.done&&__filmLab.S.done.canShare),!!(__filmLab.S.done&&__filmLab.S.done.canOpen)])"))
-    assert len(files()) == 2, "the export left no picture"
+    assert len(files()) == had + 1, "the export left no picture"
+    # share the print from the roll
+    p.wait("__filmLab.ROLL.entries.length>0", 20)
+    print("address kept:", p.send("JSON.stringify(__filmLab.ROLL.entries[0].uris)"), "| found by name:", p.send("DVLPNative.findSaved('',__filmLab.ROLL.entries[0].name)"), "| a deleted one:", repr(p.send("DVLPNative.findSaved('content://media/external/images/media/999999','')")))
+    assert p.send("DVLPNative.findSaved('',__filmLab.ROLL.entries[0].name)").startswith("content://")
+    assert p.send("DVLPNative.shareSaved(DVLPNative.findSaved(__filmLab.ROLL.entries[0].uris[0],''),'image/jpeg')") is True
+    f = ""
+    for _ in range(15):
+        time.sleep(1); f = focus()
+        if f and PKG not in f: break
+    print("share ->", f); assert re.search("chooser|resolver|share", f, re.I), f
     print(kind, "EXPORT OK")
 
 

@@ -1,6 +1,6 @@
-name: Android 8 and 9 check
+name: Android device check
 
-# A real old Android (emulator): the storage dialog, the saved file, and a RAW export. Run by hand, or by pushing a branch named android-old/*.
+# A real old Android (emulator): the storage dialog, the saved file, the gallery pickers, a RAW export and sharing from the roll. Run by hand, or by pushing a branch named android-old/*.
 on:
   workflow_dispatch:
   push:
@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        api: [27, 28]   # 26: the emulator's own System UI keeps crashing over the dialog
+        api: [27, 28, 34]   # 26: the emulator's own System UI keeps crashing over the dialog
     steps:
       - uses: actions/checkout@v4
         with:
@@ -39,7 +39,7 @@ jobs:
         with:
           api-level: ${{ matrix.api }}
           target: google_apis
-          arch: x86
+          arch: ${{ matrix.api == 34 && 'x86_64' || 'x86' }}
           ram-size: 3072M
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none

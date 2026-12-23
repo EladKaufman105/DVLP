@@ -513,12 +513,14 @@ html[dir=rtl] .save .sdev::before{transform-origin:right center}
 .rsh .rmeta1 bdi{display:inline-block}
 .rsh .rmeta1 i{font-style:normal;color:var(--mute);margin:0 .4em}
 .racts{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
-.racts .main{order:-1;flex:1 1 100%;min-height:52px;font-size:16px}
+.racts .rshare{order:-1;flex:1 1 calc(40% - 4px);min-height:52px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:16px}.racts .rshare svg{width:20px;height:20px;flex:none}
+.racts .main{order:-2;flex:1 1 100%;min-height:52px;font-size:16px}
 .racts .ract{flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;padding:6px 4px;border:1px solid var(--ctl);border-radius:14px;background:transparent;font:500 13px/1.2 var(--he);color:var(--ink)}
 .racts .ract svg{width:20px;height:20px;flex:none}
 .racts .ract.del{border-color:#6a2c20;color:#ff8d6e}
-.racts .ract.main{order:-1;flex:1 1 100%;flex-direction:row;gap:0;border-radius:26px;background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-size:16px}
+.racts .ract.main{order:-2;flex:1 1 100%;flex-direction:row;gap:0;border-radius:26px;background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-size:16px}
 .racts .ract.main svg{display:none}
+.racts.hs :is(.main,.ract.main){flex:1 1 calc(60% - 4px)}   /* together exactly one row, so the three small ones start the next */
 .rsh .racts,.rsh .rmeta1,.rsh .rdet{opacity:0;transform:translateY(10px);transition:opacity var(--dur-1) var(--ease-in),transform var(--dur-1) var(--ease-in)}
 #rollAct.show .racts,#rollAct.show .rmeta1,#rollAct.show .rdet{opacity:1;transform:none;transition:opacity var(--dur-2) var(--ease-out) 150ms,transform var(--dur-3) var(--ease-out) 150ms}
 .rdet{border-top:1px solid #241e1a;padding-top:2px}
@@ -653,6 +655,7 @@ html[dir=rtl] .pdev .pbar b{transform-origin:right center}
   position:relative;flex:1 1 150px;min-height:150px;max-height:clamp(150px,52svh,500px);display:flex;align-items:center;gap:18px;width:100%;padding:26px 20px;overflow:hidden;
   border:1px solid #ff8a63;border-radius:var(--tr);color:var(--accent-ink);text-align:start;
   background:var(--accent-grad);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 10px 28px rgba(255,90,46,.18)}
+.hfiles{flex:none;align-self:center;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:0;background:none;color:var(--mute);font-size:15px}.hfiles svg{width:19px;height:19px;color:var(--edge)}
 .ptile::before,.ptile::after{content:"";position:absolute;left:0;right:0;height:10px;background:var(--sp) 0 0/20px 10px repeat-x;pointer-events:none}
 .ptile::before{top:7px}.ptile::after{bottom:7px}
 .pico{flex:none;display:grid;place-items:center;width:76px;height:76px;border-radius:50%;background:var(--accent-ink);color:var(--accent)}
@@ -943,6 +946,7 @@ html[dir=ltr] #hPriv .sc{transform:none}
     <div class="hact">
       <button type="button" class="resume" id="resume" hidden><canvas id="resCv" width="112" height="112" aria-hidden="true"></canvas><span class="rt"><b data-i18n="resume"></b><span class="rs" id="resSub"></span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
       <button type="button" class="ptile" id="hOpen" data-i18n-aria="open.aria"><span class="pico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-9 8.5"/></svg></span><span class="ptx"><b data-i18n="open.t"></b><span data-i18n-html="open.s"></span></span><i class="pep" aria-hidden="true">DVLP 400 ▸ 1</i></button>
+      <button type="button" class="hfiles" id="hFiles" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 18V6.5a1.5 1.5 0 0 1 1.5-1.5h4l2 2.5h8a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 18z"/></svg><span data-i18n="open.files"></span></button>
       <div class="hsec" role="group" data-i18n-aria="more.ways"><button type="button" class="stile" id="hStrip" data-i18n-aria="strip.aria"><span class="sfr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="1.5"/><path d="M9 6v12M15 6v12M3 9h2M3 15h2M19 9h2M19 15h2"/></svg><i>01</i></span><b data-i18n="strip.t"></b><span class="sh" data-i18n="strip.s"></span></button><button type="button" class="stile" id="hCollage" data-i18n-aria="collage.aria"><span class="sfr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="8" height="10" rx="1"/><rect x="13.5" y="6.5" width="7" height="7" rx="1"/><rect x="5.5" y="15.5" width="7" height="5" rx="1"/><rect x="14.5" y="15.5" width="6" height="5" rx="1"/></svg><i>02</i></span><b data-i18n="collage.t"></b><span class="sh" data-i18n="collage.s"></span></button><button type="button" class="stile" id="hBatch" data-i18n-aria="batch.aria"><span class="sfr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3.5" width="13" height="13" rx="1.5"/><path d="M4 7v12.5h12.5M11 14l2.5-3 2 2 2-2.5 2 2.5"/></svg><i>03</i></span><b data-i18n="batch.t"></b><span class="sh" data-i18n="batch.s"></span></button></div>
       <div class="hstat" id="hStat" hidden role="status"><div class="spin" id="hSpin"></div><p id="hTxt"></p><p class="sub" id="hSub"></p><div class="brow"><button type="button" class="pill" id="hCancel" data-i18n="cancel"></button><button type="button" class="pill" id="hErrBtn" hidden data-i18n="pickOther"></button></div></div>
     </div>
@@ -962,7 +966,8 @@ html[dir=ltr] #hPriv .sc{transform:none}
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5a2 2 0 0 1 2-2h2l1.4-2h6.2l1.4 2h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.3"/></svg>
     </button>
     <input type="file" id="fileBatch" multiple hidden accept="image/*,.dng,.DNG,.cr2,.cr3,.crw,.nef,.nrw,.arw,.srf,.sr2,.raf,.orf,.rw2,.pef,.srw,.raw,.rwl,.3fr,.erf,.kdc,.mrw,.iiq">
-    <input type="file" id="fileMulti" multiple hidden accept=""image/*,.dng,.DNG,.cr2,.cr3,.crw,.nef,.nrw,.arw,.srf,.sr2,.raf,.orf,.rw2,.pef,.srw,.raw,.rwl,.3fr,.erf,.kdc,.mrw,.iiq">
+    <input type="file" id="fileAny" multiple hidden accept="image/*,.dng,.DNG,.cr2,.cr3,.crw,.nef,.nrw,.arw,.srf,.sr2,.raf,.orf,.rw2,.pef,.srw,.raw,.rwl,.3fr,.erf,.kdc,.mrw,.iiq">
+    <input type="file" id="fileMulti" multiple hidden accept="image/*,.dng,.DNG,.cr2,.cr3,.crw,.nef,.nrw,.arw,.srf,.sr2,.raf,.orf,.rw2,.pef,.srw,.raw,.rwl,.3fr,.erf,.kdc,.mrw,.iiq">
     <input type="file" id="file" accept="image/*,.dng,.DNG,.cr2,.cr3,.crw,.nef,.nrw,.arw,.srf,.sr2,.raf,.orf,.rw2,.pef,.srw,.raw,.rwl,.3fr,.erf,.kdc,.mrw,.iiq,image/x-adobe-dng,image/dng,image/x-canon-cr2,image/x-canon-cr3,image/x-nikon-nef,image/x-sony-arw,image/x-fuji-raf,image/x-olympus-orf,image/x-panasonic-rw2,image/x-pentax-pef,image/x-samsung-srw" hidden>
   </header>
 
@@ -1076,6 +1081,7 @@ html[dir=ltr] #hPriv .sc{transform:none}
       <p class="rmeta1" id="raMeta"></p>
       <div class="racts">
         <button type="button" class="pill go main" id="raEdit" data-i18n="edit"></button>
+        <button type="button" class="pill rshare" id="raShare" hidden data-i18n-aria="roll.shareA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4"/><path d="M5 12v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span data-i18n="share"></span></button>
         <button type="button" class="ract" id="raApply" data-i18n-aria="roll.applyNew"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M12 9v6M9 12h6"/></svg><span id="raApplyT" data-i18n="newPhoto"></span></button>
         <button type="button" class="ract" id="raCode" data-i18n-aria="roll.codeA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg><span data-i18n="roll.codeT"></span></button>
         <button type="button" class="ract del" id="raDel" data-i18n-aria="roll.delA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12"/></svg><span data-i18n="delete"></span></button>
@@ -2663,7 +2669,7 @@ function toast(txt,o){
   el.toastTxt.textContent=txt; el.toastIc.toggleAttribute("hidden",o.icon===false);
   el.toastBtn.hidden=!o.btn; if(o.btn){ el.toastBtn.textContent=o.btn; el.toastBtn.onclick=()=>{ hideToast(); o.fn&&o.fn(); }; }
   el.toastX.hidden=!o.sticky;
-  el.toast.classList.toggle('over',!!$('rollOv')&&$('rollOv').classList.contains('show'));
+  el.toast.classList.toggle('over',['rollOv','rollAct'].some(i=>$(i)&&$(i).classList.contains('show')));   // above the roll and above a single print
   el.toast.classList.add('show');
   if(!o.sticky) toast.t=setTimeout(hideToast,o.ms||(o.btn?6000:4000));
 }
@@ -3044,17 +3050,17 @@ async function doExport(){
   el.pr.classList.toggle('rev',!failed_&&performance.now()-t0>ddMs+60&&!RM()); el.pr.classList.remove('busy');
   if(!failed_){ el.pr.classList.add('ok'); await sleep(RM()?120:(fast?160:380)); }
   let status='none'; // none | saved | declined
-  let savedTo='',saveRes=null,saveErr=null;
+  let savedTo='',saveRes=null,saveErr=null; const uris=[];
   if(blob){
     try{
       if(window.claude&&window.claude.use){
         const d=await window.claude.use('downloads');
-        if(d&&typeof d.save==='function'){ for(const f of files){ const r=await d.save({filename:f.name,data:f.blob}); if(!saveRes) saveRes=r||null; } status='saved'; if(saveRes&&saveRes.where==='downloads') savedTo='downloads'; }
+        if(d&&typeof d.save==='function'){ for(const f of files){ const r=await d.save({filename:f.name,data:f.blob}); if(!saveRes) saveRes=r||null; if(r&&typeof r.uri==='string') uris.push(r.uri); } status='saved'; if(saveRes&&saveRes.where==='downloads') savedTo='downloads'; }
       }
     }catch(e){ status='declined'; saveErr=e; console.info('save declined/failed',e); }
   }
   S.lastPrintMs=Math.round(performance.now()-t0);
-  if(blob&&!failed_&&status!=='declined') rollRecord({kind:rkind,n:files.length,name:filename,thumbSrc:files.thumb||files[0].blob,recipe:rec,src:srcInfo,demo:demoImg,strip:rstrip}).catch(e=>console.info('roll',e));
+  if(blob&&!failed_&&status!=='declined') rollRecord({kind:rkind,n:files.length,name:filename,thumbSrc:files.thumb||files[0].blob,recipe:rec,src:srcInfo,demo:demoImg,strip:rstrip,uris}).catch(e=>console.info('roll',e));
   await printOff();
   invalidate();
   const dims=lastDims?'⁦'+lastDims[0]+'×'+lastDims[1]+'⁩':'';
@@ -3805,7 +3811,7 @@ async function batchOne(file,name,B,rec){
     const bsrc={file,hash:null}, xm=await xmpSegFor(rec,bsrc);
     blob=await FL.addExif(blob,meta.dt||FL.dtFrom(new Date()),'DVLP · '+FILMS[S.film].name,meta.exif,xm);
     const sv=await saveBlob(name,blob);
-    if(sv.status==='saved'){ await rollRecord({kind:'batch',n:1,name,thumbSrc:blob,recipe:rec,src:null,hash:bsrc.hash}).catch(()=>{}); return true; }
+    if(sv.status==='saved'){ await rollRecord({kind:'batch',n:1,name,thumbSrc:blob,recipe:rec,src:null,hash:bsrc.hash,uris:sv.res&&sv.res.uri?[sv.res.uri]:[]}).catch(()=>{}); return true; }
     throw Object.assign(new Error('save '+sv.status),{code:sv.err&&sv.err.code});
   }finally{
     if(hd&&engine.freeSource) try{ engine.freeSource(hd); }catch(e){}
@@ -4043,7 +4049,7 @@ async function rollRecord(o){
   }
   const cur=S.look&&allLooks().find(l=>l.id===S.look.id);
   const e={id:FL.roll.newId(),t:Date.now(),seq:FL.roll.nextSeq(),kind:o.kind,n:o.n||1,name:o.name||'',film:rec.film,filmName:fi>=0?edgeName(FILMS[fi]):rec.film,look:(o.kind==='single'||o.kind==='batch')&&cur?lname(cur):'',
-    recipe:rec,code:FL.rcode.encode(rec,false),thumb:th.blob,tw:th.w,th:th.h,tsz:th.blob.size,hash,hasSrc:!!src,srcRaw:!!(src&&src.raw),demo:!!o.demo,strip:o.strip||null};
+    recipe:rec,code:FL.rcode.encode(rec,false),thumb:th.blob,tw:th.w,th:th.h,tsz:th.blob.size,hash,hasSrc:!!src,srcRaw:!!(src&&src.raw),demo:!!o.demo,strip:o.strip||null,uris:(o.uris||[]).filter(u=>/^content:/.test(u))};   // uris: where the full-size file(s) are in the gallery, for Share
   await FL.roll.add(e,src);
   FL.roll.persist();
   await rollRefresh();
@@ -4161,6 +4167,9 @@ function openRollEntry(e,srcEl){
   const ap=$('raApply'); ap.classList.toggle('main',!edit); ap.classList.toggle('go',!edit);
   $('raApplyT').textContent=edit?tr('newPhoto'):tr('roll.applyNewS');
   ap.setAttribute('aria-label',e.kind==='single'||e.kind==='batch'?tr('roll.applyNew'):tr('roll.applyFilm'));
+  // Share needs the full-size file in the gallery (the roll itself keeps a thumbnail); an old multi-slide print does not know where its slides are
+  const n=NAT(),sh=!!(n&&typeof n.findSaved==='function'&&((e.uris&&e.uris.length)||!(e.n>1)));
+  $('raShare').hidden=!sh; document.querySelector('.racts').classList.toggle('hs',sh);
   $('rollAct').classList.add('show'); openLayer('rollAct',()=>{ raFlip(false); $('rollAct').classList.remove('show'); ROLL.cur=null; });
   const go=()=>raFlip(true); if(img.complete&&img.naturalWidth) go(); else { img.decode?img.decode().then(go,go):(img.onload=go); }
   (edit?$('raEdit'):ap).focus({preventScroll:true});
@@ -4205,6 +4214,15 @@ $('rollSel').addEventListener('click',()=>setSelectMode(!ROLL.sel));
 $('rselCancel').addEventListener('click',()=>setSelectMode(false));
 $('rselDel').addEventListener('click',()=>{ if(ROLL.sel&&ROLL.sel.size) rollDelete(Array.from(ROLL.sel)); });
 $('raClose').addEventListener('click',()=>closeLayerUI('rollAct'));
+function rollShare(e){
+  const n=NAT(); if(!e||!n) return;
+  try{
+    const u=(e.uris&&e.uris.length?e.uris:['']).map(x=>n.findSaved(x,x?'':(e.name||''))).filter(Boolean);
+    if(u.length&&(u.length>1?n.shareSavedAll(JSON.stringify(u)):n.shareSaved(u[0],'image/jpeg'))) return;
+  }catch(err){ console.warn('roll share',err); }
+  toast(tr('roll.shareGone'),{icon:false,ms:4500});
+}
+$('raShare').addEventListener('click',()=>rollShare(ROLL.cur));
 $('raEdit').addEventListener('click',()=>{ if(ROLL.cur) rollReedit(ROLL.cur); });
 $('raApply').addEventListener('click',()=>{ if(ROLL.cur) pickForRecipe(ROLL.cur.recipe); });
 $('raCode').addEventListener('click',async()=>{ const e=ROLL.cur; if(!e) return; const ok=await copyText(e.code); toast(ok?tr('roll.codeCopied'):tr('roll.copyFail'),{icon:ok,ms:2600}); });
@@ -4504,6 +4522,14 @@ $('errClose').addEventListener('click',clearErr);
 el.hErrBtn.addEventListener('click',()=>{ clearErr(); el.file.click(); });
 $('busyCancel').addEventListener('click',cancelBusy);
 el.hCancel.addEventListener('click',cancelBusy);
+/* Android: a list of file extensions in accept= opens the file browser, which most people do not find their photos in; plain image/* opens the gallery (phone RAWs are there too).
+   So every "open" goes to the gallery, and a small button on the home screen opens the file browser (camera RAWs in Downloads, a card reader, Drive). Elsewhere the lists stay: a computer's dialog would hide RAW files without them. */
+if(/Android/i.test(navigator.userAgent)){
+  for(const id of ['file','fileMulti','fileBatch','fileRoll']) $(id).accept='image/*';
+  $('hFiles').hidden=false;
+}
+$('hFiles').addEventListener('click',()=>{ clearErr(); $('fileAny').click(); });
+$('fileAny').addEventListener('change',()=>{ const fs=Array.from($('fileAny').files||[]); $('fileAny').value=''; if(fs.length) beginBatch(fs); });   // one file opens as usual, several go to the batch
 $('hOpen').addEventListener('click',()=>{ clearErr(); el.file.click(); });
 $('hStrip').addEventListener('click',()=>{ beginStrip(); enterMode('strip'); el.fileMulti.click(); });
 $('hCollage').addEventListener('click',()=>{ beginStrip(); ST.style='collage'; ST.date=stDateDef(); syncStripUI(); enterMode('strip'); el.fileMulti.click(); });

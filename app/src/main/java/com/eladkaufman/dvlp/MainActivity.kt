@@ -4,6 +4,7 @@ import android.Manifest
 import android.annotation.SuppressLint
 import android.content.ClipData
 import android.content.ClipboardManager
+import android.content.ContentUris
 import android.content.ContentValues
 import android.content.Context
 import android.content.Intent
@@ -38,6 +39,7 @@ import android.webkit.WebViewClient
 import android.widget.FrameLayout
 import androidx.activity.ComponentActivity
 import androidx.activity.OnBackPressedCallback
+import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.core.content.IntentCompat
@@ -89,6 +91,35 @@ class MainActivity : ComponentActivity() {
         registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
             finishChooser(if (uri != null) arrayOf(uri) else null)
         }
+
+    /* the gallery: Android's own photo picker (thumbnails and albums, no permission). The page asks for it with accept="image/*"; a list with file extensions means the file browser. */
+    private val galleryOne =
+        registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri -> finishChooser(if (uri != null) arrayOf(uri) else null) }
+    private val galleryMultiple =
+        registerForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(GALLERY_MAX)) { uris -> finishChooser(uris.toTypedArray()) }
+    /* a phone without the photo picker (old Android): the gallery app itself */
+    private val galleryApp =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { r ->
+            val out = ArrayList<Uri>()
+            if (r.resultCode == RESULT_OK) {
+                val clip = r.data?.clipData
+                if (clip != null) for (i in 0 until clip.itemCount) clip.getItemAt(i).uri?.let { out.add(it) }
+                if (out.isEmpty()) r.data?.data?.let { out.add(it) }
+            }
+            finishChooser(out.toTypedArray())
+        }
+    private fun openGallery(multiple: Boolean) {
+        val images = PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
+        if (ActivityResultContracts.PickVisualMedia.isPhotoPickerAvailable(this)) {
+            if (multiple) galleryMultiple.launch(images) else galleryOne.launch(images)
+            return
+        }
+        try {
+            galleryApp.launch(Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI).putExtra(Intent.EXTRA_ALLOW_MULTIPLE, multiple))
+        } catch (e: Exception) {   // no gallery app at all: the file browser
+            if (multiple) pickMultiple.launch(arrayOf("image/*")) else pickOne.launch(arrayOf("image/*"))
+        }
+    }
 
     /* Android 8 and 9 only: writing to Pictures needs the storage permission, and it has to be asked for at run time (from Android 10 on MediaStore needs none). */
     private val askStorage =
@@ -197,8 +228,10 @@ class MainActivity : ComponentActivity() {
                     // RAW files have no reliable mime type: when the page accepts extensions, show everything
                     val mimes = if (accept.isEmpty() || accept.any { it.startsWith(".") || it == "*/*" }) arrayOf("*/*")
                     else accept.toTypedArray()
+                    val gallery = accept.isNotEmpty() && accept.all { it == "image/*" }
                     return try {
-                        if (params.mode == FileChooserParams.MODE_OPEN_MULTIPLE) pickMultiple.launch(mimes)
+                        if (gallery) openGallery(params.mode == FileChooserParams.MODE_OPEN_MULTIPLE)
+                        else if (params.mode == FileChooserParams.MODE_OPEN_MULTIPLE) pickMultiple.launch(mimes)
                         else pickOne.launch(mimes)
                         true
                     } catch (e: Exception) {
@@ -627,6 +660,41 @@ class MainActivity : ComponentActivity() {
         } catch (e: Exception) { Log.e(TAG, "shareSaved", e); false }
         }
 
+        /* the content:// address of a print saved earlier, for sharing from the roll: the stored one if the file is still there, else (prints made before the address was kept) by name in Pictures/DVLP. "" = gone. */
+        @JavascriptInterface
+        fun findSaved(uriStr: String, name: String): String {
+            return try {
+                val col = arrayOf(MediaStore.Images.Media._ID)
+                if (uriStr.startsWith("content:")) {
+                    val there = contentResolver.query(Uri.parse(uriStr), col, null, null, null)?.use { it.moveToFirst() } ?: false
+                    return if (there) uriStr else ""
+                }
+                if (name.isEmpty() || !storageOk()) return ""
+                val base = MediaStore.Images.Media.EXTERNAL_CONTENT_URI
+                @Suppress("DEPRECATION")
+                val path = if (Build.VERSION.SDK_INT >= 29) MediaStore.Images.Media.RELATIVE_PATH else MediaStore.Images.Media.DATA
+                contentResolver.query(base, col, "${MediaStore.Images.Media.DISPLAY_NAME}=? AND $path LIKE ?", arrayOf(name, "%Pictures/DVLP/%"), "${MediaStore.Images.Media.DATE_ADDED} DESC")
+                    ?.use { if (it.moveToFirst()) ContentUris.withAppendedId(base, it.getLong(0)).toString() else "" } ?: ""
+            } catch (e: Exception) { Log.e(TAG, "findSaved", e); "" }
+        }
+
+        /* several slides of one print, as a JSON array of content:// addresses */
+        @JavascriptInterface
+        fun shareSavedAll(urisJson: String): Boolean {
+            return try {
+                val a = JSONArray(urisJson)
+                val uris = ArrayList<Uri>()
+                for (i in 0 until a.length()) a.getString(i).let { if (it.startsWith("content:")) uris.add(Uri.parse(it)) }
+                if (uris.isEmpty()) return false
+                val clip = ClipData.newRawUri(null, uris[0]).apply { for (u in uris.drop(1)) addItem(ClipData.Item(u)) }
+                val i = Intent(Intent.ACTION_SEND_MULTIPLE).setType("image/jpeg").putParcelableArrayListExtra(Intent.EXTRA_STREAM, uris)
+                    .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                i.clipData = clip
+                runOnUiThread { try { startActivity(Intent.createChooser(i, null)) } catch (e: Exception) { Log.e(TAG, "shareSavedAll", e) } }
+                true
+            } catch (e: Exception) { Log.e(TAG, "shareSavedAll", e); false }
+        }
+
         private fun discard(s: SaveSession) {
             try { s.out.close() } catch (e: Exception) {}
             try { if (s.uri != null) contentResolver.delete(s.uri, null, null) else s.file?.delete() } catch (e: Exception) {}
@@ -642,6 +710,7 @@ class MainActivity : ComponentActivity() {
 
     companion object {
         private const val TAG = "DVLP"
+        private const val GALLERY_MAX = 36   // same as BATCH_MAX in the page
         private const val HOST = "appassets.androidplatform.net"
         private const val EXTRA_HANDLED = "com.eladkaufman.dvlp.HANDLED"
     }
