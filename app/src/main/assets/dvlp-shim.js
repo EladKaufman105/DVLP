@@ -34,10 +34,27 @@
       fr.readAsDataURL(blob.slice(off, Math.min(off + CHUNK, blob.size)));
     });
   }
+  /* Android 8 / 9: the storage permission is asked for the first time a photo is saved. A refusal throws an error with code 'storage' (blocked = the system will not ask again). */
+  var asking = null;
+  function storage() {
+    if (typeof DVLPNative.storageReady !== 'function' || DVLPNative.storageReady()) return Promise.resolve();
+    if (!asking) {
+      asking = new Promise(function (res, rej) {
+        window.__dvlpStorage = function (ok, blocked) {
+          asking = null;
+          if (ok) { res(); return; }
+          var e = new Error('no storage permission'); e.code = 'storage'; e.blocked = !!blocked; rej(e);
+        };
+      });
+      DVLPNative.storageAsk();
+    }
+    return asking;
+  }
   async function save(opts) {
     var filename = opts && opts.filename, data = opts && opts.data;
     if (!filename || !data) throw new Error('bad save arguments');
     if (!(data instanceof Blob)) data = new Blob([data]);
+    await storage();
     var id = DVLPNative.saveBegin(String(filename), data.type || '');
     if (!id) throw new Error('save failed: cannot create file');
     try {

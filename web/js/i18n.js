@@ -328,6 +328,8 @@ window.FL=window.FL||{};
  "save.toGallery":[" בגלריה"," to gallery"],
  "save.toDownloads":[" בהורדות"," to downloads"],
  "save.declined":["השמירה לא הושלמה","Saving didn’t finish"],
+ "save.perm":["כדי לשמור תמונות צריך לאשר ל-DVLP גישה לאחסון","To save photos, allow DVLP to use storage"],
+ "save.permGo":["להגדרות","Settings"],
  "save.showPhoto":["הצגת התמונה","Show photo"],
  "save.failed":["הייצוא נכשל. נסו שוב, או הקטינו את התמונה.","Export failed. Try again, or use a smaller photo."],
  "film.loading":["הפילם עדיין נטען, נסו שוב בעוד רגע","The film is still loading, try again in a moment"],

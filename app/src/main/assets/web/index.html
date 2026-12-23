@@ -1670,6 +1670,7 @@ void main(){ o=vec4(texture(u_tex,v_uv).rgb,1.); }`;
         return c;
       },
       hasRaw(){return !!rawTex;},
+      gone(){return gl.isContextLost();},   // true at once, before the 'lost' event arrives
       clearRaw(){ if(rawTex&&!E.lost){gl.deleteTexture(rawTex);} rawTex=null; },
       devRaw(gain,wb,hi){
         if(!rawTex||E.lost) return false;
@@ -2944,22 +2945,39 @@ function showOverlay(blob){
 }
 function closeOverlay(){ el.ov.classList.remove('show'); }
 el.ovClose.addEventListener('click',()=>closeLayerUI('overlay'));
-function renderFull(type,q,src,fin){
+/* the graphics context died in the middle of an export (a phone short of memory): wait until the editor has its photo back (restored context, or the compatibility engine) */
+async function engineBack(){
+  for(let i=0;i<450;i++){ await sleep(200); if(!engine.lost&&!(engine.gone&&engine.gone())&&!S.loading&&S.img&&engine.hasLut(S.film)&&(!S.raw||S.raw.js||engine.hasRaw())) return true; }
+  return false;
+}
+async function renderFull(type,q,src,fin){
   // full working resolution of the cropped window; toBlob is called in the same task as the draw so the buffer is still valid.
   // src = another photo (batch): {W,H,hd,date,raw}; default = the photo in the editor
+  const own=!src;
   src=src||{W:S.img.w,H:S.img.h,hd:null,date:S.fx.dateStr,raw:!!S.raw,strength:null};
   const D=photoDims(src.W,src.H),crop=frameCrop(src.W,src.H); let w=D.w,h=D.h;
+  const gone=()=>!!(engine.lost||(engine.gone&&engine.gone()));
+  // A failure can show up late: the encoder returns nothing, or the context is lost while it works. Every one of these goes to the next try, at 70% of the size.
   for(let tries=0;tries<4;tries++){
     try{
+      if(window.__dvlpExportFail) window.__dvlpExportFail(tries);   // test hook
       const fp=fullParams(); if(src.strength!=null) fp.strength=src.strength/100;
       renderFull.last={strength:Math.round(fp.strength*100),date:frameOpts(src.date).date};   // test hook: what the last export used
-      if(!engine.render(S.film,w,h,Object.assign(fp,extrasFor(src.raw)),crop,src.hd||undefined)) throw new Error('lut');
+      if(!engine.render(S.film,w,h,Object.assign(fp,extrasFor(src.raw)),crop,src.hd||undefined)) throw new Error(gone()?'context':'lut');
       let out=FL.compose(engine.out,S.fx.frame,frameOpts(src.date));   // frame, borders and date stamp first ...
       const gp=grainFor(S.film); if(gp) out=grainer.apply(out,gp);   // ... then the grain goes over all of it, exactly like the preview
+      if(gone()) throw new Error('context');   // what was drawn after the loss is black
       lastDims=[out.width,out.height];
       if(fin) return fin(out);   // draw it somewhere else right now (the carousel), the buffer is only valid in this task
-      return new Promise((res,rej)=>out.toBlob(b=>b?res(b):rej(new Error('blob')),type,q));
-    }catch(e){ if(tries===3||String(e.message)==='lut') throw e; w=Math.round(w*.7);h=Math.round(h*.7); }
+      const blob=await new Promise((res,rej)=>out.toBlob(b=>b?res(b):rej(new Error('blob')),type,q));
+      if(gone()) throw new Error('context');
+      return blob;
+    }catch(e){
+      if(tries===3||String(e.message)==='lut') throw e;
+      console.warn('export try '+(tries+1)+' failed at '+w+'x'+h,e);
+      if(gone()&&(!own||!(await engineBack()))) throw e;   // a batch photo lived in the lost context: it cannot be drawn again
+      w=Math.max(1,Math.round(w*.7));h=Math.max(1,Math.round(h*.7));
+    }
   }
 }
 function printOn(src,horiz){
@@ -3024,14 +3042,14 @@ async function doExport(){
   el.pr.classList.toggle('rev',!failed_&&performance.now()-t0>ddMs+60&&!RM()); el.pr.classList.remove('busy');
   if(!failed_){ el.pr.classList.add('ok'); await sleep(RM()?120:(fast?160:380)); }
   let status='none'; // none | saved | declined
-  let savedTo='',saveRes=null;
+  let savedTo='',saveRes=null,saveErr=null;
   if(blob){
     try{
       if(window.claude&&window.claude.use){
         const d=await window.claude.use('downloads');
         if(d&&typeof d.save==='function'){ for(const f of files){ const r=await d.save({filename:f.name,data:f.blob}); if(!saveRes) saveRes=r||null; } status='saved'; if(saveRes&&saveRes.where==='downloads') savedTo='downloads'; }
       }
-    }catch(e){ status='declined'; console.info('save declined/failed',e); }
+    }catch(e){ status='declined'; saveErr=e; console.info('save declined/failed',e); }
   }
   S.lastPrintMs=Math.round(performance.now()-t0);
   if(blob&&!failed_&&status!=='declined') rollRecord({kind:rkind,n:files.length,name:filename,thumbSrc:files.thumb||files[0].blob,recipe:rec,src:srcInfo,demo:demoImg,strip:rstrip}).catch(e=>console.info('roll',e));
@@ -3043,6 +3061,7 @@ async function doExport(){
     const uri=(saveRes&&typeof saveRes.uri==='string')?saveRes.uri:'';
     showDone({blob,filename,uri,dims,text:(files.length>1?tr('save.slides',{n:files.length})+(uri?tr('save.toGallery'):savedTo==='downloads'?tr('save.toDownloads'):''):(uri?tr('save.gallery'):savedTo==='downloads'?tr('save.downloads'):tr('save.plain')))});
   }
+  else if(status==='declined'&&saveErr&&saveErr.code==='storage') toast(tr('save.perm'),saveErr.blocked&&NAT()&&NAT().openAppSettings?{icon:false,btn:tr('save.permGo'),sticky:true,fn:()=>NAT().openAppSettings()}:{icon:false,btn:tr('save.showPhoto'),sticky:true,fn:()=>showOverlay(blob)});   // Android 8 / 9 without the storage permission
   else if(status==='declined') toast(tr('save.declined'),{icon:false,btn:tr('save.showPhoto'),sticky:true,fn:()=>showOverlay(blob)});
   else showOverlay(blob);
   el.save.removeAttribute('aria-busy'); el.saveTxt.textContent=saveLabel(); S.exporting=false; updateEnable();
@@ -3785,7 +3804,7 @@ async function batchOne(file,name,B,rec){
     blob=await FL.addExif(blob,meta.dt||FL.dtFrom(new Date()),'DVLP · '+FILMS[S.film].name,meta.exif,xm);
     const sv=await saveBlob(name,blob);
     if(sv.status==='saved'){ await rollRecord({kind:'batch',n:1,name,thumbSrc:blob,recipe:rec,src:null,hash:bsrc.hash}).catch(()=>{}); return true; }
-    throw new Error('save '+sv.status);
+    throw Object.assign(new Error('save '+sv.status),{code:sv.err&&sv.err.code});
   }finally{
     if(hd&&engine.freeSource) try{ engine.freeSource(hd); }catch(e){}
     canvas=null; blob=null;
@@ -3802,7 +3821,7 @@ async function batchRun(){
     let nm=nameOf(files[i])+'-'+slug; let u=nm,k=2; while(used.has(u)) u=nm+'-'+(k++); used.add(u);
     batchProgress(i,n,files[i].name||'');
     await sleep(20);
-    try{ await batchOne(files[i],u+'.jpg',B,rec); ok++; }catch(e){ bad++; console.warn('batch item failed',files[i]&&files[i].name,e); }
+    try{ await batchOne(files[i],u+'.jpg',B,rec); ok++; }catch(e){ bad++; console.warn('batch item failed',files[i]&&files[i].name,e); if(e&&e.code==='storage'){ run.cancel=true; toast(tr('save.perm'),{icon:false,ms:6000}); } }
     batchProgress(i+1,n,files[i].name||'');
     await sleep(10);
   }

@@ -1,11 +1,13 @@
 package com.eladkaufman.dvlp
 
+import android.Manifest
 import android.annotation.SuppressLint
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.ContentValues
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.graphics.Color
 import android.media.MediaScannerConnection
 import android.net.Uri
@@ -87,6 +89,16 @@ class MainActivity : ComponentActivity() {
         registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
             finishChooser(if (uri != null) arrayOf(uri) else null)
         }
+
+    /* Android 8 and 9 only: writing to Pictures needs the storage permission, and it has to be asked for at run time (from Android 10 on MediaStore needs none). */
+    private val askStorage =
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+            // refused and the system will not show the dialog again: only the app's settings page can turn it on
+            val blocked = !granted && !shouldShowRequestPermissionRationale(Manifest.permission.WRITE_EXTERNAL_STORAGE)
+            webView.evaluateJavascript("window.__dvlpStorage&&window.__dvlpStorage($granted,$blocked)", null)
+        }
+    private fun storageOk() = Build.VERSION.SDK_INT >= 29 ||
+        checkSelfPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED
 
     private fun finishChooser(uris: Array<Uri>?) {
         val cb = fileCallback
@@ -490,6 +502,28 @@ class MainActivity : ComponentActivity() {
         }
 
         @JavascriptInterface
+        fun storageReady(): Boolean = storageOk()
+
+        /* shows the system dialog; the answer arrives in window.__dvlpStorage(granted, blocked) */
+        @JavascriptInterface
+        fun storageAsk() {
+            runOnUiThread {
+                try { askStorage.launch(Manifest.permission.WRITE_EXTERNAL_STORAGE) } catch (e: Exception) {
+                    Log.e(TAG, "storageAsk", e)
+                    webView.evaluateJavascript("window.__dvlpStorage&&window.__dvlpStorage(${storageOk()},false)", null)
+                }
+            }
+        }
+
+        @JavascriptInterface
+        fun openAppSettings() {
+            runOnUiThread {
+                try { startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", packageName, null))) }
+                catch (e: Exception) { Log.e(TAG, "openAppSettings", e) }
+            }
+        }
+
+        @JavascriptInterface
         fun saveBegin(filename: String, mimeHint: String): String {
             return try {
                 val name = filename.replace(Regex("[\\\\/:*?\"<>|\\u0000-\\u001f]"), "_").ifBlank { "dvlp.jpg" }
@@ -540,8 +574,13 @@ class MainActivity : ComponentActivity() {
                     contentResolver.update(s.uri, v, null, null)
                     s.uri.toString()
                 } else {
-                    MediaScannerConnection.scanFile(this@MainActivity, arrayOf(s.file!!.absolutePath), null, null)
-                    s.file.absolutePath
+                    // the scanner puts the file in the gallery and gives back its content:// address, which Share and Open need
+                    val path = s.file!!.absolutePath
+                    val found = AtomicReference<Uri?>(null)
+                    val done = CountDownLatch(1)
+                    MediaScannerConnection.scanFile(this@MainActivity, arrayOf(path), null) { _, uri -> found.set(uri); done.countDown() }
+                    done.await(4, TimeUnit.SECONDS)
+                    found.get()?.toString() ?: path
                 }
             } catch (e: Exception) {
                 Log.e(TAG, "saveCommit", e); discard(s); ""
