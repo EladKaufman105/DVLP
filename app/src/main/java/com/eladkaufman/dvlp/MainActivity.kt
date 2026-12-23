@@ -92,7 +92,7 @@ class MainActivity : ComponentActivity() {
             finishChooser(if (uri != null) arrayOf(uri) else null)
         }
 
-    /* the gallery: Android's own photo picker (thumbnails and albums, no permission). The page asks for it with accept="image/*"; a list with file extensions means the file browser. */
+    // the gallery: Android's own photo picker (thumbnails and albums, no permission). The page asks for it with accept="image/*"; a list with file extensions means the file browser.
     private val galleryOne =
         registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri -> finishChooser(if (uri != null) arrayOf(uri) else null) }
     private val galleryMultiple =
