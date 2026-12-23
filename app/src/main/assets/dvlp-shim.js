@@ -3,6 +3,9 @@
   if (window.__dvlpShim || typeof DVLPNative === 'undefined') return;
   window.__dvlpShim = true;
 
+  /* Blob.arrayBuffer() is missing before Chromium 76; opening a RAW and writing EXIF both use it */
+  if (!Blob.prototype.arrayBuffer) Blob.prototype.arrayBuffer = function () { return new Response(this).arrayBuffer(); };
+
   /* ---- safe-area insets (CSS px), the page reads --dv-sa-* next to env(safe-area-inset-*) ---- */
   var cur = null;
   function applyInsets() {

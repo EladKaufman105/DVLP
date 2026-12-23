@@ -161,11 +161,15 @@ class MainActivity : ComponentActivity() {
                     return true
                 }
 
-                override fun onPageStarted(view: WebView, url: String?, favicon: android.graphics.Bitmap?) {
-                    if (!WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) {
-                        view.evaluateJavascript(shimSource, null) // fallback: late, but before any user action
-                    }
+                // Fallback for an old WebView without document-start scripts. In onPageStarted the script can still land in the previous (blank) document
+                // and be lost with it, and then nothing can be saved: so it is given again once the page is there. The script itself runs only once per page.
+                private fun lateShim(view: WebView) {
+                    if (!WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) view.evaluateJavascript(shimSource, null)
                 }
+
+                override fun onPageStarted(view: WebView, url: String?, favicon: android.graphics.Bitmap?) = lateShim(view)
+
+                override fun onPageCommitVisible(view: WebView, url: String?) = lateShim(view)
 
                 override fun doUpdateVisitedHistory(view: WebView, url: String?, isReload: Boolean) {
                     backCallback.isEnabled = view.canGoBack()   // predictive back: when the page has nothing to go back to, the system handles it (back-to-home animation)
@@ -173,6 +177,7 @@ class MainActivity : ComponentActivity() {
 
                 override fun onPageFinished(view: WebView, url: String?) {
                     pageReady = true
+                    lateShim(view)
                     view.evaluateJavascript("window.__dvlpDeliver&&window.__dvlpDeliver()", null)
                 }
 

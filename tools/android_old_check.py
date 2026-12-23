@@ -69,6 +69,7 @@ def main():
     adb("shell", "monkey", "-p", PKG, "-c", "android.intent.category.LAUNCHER", "1")
     p = Page(); time.sleep(4)
     print("WebView:", p.send("navigator.userAgent"))
+    if not p.wait("typeof claude!=='undefined'&&typeof claude.use==='function'", 30): sys.exit("the save bridge is not in the page")
     if p.send("DVLPNative.storageReady()") is not False: sys.exit("a fresh install must not have the permission yet")
     save = """(function(){ window.__r=null; claude.use('downloads').then(function(d){ return d.save({filename:'check.jpg',data:new Blob([new Uint8Array(4000000)],{type:'image/jpeg'})}); })
       .then(function(r){ window.__r='ok '+r.uri; },function(e){ window.__r='err '+(e.code||'')+' '+e.message; }); })()"""
