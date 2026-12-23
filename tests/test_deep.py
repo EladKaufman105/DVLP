@@ -197,3 +197,19 @@ def test_every_deep_film_renders_differently_from_every_other(page, server, synt
                 if a < b:
                     assert np.abs(out[a] - out[b]).mean() > 2.0, (engine, a, b, np.abs(out[a] - out[b]).mean())
             assert np.abs(out[a] - raw(page, a, False)).mean() > 5.0, (engine, a)
+
+
+def test_builtin_looks_follow_the_deep_switch(page, server, synth_png):
+    """A built-in look has no Deep process flag: applying it must not turn the switch off (nor on). Its shared code says what is on screen."""
+    ready(page, server, synth_png)
+    L = "window.__filmLab"
+    for lid in ("b-portrait", "b-cinema"):
+        for on in (True, False):
+            r = page.evaluate("""([id,on])=>{ const L=window.__filmLab, b=L.FL.LOOKS.find(l=>l.id===id); L.S.deep=on; L.applyLook(b,false,null,true);
+              const i=L.FILMS.findIndex(f=>f.slug===b.film); return {deep:L.S.deep, film:L.S.film===i, shown:L.deepOn(i),
+                code:!!L.FL.look.decode(L.lookCodeNow(),L.FILMS.map(f=>f.slug)).deep}; }""", [lid, on])
+            assert r == {"deep": on, "film": True, "shown": on, "code": on}, (lid, on, r)
+    # a look the person saved or received still says on / off for itself
+    page.evaluate("%s.S.deep=true" % L)
+    page.evaluate("%s.applyLook({id:'t9',he:'x',film:'kodak-portra-400',strength:85,grain:20},false,null,true)" % L)
+    assert page.evaluate("%s.S.deep" % L) is False

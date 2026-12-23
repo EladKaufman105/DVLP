@@ -2019,9 +2019,11 @@ const thumbX=()=>editCtx()&&S.img?extras():{};
 /* light / crop moved: the film thumbnails follow, a moment after the finger stops */
 function thumbsSoon(){ clearTimeout(thumbTT); thumbTT=setTimeout(buildThumbQueue,260); }
 function cropFor(ar){ return viewGeom(S.img.w,S.img.h,ar).xf; }
+const isBuiltin=L=>!!L&&FL.LOOKS.some(b=>b.id===L.id);   // a built-in look carries no Deep process flag: it follows the person's own switch
+const asShown=L=>isBuiltin(L)&&deepOn(filmIdx(L.film))?Object.assign({},L,{deep:true}):L;   // the look with Deep process written in: what a shared code must say to render the same elsewhere
 function lookParams(L){
   const fi=filmIdx(L.film);
-  return {fi,strength:L.strength!=null?L.strength:defStrength(undefined,fi),strengthT:L.strength!=null,grain:L.grain!=null?L.grain:FILMS[fi].grain.amount,grainT:L.grain!=null,hal:L.hal!=null?L.hal:FILMS[fi].hal,leak:L.leak||0,dust:L.dust||0,seed:L.seed||1,frame:FRAMES.includes(L.frame)?L.frame:'none',date:!!L.date,dfmt:FL.DATE_FMTS.includes(L.dfmt)?L.dfmt:null,scan:SCANS.includes(L.scan)?L.scan:'none',push:PUSHES.includes(L.push)?L.push:0,lt:L.lt?FL.ltClean(L.lt):null,det:L.det?FL.detClean(L.det):null,deep:!!L.deep};
+  return {fi,strength:L.strength!=null?L.strength:defStrength(undefined,fi),strengthT:L.strength!=null,grain:L.grain!=null?L.grain:FILMS[fi].grain.amount,grainT:L.grain!=null,hal:L.hal!=null?L.hal:FILMS[fi].hal,leak:L.leak||0,dust:L.dust||0,seed:L.seed||1,frame:FRAMES.includes(L.frame)?L.frame:'none',date:!!L.date,dfmt:FL.DATE_FMTS.includes(L.dfmt)?L.dfmt:null,scan:SCANS.includes(L.scan)?L.scan:'none',push:PUSHES.includes(L.push)?L.push:0,lt:L.lt?FL.ltClean(L.lt):null,det:L.det?FL.detClean(L.det):null,deep:isBuiltin(L)?S.deep:!!L.deep};
 }
 function clearThumbs(){ tCache.fill(null); for(const k in lCache) delete lCache[k]; document.querySelectorAll('.th.on').forEach(t=>t.classList.remove('on')); }
 function buildThumbQueue(){
@@ -2221,7 +2223,7 @@ function applyLook(L,scroll,node,live){
   const p=lookParams(L); if(p.fi<0) return;
   hideDone(); hideSuggest();
   if(!live&&S.img&&S.mode==='edit'){ swapAnim(p.fi); }
-  S.film=p.fi; S.strength=p.strength; S.strengthT=p.strengthT; S.grain=p.grain; S.grainT=p.grainT; S.scan=p.scan; S.push=p.push; if(FILMS[p.fi].deep) S.deep=p.deep;   // a look says on/off for the films that have Deep process (no flag = off, as it was shared); a look on another film leaves the switch alone
+  S.film=p.fi; S.strength=p.strength; S.strengthT=p.strengthT; S.grain=p.grain; S.grainT=p.grainT; S.scan=p.scan; S.push=p.push; if(FILMS[p.fi].deep) S.deep=p.deep;   // a look says on/off for the films that have Deep process (no flag = off, as it was shared); built-in looks and looks on another film leave the switch alone
   if(L.hal!=null){ S.hal=L.hal; S.halT=true; } else { S.hal=0; S.halT=false; }
   S.fx.leak=p.leak; S.fx.dust=p.dust; S.fx.seed=p.seed; S.fx.frame=p.frame; S.fx.date=p.date; S.fx.autoFrame=null; if(p.dfmt) S.fx.dfmt=p.dfmt;
   if(p.lt||p.det){ if(p.lt) S.lt=p.lt; if(p.det) S.det=p.det; syncRawP(); if(S.raw) rawChanged(); thumbsSoon(); }
@@ -3835,7 +3837,7 @@ const lookSig=o=>FL.look.encode(Object.assign({},o,{he:''}));
 /* text (a code, a link, a whole chat message) -> saved look. {ok,L} | {ok:false,why:'bad'|'ver'|'film'|'full'|'dup',L?} (dup: L is the look that already has these settings) */
 function importLook(text){
   const pr=FL.look.parseEx(text,slugsNow()); if(!pr.L) return {ok:false,why:pr.err};
-  const L=pr.L, k=lookSig(L), ex=S.saved.find(x=>lookSig(x)===k)||FL.LOOKS.find(x=>lookSig(x)===k);
+  const L=pr.L, k=lookSig(L), ex=S.saved.find(x=>lookSig(x)===k)||FL.LOOKS.find(x=>lookSig(asShown(x))===k);
   if(ex) return {ok:false,why:'dup',L:ex};
   if(S.saved.length>=FL.LOOKS_MAX) return {ok:false,why:'full',L};
   L.id='u'+Date.now().toString(36)+Math.floor(Math.random()*36).toString(36);
@@ -3856,7 +3858,7 @@ function openShare(o){
   if(!o||o.type||o.target) o={};
   if(dockOpen()){ dockThen(()=>openShare(o)); return; }
   let base=null,name='';
-  if(o.look){ base=Object.assign({},o.look); name=o.look.he; }
+  if(o.look){ base=Object.assign({},asShown(o.look)); name=o.look.he; }
   else if(S.mode==='edit'&&S.img){ const cur=S.look&&allLooks().find(l=>l.id===S.look.id); name=cur?lname(cur):''; base=curLook(name||shareDef()); }
   SH.base=base; SH.name=name;
   $('shTabs').hidden=!base; $('shName').value=name||shareDef(); $('shIn').value='';
