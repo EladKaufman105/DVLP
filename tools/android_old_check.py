@@ -54,9 +54,12 @@ def tap(pattern, sec=25):
         x = adb("shell", "cat", "/sdcard/w.xml", check=False)
         for node in re.findall(r"<node [^>]*>", x):
             t = re.search(r' text="([^"]*)"', node)
-            if t and re.fullmatch(pattern, t.group(1), re.I) and 'clickable="true"' in node:
+            if t and t.group(1) == "Close app" and pattern != "Close app": pattern_ = "Close app"   # the emulator's own System UI sometimes crashes on Android 8: get its dialog out of the way
+            else: pattern_ = pattern
+            if t and re.fullmatch(pattern_, t.group(1), re.I) and 'clickable="true"' in node:
                 a = list(map(int, re.findall(r"\d+", re.search(r'bounds="([^"]*)"', node).group(1))))
-                adb("shell", "input", "tap", str((a[0] + a[2]) // 2), str((a[1] + a[3]) // 2)); return True
+                adb("shell", "input", "tap", str((a[0] + a[2]) // 2), str((a[1] + a[3]) // 2))
+                if pattern_ == pattern: return True
         time.sleep(1)
     print('on screen:', re.findall(r' text="([^"]+)"', x)[:30], adb('shell','dumpsys','window','windows',check=False).split('mCurrentFocus')[-1][:120]); print(adb('shell','uiautomator','dump',check=False)[:200])
     return False
@@ -87,17 +90,24 @@ def main():
     if not p.wait("!!(window.DVLP_ready===true&&window.__filmLab)", 60):
         print("NOTE: this emulator's WebView is too old to run the page itself; only the save path was checked"); return
     print("engine:", p.send("__filmLab.engineKind()"), "deviceMemory:", p.send("navigator.deviceMemory"))
+    ready = "!!(__filmLab.S.mode==='edit'&&__filmLab.S.img&&!__filmLab.S.loading&&__filmLab.hasLut(__filmLab.S.film)&&__filmLab.hasDeep(__filmLab.S.film))"
     b = base64.b64encode(open(sys.argv[1], "rb").read()).decode(); p.send("window.__b=''")
     for i in range(0, len(b), 500000): p.send("window.__b+=%s;0" % json.dumps(b[i:i + 500000]))
     p.send("""(function(){var s=atob(__b),u=new Uint8Array(s.length);for(var i=0;i<s.length;i++)u[i]=s.charCodeAt(i);window.__b='';DVLP_openFiles([new File([u],'raw.dng',{type:'image/x-adobe-dng'})]);})();0""")
-    if not p.wait("!!(__filmLab.S.mode==='edit'&&__filmLab.S.img&&__filmLab.S.raw&&!__filmLab.S.loading&&__filmLab.hasLut(__filmLab.S.film)&&__filmLab.hasDeep(__filmLab.S.film))", 240): sys.exit("the RAW did not open")
-    print("RAW open:", p.send("__filmLab.S.img.w+'x'+__filmLab.S.img.h"))
+    kind = "RAW"
+    if not p.wait(ready, 90):
+        # the RAW decoder needs a newer WebAssembly than this emulator's 2018 WebView has: export an ordinary photo instead
+        kind = "PHOTO"; print("NOTE: the RAW decoder does not run in this WebView, using an ordinary photo")
+        p.send("""(function(){var c=document.createElement('canvas');c.width=1200;c.height=800;var x=c.getContext('2d'),g=x.createLinearGradient(0,0,1200,800);g.addColorStop(0,'#fc8');g.addColorStop(1,'#148');x.fillStyle=g;x.fillRect(0,0,1200,800);
+          c.toBlob(function(b){DVLP_openFiles([new File([b],'photo.jpg',{type:'image/jpeg'})]);},'image/jpeg');})();0""")
+        if not p.wait(ready, 90): sys.exit("the photo did not open")
+    print(kind, "open:", p.send("__filmLab.S.img.w+'x'+__filmLab.S.img.h"))
     time.sleep(3); p.send("document.getElementById('saveBtn').click();0"); time.sleep(2)
     if not p.wait("!__filmLab.S.exporting", 300): sys.exit("the export never finished")
-    print("toast:", p.send("document.getElementById('toast').textContent"), "| done:", p.send("document.getElementById('doneBar')?document.getElementById('doneBar').textContent:''"))
     print("\n".join(files()))
-    assert len(files()) == 2, "the RAW export left no picture"
-    print("RAW EXPORT OK")
+    print("share / open buttons:", p.send("JSON.stringify([!!(__filmLab.S.done&&__filmLab.S.done.canShare),!!(__filmLab.S.done&&__filmLab.S.done.canOpen)])"))
+    assert len(files()) == 2, "the export left no picture"
+    print(kind, "EXPORT OK")
 
 
 main()
