@@ -127,6 +127,6 @@ def test_store_icons():
 
 
 def test_changelogs():
-    for loc, word in (("en-US", "Deep process"), ("he-IL", "עיבוד עמוק")):
+    for loc in ("en-US", "he-IL"):   # "what's new" is about this version: its number, within Play's 500 characters
         t = open(os.path.join(ROOT, "store/metadata/android", loc, "changelogs/default.txt"), encoding="utf-8").read()
-        assert len(t) <= 500 and word in t and open(os.path.join(ROOT, "VERSION")).read().strip() in t
+        assert 80 < len(t) <= 500 and open(os.path.join(ROOT, "VERSION")).read().strip() in t
