@@ -15,7 +15,8 @@ What it does per film: bakes sRGB -> sRGB cubes, picks the input exposure ("stop
 then normalises the result per channel in linear light (paper white -> 255, film black -> 6/255) and writes a 32x32x32 strip in DVLP's strip layout
 (1024x32, pixel x = B*32+R, y = G, sRGB in and out). These two steps (calibration + normalisation) are the "modified by DVLP" changes listed in CHANGELOG.txt.
 Note: the simulator's --stops-above-gray flag is ignored in v0.3.4 (a dest mismatch), so the exposure is passed through a TOML spec instead.
-Reversal (slide) films are not supported: its LUT tool always runs a print stage.
+Reversal (slide) films have no paper print, and the simulator's LUT tool always runs one. They are baked by tools/deep_slide_cube.py (a stand-alone GPL program,
+run with the Python next to --bin), and their shadows are opened a little (open_shadows): a phone photo already carries contrast of its own under the slide's.
 """
 import argparse, glob, os, subprocess, sys, tempfile
 import numpy as np
@@ -30,6 +31,10 @@ FILMS = {
     "kodak-portra-800": ("kodak_portra_800", "kodak_portra_endura"),
     "kodak-ektar-100": ("kodak_ektar_100", "kodak_portra_endura"),
     "fuji-400h": ("fujifilm_pro_400h", "fujifilm_crystal_archive_typeii"),
+    # slides: no print
+    "fuji-provia-100f": ("fujifilm_provia_100f", None),
+    "kodak-kodachrome-64": ("kodak_kodachrome_64", None),
+    "kodak-ektachrome-e100-style": ("kodak_ektachrome_100", None),
 }
 N = 32
 BLACK = 6 / 255.0
@@ -69,7 +74,17 @@ def normalise(c):
     return enc(np.clip(lb + (lin(c) - lin(k)) * (1 - lb) / (lin(w) - lin(k)), 0, 1))
 
 
+def open_shadows(c, amount=0.65, grey=118 / 255.0):
+    """Tone only: lifts the range between film black (BLACK, kept) and mid grey (kept). The three channels get one common gain, so the colours stay the film's."""
+    y = enc(lin(c) @ np.array([0.2126, 0.7152, 0.0722])); t = np.clip((y - BLACK) / (grey - BLACK), 0, 1)
+    return np.clip(c * ((y + amount * (y - BLACK).clip(0) * (1 - t) ** 2) / np.maximum(y, 1e-6))[..., None], 0, 1)
+
+
 def bake(exe, film, prt, stops, res, name, tmp):
+    if prt is None:
+        out = os.path.join(tmp, name + ".cube")
+        subprocess.run([os.path.join(os.path.dirname(os.path.abspath(exe)), "python"), os.path.join(ROOT, "tools", "deep_slide_cube.py"), film, str(stops), str(res), out], check=True, capture_output=True)
+        return load_cube(out)
     spec = os.path.join(tmp, name + ".toml")
     open(spec, "w").write('film_profile="%s"\nprint_profiles=["%s"]\ninput_color_space="sRGB"\noutput_color_space="sRGB"\nresolution=%d\nstops_above_midgray=%s\n' % (film, prt, res, stops))
     subprocess.run([exe, "build", "--from", spec, "--name", name, "--out", tmp], check=True, capture_output=True)
@@ -90,6 +105,7 @@ def main():
             if not (ys[0] < 118 < ys[-1]): sys.exit("%s: calibration out of range %s" % (slug, ys))
             stops = round(float(np.interp(118, ys, xs)), 2)
             cube = normalise(bake(a.bin, film, prt, stops, N, "final_" + slug, tmp))
+            if prt is None: cube = open_shadows(cube)
             strip = np.clip(np.rint(cube * 255), 0, 255).astype(np.uint8).transpose(1, 0, 2, 3).reshape(N, N * N, 3)
             Image.fromarray(strip).save(os.path.join(OUT, slug + ".png"), optimize=True)
             print("%-18s stops %.2f  grey118 -> %.1f  -> %s.png" % (slug, stops, trilinear(np.full(3, 118 / 255.0), cube)[1] * 255, slug))

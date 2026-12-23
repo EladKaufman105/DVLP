@@ -7,7 +7,7 @@ from PIL import Image
 
 from conftest import WEB, open_image
 
-DEEP = ["kodak-portra-160", "kodak-portra-400", "kodak-portra-800", "kodak-ektar-100", "fuji-400h"]
+DEEP = ["kodak-portra-160", "kodak-portra-400", "kodak-portra-800", "kodak-ektar-100", "fuji-400h", "fuji-provia-100f", "kodak-kodachrome-64", "kodak-ektachrome-e100-style"]
 PLAIN = "ilford-hp5-plus-400"
 FILMS = json.load(open(os.path.join(WEB, "films.json"), encoding="utf-8"))
 

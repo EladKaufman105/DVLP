@@ -1,1 +1,1 @@
-Version 0.1.15: "Open a photo" now goes straight to your gallery, with a small separate button for files. Share a photo right from the roll. An important fix for Android 8 and 9: the app asks for storage permission, so photos reach the gallery. Also clearer wording in the welcome tour.
+Version 0.1.16: "Deep process" now covers three slide films too. The colours are worked out from the film itself, with no print stage, like a slide held up to the light.

@@ -20,9 +20,9 @@ Earlier looks converted from Stuart Sowerby's X-Trans III HaldCLUTs had no state
 
 | Component | Version | Author | Licence | Texts |
 |---|---|---|---|---|
-| Spectral film profiles and LUTs (5 film strips) | 0.3.4 | Andrea Volpato, https://github.com/andreavolpato/spektrafilm | CC BY-SA 4.0 | `web/luts/deep/LICENSE`, `CHANGELOG.txt`, `SPEKTRAFILM_LICENSE.txt` (also in `web/licenses/Deep-process-*.txt`) |
+| Spectral film profiles and LUTs (8 film strips) | 0.3.4 | Andrea Volpato, https://github.com/andreavolpato/spektrafilm | CC BY-SA 4.0 | `web/luts/deep/LICENSE`, `CHANGELOG.txt`, `SPEKTRAFILM_LICENSE.txt` (also in `web/licenses/Deep-process-*.txt`) |
 
-The five strips (Portra 160/400/800, Ektar 100, Pro 400H) were baked with the author's command-line tool, run as an external program by `tools/bake_deep.py`; none of its code is part of DVLP. **Changes by DVLP:** exposure calibration and black/white normalisation, converted to 1024x32 PNG strips. The strips are shared under the same licence, CC BY-SA 4.0.
+The eight strips were baked with the author's simulator, run as an external program by `tools/bake_deep.py`: Portra 160/400/800, Ektar 100 and Pro 400H with his command-line tool, and the slide films Provia 100F, Kodachrome 64 and Ektachrome 100 (no print stage, shadows lifted a little) through `tools/deep_slide_cube.py`, a build-time script under the GPL that is not part of the app; none of its code is part of DVLP. **Changes by DVLP:** exposure calibration and black/white normalisation, converted to 1024x32 PNG strips. The strips are shared under the same licence, CC BY-SA 4.0.
 
 ## RAW decoding (web/raw, unmodified)
 

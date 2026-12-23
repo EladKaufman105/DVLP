@@ -603,6 +603,7 @@
   "negBase": "none",
   "frame": "none",
   "origin": "rt",
+  "deep": true,
   "sources": [
    "https://petapixel.com/2021/10/16/fujifilm-ends-the-fujicolor-pro-line-and-velvia-50-sheet-film",
    "https://rawpedia.rawtherapee.com/Film_Emulation",
@@ -691,6 +692,7 @@
   "negBase": "none",
   "frame": "none",
   "origin": "rt",
+  "deep": true,
   "sources": [
    "https://en.wikipedia.org/wiki/Kodachrome",
    "https://rawpedia.rawtherapee.com/Film_Emulation",
@@ -751,6 +753,7 @@
   "negBase": "none",
   "frame": "none",
   "origin": "dvlp",
+  "deep": true,
   "sources": [
    "https://en.wikipedia.org/wiki/Kodak_Ektachrome",
    "https://www.kodak.com/en/still-film/products/professional/"
