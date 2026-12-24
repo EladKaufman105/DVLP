@@ -65,6 +65,14 @@ button{font:inherit;color:inherit;cursor:pointer;transition:transform var(--dur-
 .app[data-mode=edit] .stage{flex:1 1 0;min-height:140px;max-height:none}
 .stage canvas{display:block;max-width:100%;max-height:100%;-webkit-touch-callout:none}
 .stage.framed #view{filter:drop-shadow(0 10px 26px rgba(0,0,0,.65))}
+.stage.vz{cursor:grab}
+.stage.vz #view{filter:none}
+.stage.vz .hint{display:none}
+.vzc{position:absolute;z-index:3;bottom:6px;left:50%;transform:translateX(-50%);min-width:64px;height:44px;padding:0;border:0;background:none;direction:ltr}
+.vzc[hidden]{display:none}
+.vzc b{font-weight:inherit}
+.vzc svg{width:15px;height:15px}
+.vzc span{display:inline-flex;align-items:center;gap:7px;padding:6px 14px;border-radius:999px;background:var(--pill);color:var(--ink);font:500 14px/1.3 var(--cond);letter-spacing:.03em}
 .rim{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(120% 60% at 50% 0%,rgba(255,90,46,.2),rgba(255,90,46,0) 62%)}
 .hot .rim{opacity:1}
 .badge,.hint,.orig{position:absolute;z-index:2;pointer-events:none;border-radius:999px;background:var(--pill);font:400 13px/1.3 var(--he);padding:6px 14px;color:var(--ink)}
@@ -975,6 +983,7 @@ html[dir=ltr] #hPriv .sc{transform:none}
     <canvas id="view" width="2" height="2"></canvas>
     <div class="sw" id="sw"><div class="swi" id="swi"><canvas id="stCv" width="2" height="2" role="img" data-i18n-aria="stage.cv"></canvas><i class="selbox" id="selBox" hidden></i><div id="cdvs" hidden style="position:absolute;inset:0;pointer-events:none"></div></div></div>
     <button type="button" class="ibtn zoom" id="zoomBtn" aria-pressed="false" data-i18n-aria="zoom.in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    <button type="button" class="vzc" id="vzChip" hidden data-i18n-aria="vz.fit"><span><b id="vzTxt"></b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></span></button>
     <div class="cdv1" id="carG" hidden aria-hidden="true"></div>
     <div class="safez" id="safeZ" aria-hidden="true"><i class="t"><span data-i18n="safe.top"></span></i><i class="b"><span data-i18n="safe.bot"></span></i></div>
     <div class="hist" id="hist" aria-hidden="true"><canvas id="histCv" width="240" height="104"></canvas><div class="hc2"><i class="lo" id="histLo"></i><i class="hi" id="histHi"></i></div></div>
@@ -1825,21 +1834,46 @@ function frameAr(W,H){ const f=S.fx.frame; if(f!=='instax'&&f!=='pan') return nu
 function frameCrop(W,H){ if(!S.img) return null; W=W||S.img.w; H=H||S.img.h; return viewGeom(W,H,frameAr(W,H)).xf; }
 function photoDims(W,H){ W=W||S.img.w; H=H||S.img.h; const v=viewGeom(W,H,frameAr(W,H)); return {w:v.w,h:v.h}; }
 
+/* looking closely (two fingers): only how the picture is shown on screen. It is a CSS transform on the preview canvas and never touches S.crop, so the export is always the whole picture.
+   While something changes the preview is drawn at its normal size; 200 ms after it stops it is drawn again with more pixels (hi). */
+const VZ={z:1,x:0,y:0,hi:false,rz:1,img:null,t:0};
+function vzMax(){ const z=S.zv; return z&&S.img?clampN(2*photoDims().w/Math.max(1,z.cw*Math.min(window.devicePixelRatio||1,3)),4,10):4; }
+function vzZero(){ clearTimeout(VZ.t); VZ.z=1; VZ.x=VZ.y=0; VZ.hi=false; VZ.img=S.img; }
+function vzReset(){ const was=VZ.hi; vzZero(); vzApply(); placeOverlays(); if(was) invalidate(); }
+function vzApply(){
+  const z=S.zv,on=VZ.z>1; if(!z) return;
+  const lx=Math.max(0,(z.cw*VZ.z-el.stage.clientWidth)/2),ly=Math.max(0,(z.ch*VZ.z-el.stage.clientHeight)/2);
+  VZ.x=clampN(VZ.x,-lx,lx); VZ.y=clampN(VZ.y,-ly,ly);
+  el.view.style.transform=on?'translate('+VZ.x.toFixed(1)+'px,'+VZ.y.toFixed(1)+'px) scale('+VZ.z.toFixed(4)+')':'';
+  el.stage.classList.toggle('vz',on); $('vzChip').hidden=!on; if(on) $('vzTxt').textContent=(Math.round(VZ.z*10)/10)+'×';
+}
+/* zoom to z0*f with the picture point that was under (ax,ay) kept under (bx,by); both relative to the middle of the stage */
+function vzTo(z,q,bx,by){ VZ.img=S.img; VZ.z=clampN(z,1,vzMax()); VZ.x=bx-q.x*VZ.z; VZ.y=by-q.y*VZ.z; vzApply(); placeOverlays(); vzSettle(); }
+function vzSettle(){
+  clearTimeout(VZ.t); if(VZ.z<=1) return;
+  VZ.t=setTimeout(()=>{ if(VZ.z<=1||S.mode!=='edit') return; if(DEV.on||PT.size>1){ vzSettle(); return; } if(VZ.hi&&Math.abs(VZ.rz/VZ.z-1)<.05) return; VZ.hi=true; VZ.rz=VZ.z; invalidate(true); },200);
+}
+
 /* the photo is rendered at pw x ph; the frame (if any) is drawn around it, so the canvas is g.W x g.H */
 function previewSize(){
   const r=el.stage.getBoundingClientRect(),ft=S.fx.frame,D=photoDims();
   const g0=FL.frameGeom(ft,D.w,D.h);
   const k=Math.min(r.width/g0.W,r.height/g0.H);
   const d=Math.min(window.devicePixelRatio||1,3);
-  let pw=Math.max(2,Math.round(D.w*k*d)),ph=Math.max(2,Math.round(D.h*k*d)); const m=Math.max(pw,ph);
-  if(m>engine.cap){const kk=engine.cap/m;pw=Math.max(2,Math.round(pw*kk));ph=Math.max(2,Math.round(ph*kk));}
+  let pw=Math.max(2,Math.round(D.w*k*d)),ph=Math.max(2,Math.round(D.h*k*d)),cap=engine.cap;
+  if(VZ.z>1&&VZ.hi){   // looking closely and at rest: draw more of the photo's own pixels, never more than it has
+    const m0=Math.max(pw,ph),own=Math.max(D.w,D.h); cap=Math.max(cap,engine.kind==='cpu'?1600:Math.min(engine.maxTex||4096,4096));
+    const q=Math.max(1,Math.min(VZ.z,own/m0,Math.sqrt(8e6/(pw*ph)))); pw=Math.round(pw*q); ph=Math.round(ph*q);
+  }
+  const m=Math.max(pw,ph);
+  if(m>cap){const kk=cap/m;pw=Math.max(2,Math.round(pw*kk));ph=Math.max(2,Math.round(ph*kk));}
   const g=FL.frameGeom(ft,pw,ph),e=pw/(D.w*k);
   return {pw,ph,g,cw:g.W/e,ch:g.H/e};
 }
 function sizeView(z){
   if(el.view.width!==z.g.W||el.view.height!==z.g.H){el.view.width=z.g.W;el.view.height=z.g.H;}
   el.view.style.width=Math.round(z.cw)+'px';el.view.style.height=Math.round(z.ch)+'px';
-  S.zv=z;
+  S.zv=z; vzApply();
 }
 /* picture = frame + photo + date stamp, THEN grain over all of it (preview and export use the same order) */
 const compCv=document.createElement('canvas');
@@ -1874,6 +1908,7 @@ function cpuDevPaint(z,p){
 function paint(){
   if(S.mode==='strip') return paintStrip();
   if(S.mode!=='edit'||!S.img||!S.engine) return false;
+  if(VZ.img!==S.img||cropEditing()) vzZero();
   try{
     const z=previewSize(), p=params();
     if(engine.kind==='cpu'&&p.dev<1) return cpuDevPaint(z,p);
@@ -1883,7 +1918,7 @@ function paint(){
   }catch(e){ console.warn('paint failed',e); return false; }
 }
 let dirty=false;
-function invalidate(){ if(dirty||DEV.on) return; dirty=true; requestAnimationFrame(()=>{dirty=false;paint();}); }
+function invalidate(keep){ if(VZ.z>1&&keep!==true){ VZ.hi=false; vzSettle(); } if(dirty||DEV.on) return; dirty=true; requestAnimationFrame(()=>{dirty=false;paint();}); }
 
 /* ---------- develop animation (the uDevelop uniform, preview resolution only) ---------- */
 function beginDevelop(mode,quick){
@@ -1895,6 +1930,7 @@ function beginDevelop(mode,quick){
       if(engine.kind==='cpu') cpuDev.prev=c; else engine.setPrev(c);
     }catch(e){ console.warn('prev frame',e); mode=1; }
   }
+  if(VZ.z>1){ VZ.hi=false; vzSettle(); }
   DEV.mode=mode; DEV.key++; DEV.t=0; DEV.armed=true; DEV.on=true;
   DEV.dur=RM()?160:(mode?DEV_LOAD:DEV_SWAP);
   if(!quick) setHot(true);
@@ -2476,7 +2512,7 @@ function dockSel(g){
   S.dk=g;
   for(const k in D.grps) D.grps[k].classList.toggle('act',k===g);
   for(const k in D.chips) D.chips[k].setAttribute('aria-selected',k===g?'true':'false');
-    dockSub();
+  dockSub(); if(VZ.z>1&&cropEditing()) vzReset();   // the crop panel always shows the real crop
 }
 /* the thin line under the list: "another leak" in Effects (the scanner / push explanations live inside the Film group) */
 function dockSub(){
@@ -2936,7 +2972,7 @@ async function openRawFile(file,keep){
 function hold(on){
   if(S.held===on) return; S.held=on; el.stage.classList.toggle('held',on);
   if(on&&!S.seenHold&&S.mode==='edit'&&S.img){ S.seenHold=true; lsSet(SEEN_HOLD,'1'); }
-  syncHint(); if(!DEV.on) invalidate();
+  syncHint(); if(!DEV.on) invalidate(true);
 }
 el.stage.addEventListener('contextmenu',e=>e.preventDefault());
 el.stage.addEventListener('keydown',e=>{ if(S.mode==='edit'&&(e.key===' '||e.key==='Enter')){e.preventDefault();hold(true);} });
@@ -3587,7 +3623,7 @@ $('bkFile').addEventListener('change',async()=>{
   catch(e){ st.textContent=tr('bk.notBackup'); }
 });
 
-/* ---------- stage gestures: hold = original; in the crop panel (or after a drag, when the crop leaves room) the picture pans, two fingers zoom ---------- */
+/* ---------- stage gestures: hold = original; two fingers = look closely (view only, see VZ), then one finger moves around. Only in the crop panel do they change the crop ---------- */
 const PT=new Map(); let GS=null;
 const cropEditing=()=>S.mode==='edit'&&dockOpen()&&S.dk==='crop';
 /* a wide single photo can be cut into 4:5 carousel slides: the aspect is that of the final picture (crop + frame) */
@@ -3597,47 +3633,63 @@ const carOn=()=>!!S.car1&&carWide();
 const cropIs916=()=>{ if(!S.img) return false; const D=photoDims(); return Math.abs(D.w/D.h-9/16)<.012; };
 function cropRoom(){ if(!S.img) return false; const g=FL.cropGeom(S.img.w,S.img.h,S.crop); return g.dxm>.5||g.dym>.5; }
 function panScale(){ const z=S.zv; if(!z||!S.img) return 1; const r=el.view.getBoundingClientRect(); return photoDims().w/Math.max(1,r.width*z.g.w/z.g.W); }
-function beginGest(){
-  const pts=[...PT.values()];
-  if(pts.length>=2) GS={t:'pinch',d0:Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y)||1,z0:S.crop.z};
-  else { const p=pts[0]; GS={t:'pan',x0:p.x,y0:p.y,c0:Object.assign({},S.crop),k:panScale()}; }
+const stagePt=(x,y)=>{ const r=el.stage.getBoundingClientRect(); return {x:x-r.left-r.width/2,y:y-r.top-r.height/2}; };
+const vzAt=p=>({x:(p.x-VZ.x)/VZ.z,y:(p.y-VZ.y)/VZ.z});   // the picture point under a stage point
+const two=()=>{ const q=[...PT.values()]; return {d:Math.hypot(q[0].x-q[1].x,q[0].y-q[1].y)||1,m:stagePt((q[0].x+q[1].x)/2,(q[0].y+q[1].y)/2)}; };
+function beginGest(crop){
+  const p=[...PT.values()][0];
+  if(PT.size>=2){ const w=two(); GS=crop?{t:'pinch',d0:w.d,z0:S.crop.z}:{t:'vpinch',d0:w.d,z0:VZ.z,q:vzAt(w.m)}; }
+  else GS=crop?{t:'pan',x0:p.x,y0:p.y,c0:Object.assign({},S.crop),k:panScale()}:{t:'vpan',x0:p.x,y0:p.y,vx:VZ.x,vy:VZ.y};
 }
 function cropLive(){ invalidate(); histSoon(); thumbsSoon(); clearTimeout(cropLive.t); cropLive.t=setTimeout(()=>{ hideDone(); syncDock(); },120); }
-function endGest(){ if(GS&&GS.t!=='maybe') cropChanged(); GS=null; }
+function endGest(){
+  clearTimeout(endGest.h);
+  if(GS&&(GS.t==='pinch'||GS.t==='pan')) cropChanged();
+  else if(GS&&GS.t==='vpinch'&&VZ.z<1.04) vzReset();   // pinched back: exactly the whole picture
+  GS=null;
+}
 el.stage.addEventListener('pointerdown',e=>{
   if(S.mode!=='edit'||e.target.closest('button')||S.loading||S.errShown) return;
   try{el.stage.setPointerCapture(e.pointerId);}catch(_){}
   PT.set(e.pointerId,{x:e.clientX,y:e.clientY});
-  if(PT.size>=2){ hold(false); beginGest(); return; }
-  if(cropEditing()){ beginGest(); return; }
-  GS={t:'maybe',x0:e.clientX,y0:e.clientY}; hold(true);
+  clearTimeout(endGest.h);
+  if(PT.size>=2){ hold(false); if(S.img) beginGest(cropEditing()); return; }
+  if(cropEditing()){ beginGest(true); return; }
+  GS={t:'maybe',x0:e.clientX,y0:e.clientY};
+  if(VZ.z>1) endGest.h=setTimeout(()=>{ if(GS&&GS.t==='maybe') hold(true); },180); else hold(true);   // zoomed in, a finger usually comes down to move around
 });
 el.stage.addEventListener('pointermove',e=>{
   const p=PT.get(e.pointerId); if(!p) return; p.x=e.clientX; p.y=e.clientY;
   if(!GS||!S.img) return;
-  if(GS.t==='maybe'){ if(Math.hypot(p.x-GS.x0,p.y-GS.y0)>8&&cropRoom()){ hold(false); beginGest(); } return; }
+  if(GS.t==='maybe'){ if(Math.hypot(p.x-GS.x0,p.y-GS.y0)>8&&(VZ.z>1||(isDesktop()&&cropRoom()))){ clearTimeout(endGest.h); hold(false); beginGest(VZ.z<=1); } return; }   // the desktop layout has no crop panel to open, so there a drag moves the crop
+  if(GS.t==='vpinch'&&PT.size>=2){ const w=two(); vzTo(GS.z0*w.d/GS.d0,GS.q,w.m.x,w.m.y); return; }
+  if(GS.t==='vpan'&&PT.size===1){ VZ.x=GS.vx+p.x-GS.x0; VZ.y=GS.vy+p.y-GS.y0; vzApply(); return; }
   if(GS.t==='pinch'&&PT.size>=2){ const q=[...PT.values()],d=Math.hypot(q[0].x-q[1].x,q[0].y-q[1].y); S.crop.z=clampN(GS.z0*d/GS.d0,1,5); cropLive(); }
   else if(GS.t==='pan'&&PT.size===1){ const g=FL.cropPan(S.img.w,S.img.h,GS.c0,(p.x-GS.x0)*GS.k,-(p.y-GS.y0)*GS.k); S.crop.px=g.px; S.crop.py=g.py; cropLive(); }
 });
 for(const t of ['pointerup','pointercancel','lostpointercapture']) el.stage.addEventListener(t,e=>{
   PT.delete(e.pointerId);
   if(PT.size===1&&GS&&GS.t==='pinch'){ endGest(); }
+  else if(PT.size===1&&GS&&GS.t==='vpinch'){ endGest(); if(VZ.z>1) beginGest(false); }
   if(!PT.size){ endGest(); hold(false); }
 });
 el.stage.addEventListener('wheel',e=>{
   if(S.mode!=='edit'||!S.img||S.loading) return;
-  if(!(e.ctrlKey||cropEditing()||!FL.cropIsId(S.crop))) return;
+  if(!cropEditing()&&(e.ctrlKey||VZ.z>1)){ e.preventDefault(); const m=stagePt(e.clientX,e.clientY); vzTo(VZ.z*Math.exp(-e.deltaY*(e.ctrlKey?.008:.0015)),vzAt(m),m.x,m.y); if(VZ.z<1.04) vzReset(); return; }
+  if(!(cropEditing()||(isDesktop()&&!FL.cropIsId(S.crop)))) return;
   e.preventDefault(); S.crop.z=clampN(S.crop.z*Math.exp(-e.deltaY*.0015),1,5); cropLive(); clearTimeout(cropLive.w); cropLive.w=setTimeout(cropChanged,160);
 },{passive:false});
+$('vzChip').addEventListener('click',()=>vzReset());
 /* the safe-zone and the histogram sit over the picture */
 function placeOverlays(){
   const z=S.zv; if(!z||S.mode!=='edit') return;
-  const f=z.cw/z.g.W,sz=$('safeZ'),show=S.crop.safe&&cropIs916()&&!S.held;
+  if(VZ.z>1&&cropEditing()){ vzReset(); return; }
+  const f=z.cw/z.g.W,sz=$('safeZ'),show=S.crop.safe&&cropIs916()&&!S.held&&VZ.z<=1;
   sz.classList.toggle('on',show);
   if(show){ const st=sz.style; st.left=(el.view.offsetLeft+z.g.x*f)+'px'; st.top=(el.view.offsetTop+z.g.y*f)+'px'; st.width=(z.g.w*f)+'px'; st.height=(z.g.h*f)+'px'; }
   el.stage.classList.toggle('cropedit',cropEditing());
   // carousel guides: where the slides of a wide photo will be cut (DOM only, the canvas stays clean)
-  const cg=$('carG'),on=carOn()&&!S.held;
+  const cg=$('carG'),on=carOn()&&!S.held&&VZ.z<=1;
   cg.hidden=!on; cg.textContent='';
   if(on){
     const pl=FL.social.widePlan(outAr()),st=cg.style; st.left=el.view.offsetLeft+'px'; st.top=el.view.offsetTop+'px'; st.width=z.cw+'px'; st.height=z.ch+'px';
@@ -4607,7 +4659,7 @@ try{
   checkHashLook();
   loadAllLuts();
   rollInit();
-  window.__filmLab={resetAll,defStrength,dateEff,frameOpts,metaOf,S,ST,DEV,NAV,TOUR,tourWanted,FILMS,FL,CTL,grainer,backupObj,restoreBackup,suggestFrame,hasLut:i=>engine.hasLut(i),hasDeep:i=>!!loaded[FILMS.length+i],deepOn,glTest:a=>engine.ctxTest?engine.ctxTest(a):false,dockSel,openDock,syncDock,toneArr,grainFor,frameCrop,photoDims,effGrain,effHal,showDone,hideDone,renderFull,selectFilm,applyLook,RF,RL,swapAnim,skipDevelop,goHome,enterMode,startTestStrip,saveLook,toggleFav,fr,rawGain,rawWB,engineKind:()=>engine.kind,drawStrip,renderStripBlob,renderStripBlobs,carPlan,carCanvas,storyCanvas,collageCanvas,applyRecipe,recipeNow,CATS_ALL,ROLL,rollRefresh,rollReedit,rollDelete,rollRecord,openRollAll,openRollEntry,restoreRoll,rollExport,maybeBanner,pickForRecipe,doExport,xmpSegFor,openRollSet,beginBatch,batchRun,importLook,lookCodeNow,curLook,openShare,openLookSheet,renameLook,readClip,copyText,beginStrip,addPhotos,stripUsed,syncStripUI,paintStrip,afterChange,syncAll,setTab,openAddSheet,
+  window.__filmLab={VZ,vzReset,resetAll,defStrength,dateEff,frameOpts,metaOf,S,ST,DEV,NAV,TOUR,tourWanted,FILMS,FL,CTL,grainer,backupObj,restoreBackup,suggestFrame,hasLut:i=>engine.hasLut(i),hasDeep:i=>!!loaded[FILMS.length+i],deepOn,glTest:a=>engine.ctxTest?engine.ctxTest(a):false,dockSel,openDock,syncDock,toneArr,grainFor,frameCrop,photoDims,effGrain,effHal,showDone,hideDone,renderFull,selectFilm,applyLook,RF,RL,swapAnim,skipDevelop,goHome,enterMode,startTestStrip,saveLook,toggleFav,fr,rawGain,rawWB,engineKind:()=>engine.kind,drawStrip,renderStripBlob,renderStripBlobs,carPlan,carCanvas,storyCanvas,collageCanvas,applyRecipe,recipeNow,CATS_ALL,ROLL,rollRefresh,rollReedit,rollDelete,rollRecord,openRollAll,openRollEntry,restoreRoll,rollExport,maybeBanner,pickForRecipe,doExport,xmpSegFor,openRollSet,beginBatch,batchRun,importLook,lookCodeNow,curLook,openShare,openLookSheet,renameLook,readClip,copyText,beginStrip,addPhotos,stripUsed,syncStripUI,paintStrip,afterChange,syncAll,setTab,openAddSheet,
     rawPNG(i,p){ engine.render(i,S.img.w,S.img.h,Object.assign({strength:1,grain:0,hal:0,dev:1},p||{})); const c=document.createElement('canvas');c.width=S.img.w;c.height=S.img.h;c.getContext('2d').drawImage(engine.out,0,0);return c.toDataURL('image/png'); },
     rawPNGat(i,w,h,p){ engine.render(i,w,h,Object.assign({strength:1,grain:0,hal:0,dev:1},p||{})); const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(engine.out,0,0);return c.toDataURL('image/png'); },
     toCPU:()=>fallbackToCPU()};
