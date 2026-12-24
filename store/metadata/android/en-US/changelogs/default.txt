@@ -1,1 +1,1 @@
-Version 0.1.17: brighter areas in RAW photos look better. Skies, windows and lamps fade to white gradually and keep more detail. Regular photos stay as they were.
+Version 0.1.18: pinching the photo now only zooms in so you can see details, and the full photo is always saved. Cropping happens only in the Crop panel.
