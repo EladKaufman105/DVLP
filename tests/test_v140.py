@@ -120,7 +120,7 @@ def test_licences_screen(page, server):
 def test_privacy_page_in_pwa():
     p = os.path.join(PWA, "privacy.html")
     s = read(p)
-    for n in ["2026-12-08", "https://github.com/EladKaufman105/DVLP/issues", "eladkaufman105@gmail.com", "Privacy policy", "מדיניות פרטיות", "VIBRATE",
+    for n in ["2026-12-29", "https://github.com/EladKaufman105/DVLP/issues", "me@EladKaufman.com", "Privacy policy", "מדיניות פרטיות", "VIBRATE",
               "WRITE_EXTERNAL_STORAGE", "no ads", "13"]:
         assert n in s, n
     assert not os.path.exists(os.path.join(ROOT, "app/src/main/assets/web/privacy.html"))
